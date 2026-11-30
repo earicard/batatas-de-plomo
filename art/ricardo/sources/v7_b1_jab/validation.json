@@ -1,0 +1,158 @@
+{
+  "source_size": [
+    1536,
+    1024
+  ],
+  "scale_factor": 0.2797494780793319,
+  "common_offset": [
+    8,
+    23
+  ],
+  "anchor": [
+    80,
+    160
+  ],
+  "density": 2,
+  "palette_count": 64,
+  "all_frames_binary_alpha": true,
+  "all_frames_palette_compliant": true,
+  "all_frames_unclipped": true,
+  "mean_deltaE76": 2.902,
+  "frames": [
+    {
+      "frame": 1,
+      "bbox_exclusive": [
+        30,
+        26,
+        128,
+        159
+      ],
+      "height": 133,
+      "rightmost_opaque_x": 127,
+      "upper_body_rightmost_x": 121,
+      "boot_bounds_x": [
+        30,
+        127
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.877,
+      "upper_body_reach_source_px": 41,
+      "upper_body_reach_game_px": 20.5,
+      "boot_region_changed_vs_frame1_pct": 0.0
+    },
+    {
+      "frame": 2,
+      "bbox_exclusive": [
+        29,
+        26,
+        126,
+        159
+      ],
+      "height": 133,
+      "rightmost_opaque_x": 125,
+      "upper_body_rightmost_x": 118,
+      "boot_bounds_x": [
+        29,
+        125
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.942,
+      "upper_body_reach_source_px": 38,
+      "upper_body_reach_game_px": 19.0,
+      "boot_region_changed_vs_frame1_pct": 81.1
+    },
+    {
+      "frame": 3,
+      "bbox_exclusive": [
+        28,
+        26,
+        131,
+        159
+      ],
+      "height": 133,
+      "rightmost_opaque_x": 130,
+      "upper_body_rightmost_x": 130,
+      "boot_bounds_x": [
+        28,
+        124
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.906,
+      "upper_body_reach_source_px": 50,
+      "upper_body_reach_game_px": 25.0,
+      "boot_region_changed_vs_frame1_pct": 88.8
+    },
+    {
+      "frame": 4,
+      "bbox_exclusive": [
+        30,
+        26,
+        144,
+        159
+      ],
+      "height": 133,
+      "rightmost_opaque_x": 143,
+      "upper_body_rightmost_x": 143,
+      "boot_bounds_x": [
+        30,
+        127
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.918,
+      "upper_body_reach_source_px": 63,
+      "upper_body_reach_game_px": 31.5,
+      "boot_region_changed_vs_frame1_pct": 48.0
+    },
+    {
+      "frame": 5,
+      "bbox_exclusive": [
+        29,
+        27,
+        127,
+        159
+      ],
+      "height": 132,
+      "rightmost_opaque_x": 126,
+      "upper_body_rightmost_x": 116,
+      "boot_bounds_x": [
+        29,
+        126
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.935,
+      "upper_body_reach_source_px": 36,
+      "upper_body_reach_game_px": 18.0,
+      "boot_region_changed_vs_frame1_pct": 80.3
+    },
+    {
+      "frame": 6,
+      "bbox_exclusive": [
+        29,
+        26,
+        126,
+        159
+      ],
+      "height": 133,
+      "rightmost_opaque_x": 125,
+      "upper_body_rightmost_x": 119,
+      "boot_bounds_x": [
+        29,
+        125
+      ],
+      "boot_bottom_y_exclusive": 159,
+      "palette_colors": 64,
+      "mean_deltaE76": 2.836,
+      "upper_body_reach_source_px": 39,
+      "upper_body_reach_game_px": 19.5,
+      "boot_region_changed_vs_frame1_pct": 85.5
+    }
+  ],
+  "contact_frame_candidate": 4,
+  "reach_measurement": "rightmost opaque upper-body pixel relative to x80; approximate visual extent, not hitbox or fist-center measurement",
+  "runtime_tested": false
+}

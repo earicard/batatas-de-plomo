@@ -2,6 +2,12 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 1 (experimental, 2026-11-30; live unchanged)
+- `dist/preview_v7_arcade_p1.html` (standalone, boots to the title with V7 Ricardo; manifest `milestone`; F2 = V4; `#lab` = lab): V7 idle, walk, **run (A5)**, **jab (B1)**, **cross (B2)**, **front kick (B3)**; everything else whole live V4 animations.
+- Attack art synced to the unchanged `ATK` clock with `syncWeights`; contact cell 4 on screen for every display frame of every damage window (jab/cross/kick), hp drops on cell 4. Run: foot-matched durations (net slide ≈ 0 vs 2.3 game px at 70 ms; speed 135 unchanged).
+- Pipeline: `preview.py --milestone`, timing-override check, validator contact frame from `syncWeights` + window, intentional run flight frames; lab sequences jab×3, walk>jab>walk; `__B.hitBox`, `__B.labAnims` debug hooks.
+- Tests: `test/v7_jab.py` (34), `test/v7_arcade.py` (28), `test/v7_run.py` (26); captures `test/v7_jab_shots.py`, `test/v7_run_shots.py`. Reviews: `art/ricardo/wip/v7_b1_b2_REVIEW.md`, `art/ricardo/wip/v7_b3_a5_REVIEW.md`.
+
 ## V7 Batch A4 walk integrated (experimental, 2026-11-30; live unchanged)
 - 8-frame V7 walk with root alignment (vertical shift) and foot-matched durations (0.77 s; mean slide 0.56 game px vs 3.3 at 10 fps); run aliases the walk at 135/72 speed; walk grips measured.
 - Lab treadmill; fps comparison build (8–12 fps); `test/v7_walk.py` (17 gameplay/transition checks) + gameplay video. Review: `art/ricardo/wip/v7_a4_REVIEW.md`.

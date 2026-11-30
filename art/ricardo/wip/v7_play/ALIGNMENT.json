@@ -1,0 +1,24 @@
+{
+ "punch": {
+  "dy": 1,
+  "dx": 0,
+  "note": "whole-frame translate of the delivered normalized cells (no redraw): boots 158 -> 159 = A1 idle and aligned walk ground"
+ },
+ "idle": "as v7_slice_al",
+ "walk": "as v7_slice_al (ALIGNMENT.json there)",
+ "cross": {
+  "dy": 1,
+  "dx": 0,
+  "note": "whole-frame translate of the delivered normalized cells (no redraw): boots 158 -> 159"
+ },
+ "kick": {
+  "dy": 0,
+  "dx": 0,
+  "note": "delivered already aligned by the art thread (supporting boot x35, sole y159, whole-frame translations); used as delivered"
+ },
+ "run": {
+  "dy": 0,
+  "dx": 0,
+  "note": "used as delivered (airborne gaps 5/4 px on frames 1/4 kept; grounded frames sole at y159)"
+ }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "source_pose": 1,
+    "source_bbox": [
+      99,
+      11,
+      372,
+      438
+    ],
+    "source_height": 427,
+    "source_width": 273,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      134,
+      38
+    ],
+    "airborne_lift_source_hr_px": 0
+  },
+  {
+    "source_pose": 2,
+    "source_bbox": [
+      477,
+      11,
+      828,
+      439
+    ],
+    "source_height": 428,
+    "source_width": 351,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      104,
+      34
+    ],
+    "airborne_lift_source_hr_px": 3
+  },
+  {
+    "source_pose": 3,
+    "source_bbox": [
+      908,
+      10,
+      1270,
+      439
+    ],
+    "source_height": 429,
+    "source_width": 362,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      95,
+      33
+    ],
+    "airborne_lift_source_hr_px": 3
+  },
+  {
+    "source_pose": 4,
+    "source_bbox": [
+      1357,
+      9,
+      1751,
+      407
+    ],
+    "source_height": 398,
+    "source_width": 394,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      76,
+      51
+    ],
+    "airborne_lift_source_hr_px": 16
+  },
+  {
+    "source_pose": 5,
+    "source_bbox": [
+      22,
+      452,
+      431,
+      875
+    ],
+    "source_height": 423,
+    "source_width": 409,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      61,
+      26
+    ],
+    "airborne_lift_source_hr_px": 16
+  },
+  {
+    "source_pose": 6,
+    "source_bbox": [
+      547,
+      454,
+      809,
+      874
+    ],
+    "source_height": 420,
+    "source_width": 262,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      139,
+      45
+    ],
+    "airborne_lift_source_hr_px": 0
+  },
+  {
+    "source_pose": 7,
+    "source_bbox": [
+      985,
+      453,
+      1243,
+      874
+    ],
+    "source_height": 421,
+    "source_width": 258,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      139,
+      44
+    ],
+    "airborne_lift_source_hr_px": 0
+  },
+  {
+    "source_pose": 8,
+    "source_bbox": [
+      1401,
+      454,
+      1724,
+      873
+    ],
+    "source_height": 419,
+    "source_width": 323,
+    "source_cell_boundary_touched": false,
+    "source_alignment_offset": [
+      107,
+      43
+    ],
+    "airborne_lift_source_hr_px": 3
+  }
+]

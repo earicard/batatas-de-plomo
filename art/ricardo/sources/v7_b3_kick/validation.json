@@ -1,0 +1,194 @@
+{
+  "common_scale": 0.27800829875518673,
+  "anchor": [
+    80,
+    160
+  ],
+  "density": 2,
+  "palette_count": 64,
+  "all_frames_palette_compliant": true,
+  "all_frames_binary_alpha": true,
+  "frames": [
+    {
+      "frame": 1,
+      "source_component_bbox": [
+        89,
+        6,
+        426,
+        481
+      ],
+      "normalized_bbox": [
+        35,
+        28,
+        129,
+        160
+      ],
+      "height": 132,
+      "rear_boot_bottom_band_x": [
+        35,
+        55
+      ],
+      "rightmost_reach_from_anchor": 48,
+      "rightmost_tip_y_band": [
+        148,
+        157
+      ],
+      "mean_deltaE76": 3.046,
+      "offset_from_component_resized": [
+        35,
+        28
+      ]
+    },
+    {
+      "frame": 2,
+      "source_component_bbox": [
+        570,
+        8,
+        887,
+        481
+      ],
+      "normalized_bbox": [
+        30,
+        29,
+        118,
+        160
+      ],
+      "height": 131,
+      "rear_boot_bottom_band_x": [
+        35,
+        55
+      ],
+      "rightmost_reach_from_anchor": 37,
+      "rightmost_tip_y_band": [
+        103,
+        157
+      ],
+      "mean_deltaE76": 3.135,
+      "offset_from_component_resized": [
+        30,
+        29
+      ]
+    },
+    {
+      "frame": 3,
+      "source_component_bbox": [
+        1035,
+        7,
+        1389,
+        481
+      ],
+      "normalized_bbox": [
+        19,
+        28,
+        117,
+        160
+      ],
+      "height": 132,
+      "rear_boot_bottom_band_x": [
+        35,
+        57
+      ],
+      "rightmost_reach_from_anchor": 36,
+      "rightmost_tip_y_band": [
+        104,
+        115
+      ],
+      "mean_deltaE76": 3.129,
+      "offset_from_component_resized": [
+        19,
+        28
+      ]
+    },
+    {
+      "frame": 4,
+      "source_component_bbox": [
+        52,
+        512,
+        520,
+        994
+      ],
+      "normalized_bbox": [
+        18,
+        26,
+        148,
+        160
+      ],
+      "height": 134,
+      "rear_boot_bottom_band_x": [
+        35,
+        57
+      ],
+      "rightmost_reach_from_anchor": 67,
+      "rightmost_tip_y_band": [
+        57,
+        90
+      ],
+      "mean_deltaE76": 3.004,
+      "offset_from_component_resized": [
+        18,
+        26
+      ]
+    },
+    {
+      "frame": 5,
+      "source_component_bbox": [
+        570,
+        514,
+        923,
+        994
+      ],
+      "normalized_bbox": [
+        22,
+        27,
+        120,
+        160
+      ],
+      "height": 133,
+      "rear_boot_bottom_band_x": [
+        35,
+        57
+      ],
+      "rightmost_reach_from_anchor": 39,
+      "rightmost_tip_y_band": [
+        109,
+        119
+      ],
+      "mean_deltaE76": 2.99,
+      "offset_from_component_resized": [
+        22,
+        27
+      ]
+    },
+    {
+      "frame": 6,
+      "source_component_bbox": [
+        1099,
+        514,
+        1445,
+        994
+      ],
+      "normalized_bbox": [
+        35,
+        27,
+        131,
+        160
+      ],
+      "height": 133,
+      "rear_boot_bottom_band_x": [
+        35,
+        56
+      ],
+      "rightmost_reach_from_anchor": 50,
+      "rightmost_tip_y_band": [
+        148,
+        156
+      ],
+      "mean_deltaE76": 2.947,
+      "offset_from_component_resized": [
+        35,
+        27
+      ]
+    }
+  ],
+  "alignment_note": "Connected component extraction instead of grid clipping; rear boot left edge aligned to x35 and sole row y159, no per-frame scaling. Ground support aligned, not a measurement of intrinsic foot stability. Contact height estimated from outermost boot pixels."
+}

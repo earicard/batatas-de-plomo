@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from contract import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True, action='append', help='wip batch, optionally batch:LABEL; repeat to compare several sheets')
-ap.add_argument('--name'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
+ap.add_argument('--name'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--milestone', help='playable milestone build: "es title|en title" — boots to the title screen with the first experimental sheet as Ricardo (lab via #lab, F2 still cycles)'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
 # batch spec: dir[:LABEL[:timing_override.json]] — the same cells can be previewed with different timing (no duplicate images)
 batches = [(b.split(':')[0], b.split(':')[1] if b.count(':') >= 1 else b.split(':')[0].upper(), b.split(':')[2] if b.count(':') >= 2 else None) for b in a.batch]
 name = a.name or batches[0][0]; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', batches[0][0])
@@ -26,12 +26,16 @@ for n, (b, label, tover) in enumerate(batches):
     key = 'ricardo_exp' + ('' if n == 0 else str(n + 1)); cd = os.path.join(ROOT, 'art', 'ricardo', 'wip', b)
     cmd = [py, os.path.join(P, 'sheet.py'), 'assemble', '--cells', cd, '--out', os.path.join(pdir, f'{key}.png'), '--manifest-out', man,
            '--fill-live', '--as-exp', '--allow-extend', '--key', key, '--label', label, '--idle-alias'] + (['--timing-defaults', a.timing_defaults] if a.timing_defaults and b.startswith('v7') else []) + (['--base-manifest', man] if n else [])
+    if tover and not os.path.exists(os.path.join(cd, tover)): sys.exit(f'ERROR timing override {tover} not found in {cd} (give a file name inside the batch dir)')
     for opt, f in (('--timing', tover or 'timing.json'), ('--hands', 'hands.json')):
         if os.path.exists(os.path.join(cd, f)): cmd += [opt, os.path.join(cd, f)]
     subprocess.run(cmd, check=True)
     v = subprocess.run([py, os.path.join(P, 'sheet.py'), 'validate', '--manifest', man, '--key', key, '--allow-extend', '--report', os.path.join(pdir, f'validation_{key}.json')], capture_output=True, text=True)
     print(f'--- {label} ({key})'); print(v.stdout[-1200:])
 out_html = f'dist/preview_{name}.html'
+if a.milestone:
+    mm = json.load(open(man, encoding='utf-8')); mm['milestone'] = {'title': a.milestone, 'artKey': 'ricardo_exp'}
+    json.dump(mm, open(man, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 subprocess.run([py, os.path.join(ROOT, 'build.py'), '--manifest', os.path.relpath(os.path.join(pdir, 'manifest.json'), ROOT), '--out', out_html], check=True, cwd=ROOT)
 delivered = json.load(open(man))['characters']['ricardo_exp']['delivered']
 
@@ -41,6 +45,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1152, 'height': 648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto('file://' + os.path.join(ROOT, out_html)); time.sleep(2)
+    if a.milestone: pg.goto('file://' + os.path.join(ROOT, out_html) + '#lab'); pg.reload(); time.sleep(2)
     if pg.evaluate("__G.mode") != 'lab': errs.append('preview did not open the lab')
     first = a.anim
     for _ in range(60):   # step the lab to the first delivered animation

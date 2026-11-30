@@ -1,0 +1,185 @@
+{
+  "source_size": [
+    1536,
+    1024
+  ],
+  "common_scale": 0.27800829875518673,
+  "resized_cell": 142,
+  "common_offset": [
+    9,
+    23
+  ],
+  "anchor": [
+    80,
+    160
+  ],
+  "density": 2,
+  "palette_count": 64,
+  "all_frames_binary_alpha": true,
+  "all_frames_palette_compliant": true,
+  "all_frames_unclipped": true,
+  "mean_deltaE76": 2.792,
+  "frames": [
+    {
+      "frame": 1,
+      "bbox": [
+        30,
+        25,
+        129,
+        159
+      ],
+      "height": 134,
+      "upper_body_reach_source_px": 42,
+      "upper_body_reach_game_px": 21.0,
+      "boot_bounds_left_right_inclusive": [
+        [
+          30,
+          51,
+          158
+        ],
+        [
+          91,
+          128,
+          156
+        ]
+      ],
+      "mean_deltaE76": 2.794,
+      "palette_colors": 64
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        26,
+        26,
+        129,
+        159
+      ],
+      "height": 133,
+      "upper_body_reach_source_px": 36,
+      "upper_body_reach_game_px": 18.0,
+      "boot_bounds_left_right_inclusive": [
+        [
+          26,
+          49,
+          158
+        ],
+        [
+          91,
+          128,
+          157
+        ]
+      ],
+      "mean_deltaE76": 2.813,
+      "palette_colors": 64
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        21,
+        26,
+        128,
+        159
+      ],
+      "height": 133,
+      "upper_body_reach_source_px": 30,
+      "upper_body_reach_game_px": 15.0,
+      "boot_bounds_left_right_inclusive": [
+        [
+          21,
+          46,
+          158
+        ],
+        [
+          90,
+          127,
+          156
+        ]
+      ],
+      "mean_deltaE76": 2.804,
+      "palette_colors": 64
+    },
+    {
+      "frame": 4,
+      "bbox": [
+        22,
+        26,
+        148,
+        159
+      ],
+      "height": 133,
+      "upper_body_reach_source_px": 67,
+      "upper_body_reach_game_px": 33.5,
+      "boot_bounds_left_right_inclusive": [
+        [
+          22,
+          47,
+          158
+        ],
+        [
+          92,
+          129,
+          157
+        ]
+      ],
+      "mean_deltaE76": 2.791,
+      "palette_colors": 64
+    },
+    {
+      "frame": 5,
+      "bbox": [
+        24,
+        26,
+        130,
+        159
+      ],
+      "height": 133,
+      "upper_body_reach_source_px": 39,
+      "upper_body_reach_game_px": 19.5,
+      "boot_bounds_left_right_inclusive": [
+        [
+          24,
+          47,
+          158
+        ],
+        [
+          91,
+          129,
+          157
+        ]
+      ],
+      "mean_deltaE76": 2.779,
+      "palette_colors": 64
+    },
+    {
+      "frame": 6,
+      "bbox": [
+        30,
+        26,
+        130,
+        159
+      ],
+      "height": 133,
+      "upper_body_reach_source_px": 41,
+      "upper_body_reach_game_px": 20.5,
+      "boot_bounds_left_right_inclusive": [
+        [
+          30,
+          52,
+          158
+        ],
+        [
+          91,
+          129,
+          156
+        ]
+      ],
+      "mean_deltaE76": 2.771,
+      "palette_colors": 64
+    }
+  ],
+  "contact_frame_candidate": 4,
+  "reach_measurement": "Rightmost opaque pixel in upper 100 rows minus anchor x80; approximate visual extent, not fist center or engine hitbox.",
+  "boot_measurement": "Bounds of opaque pixels in rows y>=140 split at x80; approximate boot positions, not tracked heel pivot.",
+  "runtime_tested": false,
+  "timing_reference": "Earlier v4 uploaded HTML defines cross d=.24, a=[.05,.13]; confirm against current branch."
+}

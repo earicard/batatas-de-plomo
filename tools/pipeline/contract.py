@@ -13,6 +13,11 @@ AIRBORNE = {'jump', 'jumpkick', 'bellyslam'}   # feet may leave the ground line 
 CONTACT = {'punch': 26, 'cross': 28, 'slap': 30, 'kick': 34, 'roundhouse': 36, 'uppercut': 28, 'mandarria': 40,
            'jumpkick': 32, 'pechazo': 24, 'lipazo': 32, 'barrigazo': 28}
 
+# grounded animations whose flight frames may lift the lowest pixel up to N sheet px (intentional airborne clearance, run A5: 4–5 px)
+FLIGHT_LIFT = {'run': 8}
+# middle of each attack's damage window as a fraction of its duration (ATK in src/06_entities.js: a / d)
+CONTACT_MID = {'punch': 0.075 / 0.2, 'cross': 0.09 / 0.24, 'kick': 0.135 / 0.32, 'slap': 0.16 / 0.42, 'roundhouse': 0.18 / 0.42, 'uppercut': 0.15 / 0.42}
+
 
 def live():
     m = json.load(open(LIVE_MANIFEST, encoding='utf-8'))

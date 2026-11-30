@@ -718,18 +718,20 @@ function drawTitleLogo(y) {
   drawText(g, t2, W / 2 + 2, y + 58 + 2, '#101830', { align: 'c', s: 4 }); drawText(g, t2, W / 2, y + 58, '#b8c8d8', { align: 'c', s: 4, ol: '#101830' });
   g.save(); g.beginPath(); g.rect(0, y + 58, W, 12); g.clip(); drawText(g, t2, W / 2, y + 58, '#ffffff', { align: 'c', s: 4 }); g.restore();
 }
+// experimental milestone builds (manifest.milestone) say so on the title screen; production has no milestone
+function milestoneTag() { const MS = AM().milestone; if (!MS) return; const t = tr(MS.title).split(' - ').slice(1).join(' - ') || tr(MS.title); drawText(g, t, W / 2, 3, '#80ffff', { align: 'c', ol: '#000' }); drawText(g, tr('F2: ARTE V7 / V4|F2: ART V7 / V4'), W / 2, 12, '#aaa', { align: 'c', ol: '#000' }); }
 function renderTitle(dt) {
   renderTitleBG();
   // Ricardo flexing, scaled 2x
   drawRicardoAnim(g, Math.floor(G.t / 2.5) % 2 ? 'pat' : 'flex', G.t, 66, 212, 1, 1.6);
   drawTitleLogo(14);
   const sl = tr(SLOGANS[G.slogan % SLOGANS.length]); drawText(g, sl, W / 2 + 30, 98, '#ffe8b0', { align: 'c', sh: '#000' });
-  if (!G.started) { if (Math.floor(G.t * 2) % 2) drawText(g, T('press'), W / 2 + 30, 150, '#fff', { align: 'c', ol: '#000' }); drawText(g, '© 1993 PANADERÍA SOFT · ALTAMIRA', W / 2 + 30, 204, '#aaa', { align: 'c', sh: '#000' }); if (IN.anyKey || G.click) { G.started = 1; G.click = null; AU.init(); AU.play('title'); IN.p = {}; } return; }
+  if (!G.started) { if (Math.floor(G.t * 2) % 2) drawText(g, T('press'), W / 2 + 30, 150, '#fff', { align: 'c', ol: '#000' }); drawText(g, '© 1993 PANADERÍA SOFT · ALTAMIRA', W / 2 + 30, 204, '#aaa', { align: 'c', sh: '#000' }); milestoneTag(); if (IN.anyKey || G.click) { G.started = 1; G.click = null; AU.init(); AU.play('title'); IN.p = {}; } return; }
   if (G.sub === 'controls') { hudBox(20, 104, W - 40, 106); CONTROLS_TXT.forEach((l, i) => drawText(g, tr(l), 28, 110 + i * 11, '#fff')); drawText(g, T('back') + ' (K / ESC)', W / 2, 199, '#ffe040', { align: 'c' }); const r = menuNav(1); if (r) G.sub = null; return; }
   if (G.sub === 'settings') return settingsMenu(130);
   if (G.sub === 'jukebox') return jukeboxMenu(108);
   const has = G.sv.played > 0, items = [T('newgame'), { label: T('cont'), dim: !has }, tr('Ver intro|Watch intro'), T('controls'), T('settings'), T('jukebox'), { label: tr(UI.lang) }];
-  menuDraw(items, W / 2 + 30, 116, { w: 120, gap: 13 });
+  menuDraw(items, W / 2 + 30, 116, { w: 120, gap: 13 }); milestoneTag();
   const r = menuNav(items.length);
   if (r === 'ok') {
     AU.sfx('blip'); const s = G.sel;
@@ -878,10 +880,10 @@ function boot() {
   CV = document.getElementById('cv'); CV.width = W * SS; CV.height = H * SS; D = CV.getContext('2d');
   G.sv = loadSave(); LANG = G.sv.lang || 'es'; AU.setVol(G.sv.mv, G.sv.sv);
   buildAvila(); buildSkyline(); buildStreet(); buildInteriors(); buildCastellana(); buildInteriorsV3(); signStreetExit();
-  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); if (/lab/.test(location.hash) || AM().preview) startLab(); });
+  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

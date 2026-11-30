@@ -129,7 +129,15 @@ def bbox(c):
 IDLE_FAMILY = ('relaxed', 'reference', 'stance', 'breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'victory', 'flex', 'bellyhit')
 
 
-def contact_frame(n): return n - 1 if n >= 3 else n   # 1-based: 3 frames -> 2, 4 frames -> 3
+def contact_frame(n, an=None, name=None):
+    # 1-based. With syncWeights: the sequence position on screen at the middle of the real damage window; else 3 frames -> 2, 4 -> 3
+    w = (an or {}).get('syncWeights')
+    if w and name in CONTACT_MID:
+        tot, acc, s = sum(w), 0.0, CONTACT_MID[name] * sum(w)
+        for k, x in enumerate(w):
+            if s < acc + x: return k + 1
+            acc += x
+    return n - 1 if n >= 3 else n
 
 
 def cmd_validate(a):
@@ -167,7 +175,9 @@ def cmd_validate(a):
             if partial: errs.append(f'{tag}: {partial} semi-transparent px (alpha must be 0 or 255)')
             edge = int((al[0] > 0).sum() + (al[:, 0] > 0).sum() + (al[:, -1] > 0).sum())
             if edge: errs.append(f'{tag}: touches the cell edge ({edge} px) — likely clipped')
-            if name not in AIRBORNE and abs(b[3] - ANCHOR[1]) > 2: errs.append(f'{tag}: feet at y={b[3]}, expected {ANCHOR[1]}±2 (anchor)')
+            lift = ANCHOR[1] - 1 - b[3]
+            if name in FLIGHT_LIFT and 2 < lift <= FLIGHT_LIFT[name]: warns.append(f'{tag}: airborne frame, lowest pixel {lift} px above the ground (intentional flight, max {FLIGHT_LIFT[name]})')
+            elif name not in AIRBORNE and abs(b[3] - ANCHOR[1]) > 2: errs.append(f'{tag}: feet at y={b[3]}, expected {ANCHOR[1]}±2 (anchor)')
             if b[3] > ANCHOR[1] + 2: errs.append(f'{tag}: pixels below the ground line (y={b[3]})')
             cols_ = {tuple(p) for p in c[al > 0][:, :3]}; palette |= cols_
             if len(cols_) > MAX_COLORS_FRAME: warns.append(f'{tag}: {len(cols_)} colours (target <= {MAX_COLORS_FRAME})')
@@ -175,7 +185,7 @@ def cmd_validate(a):
                 h = ANCHOR[1] - b[1] + 1
                 if abs(h - IDLE_HEIGHT) > HEIGHT_TOL: errs.append(f'{tag}: standing height {h}px, contract {IDLE_HEIGHT}±{HEIGHT_TOL} (scale drift)')
             if hand and not (0 <= hand[0] < CELL_W and 0 <= hand[1] < CELL_H): errs.append(f'{tag}: grip point {hand[:2]} outside the cell (must be cell coordinates)')
-            if name in CONTACT and k + 1 == contact_frame(n):
+            if name in CONTACT and k + 1 == contact_frame(n, an, name):
                 reach = (b[2] - ANCHOR[0]) / DENSITY
                 if reach < CONTACT[name] - 6: warns.append(f'{tag}: visual reach {reach:.0f} game px < hit range {CONTACT[name]} (attack will look short)')
                 if reach > CONTACT[name] + 14: warns.append(f'{tag}: visual reach {reach:.0f} game px > hit range {CONTACT[name]}+14 (art overshoots: enemies standing just out of range still look hit)')

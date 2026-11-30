@@ -1,0 +1,275 @@
+{
+  "status": "integration_candidate_not_gameplay_approved",
+  "palette_version": "v7_palette_v1",
+  "source_sheet_dimensions": [
+    1774,
+    887
+  ],
+  "source_isolated_components": 8,
+  "distinct_gameplay_frames": 6,
+  "source_order": [
+    4,
+    7,
+    3,
+    5,
+    6,
+    8
+  ],
+  "excluded_source_poses": [
+    1,
+    2
+  ],
+  "common_scale": 0.3130841121495327,
+  "anchor": [
+    80,
+    160
+  ],
+  "cycle_seconds": 0.42,
+  "fps": 14.286,
+  "frame_reports": [
+    {
+      "frame": 1,
+      "source_pose": 4,
+      "phase": "A flight / forward reach",
+      "bbox": [
+        20,
+        31,
+        144,
+        155
+      ],
+      "height": 124,
+      "lowest_opaque_y": 154,
+      "floor_gap_pixels": 5,
+      "lowest_three_row_spans_x": [
+        [
+          112,
+          122
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": 2,
+        "dy": 2,
+        "feature_pixels": 65,
+        "registration_mse_before": 794.51,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    },
+    {
+      "frame": 2,
+      "source_pose": 7,
+      "phase": "A landing / compression",
+      "bbox": [
+        40,
+        29,
+        121,
+        160
+      ],
+      "height": 131,
+      "lowest_opaque_y": 159,
+      "floor_gap_pixels": 0,
+      "lowest_three_row_spans_x": [
+        [
+          40,
+          76
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": 0,
+        "dy": 0,
+        "feature_pixels": 65,
+        "registration_mse_before": 0.0,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    },
+    {
+      "frame": 3,
+      "source_pose": 3,
+      "phase": "A push-off / opposite knee drive",
+      "bbox": [
+        26,
+        25,
+        140,
+        160
+      ],
+      "height": 135,
+      "lowest_opaque_y": 159,
+      "floor_gap_pixels": 0,
+      "lowest_three_row_spans_x": [
+        [
+          33,
+          51
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": 5,
+        "dy": -4,
+        "feature_pixels": 65,
+        "registration_mse_before": 667.12,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    },
+    {
+      "frame": 4,
+      "source_pose": 5,
+      "phase": "B flight / forward reach",
+      "bbox": [
+        16,
+        23,
+        144,
+        156
+      ],
+      "height": 133,
+      "lowest_opaque_y": 155,
+      "floor_gap_pixels": 4,
+      "lowest_three_row_spans_x": [
+        [
+          113,
+          121
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": 0,
+        "dy": -6,
+        "feature_pixels": 65,
+        "registration_mse_before": 746.92,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    },
+    {
+      "frame": 5,
+      "source_pose": 6,
+      "phase": "B landing / compression",
+      "bbox": [
+        40,
+        29,
+        122,
+        160
+      ],
+      "height": 131,
+      "lowest_opaque_y": 159,
+      "floor_gap_pixels": 0,
+      "lowest_three_row_spans_x": [
+        [
+          40,
+          75
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": -2,
+        "dy": 0,
+        "feature_pixels": 65,
+        "registration_mse_before": 361.12,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    },
+    {
+      "frame": 6,
+      "source_pose": 8,
+      "phase": "B push-off / recovery",
+      "bbox": [
+        30,
+        28,
+        131,
+        160
+      ],
+      "height": 132,
+      "lowest_opaque_y": 159,
+      "floor_gap_pixels": 0,
+      "lowest_three_row_spans_x": [
+        [
+          42,
+          62
+        ]
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "face_feature_registration": {
+        "dx": -2,
+        "dy": -1,
+        "feature_pixels": 65,
+        "registration_mse_before": 619.36,
+        "teeth_pixels_in_patch": 2
+      },
+      "face_feature_exact_match": true,
+      "reserved_teeth_pixels_in_reused_patch": 2
+    }
+  ],
+  "silhouette_delta_percent_to_next_including_loop": [
+    64.8,
+    59.42,
+    60.11,
+    68.07,
+    40.03,
+    59.73
+  ],
+  "gif_checks": [
+    {
+      "size": [
+        176,
+        168
+      ],
+      "decoded_frames": 6,
+      "exact_visible_pixel_and_alpha_match": true,
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ]
+    },
+    {
+      "size": [
+        704,
+        672
+      ],
+      "decoded_frames": 6,
+      "exact_visible_pixel_and_alpha_match": true,
+      "durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ]
+    }
+  ],
+  "technical_checks_pass": true,
+  "limitations": [
+    "Generated 8 poses but selected 6 to avoid redundant consecutive poses.",
+    "Contact and push-off phases are suggested visual labels, not verified physical foot tracking. Both landing drawings visibly favor the near leg; perfect alternating leg identity is not established.",
+    "Inner eye/mouth clusters reused; outer head/hair, body, denim and boots remain pose-specific. No claim of zero shimmer.",
+    "Airborne gap set during common-canvas placement. Actual running speed and stride sync not provided; no engine changes or tests.",
+    "Source figures separated from one generated sheet by connected components; source artwork and all eight isolated poses retained.",
+    "Original source cells have narrow margins in some places but all eight foreground components are separate.",
+    "Full animation reviewed using ordered poses and decoded GIF frames, not actual game playback."
+  ]
+}

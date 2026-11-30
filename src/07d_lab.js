@@ -12,6 +12,8 @@ const LAB_BG = ['plaza', 'chacao', 'panaderia', 'flat'], LAB_VIEW = ['live', 'ex
 const LAB_SEQ = [
   { n: 'idle > walk > run > idle', s: [['idle', 1.0], ['walk', 1.4], ['run', 1.4], ['idle', 1.0]] },
   { n: 'idle > jab > cross > kick > idle', s: [['idle', 0.8], ['punch'], ['idle', 0.15], ['cross'], ['idle', 0.15], ['kick'], ['idle', 1.0]] },
+  { n: 'idle > jab x3 > idle', s: [['idle', 0.8], ['punch'], ['idle', 0.12], ['punch'], ['idle', 0.12], ['punch'], ['idle', 1.0]] },
+  { n: 'walk > jab > walk > idle', s: [['walk', 1.0], ['punch'], ['walk', 1.0], ['idle', 0.8]] },
   { n: 'idle > lipazo > batatazo > victory', s: [['idle', 0.8], ['lipazo'], ['idle', 0.15], ['batatazo'], ['victory', 1.6]] },
   { n: 'idle > relaxed > pat > relaxed > idle', s: [['idle', 1.0], ['to_relaxed'], ['relaxed', 1.2], ['pat', 1.2], ['relaxed', 0.8], ['to_fight'], ['idle', 1.0]] },
 ];
@@ -55,7 +57,7 @@ function labAct(c) {
   else if (c === 'KeyD' || c === 'dummy') L.dummy = !L.dummy;
   else if (c === 'KeyT' || c === 'tread') L.tread = !L.tread;
   else if (c === 'KeyP' || c === 'play') { const vk = labViews()[L.view], ex = vk === 'all' ? expKeys().slice(-1)[0] || null : vk === 'ricardo' ? null : vk; resetWorld(); G.lab = null; G.mode = 'play'; G.artKey = ex; G.p.x = 3010; G.p.y = 176; G.camX = 2830; G.zoom = 1; AU.init(); AU.cur = null; updateMusic(); announce(ex ? artLabel(ex) + ' · F2' : 'PLAZA ALTAMIRA', '#80ffff'); }
-  else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; toTitle(); }
+  else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; G.artKey = (AM().milestone || {}).artKey || null; toTitle(); }
 }
 function updLab(dt) {
   const L = G.lab; if (!L) return; G.t += dt;

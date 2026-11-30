@@ -2,6 +2,12 @@
 
 **Status (2026-11-30):** **V7 is the new experimental character baseline** (from the artwork thread); V6 artistic direction remains the approved style. Final production set NOT approved. Live Ricardo stays V4 until coverage avoids obvious regressions.
 
+## Arcade Transformation Preview 1 (2026-11-30) — `dist/preview_v7_arcade_p1.html`
+Consolidated experimental V7 Ricardo, boots to the title with V7 active (F2 = V4). Integrated (experimental, engine-synced, gameplay-tested): **A1 idle (2.4 s), A4 walk (matched-8), A5 run (foot-matched 0.42 s), B1 jab, B2 cross, B3 front kick.** Everything else = whole live V4 animations. None production-approved. Reviews: `art/ricardo/wip/v7_b1_b2_REVIEW.md`, `art/ricardo/wip/v7_b3_a5_REVIEW.md`.
+- **Engine-verified timing:** jab `[2,3,4,5,6]` weights `[0.02,0.02,0.07,0.05,0.04]` (0.20 s, window 0.04–0.11); cross `[2,3,4,5,6]` `[0.025,0.025,0.08,0.045,0.065]` (0.24 s, 0.05–0.13; delivered 15 ms cells can be skipped at 60 fps); kick as delivered `[0.03,0.03,0.03,0.09,0.06,0.08]` (0.32 s, 0.09–0.18); run `[0.075,0.065,0.07,0.085,0.041,0.084]` (net foot slide ≈ 0 vs 2.3 game px at 70 ms). Damage always lands on contact cell 4.
+- **Corrections, ranked:** (1) contact height — fists ≈ 30–36 game px above ground (now 50–52), kick boot ≈ 15–25 (now 35–51.5): blows currently pass over a 37-px enemy; (2) one canonical guard/stance at attack start/end (rear boot on the idle position); (3) face/texture flicker (face 50–92 %, legs 20–66 % per cell); (4) run: alternate the landing leg, equal flight heights, land nearer the body centre; (5) profile vs three-quarter locomotion; (6) cross rear-boot heel pivot (toe fixed); (7) walk A4 corrections; (8) remaining animations incl. relaxed, slap, roundhouse, uppercut, jump/land, reactions, specials, weapons, portrait.
+- **Timing deliverables:** give durations for the real attack (`jab 0.20, cross 0.24, kick 0.32 s`, windows above), no cell shorter than 20 ms; contact cell over the window.
+
 ## Batch A1 results (V7 fighting breathing idle) — see `art/ricardo/wip/v7_a1_REVIEW.md`
 - **Integrated** as `idle` (6 frames, 7 fps) in three variants; compared with V4 and V6 in the lab and in real gameplay. All hard checks pass; feet locked (identical boot bounds), silhouette change 1.1–4.0 % incl. the 6→1 seam, guard stable, weapon grip measured.
 - **Fix in the next A1 revision:** face shimmer (22–49 % of face pixels re-rendered per frame — keep one face, shift only); texture flicker on lower legs (6–16 %) and boots (1–8 %) — make boots/lower legs pixel-identical; leg texture jump at the 6→1 seam.
@@ -51,8 +57,8 @@ For breathing, idles and other small motions the artwork workflow animates an ex
 | `idle` (fighting, breathing) — **A1 delivered (V7), revision requested** | 4–6 | 6–8 fps loop | **locked feet, constant stance width, same face, same guard/hands**; only chest + belly rise/fall 1–3 px; no flicker; frame-to-frame silhouette change ≤ 6 % |
 | `relaxed` | 2–4 | 2–4 fps loop | weight on one leg, hands relaxed, same rules as above |
 | `to_relaxed` / `to_fight` | 2–3 each | ~10 fps one-shot | guard drops / rises; feet stay planted |
-| `walk` — **A4 delivered (V7), corrections requested** | 6–8 | foot-matched durations | centred on the anchor (no baked travel); **planted boot moves back evenly (≈ 14 sheet px/frame at 10 fps for 72 game px/s)**; equal steps; heavy, belly bounce |
-| `run` | 6 | 13–16 fps | forward lean, belly bounce, calves prominent |
+| `walk` — **A4 integrated (V7, experimental), corrections requested** | 6–8 | foot-matched durations | centred on the anchor (no baked travel); **planted boot moves back evenly (≈ 14 sheet px/frame at 10 fps for 72 game px/s)**; equal steps; heavy, belly bounce |
+| `run` — **A5 integrated (V7, experimental)** | 6 | foot-matched 0.42 s (`[0.075,0.065,0.07,0.085,0.041,0.084]`) | forward lean, belly bounce, calves prominent; **alternate the landing leg (cells 2 and 5 now both near-leg), equal flight heights** |
 | `jump` | 2–3 | 4–8 fps | launch crouch, airborne tuck (airborne frames: no ground) |
 | `land` | 1–2 | 8 fps | squash, belly drop |
 
@@ -60,10 +66,10 @@ For breathing, idles and other small motions the artwork workflow animates an ex
 Contact targets in sheet px ahead of the anchor (hit range ×2; tolerance +28): jab **52–64**, cross **56–70**, slap **60–74**, kick **68–84**, roundhouse **72–88**, uppercut **56–70**, jumpkick **64–80**. Attack frames are spread over the real attack duration; the contact pose must cover the hit window (see `art/RICARDO_FRAME_INVENTORY.md`). Extra frames can be weighted (`syncWeights`) so the contact frame lines up with the hit.
 | Anim | Frames | Requirements |
 |---|---|---|
-| `punch` (quick jab) | 3–4 | minimal torso rotation, lead arm, fast extension, distinct anticipation, convincing contact, fast recovery, both boots planted |
-| `cross` | 3–4 | **current V6 punch = approved cross contact** (reach 88 px is 2 game px over tolerance — trim ~4–6 px of arm extension or accept); add wind-up + recovery |
+| `punch` (quick jab) — **B1 integrated (V7, experimental)** | 3–6 | minimal torso rotation, lead arm, fast extension, distinct anticipation, convincing contact, fast recovery, both boots planted |
+| `cross` — **B2 integrated (V7, experimental)** | 3–6 | heavier rotation than the jab; **current V6 punch = approved cross contact** (reach 88 px is 2 game px over tolerance — trim ~4–6 px of arm extension or accept); add wind-up + recovery |
 | `slap` | 3 | open-hand backhand at head height |
-| `kick` (front kick) | 4–6 | anticipation, chamber, extension/contact, retraction, recovery — **supporting boot fixed at the idle rear-boot position in every frame**; contact at belly height; giant calf visible on extension and recovery |
+| `kick` (front kick) — **B3 integrated (V7, experimental); contact too high** | 4–6 | anticipation, chamber, extension/contact, retraction, recovery — **supporting boot fixed at the idle rear-boot position in every frame**; contact at belly height; giant calf visible on extension and recovery |
 | `roundhouse` | 3–4 | head-height kick (the current V6 kick contact pose suits this) with the planted foot fixed |
 | `uppercut` | 3 | crouch-load, rising, settle |
 | `jumpkick` | 1–2 | airborne, leg extended forward-down |
