@@ -1,0 +1,14 @@
+A6 Jump/Land — technical checks: True
+ricardo_jump_01: height 109 px; clearance 0 px; palette True; binary alpha True; clipping False
+ricardo_jump_02: height 134 px; clearance 0 px; palette True; binary alpha True; clipping False
+ricardo_jump_03: height 118 px; clearance 16 px; palette True; binary alpha True; clipping False
+ricardo_jump_04: height 129 px; clearance 5 px; palette True; binary alpha True; clipping False
+ricardo_land_01: height 109 px; clearance 0 px; palette True; binary alpha True; clipping False
+ricardo_land_02: height 127 px; clearance 0 px; palette True; binary alpha True; clipping False
+
+All six normalized poses and enlarged facial crops inspected; descending grin explicitly corrected to reserved teeth tone. Actual in-game playback not tested.
+Major poses were independently illustrated on a shared source sheet; face, denim and boots are not pixel-identical between different poses.
+Grounded boot spacing differs from the fighting idle; transition pops and landing foot synchronization need engine review.
+Airborne root alignment uses estimated belt location and common head line, not a baked trajectory.
+Teeth mapping uses annotated mouth windows; visual QA is recommended.
+Timing values are preview suggestions, not changes to jump physics.

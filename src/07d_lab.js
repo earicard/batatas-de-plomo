@@ -31,6 +31,8 @@ const LAB_SEQ = [
   { n: 'idle > jab > cross > kick > idle', s: [['idle', 0.8], ['punch'], ['idle', 0.15], ['cross'], ['idle', 0.15], ['kick'], ['idle', 1.0]] },
   { n: 'idle > jab x3 > idle', s: [['idle', 0.8], ['punch'], ['idle', 0.12], ['punch'], ['idle', 0.12], ['punch'], ['idle', 1.0]] },
   { n: 'walk > jab > walk > idle', s: [['walk', 1.0], ['punch'], ['walk', 1.0], ['idle', 0.8]] },
+  { n: 'idle > jump > land > idle', s: [['idle', 0.8], ['jump'], ['land'], ['idle', 1.0]] },
+  { n: 'relaxed > idle > walk > relaxed', s: [['relaxed', 1.5], ['idle', 0.8], ['walk', 1.0], ['relaxed', 1.5]] },
   { n: 'idle > lipazo > batatazo > victory', s: [['idle', 0.8], ['lipazo'], ['idle', 0.15], ['batatazo'], ['victory', 1.6]] },
   { n: 'idle > relaxed > pat > relaxed > idle', s: [['idle', 1.0], ['to_relaxed'], ['relaxed', 1.2], ['pat', 1.2], ['relaxed', 0.8], ['to_fight'], ['idle', 1.0]] },
 ];

@@ -95,7 +95,10 @@ def cmd_assemble(a):
     if a.idle_alias and 'idle' in delivered:
         for name in IDLE_FAMILY:
             if name in anims and name not in delivered:
-                anims[name] = {k: v for k, v in anims['idle'].items()}; anims[name]['aliasOf'] = 'idle'
+                # personality reactions only happen while relaxed: once a relaxed animation is delivered they reuse it (no pop to the fighting idle)
+                src = 'relaxed' if name in RELAXED_FAMILY and 'relaxed' in delivered else 'idle'
+                anims[name] = {k: v for k, v in anims[src].items()}; anims[name]['aliasOf'] = src
+                if src == 'relaxed': continue
                 tdur = (timing.get(name) or {}).get('durations') or default_durations(name, len(anims[name]['frames']))
                 if tdur and len(tdur) == len(anims[name]['frames']): anims[name]['durations'] = tdur; anims[name].pop('fps', None)
     rows = (len(cells) + COLS - 1) // COLS
@@ -126,6 +129,7 @@ def bbox(c):
     return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())) if len(xs) else None
 
 
+RELAXED_FAMILY = ('breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'flex')
 IDLE_FAMILY = ('relaxed', 'reference', 'stance', 'breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'victory', 'flex', 'bellyhit')
 
 

@@ -1,0 +1,50 @@
+# Ricardo V7 — animation inventory (experimental build, 2026-11-30)
+
+Build: `dist/preview_v7_arcade_p2.html` (sheet `ricardo_exp` = V7_PLAY). Generated from `assets/preview/v7_arcade_p2/manifest.json`.
+No animation mixes generations: each is entirely V7, a V7 alias (another whole V7 animation reused) or entirely live V4.
+
+**V7 integrated (9):** idle, walk, run, jump, land, punch, kick, cross, relaxed.
+
+| Animation | Status | Art | Timing |
+|---|---|---|---|
+| `cross` | **V7 integrated** — B2 | 6 cells, 5 steps | attack-synced, weights [0.025, 0.025, 0.08, 0.045, 0.065] |
+| `idle` | **V7 integrated** — A1 | 6 cells, 6 steps | 2.40 s cycle, 6 steps |
+| `jump` | **V7 integrated** — A6 | 4 cells, 4 steps | physics-synced (vz), weights [0, 0.2, 0.45, 0.35] |
+| `kick` | **V7 integrated** — B3 (front kick) | 6 cells, 6 steps | attack-synced, weights [0.03, 0.03, 0.03, 0.09, 0.06, 0.08] |
+| `land` | **V7 integrated** — A6 | 2 cells, 2 steps | landing-synced (0.18 s) |
+| `punch` | **V7 integrated** — B1 (quick jab) | 6 cells, 5 steps | attack-synced, weights [0.02, 0.02, 0.07, 0.05, 0.04] |
+| `relaxed` | **V7 integrated** — A2 | 4 cells, 6 steps | 3.00 s cycle, 6 steps |
+| `run` | **V7 integrated** — A5 | 6 cells, 6 steps | 0.42 s cycle, 6 steps |
+| `walk` | **V7 integrated** — A4 | 8 cells, 8 steps | 0.77 s cycle, 8 steps |
+| `barrigazo` | live V4 (whole animation, fallback) | 2 V4 frames | — |
+| `batatazo` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `belly` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `bellyhit` | V7 alias of `idle` (whole animation) | — | as `idle` |
+| `bellyslam` | live V4 (whole animation, fallback) | 1 V4 frames | — |
+| `breath` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `flex` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `jumpkick` | live V4 (whole animation, fallback) | 1 V4 frames | — |
+| `laugh` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `lipazo` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `mandarria` | live V4 (whole animation, fallback) | 2 V4 frames | — |
+| `nacional` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `pat` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `pechazo` | live V4 (whole animation, fallback) | 2 V4 frames | — |
+| `profile` | live V4 (whole animation, fallback) | 1 V4 frames | — |
+| `reference` | V7 alias of `idle` (whole animation) | — | as `idle` |
+| `roundhouse` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `salsa` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `scratchb` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `slap` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `stance` | V7 alias of `idle` (whole animation) | — | as `idle` |
+| `stretch` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `terremoto` | live V4 (whole animation, fallback) | 2 V4 frames | — |
+| `uppercut` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `victory` | V7 alias of `idle` (whole animation) | — | as `idle` |
+| `volumen` | live V4 (whole animation, fallback) | 2 V4 frames | — |
+| `watch` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+| `weapon` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `yawn` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
+
+Unused delivered cells kept in the sheet for the lab: `jump` cell 1 (pre-launch crouch — the engine has no anticipation phase, so it is skipped in play rather than delaying the jump).
+Still needed for a full V7 Ricardo: slap, roundhouse, uppercut, jump kick, belly-slam, specials (lipazo, pechazo, barrigazo, batatazo, terremoto, volumen, nacional, mandarria), weapon swing, personality reactions (now aliased to relaxed), victory, belly-hit reaction, stance/reference, transitions `to_relaxed` / `to_fight` (optional), portraits.

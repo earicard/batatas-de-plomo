@@ -1,0 +1,305 @@
+{
+  "palette_version": "v7_palette_v1",
+  "source_cells": [
+    {
+      "cell": 1,
+      "opaque_bbox": [
+        83,
+        117,
+        419,
+        504
+      ],
+      "removed_opaque_specks": 0,
+      "source_edge_touch": false
+    },
+    {
+      "cell": 2,
+      "opaque_bbox": [
+        78,
+        28,
+        406,
+        503
+      ],
+      "removed_opaque_specks": 0,
+      "source_edge_touch": false
+    },
+    {
+      "cell": 3,
+      "opaque_bbox": [
+        101,
+        9,
+        415,
+        429
+      ],
+      "removed_opaque_specks": 2,
+      "source_edge_touch": false
+    },
+    {
+      "cell": 4,
+      "opaque_bbox": [
+        87,
+        14,
+        425,
+        473
+      ],
+      "removed_opaque_specks": 0,
+      "source_edge_touch": false
+    },
+    {
+      "cell": 5,
+      "opaque_bbox": [
+        66,
+        111,
+        421,
+        498
+      ],
+      "removed_opaque_specks": 0,
+      "source_edge_touch": false
+    },
+    {
+      "cell": 6,
+      "opaque_bbox": [
+        76,
+        48,
+        405,
+        497
+      ],
+      "removed_opaque_specks": 10,
+      "source_edge_touch": false
+    }
+  ],
+  "scale": 0.28210526315789475,
+  "cell_size": [
+    176,
+    168
+  ],
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "frame_reports": [
+    {
+      "name": "ricardo_jump_01",
+      "bbox": [
+        40,
+        51,
+        135,
+        160
+      ],
+      "height": 109,
+      "ground_clearance_px": 0,
+      "boot_bottom_x_segments": [
+        [
+          40,
+          68
+        ],
+        [
+          88,
+          122
+        ]
+      ],
+      "translation_xy": [
+        40,
+        51
+      ],
+      "teeth_pixels_explicitly_mapped": 3,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    },
+    {
+      "name": "ricardo_jump_02",
+      "bbox": [
+        43,
+        26,
+        136,
+        160
+      ],
+      "height": 134,
+      "ground_clearance_px": 0,
+      "boot_bottom_x_segments": [
+        [
+          51,
+          71
+        ],
+        [
+          89,
+          109
+        ]
+      ],
+      "translation_xy": [
+        43,
+        26
+      ],
+      "teeth_pixels_explicitly_mapped": 3,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    },
+    {
+      "name": "ricardo_jump_03",
+      "bbox": [
+        37,
+        26,
+        126,
+        144
+      ],
+      "height": 118,
+      "ground_clearance_px": 16,
+      "boot_bottom_x_segments": [
+        [
+          58,
+          72
+        ],
+        [
+          79,
+          91
+        ]
+      ],
+      "translation_xy": [
+        37,
+        26
+      ],
+      "teeth_pixels_explicitly_mapped": 2,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    },
+    {
+      "name": "ricardo_jump_04",
+      "bbox": [
+        43,
+        26,
+        138,
+        155
+      ],
+      "height": 129,
+      "ground_clearance_px": 5,
+      "boot_bottom_x_segments": [
+        [
+          68,
+          84
+        ],
+        [
+          101,
+          109
+        ]
+      ],
+      "translation_xy": [
+        43,
+        26
+      ],
+      "teeth_pixels_explicitly_mapped": 3,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    },
+    {
+      "name": "ricardo_land_01",
+      "bbox": [
+        38,
+        51,
+        138,
+        160
+      ],
+      "height": 109,
+      "ground_clearance_px": 0,
+      "boot_bottom_x_segments": [
+        [
+          41,
+          69
+        ],
+        [
+          88,
+          124
+        ]
+      ],
+      "translation_xy": [
+        38,
+        51
+      ],
+      "teeth_pixels_explicitly_mapped": 3,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    },
+    {
+      "name": "ricardo_land_02",
+      "bbox": [
+        40,
+        33,
+        133,
+        160
+      ],
+      "height": 127,
+      "ground_clearance_px": 0,
+      "boot_bottom_x_segments": [
+        [
+          40,
+          68
+        ],
+        [
+          88,
+          124
+        ]
+      ],
+      "translation_xy": [
+        40,
+        33
+      ],
+      "teeth_pixels_explicitly_mapped": 1,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "clipped": false
+    }
+  ],
+  "gif_checks": [
+    {
+      "file": "ricardo_v7_jump_preview_176x168.gif",
+      "decoded_frames": 4,
+      "duration_ms": 570,
+      "pixel_and_timing_match": true
+    },
+    {
+      "file": "ricardo_v7_land_preview_176x168.gif",
+      "decoded_frames": 2,
+      "duration_ms": 260,
+      "pixel_and_timing_match": true
+    },
+    {
+      "file": "ricardo_v7_jump_land_preview_176x168.gif",
+      "decoded_frames": 6,
+      "duration_ms": 830,
+      "pixel_and_timing_match": true
+    },
+    {
+      "file": "ricardo_v7_jump_preview_704x672.gif",
+      "decoded_frames": 4,
+      "duration_ms": 570,
+      "pixel_and_timing_match": true
+    },
+    {
+      "file": "ricardo_v7_land_preview_704x672.gif",
+      "decoded_frames": 2,
+      "duration_ms": 260,
+      "pixel_and_timing_match": true
+    },
+    {
+      "file": "ricardo_v7_jump_land_preview_704x672.gif",
+      "decoded_frames": 6,
+      "duration_ms": 830,
+      "pixel_and_timing_match": true
+    }
+  ],
+  "technical_checks_passed": true,
+  "engine_validation": "pending",
+  "limitations": [
+    "Major poses were independently illustrated on a shared source sheet; face, denim and boots are not pixel-identical between different poses.",
+    "Grounded boot spacing differs from the fighting idle; transition pops and landing foot synchronization need engine review.",
+    "Airborne root alignment uses estimated belt location and common head line, not a baked trajectory.",
+    "Teeth mapping uses annotated mouth windows; visual QA is recommended.",
+    "Timing values are preview suggestions, not changes to jump physics."
+  ],
+  "visual_review": "All six normalized poses and enlarged facial crops inspected; descending grin explicitly corrected to reserved teeth tone. Actual in-game playback not tested."
+}

@@ -3,6 +3,7 @@
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
 ## V7 Arcade Transformation Preview 2 (experimental, 2026-11-30; live unchanged)
+- **A2 relaxed + A6 jump/land integrated** (`art/ricardo/wip/v7_a2a6_REVIEW.md`): relaxed 3.0 s breathing (reactions alias to it); jump cells driven by real vz (`sync: "air"`), land synced to touchdown (`sync: "land"`, `LAND_T` 0.18) — physics unchanged (`JUMP_VZ` 230 named, not changed); `test/v7_a2a6.py` (26). Consolidated V7: idle, relaxed, walk, run, jump, land, jab, cross, front kick (`art/ricardo/V7_ANIMATION_INVENTORY.md`).
 - `dist/preview_v7_arcade_p2.html`: same V7 art/timing/mechanics as Preview 1 (preserved: tag `v7-arcade-preview-1`, `releases/`).
 - Lab character-scale test (ESCALA / H: dummies 37–60 px, contact point from the sheet pixels, body zones, DMG edge); recommended scale + revised contact heights (`art/scale/v7_character_scale.json`, review `art/ricardo/wip/v7_arcade_p2_REVIEW.md`).
 - Optional combat feedback `src/07e_juice.js` (preview only, F3): sparks, speed lines, kick ring, recoil, dust trails, layered sound, per-attack hitstop/shake; mechanics identical.

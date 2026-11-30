@@ -2,6 +2,12 @@
 
 **Status (2026-11-30):** **V7 is the new experimental character baseline** (from the artwork thread); V6 artistic direction remains the approved style. Final production set NOT approved. Live Ricardo stays V4 until coverage avoids obvious regressions.
 
+## A2 relaxed + A6 jump / land integrated (2026-11-30) — `art/ricardo/wip/v7_a2a6_REVIEW.md`
+- `relaxed` (A2): 4 cells, sequence 1-2-3-4-3-2, 3.0 s, boots/lower legs pixel-identical, head stable; personality reactions alias to it. Automatic relax / return to fighting unchanged; no transition art yet (instant swap, no input delay).
+- `jump` / `land` (A6): jump cells chosen from the real vertical speed (takeoff / tuck / descent), landing synced to touchdown + the engine's 0.18 s landing window; physics unchanged; crouch cell 1 unused in play (no anticipation phase).
+- Consolidated V7: idle, relaxed, walk, run, jump, land, jab, cross, front kick — inventory `art/ricardo/V7_ANIMATION_INVENTORY.md`.
+- Optional next: `to_relaxed` / `to_fight` (2–3 cells, feet planted), landing cell 2 closer to the fighting idle stance.
+
 ## Preview 2 — character scale + revised contact heights (2026-11-30) — `art/ricardo/wip/v7_arcade_p2_REVIEW.md`
 - **Future scale (experimental targets, `art/scale/v7_character_scale.json`):** Ricardo 67 · civilians 46–50 · choros 48–52 (50–52 preferred) · malandros 50–54 · gym bros 54–60 · jefecitos 62–76 · major bosses 70–88 game px. NPCs are not resized yet; hitboxes unchanged.
 - **Revised contact heights (standard target = 50 px opponent; supersedes the interim 30–36 px request):** jab 42–46 (cell y 68–76), cross 40–45 (70–80), front kick 24–30 (100–112), slap 42–46, roundhouse 40–46, uppercut 38–46 rising, jumpkick 30–40. Reach unchanged (jab ≈ 31.5, cross ≈ 33.5, kick ≈ 33.5 game px). Lab scale test: current jab/cross land on or above the head of 44–52 px targets, kick on the head of 44–52 px.
@@ -60,12 +66,12 @@ For breathing, idles and other small motions the artwork workflow animates an ex
 | Anim | Frames (suggested) | Timing | Requirements |
 |---|---|---|---|
 | `idle` (fighting, breathing) — **A1 delivered (V7), revision requested** | 4–6 | 6–8 fps loop | **locked feet, constant stance width, same face, same guard/hands**; only chest + belly rise/fall 1–3 px; no flicker; frame-to-frame silhouette change ≤ 6 % |
-| `relaxed` | 2–4 | 2–4 fps loop | weight on one leg, hands relaxed, same rules as above |
+| `relaxed` — **A2 integrated (V7, experimental)** | 4 | 3.0 s sequence | weight on one leg, hands relaxed, same rules as above |
 | `to_relaxed` / `to_fight` | 2–3 each | ~10 fps one-shot | guard drops / rises; feet stay planted |
 | `walk` — **A4 integrated (V7, experimental), corrections requested** | 6–8 | foot-matched durations | centred on the anchor (no baked travel); **planted boot moves back evenly (≈ 14 sheet px/frame at 10 fps for 72 game px/s)**; equal steps; heavy, belly bounce |
 | `run` — **A5 integrated (V7, experimental)** | 6 | foot-matched 0.42 s (`[0.075,0.065,0.07,0.085,0.041,0.084]`) | forward lean, belly bounce, calves prominent; **alternate the landing leg (cells 2 and 5 now both near-leg), equal flight heights** |
-| `jump` | 2–3 | 4–8 fps | launch crouch, airborne tuck (airborne frames: no ground) |
-| `land` | 1–2 | 8 fps | squash, belly drop |
+| `jump` — **A6 integrated (V7, experimental)** | 4 | physics-synced | launch crouch, airborne tuck (airborne frames: no ground) |
+| `land` — **A6 integrated (V7, experimental)** | 2 | touchdown-synced 0.18 s | squash, belly drop |
 
 ## Batch B — basic combat (contact verified with the lab dummy: fist/boot must reach the dummy, not pass it)
 Contact targets in sheet px ahead of the anchor (hit range ×2; tolerance +28): jab **52–64**, cross **56–70**, slap **60–74**, kick **68–84**, roundhouse **72–88**, uppercut **56–70**, jumpkick **64–80**. Attack frames are spread over the real attack duration; the contact pose must cover the hit window (see `art/RICARDO_FRAME_INVENTORY.md`). Extra frames can be weighted (`syncWeights`) so the contact frame lines up with the hit.

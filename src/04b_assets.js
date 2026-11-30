@@ -56,8 +56,10 @@ const POSE2ANIM = { punch: 'punch', punch2: 'cross', slap: 'slap', kick: 'kick',
 const REACT2ANIM = { flex: 'flex', pat: 'pat', scratchb: 'scratchb', scratch: 'scratch', salsa: 'salsa', belly: 'belly', breath: 'breath', laugh: 'laugh', watch: 'watch', yawn: 'yawn', calves: 'flex', lookbelly: 'belly', stretch: 'stretch', stare: 'idle', look: 'look' };
 function ricardoAnim(p) {
   if (p.st === 'atk') return [POSE2ANIM[p.atk.A.pose] || 'punch', p.atk.t / p.atk.A.d];
-  if (p.st === 'walk' || p.st === 'run' || p.st === 'jump') return [p.st, null];
-  if (p.landT > 0) return ['land', null];
+  // jump/land frames may be driven by the real physics (manifest sync "air" / "land"): the art follows the engine, never the reverse
+  if (p.st === 'jump') { const d = sheetFor('ricardo'), a = d && d.anims[resolveAnim(d, 'jump')]; return ['jump', a && a.sync === 'air' ? clamp((JUMP_VZ - p.vz) / (2 * JUMP_VZ), 0, 0.999) : null]; }
+  if (p.st === 'walk' || p.st === 'run') return [p.st, null];
+  if (p.landT > 0) { const d = sheetFor('ricardo'), a = d && d.anims[resolveAnim(d, 'land')]; return ['land', a && a.sync === 'land' ? clamp(1 - p.landT / LAND_T, 0, 0.999) : null]; }
   if (p.jigT > 0 && !p.react) return ['bellyhit', null];
   if (p.react) return [G.victoryT > 0 ? 'victory' : (REACT2ANIM[p.react] || 'idle'), null];
   // fighting idle <-> relaxed idle, with optional one-shot transition animations from the sheet

@@ -1,5 +1,6 @@
 // ===== ENTITIES, COMBAT, AI =====
 const GRAV = 620;
+const JUMP_VZ = 230, LAND_T = 0.18;   // jump launch speed and landing-pose time (unchanged values, named for the art sync)
 let EID = 1;
 function mkEnt(kind, x, y, o = {}) { return Object.assign({ id: EID++, kind, x, y, z: 0, vx: 0, vy: 0, vz: 0, dir: 1, st: 'idle', stT: 0, t: Math.random() * 9, hp: 30, maxhp: 30, flash: 0, sayCD: 0, dead: false, w: 7 }, o); }
 
@@ -82,7 +83,7 @@ function updPlayer(p, dt) {
   p.jkUsed = false;
   // actions (with input buffering from the previous attack)
   const now = performance.now() / 1000, buf = p.buf; p.buf = null; const pr = b2 => inPress(b2) || buf === b2; if (buf && IN.pdir && IN.pdir[buf] != null) my = IN.pdir[buf];
-  if (inPress('jump')) { p.vz = 230; p.z = 0.1; p.vx = mx * (running ? 130 : 70); AU.sfx('jump'); if (G.carry) { G.carry.coffee -= 22; say(p, null, { text: tr('¡Epa, el café!|Whoa, the coffee!'), force: 1 }); } return physics(p, dt); }
+  if (inPress('jump')) { p.vz = JUMP_VZ; p.z = 0.1; p.vx = mx * (running ? 130 : 70); AU.sfx('jump'); if (G.carry) { G.carry.coffee -= 22; say(p, null, { text: tr('¡Epa, el café!|Whoa, the coffee!'), force: 1 }); } return physics(p, dt); }
   if (pr('punch')) {
     let nm = 'jab';
     if (p.weapon) { const ok = startAtk(p, 'weapon', weaponAtk(p.weapon)); p.atk.startPress = now; return; }
@@ -123,7 +124,7 @@ function physics(e, dt) {
     if (e.z <= 0) {
       e.z = 0;
       if (e.vz < -260 && (e.st === 'fall' || e.st === 'ko')) { e.vz = -e.vz * 0.35; e.z = 0.1; AU.sfx('land', 0.7); dust(e.x, e.y); G.shake = Math.max(G.shake, 2); }
-      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; e.landT = 0.18; dust(e.x, e.y); AU.sfx('land', 0.5); } onLand(e); }
+      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; e.landT = LAND_T; dust(e.x, e.y); AU.sfx('land', 0.5); } onLand(e); }
     }
     if (e.kind !== 'ricardo') e.x += e.vx * dt;
   } else if (e.kind !== 'ricardo') {

@@ -21,3 +21,12 @@
 
 ## Optional / deferred
 - Christmas gaitas street event, celebrity cameo, tailor gag, cosmetic accessories (always shirtless)
+
+## Long-term creative direction (documentation only — NOT implemented; current rule stays RICARDO NO RECIBE DAÑO)
+- Ricardo may eventually take damage but can never be permanently defeated: at zero health he falls unconscious / asleep, a short humorous illustrated cinematic plays, and he wakes with full health — normally at the same spot, keeping progress, equipment and money; special scripted missions may wake him somewhere else. Keep the original invincibility mode as a gameplay option.
+- Bosses get personalities, backstories, distinctive fighting styles and illustrated intro cinematics.
+- Future cinematics: professionally illustrated sequential panels in the spirit of classic arcade beat 'em up storytelling (original art, no copying).
+- Expand Caracas gradually: recognisable locations, exploration, entertaining interactions, cultural authenticity.
+- Establishments: meaningful activities, conversations, food, minigames, optional missions.
+- Keep the current balance of Venezuelan humour — not every interaction absurd.
+

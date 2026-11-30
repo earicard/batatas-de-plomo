@@ -20,5 +20,20 @@
   "dy": 0,
   "dx": 0,
   "note": "used as delivered (airborne gaps 5/4 px on frames 1/4 kept; grounded frames sole at y159)"
+ },
+ "relaxed": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A2): legs/boots pixel-identical across cells, sole y159"
+ },
+ "jump": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A6): grounded soles y159, no baked trajectory"
+ },
+ "land": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A6): grounded soles y159, no baked trajectory"
  }
 }

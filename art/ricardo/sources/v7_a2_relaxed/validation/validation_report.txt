@@ -1,0 +1,185 @@
+{
+  "animation": "relaxed",
+  "status": "technical_candidate_visual_review_pending_engine",
+  "palette_version": "v7_palette_v1",
+  "palette_json_sha256": "713a53ff618537382b68b6d0945d980fac02de6be871e01737038b3b9af38f01",
+  "source_sha256": "a1c1e3173fe3071f777503ee092335622e58672dcae77f373fac61ab8c1b87a6",
+  "source_exact_copy": true,
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "common_crop": [
+    313,
+    9,
+    954,
+    1246
+  ],
+  "common_placement": [
+    52,
+    26
+  ],
+  "common_scaled_size": [
+    69,
+    134
+  ],
+  "anchor": [
+    80,
+    160
+  ],
+  "density": 2,
+  "distinct_frames": 4,
+  "sequence": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    2
+  ],
+  "durations_seconds": [
+    0.65,
+    0.36,
+    0.38,
+    0.57,
+    0.5,
+    0.54
+  ],
+  "cycle_seconds": 3.0,
+  "gif_both_sizes_decoded_pixel_exact": true,
+  "gif_cycle_ms": 3000,
+  "reserved_teeth_pixels": [
+    [
+      92,
+      42
+    ],
+    [
+      93,
+      42
+    ]
+  ],
+  "reserved_teeth_present_every_frame": true,
+  "frame_reports": [
+    {
+      "frame": 1,
+      "size": [
+        176,
+        168
+      ],
+      "bbox": [
+        52,
+        26,
+        121,
+        160
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "all_pixels_outside_motion_mask_identical": true,
+      "head_and_hair_identical": true,
+      "lower_body_and_hands_rows_87_to_167_identical": true,
+      "boots_rows_139_to_167_identical": true,
+      "changed_pixels": 0,
+      "changed_bbox": null,
+      "silhouette_delta_percent": 0.0,
+      "clipping": false
+    },
+    {
+      "frame": 2,
+      "size": [
+        176,
+        168
+      ],
+      "bbox": [
+        52,
+        26,
+        121,
+        160
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "all_pixels_outside_motion_mask_identical": true,
+      "head_and_hair_identical": true,
+      "lower_body_and_hands_rows_87_to_167_identical": true,
+      "boots_rows_139_to_167_identical": true,
+      "changed_pixels": 510,
+      "changed_bbox": [
+        55,
+        46,
+        109,
+        84
+      ],
+      "silhouette_delta_percent": 0.109,
+      "clipping": false
+    },
+    {
+      "frame": 3,
+      "size": [
+        176,
+        168
+      ],
+      "bbox": [
+        52,
+        26,
+        121,
+        160
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "all_pixels_outside_motion_mask_identical": true,
+      "head_and_hair_identical": true,
+      "lower_body_and_hands_rows_87_to_167_identical": true,
+      "boots_rows_139_to_167_identical": true,
+      "changed_pixels": 722,
+      "changed_bbox": [
+        54,
+        46,
+        109,
+        85
+      ],
+      "silhouette_delta_percent": 0.199,
+      "clipping": false
+    },
+    {
+      "frame": 4,
+      "size": [
+        176,
+        168
+      ],
+      "bbox": [
+        52,
+        26,
+        121,
+        160
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "all_pixels_outside_motion_mask_identical": true,
+      "head_and_hair_identical": true,
+      "lower_body_and_hands_rows_87_to_167_identical": true,
+      "boots_rows_139_to_167_identical": true,
+      "changed_pixels": 798,
+      "changed_bbox": [
+        54,
+        46,
+        109,
+        85
+      ],
+      "silhouette_delta_percent": 0.326,
+      "clipping": false
+    }
+  ],
+  "notes": [
+    "Master is an exact byte-for-byte copy of the approved relaxed artwork.",
+    "Frame 01 high-resolution source is stored only in source/. Frames 02\u201304 are localized transformations.",
+    "Game pixels outside the fixed artist-defined motion mask are copied from the neutral frame, including the entire head, hands and lower body.",
+    "No engine test performed; visual breathing amplitude and stance transition remain subject to integration review."
+  ]
+}
