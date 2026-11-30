@@ -85,6 +85,12 @@ def cmd_assemble(a):
             lf = live_fr[min(k, n_live - 1)]; hand = hands.get(f'{name}_{k + 1:02d}', lf.get('hand') if isinstance(lf, dict) else None)
             fr.append({'i': len(cells), **({'hand': hand} if hand else {})}); cells.append(c)
         new['frames'] = fr; anims[name] = new
+    # preview option: undelivered run reuses this batch's own walk, sped up by the engine's speed ratio (135/72), so walk->run never swaps art
+    if a.idle_alias and 'walk' in delivered and 'run' not in delivered and 'run' in anims:
+        wk = anims['walk']; ru = {k: v for k, v in wk.items()}; ru['aliasOf'] = 'walk'; ratio = 72 / 135
+        if wk.get('durations'): ru['durations'] = [round(x * ratio, 4) for x in wk['durations']]; ru.pop('fps', None)
+        else: ru['fps'] = round((wk.get('fps') or 10) / ratio, 2)
+        anims['run'] = ru
     # preview option: undelivered standing/personality animations reuse this batch's own delivered idle (whole animation, no V4/V7 mixing)
     if a.idle_alias and 'idle' in delivered:
         for name in IDLE_FAMILY:

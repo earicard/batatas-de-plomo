@@ -2,6 +2,10 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Batch A4 walk integrated (experimental, 2026-11-30; live unchanged)
+- 8-frame V7 walk with root alignment (vertical shift) and foot-matched durations (0.77 s; mean slide 0.56 game px vs 3.3 at 10 fps); run aliases the walk at 135/72 speed; walk grips measured.
+- Lab treadmill; fps comparison build (8–12 fps); `test/v7_walk.py` (17 gameplay/transition checks) + gameplay video. Review: `art/ricardo/wip/v7_a4_REVIEW.md`.
+
 ## V7 defaults approved (2026-11-30; live unchanged)
 - `v7_palette_v1` APPROVED for all V7 batches. Breathing defaults: fighting idle 2.4 s, relaxed 3.0 s (`art/ricardo/timing/v7_defaults.json`, `--timing-defaults`; aliased relaxed gets its own timing); 2.8 s holds variant kept in the lab. Preview `dist/preview_v7_current.html`. Waiting for A1 Revision 2.
 

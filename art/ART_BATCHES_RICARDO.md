@@ -24,6 +24,11 @@ Artistic guidance, not geometric scaling — redraw, never stretch parts of exis
 - Deliver each pose **rendered separately on one shared transparent canvas per animation** (same camera, same scale), not cropped from presentation sheets.
 - **Feet:** grounded frames keep the planted boot(s) on the same pixels as the fighting idle (V7 A1: rear boot x 35–54, front x 90–125). No sliding.
 
+## Batch A4 results (V7 walk, 8 frames) — see `art/ricardo/wip/v7_a4_REVIEW.md`
+- Integrated in the preview (`dist/preview_v7_walk.html`) with root alignment (vertical shift only) and foot-matched durations `[0.05,0.10,0.04,0.16,0.07,0.17,0.11,0.07]` (0.77 s): mean planted-foot slide 0.56 game px per step vs 3.3 at 10 fps (V4 slides ≈ 8 px per frame). Alternative: drop frame 4 → zero slide.
+- All gameplay transitions pass (idle/relaxed ↔ walk, reversal, diagonal, run via walk alias, weapon, walk → punch/kick); world speed unchanged.
+- **Corrections requested:** even planted-foot spacing (≈ 14 sheet px per frame at 10 fps) and equal step lengths (now 45.7 vs 59.4 px); distinct frame 4 (now ≈ frame 3); near-arm continuity in frames 7–8; one ground line; one canonical head; optional 1–2 px body dip on contacts; decide profile vs three-quarter walk view.
+
 ## Subtle animations from one canonical pose (new approach, 2026-11-30)
 For breathing, idles and other small motions the artwork workflow animates an existing canonical V7 pose with localized image transformations and pixel-preserving techniques instead of redrawing each frame. What the engine/pipeline needs from such a delivery:
 - **Unique images only**, one per distinct pose, on the shared 176×168 canvas, anchor (80,160), binary alpha, V7 palette — holds, ping-pong and repeats go in `timing.json` (`sequence` + `durations`, spec §5b); nothing is duplicated.
@@ -46,7 +51,7 @@ For breathing, idles and other small motions the artwork workflow animates an ex
 | `idle` (fighting, breathing) — **A1 delivered (V7), revision requested** | 4–6 | 6–8 fps loop | **locked feet, constant stance width, same face, same guard/hands**; only chest + belly rise/fall 1–3 px; no flicker; frame-to-frame silhouette change ≤ 6 % |
 | `relaxed` | 2–4 | 2–4 fps loop | weight on one leg, hands relaxed, same rules as above |
 | `to_relaxed` / `to_fight` | 2–3 each | ~10 fps one-shot | guard drops / rises; feet stay planted |
-| `walk` | 6–8 | 9–12 fps | centred on the anchor (no baked travel); heavy, belly bounce |
+| `walk` — **A4 delivered (V7), corrections requested** | 6–8 | foot-matched durations | centred on the anchor (no baked travel); **planted boot moves back evenly (≈ 14 sheet px/frame at 10 fps for 72 game px/s)**; equal steps; heavy, belly bounce |
 | `run` | 6 | 13–16 fps | forward lean, belly bounce, calves prominent |
 | `jump` | 2–3 | 4–8 fps | launch crouch, airborne tuck (airborne frames: no ground) |
 | `land` | 1–2 | 8 fps | squash, belly drop |

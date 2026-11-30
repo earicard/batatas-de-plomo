@@ -26,7 +26,7 @@ Edit `src/*.js` (and optional `assets/`) → `python3 build.py` (concatenates sr
 7b. 07b_v3 — La Castellana + new interiors (`V3_INTERIORS`), connected scenes (`exits`, `parentOf`, `routeX`), bosses mototaxi/trafico/dolar (`BOSS_HOOKS`), missions metromalandro/mototaxi/trafico/pagomovil/reto, `failMission`
 5b. 05b_world_v3 — Castellana + San Ignacio/Metro/Alazán/Miga's backgrounds, metro train
 7a. 07a_v2 — v2 data hooks (boss rivalry lines, new achievements), `saveWorld`/`loadWorld` (versioned save), `drawImpact`, `portraitEx`
-7d. 07d_lab — animation lab (`#lab`, auto in preview builds): V4|V6 side by side, sequences, frame step, onion, guides, hit dummy, play-test; `characters.ricardo_exp*` (any number, each with `label`) + `G.artKey`, F2 cycles them (render only)
+7d. 07d_lab — animation lab (`#lab`, auto in preview builds): V4|V6 side by side, sequences, frame step, onion, guides, hit dummy, treadmill (ground scrolls at walk 72 / run 135 px/s), play-test; `characters.ricardo_exp*` (any number, each with `label`) + `G.artKey`, F2 cycles them (render only)
 7c. 07c_cinema — data-driven cutscene player (`CINEMAS`, `startCinema`, `SPEAKERS`), `MAYOR_CALLS` + `mayorCall()`, schematic metro-style `renderMap()`
 8. 08_touch — touch pad/buttons + responsive layout; `shell.html` holds CSS
 

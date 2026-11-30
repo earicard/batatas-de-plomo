@@ -2842,7 +2842,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); if (/lab/.test(location.hash) || AM().preview) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD
@@ -3362,7 +3362,7 @@ function labAnims() {
 }
 function startLab() {
   resetWorld(); G.mode = 'lab'; G.zoom = 1; G.artKey = null;
-  G.lab = { i: 0, t: 0, speed: 1, pause: false, k: 0, onion: false, guides: true, zoom: 1, view: hasExp() ? 0 : 1, bg: 0, seq: 0, dummy: true, keys: [], btns: [] };
+  G.lab = { i: 0, t: 0, speed: 1, pause: false, k: 0, onion: false, guides: true, zoom: 1, view: hasExp() ? 0 : 1, bg: 0, seq: 0, dummy: true, tread: true, keys: [], btns: [] };
 }
 window.addEventListener('keydown', e => {
   if (e.code === 'F2' && hasExp() && G.mode !== 'lab') { const ks = [null].concat(expKeys()); G.artKey = ks[(ks.indexOf(G.artKey || null) + 1) % ks.length]; announce(tr('ARTE|ART') + ': ' + artLabel(G.artKey), '#80ffff'); e.preventDefault(); return; }
@@ -3384,6 +3384,7 @@ function labAct(c) {
   else if (c === 'KeyB' || c === 'bg') L.bg = (L.bg + 1) % LAB_BG.length;
   else if (c === 'KeyS' || c === 'seq') { L.seq = (L.seq + 1) % (LAB_SEQ.length + 1); L.t = 0; L.pause = false; }
   else if (c === 'KeyD' || c === 'dummy') L.dummy = !L.dummy;
+  else if (c === 'KeyT' || c === 'tread') L.tread = !L.tread;
   else if (c === 'KeyP' || c === 'play') { const vk = labViews()[L.view], ex = vk === 'all' ? expKeys().slice(-1)[0] || null : vk === 'ricardo' ? null : vk; resetWorld(); G.lab = null; G.mode = 'play'; G.artKey = ex; G.p.x = 3010; G.p.y = 176; G.camX = 2830; G.zoom = 1; AU.init(); AU.cur = null; updateMusic(); announce(ex ? artLabel(ex) + ' · F2' : 'PLAZA ALTAMIRA', '#80ffff'); }
   else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; toTitle(); }
 }
@@ -3431,7 +3432,10 @@ function labDraw(key, name, x, y, label) {
 function renderLab() {
   const L = G.lab; if (!L) return; const A = labAnims(), name = A[L.i % A.length], bg = LAB_BG[L.bg];
   if (bg === 'flat') { g.fillStyle = '#5a5a66'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 8) for (let x = (y / 8) % 2 * 8; x < W; x += 16) P(g, x, y, 8, 8, '#626270'); }
-  else { const sid = bg === 'plaza' || bg === 'chacao' ? 'street' : bg; G.sc = scene(sid); G.camX = bg === 'plaza' ? 2830 : bg === 'chacao' ? 520 : 0; drawSkyAndBack(G.sc); }
+  const tspd = L.tread && !L.seq ? ({ walk: 72, run: 135 })[name] || 0 : 0, tx = tspd * L.t;   // treadmill offset (game px)
+  if (bg === 'flat') { for (let i = -1; i < W / 16 + 2; i++) P(g, Math.round(i * 16 - (tx % 16)), 186, 8, 2, '#8a8a99'); }
+  else { const sid = bg === 'plaza' || bg === 'chacao' ? 'street' : bg; G.sc = scene(sid); G.camX = (bg === 'plaza' ? 2830 : bg === 'chacao' ? 520 : 0) + (sid === 'street' ? tx % 900 : 0); drawSkyAndBack(G.sc); }
+  if (tspd) { for (let i = -1; i < W / 12 + 2; i++) P(g, Math.round(i * 12 - (tx % 12)), (bg === 'panaderia' ? 186 : 178) + 2, 4, 1, 'rgba(255,255,255,0.55)'); drawText(g, tr('CINTA|TREADMILL') + ' ' + tspd + ' px/s', W - 4, 23, '#9cf', { align: 'r' }); }
   const gy = bg === 'panaderia' ? 186 : 178; let info;
   const views = labViews(), vk = views[L.view % views.length] || 'ricardo';
   if (vk === 'all') { const ks = ['ricardo'].concat(expKeys()), sp = W / ks.length; ks.forEach((k, i) => { const r = labDraw(k, name, Math.round(sp * (i + 0.5)), gy, artLabel(k)); if (r && (k !== 'ricardo' || !info)) info = r; }); }
@@ -3445,7 +3449,7 @@ function renderLab() {
   drawText(g, `${tim} · x${L.speed}${L.pause ? ' · PAUSA' : ''}${L.onion ? ' · ONION' : ''} · ${bg.toUpperCase()} · ${vk === 'all' ? tr('TODOS|ALL') : artLabel(vk)}`, 4, 12, '#ccc');
   drawText(g, `${L.i % A.length + 1}/${A.length}`, W - 4, 3, '#aaa', { align: 'r' });
   // touch/mouse buttons
-  const B = [['◄', 'prev'], ['►', 'next'], ['-', 'slower'], ['+', 'faster'], ['II', 'pause'], ['>|', 'step'], ['ONION', 'onion'], ['GUIA', 'guides'], ['ZOOM', 'zoom'], ['VISTA', 'view'], ['FONDO', 'bg'], ['SEC', 'seq'], ['MUÑECO', 'dummy'], ['JUGAR', 'play'], ['SALIR', 'exit']];
+  const B = [['◄', 'prev'], ['►', 'next'], ['-', 'slower'], ['+', 'faster'], ['II', 'pause'], ['>|', 'step'], ['ONION', 'onion'], ['GUIA', 'guides'], ['ZOOM', 'zoom'], ['VISTA', 'view'], ['FONDO', 'bg'], ['SEC', 'seq'], ['MUÑECO', 'dummy'], ['CINTA', 'tread'], ['JUGAR', 'play'], ['SALIR', 'exit']];
   L.btns = []; const rowsN = B.reduce((acc, [lab]) => { const w = textW(lab) + 6; if (acc.x + w > W - 2) { acc.r++; acc.x = 2; } acc.x += w + 2; return acc; }, { r: 1, x: 2 }).r;
   let x = 2, y = H - 13 * rowsN; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, y - 2, W, 13 * rowsN + 2);
   for (const [lab, act] of B) { const w = textW(lab) + 6; if (x + w > W - 2) { x = 2; y += 13; } g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(x, y, w, 11); drawText(g, lab, x + 3, y + 2, '#fff'); L.btns.push([x, y, w, 11, act]); x += w + 2; }
