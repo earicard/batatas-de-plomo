@@ -50,7 +50,7 @@ def main():
     ap.add_argument('--height', type=int, default=IDLE_HEIGHT); ap.add_argument('--ref', type=int, default=1); ap.add_argument('--scale', type=float)
     ap.add_argument('--align', choices=['canvas', 'feet'], default='canvas'); ap.add_argument('--colors', type=int, default=48)
     ap.add_argument('--airborne', action='store_true'); ap.add_argument('--start', type=int, default=1); ap.add_argument('--fps', type=float, default=8)
-    ap.add_argument('--anchor-x', type=float, help='anchor x in the REFERENCE frame source px (default: midway between the feet)'); ap.add_argument('--bg-tol', type=float, default=26); ap.add_argument('--no-outline', action='store_true')
+    ap.add_argument('--palette', help='fixed palette JSON (e.g. art/ricardo/palette/v7_palette_v1.json): snap every pixel to it in CIELAB instead of building a palette'); ap.add_argument('--anchor-x', type=float, help='anchor x in the REFERENCE frame source px (default: midway between the feet)'); ap.add_argument('--bg-tol', type=float, default=26); ap.add_argument('--no-outline', action='store_true')
     a = ap.parse_args()
     out = os.path.join(ROOT, 'art', 'ricardo', 'wip', a.batch); os.makedirs(out, exist_ok=True)
     frames = load_frames(a); warn = []
@@ -73,18 +73,26 @@ def main():
         rgb = arr[U[1]:U[3], U[0]:U[2], :3]; mm = m[U[1]:U[3], U[0]:U[2]]
         small, sm = resample(rgb, mm, scale); sm = despeckle(small, sm)
         results.append((name, small, sm))
-    # shared palette across the animation
-    if a.colors:
+    # fixed canonical palette (preferred for V7) or a shared palette built across the animation
+    if a.palette:
+        import json as _j
+        from skimage import color as _skc
+        pal = np.array(_j.load(open(a.palette))['colors'], float); plab = _skc.rgb2lab((pal / 255).reshape(-1, 1, 3)).reshape(-1, 3); q = []
+        for name, s_, m_ in results:
+            src = _skc.rgb2lab((s_[m_] / 255.0).reshape(-1, 1, 3)).reshape(-1, 3); idx = np.argmin(((src[:, None, :] - plab[None]) ** 2).sum(2), 1)
+            s2 = s_.copy(); s2[m_] = pal[idx].astype(np.uint8); q.append((name, s2, m_))
+        results = q; report_palette = a.palette
+    elif a.colors:
         allpx = np.concatenate([s[m] for _, s, m in results]); pal = Image.fromarray(allpx.reshape(-1, 1, 3)).quantize(colors=a.colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
         q = []
         for name, s, m in results:
             qi = np.array(Image.fromarray(s).quantize(palette=pal, dither=Image.Dither.NONE).convert('RGB')); s2 = s.copy(); s2[m] = qi[m]; q.append((name, s2, m))
         results = q
     ox = round(ANCHOR[0] - (anchor_src[0] - U[0]) * scale); oy = round(ANCHOR[1] + 1 - (anchor_src[1] - U[1]) * scale)
-    report = {'anim': a.anim, 'batch': a.batch, 'scale': round(scale, 6), 'align': a.align, 'ref_frame': a.ref, 'frames': [], 'warnings': warn}
+    report = {'palette': a.palette or f'shared {a.colors}', 'anim': a.anim, 'batch': a.batch, 'scale': round(scale, 6), 'align': a.align, 'ref_frame': a.ref, 'frames': [], 'warnings': warn}
     cells = []
     for k, (name, s, m) in enumerate(results):
-        if not a.no_outline: s = outline(s, m)
+        if not a.no_outline and not a.palette: s = outline(s, m)   # fixed palette: keep the artist's outline colours
         h, w = m.shape; px, py = ox, oy
         if a.align == 'feet':
             ys2, xs2 = np.where(m); bot = ys2.max(); lowx = np.where(m[max(0, bot - 3):bot + 1].any(0))[0]

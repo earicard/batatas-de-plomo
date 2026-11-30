@@ -5,7 +5,8 @@
 ## Batch A1 results (V7 fighting breathing idle) — see `art/ricardo/wip/v7_a1_REVIEW.md`
 - **Integrated** as `idle` (6 frames, 7 fps) in three variants; compared with V4 and V6 in the lab and in real gameplay. All hard checks pass; feet locked (identical boot bounds), silhouette change 1.1–4.0 % incl. the 6→1 seam, guard stable, weapon grip measured.
 - **Fix in the next A1 revision:** face shimmer (22–49 % of face pixels re-rendered per frame — keep one face, shift only); texture flicker on lower legs (6–16 %) and boots (1–8 %) — make boots/lower legs pixel-identical; leg texture jump at the 6→1 seam.
-- **Palette:** V6 palette degrades V7 (ΔE 4.6, blinking ivory teeth). Proposed **V7 palette** `art/ricardo/palette/v7_palette_candidate_v1.json` (64 colours, ΔE 1.9, least flicker) — pending approval; quantize all future V7 batches to it.
+- **Palette:** V6 palette degrades V7 (ΔE 4.6, blinking ivory teeth). **V7 palette `art/ricardo/palette/v7_palette_v1.json` PROVISIONALLY APPROVED (2026-11-30)** — 64 colours, ΔE 1.9, least flicker; all future V7 batches use it (also `.gpl` / `.hex`).
+- **Status:** V7 character design APPROVED (anatomy, proportions, face, clothing, direction are fixed). A1 stays the experimental baseline until the revision arrives. Timing variants of A1 for evaluation (no new art): 7 fps (0.86 s), 2.4 s, 3.0 s, and a 2.8 s sequence with held inhale/exhale (`[1,2,3,4,4,5,6,6]`) — preview `dist/preview_v7_a1_timing.html`. A1 measurements: frame 4 = peak inhale (largest area, widest chest, shoulders up), frames 6/1 = exhale rest.
 - Original-colour cells (~5 000 colours/frame) are reference only, not production pixel art.
 **Canonical reference:** V7 Batch A1 (`art/ricardo/sources/v7_a1/`); V6 art (`art/ricardo/wip/v6_pc1/`) and concepts/sheets in `art/ricardo/concepts/v6/approved/` for style.
 **Technical contract:** `art/ART_SPEC_RICARDO.md` (cell 176×168, density 2, anchor [80,160], binary alpha, right-facing, one shared palette). **Frame counts are set by the manifest** — more frames than the old 83 are welcome where they improve the animation.
@@ -16,10 +17,17 @@ Artistic guidance, not geometric scaling — redraw, never stretch parts of exis
 - **Calves ≈ +25–35 % bigger** — enormous calf *muscles* under stretched denim (a visible muscle shape, fabric tension lines), **not** inflated trousers; thighs stay comparatively normal.
 - Keep: chest, shoulders, arms/forearms, face, jet-black hair, jeans, brown belt, brown leather boots, cel shading, dark outlines, consistent lighting.
 - Avoid: spherical muscles, geometric parts, heavy dithering, primitive faces, balloon trousers, pre-rendered 3D look.
-- **Palette:** V7 batches → proposed `art/ricardo/palette/v7_palette_candidate_v1.json` (64 colours incl. V7 teeth tone) once approved; V6 assets → `v6_palette_v1.json`. Never map teeth to denim or to a bright ivory that blinks. Denim stitching = subtle 1-px marks, never bright skin-orange streaks.
+- **Palette:** V7 batches → proposed `art/ricardo/palette/v7_palette_v1.json` (64 colours incl. V7 teeth tone) once approved; V6 assets → `v6_palette_v1.json`. Never map teeth to denim or to a bright ivory that blinks. Denim stitching = subtle 1-px marks, never bright skin-orange streaks.
 - **Standing height** stays 134 ± 8 px (so the belly/calf increase is mass, not height). Width may grow; nothing may touch the cell edge.
 - Deliver each pose **rendered separately on one shared transparent canvas per animation** (same camera, same scale), not cropped from presentation sheets.
 - **Feet:** grounded frames keep the planted boot(s) on the same pixels as the fighting idle (V7 A1: rear boot x 35–54, front x 90–125). No sliding.
+
+## Subtle animations from one canonical pose (new approach, 2026-11-30)
+For breathing, idles and other small motions the artwork workflow animates an existing canonical V7 pose with localized image transformations and pixel-preserving techniques instead of redrawing each frame. What the engine/pipeline needs from such a delivery:
+- **Unique images only**, one per distinct pose, on the shared 176×168 canvas, anchor (80,160), binary alpha, V7 palette — holds, ping-pong and repeats go in `timing.json` (`sequence` + `durations`, spec §5b); nothing is duplicated.
+- **Pixel preservation:** regions that do not move (boots, lower legs, usually the face) should be byte-identical across frames — the validator's foot check and the review's flicker metrics measure exactly this.
+- **Breathing cycle 2–3 s** is supported (durations per step); hold longer on peak inhale and exhale rest.
+- Grip points per distinct image are measured by the pipeline (`hands.json`).
 
 ## Engine behaviour the art must serve (implemented)
 | State | Animation | When |

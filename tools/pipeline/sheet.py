@@ -51,7 +51,21 @@ def cmd_assemble(a):
         if 0 < n_new < n: print(f'note: {name} has {n_new}/{n} new cells; the rest keep live art' + ('' if a.fill_live else ' -> ERROR (no --fill-live)'))
         new = {k: v for k, v in an.items() if k != 'frames'}
         if n != n_live: new.pop('durations', None); new.pop('syncWeights', None)
-        new.update(timing.get(name, {})); fr = []
+        tm = dict(timing.get(name, {})); seq = tm.pop('sequence', None); new.update(tm); fr = []
+        if 'durations' in tm: new.pop('fps', None)
+        if seq and n_new:
+            # explicit playback order over the delivered cells (repeats / ping-pong / holds) — each cell stored once
+            if any(not (1 <= c <= n_new) for c in seq): sys.exit(f'ERROR {name}: sequence {seq} refers to cells outside 1..{n_new}')
+            base = len(cells)
+            for c in range(n_new):
+                im_ = Image.open(os.path.join(a.cells, cell_name(name, c + 1))).convert('RGBA')
+                if im_.size != (CELL_W, CELL_H): sys.exit(f'ERROR {name} cell {c + 1}: {im_.size}')
+                cells.append(im_)
+            for k, c in enumerate(seq):
+                lf = live_fr[min(c - 1, n_live - 1)]; hand = hands.get(f'{name}_{c:02d}', lf.get('hand') if isinstance(lf, dict) else None)
+                fr.append({'i': base + c - 1, **({'hand': hand} if hand else {})})
+            if 'durations' in new and len(new['durations']) != len(seq): sys.exit(f'ERROR {name}: {len(new["durations"])} durations for {len(seq)} sequence steps')
+            new['frames'] = fr; new['cells'] = n_new; anims[name] = new; continue
         for k in range(n):
             p = os.path.join(a.cells, cell_name(name, k + 1))
             if k < n_new:
@@ -118,6 +132,11 @@ def cmd_validate(a):
         elif got > c and not a.allow_extend: errs.append(f'animation {n}: {got} frames > contract {c} (extension not allowed)')
     extra = set(r['anims']) - set(live_counts)
     if extra: warns.append(f'extra animations not used by the engine: {sorted(extra)}')
+    for name, an in r['anims'].items():   # timing data must match the frame list
+        if an.get('durations') is not None:
+            if len(an['durations']) != len(an['frames']): errs.append(f'animation {name}: {len(an["durations"])} durations for {len(an["frames"])} frames')
+            if any((not isinstance(x, (int, float))) or x <= 0 for x in an['durations']): errs.append(f'animation {name}: durations must be > 0 s')
+        if an.get('syncWeights') is not None and len(an['syncWeights']) != len(an['frames']): errs.append(f'animation {name}: syncWeights length != frames')
     cols = im.shape[1] // CELL_W; ncells = cols * (im.shape[0] // CELL_H); palette = set()
     for name, an in r['anims'].items():
         n = len(an['frames'])

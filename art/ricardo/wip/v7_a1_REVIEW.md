@@ -26,11 +26,14 @@ In previews, standing/personality animations the batch has not delivered reuse i
 3. **Original-colour variant is not pixel art:** ~5 250 colours per frame (19 879 across the loop) from Lanczos resampling — breaks the ≤ 64-colour rule. Use a palette variant for production.
 4. **V6 palette damages V7:** mean ΔE 4.6 vs the original colours, teeth become a bright ivory blob that blinks on/off between frames, static flicker rises to 18–19 %.
 
-## Palette proposal — canonical V7 palette (pending approval)
-`art/ricardo/palette/v7_palette_candidate_v1.json` (+ swatch): 64 colours, k-means in CIELAB over all six V7 frames + a teeth tone sampled from V7 (203,177,162).
+## Canonical V7 palette — PROVISIONALLY APPROVED 2026-11-30
+`art/ricardo/palette/v7_palette_v1.json` (+ swatch): 64 colours, k-means in CIELAB over all six V7 frames + a teeth tone sampled from V7 (203,177,162).
 | Variant | Colours | ΔE vs original | Leg / boot flicker |
 |---|---|---|---|
 | V7 original colours | 19 879 | 0 | 8.7 % / 4.0 % |
 | V7 on V6 palette | 49 | 4.63 | 18.4 % / 19.2 % |
 | **V7 on V7 palette** | **64** | **1.92** | **9.7 % / 6.8 %** |
-Recommendation: adopt the V7 palette as canonical for V7 (it keeps the art; V6's palette visibly degrades it). Future V7 batches should quantize to it so all animations share one palette.
+Approved provisionally as the canonical V7 palette (`v7_palette_v1.json`, `.gpl`, `.hex`). All future V7 batches use it.
+
+## Timing variants (2026-11-30, no new art)
+A1 = exhale (f1) → peak inhale (f4) → exhale (f6). Engine-verified variants over the same six cells: 7 fps (0.86 s), 2.4 s `[0.45,0.35,0.35,0.55,0.35,0.35]`, 3.0 s `[0.55,0.40,0.40,0.70,0.45,0.50]`, 2.8 s sequence `[1,2,3,4,4,5,6,6]` with holds. Preview `dist/preview_v7_a1_timing.html`; test `test/v7_timing.py`.

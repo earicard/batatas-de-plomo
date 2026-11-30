@@ -16,7 +16,7 @@ const LAB_SEQ = [
   { n: 'idle > relaxed > pat > relaxed > idle', s: [['idle', 1.0], ['to_relaxed'], ['relaxed', 1.2], ['pat', 1.2], ['relaxed', 0.8], ['to_fight'], ['idle', 1.0]] },
 ];
 function labSeqStep(d, L) {
-  const S = LAB_SEQ[L.seq - 1], dur = st => { if (st[1]) return st[1]; const a = d.anims[st[0]]; if (!a) return 0; return a.sync === 'attack' ? (LAB_ATK_DUR[st[0]] || 0.4) : a.frames.length / (a.fps || 10); };
+  const S = LAB_SEQ[L.seq - 1], dur = st => { if (st[1]) return st[1]; const a = d.anims[st[0]]; if (!a) return 0; return a.sync === 'attack' ? (LAB_ATK_DUR[st[0]] || 0.4) : animDurations(a) ? a._durTot : a.frames.length / (a.fps || 10); };
   const steps = S.s.filter(st => d.anims[st[0]] || resolveAnim(d, st[0])).filter(st => dur(st) > 0), tot = steps.reduce((x, st) => x + dur(st), 0);
   let t = L.t % tot; for (const st of steps) { const u = dur(st); if (t < u) return { name: st[0], t, sync: (d.anims[st[0]] || {}).sync === 'attack' || st[0].startsWith('to_') ? t / u : null }; t -= u; }
   return { name: 'idle', t: 0, sync: null };
@@ -67,8 +67,8 @@ function updLab(dt) {
 function labFrame(d, name) {
   const L = G.lab, a = d.anims[name]; if (!a) return null; const n = a.frames.length;
   if (L.pause) return { k: L.k % n, n };
-  if (a.sync === 'attack') { const dur = LAB_ATK_DUR[name] || 0.4, cyc = dur + 0.4, tt = L.t % cyc; if (tt > dur) return { k: n - 1, n, hold: 1 }; const f = animFrame(d, name, 0, tt / dur); return { k: a.frames.findIndex(x => (typeof x === 'number' ? x : x.i) === f.i), n }; }
-  const f = animFrame(d, name, L.t, null); const k = a.frames.findIndex(x => (typeof x === 'number' ? x : x.i) === f.i); L.k = k; return { k, n };
+  if (a.sync === 'attack') { const dur = LAB_ATK_DUR[name] || 0.4, cyc = dur + 0.4, tt = L.t % cyc; if (tt > dur) return { k: n - 1, n, hold: 1 }; const f = animFrame(d, name, 0, tt / dur); return { k: f.k, n }; }
+  const f = animFrame(d, name, L.t, null); L.k = f.k; return { k: f.k, n };
 }
 function labDraw(key, name, x, y, label) {
   const d = sheetForRaw(key); if (!d) { drawText(g, label + ': -', x, y - 40, '#f88', { align: 'c', ol: '#000' }); return; }
@@ -76,7 +76,7 @@ function labDraw(key, name, x, y, label) {
   const nm = d.anims[name] ? name : resolveAnim(d, name);
   if (!nm) { drawText(g, label + ': ' + tr('sin animación|no anim'), x, y - 40, '#f88', { align: 'c', ol: '#000' }); return; }
   const fr = d.anims[nm].frames, get = k => { const f = fr[(k + fr.length) % fr.length]; return typeof f === 'number' ? { i: f } : f; };
-  let fi; if (seqS) { const f0 = animFrame(d, nm, seqS.t, seqS.sync); fi = { k: Math.max(0, fr.findIndex(x => (typeof x === 'number' ? x : x.i) === f0.i)), n: fr.length }; } else fi = labFrame(d, nm);
+  let fi; if (seqS) { const f0 = animFrame(d, nm, seqS.t, seqS.sync); fi = { k: f0.k, n: fr.length }; } else fi = labFrame(d, nm);
   const air = nm === 'jump' || nm === 'jumpkick' || nm === 'bellyslam' ? 14 : 0;
   drawShadow(x, y, air, 14);
   if (L.onion && fr.length > 1) { g.globalAlpha = 0.3; drawSheetFrame(g, d, get(fi.k - 1), x, y - air, 1, false); g.globalAlpha = 1; }
@@ -94,7 +94,7 @@ function labDraw(key, name, x, y, label) {
     const h = sheetHand(d, nm, f); if (h) { P(g, Math.round(x + h[0]) - 1, Math.round(y - air + h[1]) - 1, 3, 3, '#ff40ff'); }
   }
   drawText(g, label, x, y + 6, key === 'ricardo' ? '#ffd060' : '#80ffff', { align: 'c', ol: '#000' });
-  drawText(g, `${fi.k + 1}/${fi.n}${fi.hold ? ' ·' : ''}`, x, y + 15, '#fff', { align: 'c', ol: '#000' });
+  const du = animDurations(d.anims[nm]); drawText(g, `${fi.k + 1}/${fi.n}${fi.hold ? ' ·' : ''} c${f.i}${du ? ' ' + Math.round(du[fi.k] * 1000) + 'ms' : ''}`, x, y + 15, '#fff', { align: 'c', ol: '#000' });
   return { nm, n: fi.n, a: d.anims[nm] };
 }
 function renderLab() {
@@ -110,7 +110,7 @@ function renderLab() {
   g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, W, 31);
   const delivered = [].concat(...expKeys().map(k => AM().characters[k].delivered || []));
   drawText(g, L.seq ? `LAB · SEC ${L.seq}: ${LAB_SEQ[L.seq - 1].n}` : `LAB · ${name}${delivered.includes(name) ? ' ★' + tr('NUEVO|NEW') : ''}`, 4, 3, '#ffe040');
-  const a = info && info.a; const tim = !a ? '' : a.sync === 'attack' ? `attack-sync ${LAB_ATK_DUR[name] || '?'}s` : a.durations ? 'durations' : `${a.fps} fps`;
+  const a = info && info.a; const tim = !a ? '' : a.sync === 'attack' ? `attack-sync ${LAB_ATK_DUR[name] || '?'}s` : animDurations(a) ? `${a.frames.length} pasos · ciclo ${a._durTot.toFixed(2)}s` : `${a.fps} fps · ciclo ${(a.frames.length / a.fps).toFixed(2)}s`;
   drawText(g, `${tim} · x${L.speed}${L.pause ? ' · PAUSA' : ''}${L.onion ? ' · ONION' : ''} · ${bg.toUpperCase()} · ${vk === 'all' ? tr('TODOS|ALL') : artLabel(vk)}`, 4, 12, '#ccc');
   drawText(g, `${L.i % A.length + 1}/${A.length}`, W - 4, 3, '#aaa', { align: 'r' });
   // touch/mouse buttons

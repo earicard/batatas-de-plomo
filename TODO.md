@@ -1,7 +1,7 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
-- **V7 A1 revision (art thread):** one rigid face across the loop, pixel-identical boots/lower legs, smooth 6→1 seam; approve the V7 palette candidate
+- **V7 A1 revision (art thread):** one rigid face across the loop, pixel-identical boots/lower legs, smooth 6→1 seam (V7 palette v1 provisionally approved; next A1 via localized transforms of the canonical pose, delivered as unique cells + timing.json sequence/durations); choose breathing tempo (0.86 s vs 2–3 s)
 - **V6/V7 art (external), next = rest of Batch A** (breathing fighting idle with locked feet, relaxed, transitions, walk, run, jump, land) per `art/ART_BATCHES_RICARDO.md`; then B (jab, cross wind-up/recover, slap, front kick with planted boot, roundhouse, uppercut, jumpkick), C, D. Previous: decisions on vs01 (`art/ricardo/wip/vs01/REVIEW.md`: standing pose, punch→cross, idle 1+6 / stance 3+5) → next batch: breathing idle (feet locked), jab ≤80 px reach, front kick with planted rear boot, wind-up/recover frames → approval → remaining frames → portraits → cinema panels
 - Re-tune weapon grip points from the approved V6 art (cell coordinates)
 - After Ricardo V6: external sheets for choro/malandro/bosses + mayor/secretary, then painted Plaza Altamira background layers (same pipeline)

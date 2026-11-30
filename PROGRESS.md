@@ -2,6 +2,11 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 palette + timing (2026-11-30; live unchanged)
+- V7 design approved; canonical V7 palette provisionally approved (`v7_palette_v1.json` + `.gpl`/`.hex`/swatches); `import_anim.py --palette`.
+- Manifest: variable durations (`durations` / per-frame `d`), `sequence` with repeated cells stored once; engine returns the sequence position so lab, onion skin and grips stay correct; validator checks timing lengths.
+- A1 timing variants 0.86 s / 2.4 s / 3.0 s / 2.8 s-with-holds (`dist/preview_v7_a1_timing.html`); `test/v7_timing.py` verifies engine timing within 10 ms.
+
 ## V7 Batch A1 integrated (experimental, 2026-11-30; live unchanged)
 - V7 fighting breathing idle (6 frames, 7 fps) in three variants (original colours, V6 palette, proposed V7 palette) vs V4 and V6 in the lab and in gameplay. Review: `art/ricardo/wip/v7_a1_REVIEW.md`.
 - Multi-sheet experimental support (`ricardo_exp*` + labels, `G.artKey`, F2 cycles, lab "all" view); preview idle-alias for undelivered standing/personality animations; validator ignores aliases and checks planted feet only for delivered animations.

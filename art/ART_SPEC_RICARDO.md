@@ -52,7 +52,7 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 5. **Same camera, same lens, same lighting** in every frame: upper-left-front key light, 3/4 view facing right (except `profile`).
 6. **Identity locks** (from the approved concepts): slicked-back jet-black hair, short dark stubble, mischievous grin; enormous barrel chest and shoulders; huge arms/forearms; big round beer belly overhanging a **brown leather belt (gold/brass buckle)**; normal thighs; **absurd calves**; blue jeans; **brown lace-up leather boots**; shirtless.
 7. **Outline:** 1 sheet-px dark outline (warm near-black, e.g. #1a0e0a, not pure #000) after reduction. Option S: the pipeline re-asserts it.
-8. **Palette:** ≤ 64 colours per frame, one shared palette across the sheet: `art/ricardo/palette/v6_palette_v1.json` (48 delivered colours + reserved ivory `#ECE2CE` / `#FAF4E8` for teeth and eye highlights). Never map facial whites to denim; denim stitching = subtle 1-px marks. `tools/pipeline/palette_fix.py` applies these corrections to delivered cells. **V7:** proposed `art/ricardo/palette/v7_palette_candidate_v1.json` (64 colours, built in CIELAB from the V7 A1 frames) — pending approval.
+8. **Palette:** ≤ 64 colours per frame, one shared palette across the sheet: `art/ricardo/palette/v6_palette_v1.json` (48 delivered colours + reserved ivory `#ECE2CE` / `#FAF4E8` for teeth and eye highlights). Never map facial whites to denim; denim stitching = subtle 1-px marks. `tools/pipeline/palette_fix.py` applies these corrections to delivered cells. **V7:** `art/ricardo/palette/v7_palette_v1.json` — **provisionally approved canonical V7 palette** (64 colours, CIELAB, incl. V7 teeth tone; also `.gpl` for GIMP/Aseprite, `.hex`, swatches). Every V7 frame uses only these colours; `import_anim.py --palette art/ricardo/palette/v7_palette_v1.json` snaps deliveries to it.
 9. **Consistency over beauty:** a frame that is gorgeous but a different size or face from its neighbours is rejected by validation.
 
 ## 4. Grounding, anchor and motion rules
@@ -112,6 +112,18 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 The table is the **live V4 layout**. V6 may add frames per animation (approved 2026-11-30: do not artificially restrict to 83); the manifest decides count and timing (`fps`, `durations`, or `syncWeights` for attacks).
 
 **Idle semantics (engine, implemented):** `idle` = fighting idle (combat, hostiles near, just after attacking); `relaxed` = calm idle after ~5 s without combat, with personality reactions every ~3.5 s; optional one-shot `to_relaxed` / `to_fight`; `stance` = menus only.
+
+## 5b. Timing, repeated frames and sequences (manifest — no duplicate images)
+Each animation in `timing.json` (per batch) / the manifest may use:
+| Field | Meaning |
+|---|---|
+| `fps` | uniform frame rate (default) |
+| `durations` | seconds per sequence step, e.g. `[0.45, 0.35, 0.35, 0.55, 0.35, 0.35]` (a 2.4 s breathing cycle); overrides `fps` |
+| `d` on a frame object | per-frame seconds (alternative to `durations`) |
+| `sequence` | playback order over the delivered cells (1-based), e.g. `[1, 2, 3, 4, 4, 5, 6, 6]` — **repeats and holds reuse the same cell**; each image is stored once |
+| `loop: false` | play once and hold the last step |
+| `syncWeights` | attacks only: relative length of each frame within the real attack duration (put the contact frame on the hit window) |
+Deliver each distinct image once (`ricardo_<anim>_<NN>.png`) and describe holds / ping-pong / repeats with `sequence` + `durations`. Grip points follow the cell (`hands.json` keys `<anim>_<NN>`). The validator rejects a `durations`/`syncWeights` list whose length differs from the sequence and any duration ≤ 0. The lab shows sequence position, cell number and step duration (`3/8 c14 450ms`) and the cycle length.
 
 ## 6. Naming and folders
 

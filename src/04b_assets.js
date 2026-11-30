@@ -34,9 +34,15 @@ function animFrame(d, name, t, sync) {
     if (a.syncWeights) { const tot = a.syncWeights.reduce((x, y) => x + y, 0); let acc = 0, s2 = clamp(sync, 0, 0.999) * tot; k = 0; while (k < fr.length - 1 && s2 >= acc + a.syncWeights[k]) { acc += a.syncWeights[k]; k++; } }
     else k = Math.min(fr.length - 1, Math.floor(clamp(sync, 0, 0.999) * fr.length));
   }
-  else if (a.durations) { const tot = a.durations.reduce((x, y) => x + y, 0); let tt = a.loop === false ? Math.min(t, tot - 1e-3) : t % tot; k = 0; while (tt >= a.durations[k] && k < fr.length - 1) { tt -= a.durations[k]; k++; } }
+  else if (animDurations(a)) { const du = a._dur, tot = a._durTot; let tt = a.loop === false ? Math.min(t, tot - 1e-3) : t % tot; k = 0; while (tt >= du[k] && k < fr.length - 1) { tt -= du[k]; k++; } }
   else { const step = Math.floor(t * (a.fps || 8)); k = a.loop === false ? Math.min(fr.length - 1, step) : step % fr.length; }
-  const f = fr[k]; return typeof f === 'number' ? { i: f } : f;
+  // frames may repeat a cell (e.g. ping-pong / holds) — the returned k identifies the sequence position, i the cell
+  const f = fr[k]; return typeof f === 'number' ? { i: f, k } : Object.assign({ k }, f);
+}
+// per-frame durations: anim.durations[] or frame objects with "d" (seconds); falls back to fps
+function animDurations(a) {
+  if (a._dur === undefined) { const fr = a.frames; a._dur = a.durations ? a.durations.slice() : fr.some(f => typeof f === 'object' && f.d) ? fr.map(f => (typeof f === 'object' && f.d) || 1 / (a.fps || 8)) : null; a._durTot = a._dur ? a._dur.reduce((x, y) => x + y, 0) : 0; }
+  return a._dur;
 }
 function sheetWhite(d) { if (!ASSETS.white[d.image]) { const [cv, c] = mkCanvas(d._im.width, d._im.height); c.drawImage(d._im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); ASSETS.white[d.image] = cv; } return ASSETS.white[d.image]; }
 function drawSheetFrame(c, d, f, x, y, dir, white, sc = 1) {
@@ -56,7 +62,7 @@ function ricardoAnim(p) {
   if (p.react) return [G.victoryT > 0 ? 'victory' : (REACT2ANIM[p.react] || 'idle'), null];
   // fighting idle <-> relaxed idle, with optional one-shot transition animations from the sheet
   const tr2 = p.relaxed ? 'to_relaxed' : 'to_fight', d = sheetFor('ricardo'), ta = d && d.anims[tr2];
-  if (ta && p.relaxFlipT != null) { const dur = ta.frames.length / (ta.fps || 10), k = (G.t - p.relaxFlipT) / dur; if (k >= 0 && k < 1) return [tr2, k]; }
+  if (ta && p.relaxFlipT != null) { const dur = animDurations(ta) ? ta._durTot : ta.frames.length / (ta.fps || 10), k = (G.t - p.relaxFlipT) / dur; if (k >= 0 && k < 1) return [tr2, k]; }
   return [p.relaxed ? 'relaxed' : 'idle', null];
 }
 function npcAnim(e) {
