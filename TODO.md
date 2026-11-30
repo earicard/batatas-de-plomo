@@ -1,7 +1,7 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
-- **V6 art (external):** vertical slice `vs01` (idle, stance, punch contact, kick contact) per `art/ART_SPEC_RICARDO.md` → preview → approval → full idle loop → remaining 83 frames → portraits → cinema panels
+- **V6 art (external):** decisions on vs01 (`art/ricardo/wip/vs01/REVIEW.md`: standing pose, punch→cross, idle 1+6 / stance 3+5) → next batch: breathing idle (feet locked), jab ≤80 px reach, front kick with planted rear boot, wind-up/recover frames → approval → remaining frames → portraits → cinema panels
 - Re-tune weapon grip points from the approved V6 art (cell coordinates)
 - After Ricardo V6: external sheets for choro/malandro/bosses + mayor/secretary, then painted Plaza Altamira background layers (same pipeline)
 - Remaining bosses: El Fiscal de las Batatas, El Jefe de los Jefecitos (final)

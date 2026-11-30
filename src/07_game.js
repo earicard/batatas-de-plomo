@@ -853,6 +853,7 @@ function frame(now) {
     if (G.mode === 'title') { G.t += dt; renderTitle(dt); }
     else if (G.mode === 'intro') { updIntro(dt); renderIntro(); }
     else if (G.mode === 'cine') { updCine(dt); renderCine(); }
+    else if (G.mode === 'lab') { updLab(dt); renderLab(); }
     else if (G.mode === 'play') {
       let gdt = dt; if (G.freeze > 0) { G.freeze -= dt; gdt = 0; } if (G.slowT > 0) { G.slowT -= dt; gdt *= 0.3; }
       if (gdt > 0) updPlay(gdt); else { if (inPress('pause')) openPause(); }
@@ -877,10 +878,10 @@ function boot() {
   CV = document.getElementById('cv'); CV.width = W * SS; CV.height = H * SS; D = CV.getContext('2d');
   G.sv = loadSave(); LANG = G.sv.lang || 'es'; AU.setVol(G.sv.mv, G.sv.sv);
   buildAvila(); buildSkyline(); buildStreet(); buildInteriors(); buildCastellana(); buildInteriorsV3(); signStreetExit();
-  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); });
+  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); if (/lab/.test(location.hash) || AM().preview) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

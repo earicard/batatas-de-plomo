@@ -1,0 +1,84 @@
+index,file,anim,frame,of,cell_w,cell_h,anchor_x,anchor_y,density,seconds,timing,grounded,hit_range_game_px,grip_cell_xy,pose
+0,ricardo_reference_01.png,reference,1,1,176,168,80,160,2,1.0,1 fps loop,True,,114 122,"Neutral model pose: standing straight, arms relaxed at sides, belly forward, 3/4 view facing right"
+1,ricardo_idle_01.png,idle,1,2,176,168,80,160,2,0.333,3 fps loop,True,,131 68,"Fighting idle A — exhale: stance, fists loosely up, chest/belly low"
+2,ricardo_idle_02.png,idle,2,2,176,168,80,160,2,0.333,3 fps loop,True,,131 68,"Fighting idle B — inhale: chest and belly rise 1-2 px, shoulders up 1 px (same feet)"
+3,ricardo_stance_01.png,stance,1,2,176,168,80,160,2,0.333,3 fps loop,True,,131 68,"Fighting stance A: knees bent, lead (near) foot forward, fists up guarding, torso twisted, belly forward"
+4,ricardo_stance_02.png,stance,2,2,176,168,80,160,2,0.333,3 fps loop,True,,131 68,"Fighting stance B: same, small bob (1 px down)"
+5,ricardo_profile_01.png,profile,1,1,176,168,80,160,2,1.0,1 fps loop,True,,91 122,"Strict side view facing right, standing, arms relaxed (QA / cinematics)"
+6,ricardo_walk_01.png,walk,1,4,176,168,80,160,2,0.111,9 fps loop,True,,110 119,"Walk 1: contact — near foot forward heel down, far arm forward"
+7,ricardo_walk_02.png,walk,2,4,176,168,80,160,2,0.111,9 fps loop,True,,102 119,"Walk 2: passing — near leg under body, body up 1 px"
+8,ricardo_walk_03.png,walk,3,4,176,168,80,160,2,0.111,9 fps loop,True,,110 119,"Walk 3: contact — far foot forward, near arm forward"
+9,ricardo_walk_04.png,walk,4,4,176,168,80,160,2,0.111,9 fps loop,True,,117 119,Walk 4: passing — far leg under body
+10,ricardo_run_01.png,run,1,4,176,168,80,160,2,0.077,13 fps loop,True,,134 67,"Run 1: push-off, strong forward lean, near leg back"
+11,ricardo_run_02.png,run,2,4,176,168,80,160,2,0.077,13 fps loop,True,,122 70,"Run 2: airborne passing, belly bounce up"
+12,ricardo_run_03.png,run,3,4,176,168,80,160,2,0.077,13 fps loop,True,,134 67,"Run 3: push-off, far leg back"
+13,ricardo_run_04.png,run,4,4,176,168,80,160,2,0.077,13 fps loop,True,,145 63,"Run 4: airborne passing, belly bounce down"
+14,ricardo_jump_01.png,jump,1,2,176,168,80,160,2,0.25,4 fps loop,False,,130 60,"Jump 1: launch — crouched push, arms swinging up"
+15,ricardo_jump_02.png,jump,2,2,176,168,80,160,2,0.25,4 fps loop,False,,114 122,"Jump 2: airborne tuck — knees up, fists up"
+16,ricardo_land_01.png,land,1,1,176,168,80,160,2,0.125,8 fps loop,True,,114 122,"Land: squash — knees bent deep, belly drops, arms out for balance"
+17,ricardo_punch_01.png,punch,1,3,176,168,80,160,2,0.067,0.000-0.067s of 0.2s · HIT ACTIVE,True,26,116 71,Jab 1: wind-up — near fist pulled back to chin
+18,ricardo_punch_02.png,punch,2,3,176,168,80,160,2,0.067,0.067-0.133s of 0.2s · HIT ACTIVE,True,26,166 70,"Jab 2: CONTACT — near arm fully extended at chest height, shoulder rotated in"
+19,ricardo_punch_03.png,punch,3,3,176,168,80,160,2,0.067,0.133-0.200s of 0.2s,True,26,148 71,Jab 3: recover — arm returning to guard
+20,ricardo_kick_01.png,kick,1,3,176,168,80,160,2,0.107,0.000-0.107s of 0.32s · HIT ACTIVE,True,34,131 68,Front kick 1: chamber — near knee raised to belly height
+21,ricardo_kick_02.png,kick,2,3,176,168,80,160,2,0.107,0.107-0.213s of 0.32s · HIT ACTIVE,True,34,122 67,"Front kick 2: CONTACT — near leg fully extended forward at belly height, sole forward"
+22,ricardo_kick_03.png,kick,3,3,176,168,80,160,2,0.107,0.213-0.320s of 0.32s,True,34,131 68,"Front kick 3: retract — knee chambered, returning"
+23,ricardo_lipazo_01.png,lipazo,1,3,176,168,80,160,2,0.16,0.000-0.160s of 0.48s · HIT ACTIVE,True,32,79 107,"Lipazo 1: wind-up — lean back, belly pulled in"
+24,ricardo_lipazo_02.png,lipazo,2,3,176,168,80,160,2,0.16,0.160-0.320s of 0.48s · HIT ACTIVE,True,32,71 108,Lipazo 2: CONTACT — hips and BELLY thrust forward (belly leads the silhouette)
+25,ricardo_lipazo_03.png,lipazo,3,3,176,168,80,160,2,0.16,0.320-0.480s of 0.48s,True,32,131 68,Lipazo 3: recover to stance
+26,ricardo_cross_01.png,cross,1,3,176,168,80,160,2,0.08,0.000-0.080s of 0.24s · HIT ACTIVE,True,28,118 69,"Cross 1: wind-up — far (rear) fist cocked, torso twisted back"
+27,ricardo_cross_02.png,cross,2,3,176,168,80,160,2,0.08,0.080-0.160s of 0.24s · HIT ACTIVE,True,28,121 64,"Cross 2: CONTACT — far arm fully extended, torso rotated forward"
+28,ricardo_cross_03.png,cross,3,3,176,168,80,160,2,0.08,0.160-0.240s of 0.24s,True,28,131 68,Cross 3: recover
+29,ricardo_slap_01.png,slap,1,3,176,168,80,160,2,0.14,0.000-0.140s of 0.42s · HIT ACTIVE,True,30,75 58,Slap 1: raise — open hand high behind
+30,ricardo_slap_02.png,slap,2,3,176,168,80,160,2,0.14,0.140-0.280s of 0.42s · HIT ACTIVE,True,30,164 59,Slap 2: CONTACT — open-hand backhand swing through at head height
+31,ricardo_slap_03.png,slap,3,3,176,168,80,160,2,0.14,0.280-0.420s of 0.42s,True,30,145 93,Slap 3: follow-through
+32,ricardo_roundhouse_01.png,roundhouse,1,3,176,168,80,160,2,0.14,0.000-0.140s of 0.42s · HIT ACTIVE,True,36,131 68,"Roundhouse 1: chamber — knee up, hips turning"
+33,ricardo_roundhouse_02.png,roundhouse,2,3,176,168,80,160,2,0.14,0.140-0.280s of 0.42s · HIT ACTIVE,True,36,131 68,"Roundhouse 2: CONTACT — leg extended at head height, body tilted back"
+34,ricardo_roundhouse_03.png,roundhouse,3,3,176,168,80,160,2,0.14,0.280-0.420s of 0.42s,True,36,131 68,Roundhouse 3: recover
+35,ricardo_jumpkick_01.png,jumpkick,1,1,176,168,80,160,2,0.6,0.000-0.600s of 0.6s · HIT ACTIVE,False,32,125 63,"Flying kick: airborne, near leg fully extended forward-down, far leg tucked, arms back"
+36,ricardo_uppercut_01.png,uppercut,1,3,176,168,80,160,2,0.14,0.000-0.140s of 0.42s · HIT ACTIVE,True,28,122 111,"Uppercut 1: crouch-load — knees bent, fist low"
+37,ricardo_uppercut_02.png,uppercut,2,3,176,168,80,160,2,0.14,0.140-0.280s of 0.42s · HIT ACTIVE,True,28,129 22,"Uppercut 2: CONTACT — rising, fist fully extended overhead"
+38,ricardo_uppercut_03.png,uppercut,3,3,176,168,80,160,2,0.14,0.280-0.420s of 0.42s,True,28,128 36,Uppercut 3: settle
+39,ricardo_mandarria_01.png,mandarria,1,2,176,168,80,160,2,0.26,0.000-0.260s of 0.52s · HIT ACTIVE,True,40,87 25,Mandarria 1: both fists clasped high overhead
+40,ricardo_mandarria_02.png,mandarria,2,2,176,168,80,160,2,0.26,0.260-0.520s of 0.52s · HIT ACTIVE,True,40,152 103,"Mandarria 2: CONTACT — clasped fists smashed down in front, knees bent"
+41,ricardo_pechazo_01.png,pechazo,1,2,176,168,80,160,2,0.23,0.000-0.230s of 0.46s · HIT ACTIVE,True,24,69 96,Pechazo 1: lean-in — shoulder and chest forward
+42,ricardo_pechazo_02.png,pechazo,2,2,176,168,80,160,2,0.23,0.230-0.460s of 0.46s · HIT ACTIVE,True,24,67 96,"Pechazo 2: CONTACT — chest/shoulder lunge, far leg extended back"
+43,ricardo_barrigazo_01.png,barrigazo,1,2,176,168,80,160,2,0.31,0.000-0.310s of 0.62s · HIT ACTIVE,True,28,71 104,"Barrigazo 1: running belly ram — belly thrust forward, arms back"
+44,ricardo_barrigazo_02.png,barrigazo,2,2,176,168,80,160,2,0.31,0.310-0.620s of 0.62s · HIT ACTIVE,True,28,71 104,"Barrigazo 2: held ram — same, belly ripple"
+45,ricardo_bellyslam_01.png,bellyslam,1,1,176,168,80,160,2,0.9,0.000-0.900s of 0.9s,False,,108 24,"Belly slam: airborne belly-flop, body near horizontal, falling, arms and legs spread"
+46,ricardo_batatazo_01.png,batatazo,1,3,176,168,80,160,2,0.207,0.000-0.207s of 0.62s · HIT ACTIVE,True,,131 68,"Batatazo 1: wind-up — twist, far calf loaded"
+47,ricardo_batatazo_02.png,batatazo,2,3,176,168,80,160,2,0.207,0.207-0.413s of 0.62s · HIT ACTIVE,True,,130 74,"Batatazo 2: CONTACT — spinning calf kick, leg out to the side"
+48,ricardo_batatazo_03.png,batatazo,3,3,176,168,80,160,2,0.207,0.413-0.620s of 0.62s · HIT ACTIVE,True,,131 68,Batatazo 3: recover
+49,ricardo_terremoto_01.png,terremoto,1,2,176,168,80,160,2,0.575,0.000-0.575s of 1.15s · HIT ACTIVE,True,,125 38,"Terremoto 1: near knee lifted high, arms up"
+50,ricardo_terremoto_02.png,terremoto,2,2,176,168,80,160,2,0.575,0.575-1.150s of 1.15s · HIT ACTIVE,True,,125 38,"Terremoto 2: IMPACT — stomp, knees bent wide, fists down"
+51,ricardo_nacional_01.png,nacional,1,3,176,168,80,160,2,0.767,0.000-0.767s of 2.3s,True,,125 38,"Barrigazo Nacional 1: power-up — fists clenched at hips, chest out"
+52,ricardo_nacional_02.png,nacional,2,3,176,168,80,160,2,0.767,0.767-1.533s of 2.3s,True,,125 38,"Nacional 2: peak flex — double biceps, belly forward"
+53,ricardo_nacional_03.png,nacional,3,3,176,168,80,160,2,0.767,1.533-2.300s of 2.3s · HIT ACTIVE,True,,131 68,Nacional 3: finishing strike — belly and arms forward
+54,ricardo_volumen_01.png,volumen,1,2,176,168,80,160,2,0.625,0.000-0.625s of 1.25s · HIT ACTIVE,True,,125 38,"Volumen 1: inhale — chest and belly swell, shoulders up"
+55,ricardo_volumen_02.png,volumen,2,2,176,168,80,160,2,0.625,0.625-1.250s of 1.25s · HIT ACTIVE,True,,125 38,"Volumen 2: release — expanded pose, arms out"
+56,ricardo_weapon_01.png,weapon,1,3,176,168,80,160,2,,weapon swing (duration = weapon speed + 0.12 s),True,,87 35,Weapon 1: EMPTY gripping fist raised high behind the head (weapon drawn by engine)
+57,ricardo_weapon_02.png,weapon,2,3,176,168,80,160,2,,weapon swing (duration = weapon speed + 0.12 s),True,,159 82,Weapon 2: swing through — gripping fist forward at chest height
+58,ricardo_weapon_03.png,weapon,3,3,176,168,80,160,2,,weapon swing (duration = weapon speed + 0.12 s),True,,146 83,Weapon 3: follow-through — fist low and forward
+59,ricardo_flex_01.png,flex,1,2,176,168,80,160,2,0.25,4 fps loop,True,,125 38,"Flex 1: double biceps, fists at head height"
+60,ricardo_flex_02.png,flex,2,2,176,168,80,160,2,0.25,4 fps loop,True,,125 38,"Flex 2: same, belly pushed out (alternate beat)"
+61,ricardo_pat_01.png,pat,1,2,176,168,80,160,2,0.143,7 fps loop,True,,128 103,Pat 1: near hand raised over belly
+62,ricardo_pat_02.png,pat,2,2,176,168,80,160,2,0.143,7 fps loop,True,,133 100,Pat 2: hand patting the belly (belly ripples)
+63,ricardo_scratchb_01.png,scratchb,1,2,176,168,80,160,2,0.125,8 fps loop,True,,125 112,Scratch 1: hand on belly side
+64,ricardo_scratchb_02.png,scratchb,2,2,176,168,80,160,2,0.125,8 fps loop,True,,128 114,Scratch 2: hand moved (scratching)
+65,ricardo_belly_01.png,belly,1,1,176,168,80,160,2,0.5,2 fps loop,True,,130 103,"Proudly looks down at his belly, hands on hips"
+66,ricardo_breath_01.png,breath,1,2,176,168,80,160,2,0.5,2 fps loop,True,,114 122,Breath in: chest/belly expanded
+67,ricardo_breath_02.png,breath,2,2,176,168,80,160,2,0.5,2 fps loop,True,,114 122,Breath out: relaxed
+68,ricardo_laugh_01.png,laugh,1,2,176,168,80,160,2,0.125,8 fps loop,True,,130 103,"Laugh 1: head back, mouth open, hand on belly"
+69,ricardo_laugh_02.png,laugh,2,2,176,168,80,160,2,0.125,8 fps loop,True,,130 103,"Laugh 2: shoulders shaking (1 px), belly bounce"
+70,ricardo_watch_01.png,watch,1,1,176,168,80,160,2,0.5,2 fps loop,True,,112 61,"Checks his bare wrist, impatient"
+71,ricardo_yawn_01.png,yawn,1,1,176,168,80,160,2,0.5,2 fps loop,True,,112 48,"Yawn: mouth wide, one arm stretched up"
+72,ricardo_stretch_01.png,stretch,1,1,176,168,80,160,2,0.5,2 fps loop,True,,125 38,Stretch: both arms up overhead
+73,ricardo_salsa_01.png,salsa,1,4,176,168,80,160,2,0.2,5 fps loop,True,,136 60,"Salsa 1: step left, hips"
+74,ricardo_salsa_02.png,salsa,2,4,176,168,80,160,2,0.2,5 fps loop,True,,132 66,"Salsa 2: step back, arms up"
+75,ricardo_salsa_03.png,salsa,3,4,176,168,80,160,2,0.2,5 fps loop,True,,125 40,"Salsa 3: step right, spin start"
+76,ricardo_salsa_04.png,salsa,4,4,176,168,80,160,2,0.2,5 fps loop,True,,114 122,"Salsa 4: return, arms out"
+77,ricardo_victory_01.png,victory,1,2,176,168,80,160,2,0.25,4 fps loop,True,,130 103,"Victory 1: fist raised high, grin"
+78,ricardo_victory_02.png,victory,2,2,176,168,80,160,2,0.25,4 fps loop,True,,133 101,"Victory 2: fist pump, belly out"
+79,ricardo_bellyhit_01.png,bellyhit,1,2,176,168,80,160,2,0.1,10 fps loop,True,,114 122,"Belly hit 1: belly dents inward from a hit — NO pain, unimpressed face"
+80,ricardo_bellyhit_02.png,bellyhit,2,2,176,168,80,160,2,0.1,10 fps loop,True,,114 122,Belly hit 2: belly rebounds outward (ripple)
+81,ricardo_relaxed_01.png,relaxed,1,2,176,168,80,160,2,0.5,2 fps loop,True,,114 122,"Relaxed 1: weight on one leg, hand on belly"
+82,ricardo_relaxed_02.png,relaxed,2,2,176,168,80,160,2,0.5,2 fps loop,True,,114 122,Relaxed 2: tiny shift / breath

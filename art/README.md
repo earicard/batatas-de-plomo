@@ -10,7 +10,7 @@ The game only loads what `assets/manifest.json` points at. This folder holds the
 | `ricardo/production/v6/` | **APPROVED production cells** | only after the human approval gate; assembled into `assets/sprites/ricardo.png` |
 | `templates/v6/` | layout guides (ground line, anchor, scale, reach) | guides only — never in delivered art |
 
-Current state (2026-11-30): concepts approved; **no production cells yet**. Live game still uses the V4 code-generated sheet.
+Current state (2026-11-30): concepts + master model sheet + animation reference sheet approved as reference. Deliveries received: `sources/idle_v1` (6-frame fighting idle study) and `sources/combat_v1` (relaxed idle, punch contact, kick contact). Under review: `wip/vs01` (see `wip/vs01/REVIEW.md`). **No production cells yet**; live game still uses the V4 sheet.
 `ricardo/wip/fitcheck_C/` = technical fit check of concept C (downsampled to the live scale) — evaluation only, not a production asset.
 
 Spec: `ART_SPEC_RICARDO.md`. Tools: `tools/pipeline/` (`import_art.py`, `sheet.py split|assemble|validate`, `preview.py`, `make_templates.py`).

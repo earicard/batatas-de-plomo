@@ -8,7 +8,12 @@ function loadAssets(cb) {
   keys.forEach(k => { const im = new Image(); im.onload = () => { ASSETS.img[k] = im; if (--n === 0) done(); }; im.onerror = () => { console.warn('asset failed to load:', k); if (--n === 0) done(); }; im.src = ASSET_DATA[k]; });
 }
 const AM = () => ASSET_MANIFEST || {};
+// V6 art pipeline: preview builds may ship characters.ricardo_exp; G.artExp switches Ricardo to it (render only)
 function sheetFor(key) {
+  if (key === 'ricardo' && G.artExp) { const x = sheetForRaw('ricardo_exp'); if (x) return x; }
+  return sheetForRaw(key);
+}
+function sheetForRaw(key) {
   const d = (AM().characters || {})[key]; if (!d) return null;
   const im = ASSETS.img[d.image]; if (!im) return null;
   if (!d._cols) { d._cols = Math.max(1, Math.floor(im.width / d.frameW)); d._im = im; d.anchor = d.anchor || [d.frameW / 2, d.frameH]; d.density = d.density || 1; d.anims = d.anims || {}; }
@@ -22,7 +27,10 @@ const ANIM_FALLBACK = { cross: 'punch', slap: 'punch', uppercut: 'punch', mandar
 function resolveAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 8) n = ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
 function animFrame(d, name, t, sync) {
   const a = d.anims[name], fr = a.frames; let k;
-  if (sync != null) k = Math.min(fr.length - 1, Math.floor(clamp(sync, 0, 0.999) * fr.length));
+  if (sync != null) {
+    if (a.syncWeights) { const tot = a.syncWeights.reduce((x, y) => x + y, 0); let acc = 0, s2 = clamp(sync, 0, 0.999) * tot; k = 0; while (k < fr.length - 1 && s2 >= acc + a.syncWeights[k]) { acc += a.syncWeights[k]; k++; } }
+    else k = Math.min(fr.length - 1, Math.floor(clamp(sync, 0, 0.999) * fr.length));
+  }
   else if (a.durations) { const tot = a.durations.reduce((x, y) => x + y, 0); let tt = a.loop === false ? Math.min(t, tot - 1e-3) : t % tot; k = 0; while (tt >= a.durations[k] && k < fr.length - 1) { tt -= a.durations[k]; k++; } }
   else { const step = Math.floor(t * (a.fps || 8)); k = a.loop === false ? Math.min(fr.length - 1, step) : step % fr.length; }
   const f = fr[k]; return typeof f === 'number' ? { i: f } : f;

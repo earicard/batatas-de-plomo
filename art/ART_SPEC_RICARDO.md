@@ -58,7 +58,8 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 - **Grounded frames:** lowest boot pixel on y 160 (±2). The anchor x (80) sits **between the feet under the body mass** in idle/stance; in walk/run it is the centre of gravity, so the body does not slide when frames swap.
 - **Airborne frames** (`jump`, `jumpkick`, `bellyslam`): do not draw a ground; place the body as if the anchor were the shadow point. The engine adds jump height.
 - **Do not bake movement into position:** walk/run frames stay centred on the anchor (the engine moves the character).
-- **Attack contact frames** (frame 2 of each attack) must visibly reach the game's hit range, measured ahead of the anchor in **sheet px**: punch 52 · cross 56 · slap 60 · kick 68 · roundhouse 72 · uppercut 56 · mandarria 80 · jumpkick 64 · lipazo 64 · barrigazo 56 · pechazo 48. Overshoot ≤ 95 total.
+- **Attack contact frames** (frame 2 of each attack) must visibly reach the game's hit range, measured ahead of the anchor in **sheet px**: punch 52 · cross 56 · slap 60 · kick 68 · roundhouse 72 · uppercut 56 · mandarria 80 · jumpkick 64 · lipazo 64 · barrigazo 56 · pechazo 48. **Target window: that value to +28 sheet px** (the engine hits an enemy whose *centre* is in range, so the fist may enter the furthest hittable body). Beyond that the art overshoots (enemies just out of range look hit). Hard limit 95.
+- **Planted foot continuity:** in grounded attack frames at least one boot must stay where an idle boot is (idle boots centre ≈ x 40 and x 112 in the current V6 fighting idle) — otherwise the foot pops when the attack starts.
 - **Belly attacks** (`lipazo`, `barrigazo`, `bellyslam`, `volumen`) are signature moves: the belly leads the silhouette.
 - Ricardo **never shows pain** (`bellyhit` is a comedic ripple; he is invincible).
 
@@ -137,7 +138,9 @@ python3 tools/pipeline/import_art.py SRC.png --pose kick --scale 0.0948 --out ..
 python3 tools/pipeline/preview.py --cells art/ricardo/wip/vs01 --src-dir art/ricardo/sources/vs01 --name vs01
 python3 tools/pipeline/sheet.py validate --manifest assets/preview/vs01/manifest.json
 ```
-`preview.py` builds `dist/preview_vs01.html` (the real game with the new frames, live art for the rest) and a contact sheet: source | 1× | 4× | live V4 frame | in-game at Plaza Altamira, Chacao street and an interior.
+`preview.py --batch <batch>` assembles the cells as `characters.ricardo_exp` next to the untouched live sheet and builds `dist/preview_<batch>.html`: it opens in the **animation lab** (Plaza Altamira / Chacao / interior / flat; V4 | V6 | side by side; pause, frame step, speed, onion skin, guides with anchor, ground, 67-px height line, hit range and grip point; zoom 1–3×). JUGAR plays the real game with the V6 frames; **F2 toggles V4/V6** during play. Live builds have no V6 sheet and open the lab only via `#lab`.
+Batch import of transparent frames: `import_anim.py <dir|strip.png> --anim idle --batch <batch> [--strip 6] [--fps 8]` (one shared scale + offset, shared palette, loop GIF, drift report). Longer animations (e.g. 6-frame idle) are allowed in previews (`--allow-extend`, `timing.json`); the live contract stays 83 frames until a change is approved.
+Complete per-frame inventory: `art/RICARDO_FRAME_INVENTORY.md|csv|json`.
 
 **Automatic rejection:** wrong cell size · semi-transparent pixels · touching the cell edge · feet off the ground line (grounded anims) · standing height outside 134±8 · grip point outside the cell · structure/order mismatch. **Warnings:** > 64 colours · attack contact frame shorter than the hit range.
 

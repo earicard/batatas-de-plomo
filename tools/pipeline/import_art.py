@@ -38,9 +38,9 @@ def remove_background(rgb, tol):
         big = 1 + np.where(sizes > 0.0008 * near_bg.size)[0]; bgmask |= np.isin(lab_n, big)
     fg = ~bgmask
     fg = ndimage.binary_opening(fg, iterations=1)
-    lab2, n = ndimage.label(fg)                                     # keep the largest blob (the character)
+    lab2, n = ndimage.label(fg)          # keep every substantial part (boots can be cut off by a keyed outline), drop specks/labels
     if n > 1:
-        sizes = ndimage.sum(fg, lab2, range(1, n + 1)); keep = 1 + int(np.argmax(sizes)); fg = lab2 == keep
+        sizes = ndimage.sum(fg, lab2, range(1, n + 1)); keep = 1 + np.where(sizes >= 0.02 * sizes.max())[0]; fg = np.isin(lab2, keep)
     return fg, bg
 
 

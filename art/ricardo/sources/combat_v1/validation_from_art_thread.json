@@ -1,0 +1,113 @@
+{
+  "status": "WIP, not engine validated",
+  "cell": [
+    176,
+    168
+  ],
+  "anchor": [
+    80,
+    160
+  ],
+  "palette_source": "idle study candidate 01",
+  "frames": [
+    {
+      "name": "idle_relaxed",
+      "source_crop": [
+        565,
+        44,
+        745,
+        297
+      ],
+      "source_bbox": [
+        15,
+        3,
+        172,
+        250
+      ],
+      "source_size": [
+        157,
+        247
+      ],
+      "source_scale": 0.5425101214574899,
+      "placement": [
+        36,
+        27
+      ],
+      "cell_bbox": [
+        36,
+        27,
+        121,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "clipping_risk": false
+    },
+    {
+      "name": "punch_contact",
+      "source_crop": [
+        730,
+        380,
+        1000,
+        614
+      ],
+      "source_bbox": [
+        5,
+        8,
+        264,
+        230
+      ],
+      "source_size": [
+        259,
+        222
+      ],
+      "source_scale": 0.5425101214574899,
+      "placement": [
+        27,
+        41
+      ],
+      "cell_bbox": [
+        27,
+        41,
+        168,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "clipping_risk": false
+    },
+    {
+      "name": "kick_contact",
+      "source_crop": [
+        748,
+        688,
+        970,
+        950
+      ],
+      "source_bbox": [
+        5,
+        4,
+        216,
+        257
+      ],
+      "source_size": [
+        211,
+        253
+      ],
+      "source_scale": 0.5425101214574899,
+      "placement": [
+        33,
+        24
+      ],
+      "cell_bbox": [
+        33,
+        24,
+        147,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "clipping_risk": false
+    }
+  ]
+}

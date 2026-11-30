@@ -1,0 +1,763 @@
+{
+ "sheet": "/home/claude/batatas/assets/preview/vs01/ricardo_exp.png",
+ "key": "ricardo_exp",
+ "frames": 83,
+ "sheet_colors": 88,
+ "errors": [],
+ "warnings": [
+  "punch_02 (#18): visual reach 44 game px > hit range 26+14 (art overshoots: enemies standing just out of range still look hit)",
+  "slap_02 (#30): visual reach 45 game px > hit range 30+14 (art overshoots: enemies standing just out of range still look hit)",
+  "kick_02: no boot within 8 px of the idle boots [40, 112] (boots at [80]) \u2014 the planted foot will pop",
+  "relaxed_01: no boot within 8 px of the idle boots [40, 112] (boots at [50, 104]) \u2014 the planted foot will pop",
+  "relaxed_02: no boot within 8 px of the idle boots [40, 112] (boots at [50, 104]) \u2014 the planted foot will pop"
+ ],
+ "frames_info": {
+  "reference_01 (#0)": {
+   "bbox": [
+    36,
+    27,
+    120,
+    160
+   ],
+   "colors": 48
+  },
+  "idle_01 (#1)": {
+   "bbox": [
+    30,
+    27,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "idle_02 (#2)": {
+   "bbox": [
+    29,
+    28,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "stance_01 (#3)": {
+   "bbox": [
+    30,
+    31,
+    131,
+    160
+   ],
+   "colors": 48
+  },
+  "stance_02 (#4)": {
+   "bbox": [
+    31,
+    31,
+    133,
+    160
+   ],
+   "colors": 48
+  },
+  "profile_01 (#5)": {
+   "bbox": [
+    47,
+    24,
+    123,
+    161
+   ],
+   "colors": 36
+  },
+  "walk_01 (#6)": {
+   "bbox": [
+    43,
+    22,
+    125,
+    161
+   ],
+   "colors": 34
+  },
+  "walk_02 (#7)": {
+   "bbox": [
+    39,
+    24,
+    125,
+    161
+   ],
+   "colors": 34
+  },
+  "walk_03 (#8)": {
+   "bbox": [
+    43,
+    22,
+    125,
+    161
+   ],
+   "colors": 34
+  },
+  "walk_04 (#9)": {
+   "bbox": [
+    37,
+    24,
+    125,
+    161
+   ],
+   "colors": 34
+  },
+  "run_01 (#10)": {
+   "bbox": [
+    41,
+    21,
+    142,
+    159
+   ],
+   "colors": 34
+  },
+  "run_02 (#11)": {
+   "bbox": [
+    40,
+    24,
+    130,
+    159
+   ],
+   "colors": 34
+  },
+  "run_03 (#12)": {
+   "bbox": [
+    41,
+    21,
+    142,
+    159
+   ],
+   "colors": 34
+  },
+  "run_04 (#13)": {
+   "bbox": [
+    33,
+    24,
+    153,
+    159
+   ],
+   "colors": 34
+  },
+  "jump_01 (#14)": {
+   "bbox": [
+    25,
+    24,
+    138,
+    155
+   ],
+   "colors": 38
+  },
+  "jump_02 (#15)": {
+   "bbox": [
+    38,
+    26,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "land_01 (#16)": {
+   "bbox": [
+    38,
+    30,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "punch_01 (#17)": {
+   "bbox": [
+    30,
+    27,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "punch_02 (#18)": {
+   "bbox": [
+    27,
+    41,
+    167,
+    160
+   ],
+   "colors": 48
+  },
+  "punch_03 (#19)": {
+   "bbox": [
+    30,
+    27,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "kick_01 (#20)": {
+   "bbox": [
+    30,
+    27,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "kick_02 (#21)": {
+   "bbox": [
+    33,
+    24,
+    146,
+    160
+   ],
+   "colors": 48
+  },
+  "kick_03 (#22)": {
+   "bbox": [
+    30,
+    27,
+    130,
+    160
+   ],
+   "colors": 48
+  },
+  "lipazo_01 (#23)": {
+   "bbox": [
+    24,
+    27,
+    121,
+    161
+   ],
+   "colors": 34
+  },
+  "lipazo_02 (#24)": {
+   "bbox": [
+    20,
+    26,
+    137,
+    161
+   ],
+   "colors": 38
+  },
+  "lipazo_03 (#25)": {
+   "bbox": [
+    41,
+    27,
+    139,
+    161
+   ],
+   "colors": 34
+  },
+  "cross_01 (#26)": {
+   "bbox": [
+    39,
+    27,
+    126,
+    161
+   ],
+   "colors": 33
+  },
+  "cross_02 (#27)": {
+   "bbox": [
+    41,
+    27,
+    162,
+    161
+   ],
+   "colors": 37
+  },
+  "cross_03 (#28)": {
+   "bbox": [
+    41,
+    27,
+    139,
+    161
+   ],
+   "colors": 34
+  },
+  "slap_01 (#29)": {
+   "bbox": [
+    37,
+    27,
+    121,
+    161
+   ],
+   "colors": 33
+  },
+  "slap_02 (#30)": {
+   "bbox": [
+    41,
+    27,
+    170,
+    161
+   ],
+   "colors": 38
+  },
+  "slap_03 (#31)": {
+   "bbox": [
+    41,
+    27,
+    152,
+    161
+   ],
+   "colors": 34
+  },
+  "roundhouse_01 (#32)": {
+   "bbox": [
+    37,
+    27,
+    139,
+    161
+   ],
+   "colors": 33
+  },
+  "roundhouse_02 (#33)": {
+   "bbox": [
+    24,
+    27,
+    155,
+    161
+   ],
+   "colors": 38
+  },
+  "roundhouse_03 (#34)": {
+   "bbox": [
+    39,
+    27,
+    139,
+    161
+   ],
+   "colors": 33
+  },
+  "jumpkick_01 (#35)": {
+   "bbox": [
+    17,
+    24,
+    157,
+    145
+   ],
+   "colors": 38
+  },
+  "uppercut_01 (#36)": {
+   "bbox": [
+    41,
+    32,
+    130,
+    161
+   ],
+   "colors": 34
+  },
+  "uppercut_02 (#37)": {
+   "bbox": [
+    41,
+    14,
+    137,
+    161
+   ],
+   "colors": 38
+  },
+  "uppercut_03 (#38)": {
+   "bbox": [
+    41,
+    27,
+    136,
+    161
+   ],
+   "colors": 34
+  },
+  "mandarria_01 (#39)": {
+   "bbox": [
+    39,
+    16,
+    121,
+    161
+   ],
+   "colors": 33
+  },
+  "mandarria_02 (#40)": {
+   "bbox": [
+    41,
+    32,
+    160,
+    161
+   ],
+   "colors": 38
+  },
+  "pechazo_01 (#41)": {
+   "bbox": [
+    16,
+    27,
+    135,
+    159
+   ],
+   "colors": 38
+  },
+  "pechazo_02 (#42)": {
+   "bbox": [
+    16,
+    27,
+    137,
+    161
+   ],
+   "colors": 38
+  },
+  "barrigazo_01 (#43)": {
+   "bbox": [
+    18,
+    24,
+    129,
+    161
+   ],
+   "colors": 38
+  },
+  "barrigazo_02 (#44)": {
+   "bbox": [
+    18,
+    24,
+    131,
+    161
+   ],
+   "colors": 39
+  },
+  "bellyslam_01 (#45)": {
+   "bbox": [
+    41,
+    16,
+    128,
+    147
+   ],
+   "colors": 38
+  },
+  "batatazo_01 (#46)": {
+   "bbox": [
+    13,
+    27,
+    155,
+    161
+   ],
+   "colors": 38
+  },
+  "batatazo_02 (#47)": {
+   "bbox": [
+    22,
+    24,
+    138,
+    161
+   ],
+   "colors": 38
+  },
+  "batatazo_03 (#48)": {
+   "bbox": [
+    13,
+    27,
+    155,
+    161
+   ],
+   "colors": 38
+  },
+  "terremoto_01 (#49)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "terremoto_02 (#50)": {
+   "bbox": [
+    27,
+    27,
+    140,
+    161
+   ],
+   "colors": 38
+  },
+  "nacional_01 (#51)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "nacional_02 (#52)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 38
+  },
+  "nacional_03 (#53)": {
+   "bbox": [
+    24,
+    27,
+    155,
+    161
+   ],
+   "colors": 38
+  },
+  "volumen_01 (#54)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "volumen_02 (#55)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 38
+  },
+  "weapon_01 (#56)": {
+   "bbox": [
+    39,
+    26,
+    121,
+    161
+   ],
+   "colors": 33
+  },
+  "weapon_02 (#57)": {
+   "bbox": [
+    41,
+    27,
+    167,
+    161
+   ],
+   "colors": 38
+  },
+  "weapon_03 (#58)": {
+   "bbox": [
+    41,
+    27,
+    154,
+    161
+   ],
+   "colors": 34
+  },
+  "flex_01 (#59)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "flex_02 (#60)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "pat_01 (#61)": {
+   "bbox": [
+    38,
+    24,
+    136,
+    161
+   ],
+   "colors": 34
+  },
+  "pat_02 (#62)": {
+   "bbox": [
+    38,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "scratchb_01 (#63)": {
+   "bbox": [
+    38,
+    24,
+    133,
+    161
+   ],
+   "colors": 34
+  },
+  "scratchb_02 (#64)": {
+   "bbox": [
+    38,
+    24,
+    135,
+    161
+   ],
+   "colors": 34
+  },
+  "belly_01 (#65)": {
+   "bbox": [
+    42,
+    24,
+    138,
+    161
+   ],
+   "colors": 34
+  },
+  "breath_01 (#66)": {
+   "bbox": [
+    38,
+    24,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "breath_02 (#67)": {
+   "bbox": [
+    38,
+    22,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "laugh_01 (#68)": {
+   "bbox": [
+    38,
+    24,
+    138,
+    161
+   ],
+   "colors": 34
+  },
+  "laugh_02 (#69)": {
+   "bbox": [
+    38,
+    23,
+    138,
+    161
+   ],
+   "colors": 34
+  },
+  "watch_01 (#70)": {
+   "bbox": [
+    38,
+    24,
+    132,
+    161
+   ],
+   "colors": 34
+  },
+  "yawn_01 (#71)": {
+   "bbox": [
+    38,
+    24,
+    134,
+    161
+   ],
+   "colors": 36
+  },
+  "stretch_01 (#72)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 36
+  },
+  "salsa_01 (#73)": {
+   "bbox": [
+    35,
+    24,
+    144,
+    161
+   ],
+   "colors": 34
+  },
+  "salsa_02 (#74)": {
+   "bbox": [
+    38,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "salsa_03 (#75)": {
+   "bbox": [
+    25,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "salsa_04 (#76)": {
+   "bbox": [
+    25,
+    24,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "victory_01 (#77)": {
+   "bbox": [
+    27,
+    24,
+    138,
+    161
+   ],
+   "colors": 34
+  },
+  "victory_02 (#78)": {
+   "bbox": [
+    27,
+    24,
+    140,
+    161
+   ],
+   "colors": 34
+  },
+  "bellyhit_01 (#79)": {
+   "bbox": [
+    38,
+    24,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "bellyhit_02 (#80)": {
+   "bbox": [
+    38,
+    24,
+    124,
+    161
+   ],
+   "colors": 34
+  },
+  "relaxed_01 (#81)": {
+   "bbox": [
+    36,
+    27,
+    120,
+    160
+   ],
+   "colors": 48
+  },
+  "relaxed_02 (#82)": {
+   "bbox": [
+    36,
+    27,
+    120,
+    160
+   ],
+   "colors": 48
+  }
+ }
+}

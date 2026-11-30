@@ -2,15 +2,18 @@
 """Split / assemble / validate Ricardo sprite sheets against the live contract (image processing only).
 
   python3 tools/pipeline/sheet.py split    [--sheet assets/sprites/ricardo.png] --out DIR
-  python3 tools/pipeline/sheet.py assemble --cells DIR --out assets/preview/ricardo_preview.png
-                                           [--manifest-out assets/preview/manifest.json] [--fill-live] [--hands hands.json]
-  python3 tools/pipeline/sheet.py validate [--sheet PNG] [--manifest JSON] [--report out.json]
+  python3 tools/pipeline/sheet.py assemble --cells DIR --out PNG [--manifest-out JSON] [--fill-live]
+                                           [--as-exp] [--allow-extend] [--timing timing.json] [--hands hands.json]
+  python3 tools/pipeline/sheet.py validate [--manifest JSON] [--key ricardo|ricardo_exp] [--allow-extend] [--report out.json]
 
-Cells are named ricardo_<anim>_<NN>.png (NN = 1-based frame within the animation), 176x168 RGBA.
-assemble keeps frame order, timing and grip points from the live manifest; it never touches the live files
-unless --out points at them explicitly.
+Cells: ricardo_<anim>_<NN>.png (NN = 1-based frame within the animation), 176x168 RGBA.
+--as-exp      write the new sheet as characters.ricardo_exp next to the untouched live characters.ricardo
+              (preview builds: lab + F2 switch). Without it the new sheet replaces characters.ricardo in the
+              OUTPUT manifest only (used for the final production assembly after approval).
+--allow-extend  an animation may have more cells than the live contract (e.g. a 6-frame idle); indices are
+              renumbered, timing kept or overridden by --timing {"idle": {"fps": 8}, "punch": {"syncWeights": [1,2,3,1]}}.
 """
-import argparse, json, os, shutil, sys
+import argparse, json, os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
@@ -27,40 +30,55 @@ def cmd_split(a):
     print('split', len(frame_table()), 'cells ->', a.out)
 
 
+def provided(cells_dir, anim):
+    n = 0
+    while os.path.exists(os.path.join(cells_dir, cell_name(anim, n + 1))): n += 1
+    return n
+
+
 def cmd_assemble(a):
-    m, r = live(); rows = frame_table(r); n = max(x[0] for x in rows) + 1
-    sheet = Image.new('RGBA', (COLS * CELL_W, ((n + COLS - 1) // COLS) * CELL_H), (0, 0, 0, 0))
-    liveim = Image.open(os.path.join(ROOT, 'assets', r['image'])).convert('RGBA')
-    missing, used = [], []
-    for i, anim, k, cnt, timing, hand in rows:
-        p = os.path.join(a.cells, cell_name(anim, k))
-        if os.path.exists(p):
-            c = Image.open(p).convert('RGBA')
-            if c.size != (CELL_W, CELL_H): sys.exit(f'ERROR {p}: {c.size}, expected {CELL_W}x{CELL_H}')
-            used.append(cell_name(anim, k))
-        elif a.fill_live: c = cut(liveim, i); missing.append(cell_name(anim, k))
-        else: sys.exit(f'ERROR missing cell {p} (use --fill-live to keep the live frame)')
-        sheet.paste(c, ((i % COLS) * CELL_W, (i // COLS) * CELL_H))
-    os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True); sheet.save(a.out, optimize=True)
+    m, r = live(); liveim = Image.open(os.path.join(ROOT, 'assets', r['image'])).convert('RGBA')
+    timing = json.load(open(a.timing)) if a.timing else {}
+    hands = json.load(open(a.hands)) if a.hands else {}
+    cells, anims, delivered, filled = [], {}, [], 0
+    for name, an in r['anims'].items():
+        live_fr = an['frames']; n_live = len(live_fr); n_new = provided(a.cells, name)
+        if n_new > n_live and not a.allow_extend: sys.exit(f'ERROR {name}: {n_new} cells > contract {n_live} (use --allow-extend)')
+        n = max(n_live, n_new) if a.allow_extend else n_live
+        if n_new: delivered.append(name)
+        if 0 < n_new < n: print(f'note: {name} has {n_new}/{n} new cells; the rest keep live art' + ('' if a.fill_live else ' -> ERROR (no --fill-live)'))
+        new = {k: v for k, v in an.items() if k != 'frames'}
+        if n != n_live: new.pop('durations', None); new.pop('syncWeights', None)
+        new.update(timing.get(name, {})); fr = []
+        for k in range(n):
+            p = os.path.join(a.cells, cell_name(name, k + 1))
+            if k < n_new:
+                c = Image.open(p).convert('RGBA')
+                if c.size != (CELL_W, CELL_H): sys.exit(f'ERROR {p}: {c.size}, expected {CELL_W}x{CELL_H}')
+            elif a.fill_live: lf = live_fr[min(k, n_live - 1)]; c = cut(liveim, lf if isinstance(lf, int) else lf['i']); filled += 1
+            else: sys.exit(f'ERROR missing cell {p} (use --fill-live to keep the live frame)')
+            lf = live_fr[min(k, n_live - 1)]; hand = hands.get(f'{name}_{k + 1:02d}', lf.get('hand') if isinstance(lf, dict) else None)
+            fr.append({'i': len(cells), **({'hand': hand} if hand else {})}); cells.append(c)
+        new['frames'] = fr; anims[name] = new
+    rows = (len(cells) + COLS - 1) // COLS
+    sheet = Image.new('RGBA', (COLS * CELL_W, rows * CELL_H), (0, 0, 0, 0))
+    for i, c in enumerate(cells): sheet.paste(c, ((i % COLS) * CELL_W, (i // COLS) * CELL_H))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); sheet.save(a.out, optimize=True)
     if a.manifest_out:
-        m2 = json.loads(json.dumps(m)); rr = m2['characters']['ricardo']
-        rr['image'] = os.path.relpath(a.out, os.path.dirname(os.path.abspath(a.manifest_out)))
-        if a.hands:
-            hands = json.load(open(a.hands))           # {"punch_02": [x, y, angle]} in CELL coordinates
-            for name, an in rr['anims'].items():
-                for k, f in enumerate(an['frames']):
-                    key = f'{name}_{k + 1:02d}'
-                    if key in hands and isinstance(f, dict): f['hand'] = hands[key]
-        # keep every other referenced image (portraits, cinema) pointing at the live files
-        def fix(o):
+        mdir = os.path.dirname(os.path.abspath(a.manifest_out)); os.makedirs(mdir, exist_ok=True)
+        m2 = json.loads(json.dumps(m))
+        def fix(o):   # every live image path re-pointed relative to the new manifest
             if isinstance(o, dict):
                 for k2, v in o.items():
-                    if k2 == 'image' and isinstance(v, str) and o is not rr: o[k2] = os.path.relpath(os.path.join(ROOT, 'assets', v), os.path.dirname(os.path.abspath(a.manifest_out)))
+                    if k2 == 'image' and isinstance(v, str): o[k2] = os.path.relpath(os.path.join(ROOT, 'assets', v), mdir)
                     else: fix(v)
             elif isinstance(o, list): [fix(v) for v in o]
         fix(m2)
+        entry = {k: v for k, v in r.items() if k != 'anims'}; entry.update(image=os.path.relpath(os.path.abspath(a.out), mdir), anims=anims, delivered=delivered)
+        if a.as_exp: m2['characters']['ricardo_exp'] = entry; m2['preview'] = True
+        else: m2['characters']['ricardo'] = entry
         json.dump(m2, open(a.manifest_out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-    print(f'assembled {len(used)} new + {len(missing)} live cells -> {a.out}')
+    print(f'assembled {len(cells)} frames ({len(cells) - filled} new, {filled} live) -> {a.out}; delivered: {delivered}')
 
 
 def bbox(c):
@@ -68,47 +86,87 @@ def bbox(c):
     return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())) if len(xs) else None
 
 
+def contact_frame(n): return n - 1 if n >= 3 else n   # 1-based: 3 frames -> 2, 4 frames -> 3
+
+
 def cmd_validate(a):
-    m = json.load(open(a.manifest, encoding='utf-8')); r = m['characters']['ricardo']
-    base = os.path.dirname(os.path.abspath(a.manifest)); sheet_path = a.sheet or os.path.join(base, r['image'])
+    m = json.load(open(a.manifest, encoding='utf-8')); r = m['characters'][a.key]
+    base = os.path.dirname(os.path.abspath(a.manifest)); sheet_path = os.path.join(base, r['image'])
     im = np.array(Image.open(sheet_path).convert('RGBA')); errs, warns, info = [], [], {}
     for k, v in (('frameW', CELL_W), ('frameH', CELL_H), ('density', DENSITY)):
         if r.get(k) != v: errs.append(f'manifest {k}={r.get(k)} (contract {v})')
     if list(r.get('anchor', [])) != list(ANCHOR): errs.append(f'manifest anchor={r.get("anchor")} (contract {list(ANCHOR)})')
     if im.shape[1] % CELL_W or im.shape[0] % CELL_H: errs.append(f'sheet {im.shape[1]}x{im.shape[0]} is not a multiple of the cell')
-    live_rows = frame_table(); rows = frame_table(r)
-    if [(x[0], x[1], x[2]) for x in rows] != [(x[0], x[1], x[2]) for x in live_rows]: errs.append('frame order/animation structure differs from the live contract')
-    cols = im.shape[1] // CELL_W; ncells = cols * (im.shape[0] // CELL_H)
-    palette = set()
-    for i, anim, k, cnt, timing, hand in rows:
-        tag = f'{anim}_{k:02d} (#{i})'
-        if i >= ncells: errs.append(f'{tag}: index outside the sheet'); continue
-        c = im[(i // cols) * CELL_H:(i // cols + 1) * CELL_H, (i % cols) * CELL_W:(i % cols + 1) * CELL_W]
-        al = c[..., 3]; b = bbox(c)
-        if b is None: errs.append(f'{tag}: empty frame'); continue
-        partial = int(((al > 0) & (al < 255)).sum())
-        if partial: errs.append(f'{tag}: {partial} semi-transparent px (alpha must be 0 or 255)')
-        edge = int((al[0] > 0).sum() + (al[:, 0] > 0).sum() + (al[:, -1] > 0).sum())
-        if edge: errs.append(f'{tag}: touches the cell edge ({edge} px) — likely clipped')
-        if anim not in AIRBORNE and abs(b[3] - ANCHOR[1]) > 2: errs.append(f'{tag}: feet at y={b[3]}, expected {ANCHOR[1]}±2 (anchor)')
-        if b[3] > ANCHOR[1] + 2: errs.append(f'{tag}: pixels below the ground line (y={b[3]})')
-        cols_ = {tuple(p) for p in c[al > 0][:, :3]}; palette |= cols_
-        if len(cols_) > MAX_COLORS_FRAME: warns.append(f'{tag}: {len(cols_)} colours (target <= {MAX_COLORS_FRAME})')
-        if anim in ('idle', 'stance', 'relaxed', 'breath'):
-            h = ANCHOR[1] - b[1] + 1
-            if abs(h - IDLE_HEIGHT) > HEIGHT_TOL: errs.append(f'{tag}: standing height {h}px, contract {IDLE_HEIGHT}±{HEIGHT_TOL} (scale drift)')
-        if hand and not (0 <= hand[0] < CELL_W and 0 <= hand[1] < CELL_H): errs.append(f'{tag}: grip point {hand[:2]} outside the cell (must be cell coordinates)')
-        if anim in CONTACT and k == 2:
-            reach = (b[2] - ANCHOR[0]) / DENSITY
-            if reach < CONTACT[anim] - 6: warns.append(f'{tag}: visual reach {reach:.0f} game px < hit range {CONTACT[anim]} (attack will look short)')
-        info[tag] = {'bbox': b, 'colors': len(cols_)}
-    res = {'sheet': sheet_path, 'frames': len(rows), 'sheet_colors': len(palette), 'errors': errs, 'warnings': warns}
+    _, lr = live(); live_counts = {n: len(an['frames']) for n, an in lr['anims'].items()}
+    for n, c in live_counts.items():
+        got = len(r['anims'].get(n, {}).get('frames', []))
+        if got == 0: errs.append(f'animation {n} missing')
+        elif got < c: errs.append(f'animation {n}: {got} frames < contract {c}')
+        elif got > c and not a.allow_extend: errs.append(f'animation {n}: {got} frames > contract {c} (extension not allowed)')
+    extra = set(r['anims']) - set(live_counts)
+    if extra: warns.append(f'extra animations not used by the engine: {sorted(extra)}')
+    cols = im.shape[1] // CELL_W; ncells = cols * (im.shape[0] // CELL_H); palette = set()
+    for name, an in r['anims'].items():
+        n = len(an['frames'])
+        for k, f in enumerate(an['frames']):
+            i = f if isinstance(f, int) else f['i']; hand = f.get('hand') if isinstance(f, dict) else None; tag = f'{name}_{k + 1:02d} (#{i})'
+            if i >= ncells: errs.append(f'{tag}: index outside the sheet'); continue
+            c = im[(i // cols) * CELL_H:(i // cols + 1) * CELL_H, (i % cols) * CELL_W:(i % cols + 1) * CELL_W]
+            al = c[..., 3]; b = bbox(c)
+            if b is None: errs.append(f'{tag}: empty frame'); continue
+            partial = int(((al > 0) & (al < 255)).sum())
+            if partial: errs.append(f'{tag}: {partial} semi-transparent px (alpha must be 0 or 255)')
+            edge = int((al[0] > 0).sum() + (al[:, 0] > 0).sum() + (al[:, -1] > 0).sum())
+            if edge: errs.append(f'{tag}: touches the cell edge ({edge} px) — likely clipped')
+            if name not in AIRBORNE and abs(b[3] - ANCHOR[1]) > 2: errs.append(f'{tag}: feet at y={b[3]}, expected {ANCHOR[1]}±2 (anchor)')
+            if b[3] > ANCHOR[1] + 2: errs.append(f'{tag}: pixels below the ground line (y={b[3]})')
+            cols_ = {tuple(p) for p in c[al > 0][:, :3]}; palette |= cols_
+            if len(cols_) > MAX_COLORS_FRAME: warns.append(f'{tag}: {len(cols_)} colours (target <= {MAX_COLORS_FRAME})')
+            if name in ('idle', 'stance', 'relaxed', 'breath'):
+                h = ANCHOR[1] - b[1] + 1
+                if abs(h - IDLE_HEIGHT) > HEIGHT_TOL: errs.append(f'{tag}: standing height {h}px, contract {IDLE_HEIGHT}±{HEIGHT_TOL} (scale drift)')
+            if hand and not (0 <= hand[0] < CELL_W and 0 <= hand[1] < CELL_H): errs.append(f'{tag}: grip point {hand[:2]} outside the cell (must be cell coordinates)')
+            if name in CONTACT and k + 1 == contact_frame(n):
+                reach = (b[2] - ANCHOR[0]) / DENSITY
+                if reach < CONTACT[name] - 6: warns.append(f'{tag}: visual reach {reach:.0f} game px < hit range {CONTACT[name]} (attack will look short)')
+                if reach > CONTACT[name] + 14: warns.append(f'{tag}: visual reach {reach:.0f} game px > hit range {CONTACT[name]}+14 (art overshoots: enemies standing just out of range still look hit)')
+            info[tag] = {'bbox': b, 'colors': len(cols_)}
+        # loop jitter: feet x/y should not wander in looping standing animations
+        if name in ('idle', 'stance', 'breath', 'relaxed') and n > 1:
+            feet = []
+            for f in an['frames']:
+                i = f if isinstance(f, int) else f['i']; c = im[(i // cols) * CELL_H:(i // cols + 1) * CELL_H, (i % cols) * CELL_W:(i % cols + 1) * CELL_W]
+                low = c[ANCHOR[1] - 6:ANCHOR[1] + 2, :, 3] > 0; xs = np.where(low.any(0))[0]
+                if len(xs): feet.append((xs.min(), xs.max()))
+            if feet and (max(x[0] for x in feet) - min(x[0] for x in feet) > 2 or max(x[1] for x in feet) - min(x[1] for x in feet) > 2):
+                warns.append(f'{name}: feet move {max(x[0] for x in feet) - min(x[0] for x in feet)}/{max(x[1] for x in feet) - min(x[1] for x in feet)} px across the loop (sliding?)')
+    # foot continuity: grounded attack/stance frames should keep a boot where the idle boots are (else the foot pops)
+    def boot_centres(i):
+        c = im[(i // cols) * CELL_H:(i // cols + 1) * CELL_H, (i % cols) * CELL_W:(i % cols + 1) * CELL_W, 3][ANCHOR[1] - 5:ANCHOR[1] + 2] > 0
+        xs = np.where(c.any(0))[0]; runs = []
+        if not len(xs): return runs
+        s0 = p0 = xs[0]
+        for x in xs[1:]:
+            if x > p0 + 2: runs.append((s0 + p0) / 2); s0 = x
+            p0 = x
+        runs.append((s0 + p0) / 2); return runs
+    idf = r['anims'].get('idle', {}).get('frames', [])
+    if idf:
+        ref = boot_centres(idf[0] if isinstance(idf[0], int) else idf[0]['i'])
+        for name in ('stance', 'punch', 'cross', 'slap', 'kick', 'lipazo'):
+            for k, f in enumerate(r['anims'].get(name, {}).get('frames', [])):
+                bc = boot_centres(f if isinstance(f, int) else f['i'])
+                if bc and ref and min(abs(b - q) for b in bc for q in ref) > 8:
+                    warns.append(f'{name}_{k + 1:02d}: no boot within 8 px of the idle boots {[round(x) for x in ref]} (boots at {[round(x) for x in bc]}) — the planted foot will pop')
+    res = {'sheet': sheet_path, 'key': a.key, 'frames': sum(len(an['frames']) for an in r['anims'].values()), 'sheet_colors': len(palette), 'errors': errs, 'warnings': warns}
     if a.report: json.dump({**res, 'frames_info': info}, open(a.report, 'w'), indent=1)
     print(json.dumps(res, indent=1)); sys.exit(1 if errs else 0)
 
 
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
 s = sp.add_parser('split'); s.add_argument('--sheet', default=os.path.join(ROOT, 'assets', 'sprites', 'ricardo.png')); s.add_argument('--out', required=True)
-s = sp.add_parser('assemble'); s.add_argument('--cells', required=True); s.add_argument('--out', required=True); s.add_argument('--manifest-out'); s.add_argument('--fill-live', action='store_true'); s.add_argument('--hands')
-s = sp.add_parser('validate'); s.add_argument('--sheet'); s.add_argument('--manifest', default=LIVE_MANIFEST); s.add_argument('--report')
+s = sp.add_parser('assemble'); s.add_argument('--cells', required=True); s.add_argument('--out', required=True); s.add_argument('--manifest-out')
+s.add_argument('--fill-live', action='store_true'); s.add_argument('--as-exp', action='store_true'); s.add_argument('--allow-extend', action='store_true')
+s.add_argument('--timing'); s.add_argument('--hands')
+s = sp.add_parser('validate'); s.add_argument('--manifest', default=LIVE_MANIFEST); s.add_argument('--key', default='ricardo'); s.add_argument('--allow-extend', action='store_true'); s.add_argument('--report')
 a = ap.parse_args(); {'split': cmd_split, 'assemble': cmd_assemble, 'validate': cmd_validate}[a.cmd](a)

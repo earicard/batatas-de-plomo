@@ -1,0 +1,131 @@
+{
+  "status": "experimental; not engine validated",
+  "cell": [
+    176,
+    168
+  ],
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "fixed_source_scale": 0.27070707070707073,
+  "palette_max": 48,
+  "frame_duration_ms": 150,
+  "frames": [
+    {
+      "study_frame": 1,
+      "source_bbox": [
+        82,
+        8,
+        454,
+        503
+      ],
+      "source_boot_span_mid_x": 267.5,
+      "cell_bbox": [
+        30,
+        27,
+        131,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 134
+    },
+    {
+      "study_frame": 2,
+      "source_bbox": [
+        80,
+        20,
+        424,
+        503
+      ],
+      "source_boot_span_mid_x": 248.0,
+      "cell_bbox": [
+        35,
+        30,
+        128,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 131
+    },
+    {
+      "study_frame": 3,
+      "source_bbox": [
+        67,
+        24,
+        442,
+        503
+      ],
+      "source_boot_span_mid_x": 250.5,
+      "cell_bbox": [
+        30,
+        31,
+        132,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 130
+    },
+    {
+      "study_frame": 4,
+      "source_bbox": [
+        53,
+        18,
+        450,
+        498
+      ],
+      "source_boot_span_mid_x": 251.0,
+      "cell_bbox": [
+        26,
+        31,
+        133,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 130
+    },
+    {
+      "study_frame": 5,
+      "source_bbox": [
+        56,
+        17,
+        435,
+        498
+      ],
+      "source_boot_span_mid_x": 236.0,
+      "cell_bbox": [
+        31,
+        31,
+        134,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 130
+    },
+    {
+      "study_frame": 6,
+      "source_bbox": [
+        66,
+        6,
+        442,
+        498
+      ],
+      "source_boot_span_mid_x": 253.5,
+      "cell_bbox": [
+        29,
+        28,
+        131,
+        161
+      ],
+      "opaque_colors": 48,
+      "binary_alpha": true,
+      "height": 133
+    }
+  ]
+}

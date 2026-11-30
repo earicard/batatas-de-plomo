@@ -2,6 +2,12 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V6 vertical slice 1 under review (repo only; live artifact unchanged)
+- Animation lab (`src/07d_lab.js`, `#lab` or automatic in preview builds) + `characters.ricardo_exp` experimental sheet with F2 V4/V6 switch (render only; gameplay untouched). Optional `syncWeights` per attack animation.
+- Pipeline: `import_anim.py` (batch transparent frames/strips, shared scale/offset/palette, loop GIF), `sheet.py` extended (experimental assembly, longer animations, overshoot + planted-foot checks), `inventory.py` (83-frame inventory md/csv/json).
+- Received + stored: idle_v1 (6-frame fighting idle study), combat_v1 (relaxed, punch contact, kick contact). Review: `art/ricardo/wip/vs01/REVIEW.md`. All pass the hard contract; loop drift 9/7 px, punch overshoot, kick planted-foot pop reported.
+- Found: live V4 punch/slap art also overshoots the hit range.
+
 ## V6 art pipeline prep (repo only; live artifact unchanged)
 - Art direction change: external raster art is the source of truth; code-drawn Ricardo is retired (kept as fallback). Concepts A/B/C stored as approved references in `art/ricardo/concepts/v6/approved/`.
 - Contract audited and frozen in `art/ART_SPEC_RICARDO.md` (176×168, density 2, anchor [80,160], 83 frames/38 anims, binary alpha, 134±8 px standing height, reach ≤95 px ahead, contact ranges, naming, folders, approval gates).

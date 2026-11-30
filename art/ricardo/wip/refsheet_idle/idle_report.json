@@ -1,0 +1,99 @@
+{
+ "anim": "idle",
+ "batch": "refsheet_idle",
+ "scale": 0.807229,
+ "align": "canvas",
+ "ref_frame": 1,
+ "frames": [
+  {
+   "file": "ricardo_idle_01.png",
+   "source": "ref_idle_1.png",
+   "bbox": [
+    33,
+    28,
+    128,
+    161
+   ],
+   "height": 133,
+   "reach_ahead": 48,
+   "warnings": []
+  },
+  {
+   "file": "ricardo_idle_02.png",
+   "source": "ref_idle_2.png",
+   "bbox": [
+    33,
+    28,
+    125,
+    161
+   ],
+   "height": 133,
+   "reach_ahead": 45,
+   "warnings": []
+  },
+  {
+   "file": "ricardo_idle_03.png",
+   "source": "ref_idle_3.png",
+   "bbox": [
+    27,
+    23,
+    125,
+    162
+   ],
+   "height": 138,
+   "reach_ahead": 45,
+   "warnings": []
+  },
+  {
+   "file": "ricardo_idle_04.png",
+   "source": "ref_idle_4.png",
+   "bbox": [
+    23,
+    23,
+    123,
+    162
+   ],
+   "height": 138,
+   "reach_ahead": 43,
+   "warnings": []
+  },
+  {
+   "file": "ricardo_idle_05.png",
+   "source": "ref_idle_5.png",
+   "bbox": [
+    23,
+    26,
+    124,
+    162
+   ],
+   "height": 135,
+   "reach_ahead": 44,
+   "warnings": []
+  },
+  {
+   "file": "ricardo_idle_06.png",
+   "source": "ref_idle_6.png",
+   "bbox": [
+    25,
+    27,
+    126,
+    162
+   ],
+   "height": 134,
+   "reach_ahead": 46,
+   "warnings": []
+  }
+ ],
+ "warnings": [
+  "ref_idle_1.png: no transparency, background removed by colour key",
+  "ref_idle_2.png: no transparency, background removed by colour key",
+  "ref_idle_3.png: no transparency, background removed by colour key",
+  "ref_idle_4.png: no transparency, background removed by colour key",
+  "ref_idle_5.png: no transparency, background removed by colour key",
+  "ref_idle_6.png: no transparency, background removed by colour key"
+ ],
+ "loop_feet_drift_px": [
+  10,
+  1
+ ]
+}

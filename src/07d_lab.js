@@ -1,0 +1,97 @@
+// ===== ANIMATION LAB (art pipeline test bench; renders only — gameplay code untouched) =====
+// Opens with #lab in the URL, automatically in preview builds (manifest.preview), or __B.lab().
+// Shows Ricardo's sheet animations on the real Plaza Altamira / Chacao / interior backgrounds, live V4 vs
+// experimental external art (characters.ricardo_exp), with frame stepping, speed, onion skin, guides and zoom.
+const LAB_ATK_DUR = { punch: 0.2, cross: 0.24, slap: 0.42, kick: 0.32, roundhouse: 0.42, uppercut: 0.42, mandarria: 0.52, jumpkick: 0.6, pechazo: 0.46,
+  batatazo: 0.62, terremoto: 1.15, lipazo: 0.48, barrigazo: 0.62, bellyslam: 0.9, volumen: 1.25, nacional: 2.3, weapon: 0.4 };
+const LAB_HIT = { punch: [2, 26], cross: [2, 28], slap: [2, 30], kick: [4, 34], roundhouse: [-6, 36], uppercut: [2, 28], mandarria: [-12, 40], jumpkick: [2, 32],
+  pechazo: [0, 24], lipazo: [0, 32], barrigazo: [0, 28], batatazo: [-42, 42] };
+const LAB_BG = ['plaza', 'chacao', 'panaderia', 'flat'], LAB_VIEW = ['live', 'exp', 'side'];
+const hasExp = () => !!sheetForRaw('ricardo_exp');
+function labAnims() {
+  const a = Object.keys((sheetForRaw('ricardo') || { anims: {} }).anims), b = Object.keys((sheetForRaw('ricardo_exp') || { anims: {} }).anims);
+  const all = a.concat(b.filter(x => !a.includes(x))), first = ['idle', 'stance', 'walk', 'run', 'punch', 'kick'];
+  return first.filter(x => all.includes(x)).concat(all.filter(x => !first.includes(x)));
+}
+function startLab() {
+  resetWorld(); G.mode = 'lab'; G.zoom = 1; G.artExp = hasExp();
+  G.lab = { i: 0, t: 0, speed: 1, pause: false, k: 0, onion: false, guides: true, zoom: 1, view: hasExp() ? 2 : 0, bg: 0, keys: [], btns: [] };
+}
+window.addEventListener('keydown', e => {
+  if (e.code === 'F2' && hasExp() && G.mode !== 'lab') { G.artExp = !G.artExp; announce(G.artExp ? 'ARTE V6 (EXPERIMENTAL)' : 'ARTE V4 (EN VIVO)', '#80ffff'); e.preventDefault(); return; }
+  if (G.mode === 'lab' && G.lab) { G.lab.keys.push(e.code); e.preventDefault(); }
+});
+function labAct(c) {
+  const L = G.lab, A = labAnims();
+  if (c === 'ArrowRight' || c === 'next') { L.i = (L.i + 1) % A.length; L.t = 0; L.k = 0; }
+  else if (c === 'ArrowLeft' || c === 'prev') { L.i = (L.i + A.length - 1) % A.length; L.t = 0; L.k = 0; }
+  else if (c === 'ArrowUp' || c === 'faster') L.speed = Math.min(2, L.speed * 2);
+  else if (c === 'ArrowDown' || c === 'slower') L.speed = Math.max(0.125, L.speed / 2);
+  else if (c === 'Space' || c === 'pause') L.pause = !L.pause;
+  else if (c === 'Period' || c === 'step') { L.pause = true; L.k++; }
+  else if (c === 'Comma') { L.pause = true; L.k = Math.max(0, L.k - 1); }
+  else if (c === 'KeyO' || c === 'onion') L.onion = !L.onion;
+  else if (c === 'KeyG' || c === 'guides') L.guides = !L.guides;
+  else if (c === 'KeyZ' || c === 'zoom') L.zoom = L.zoom >= 3 ? 1 : L.zoom + 1;
+  else if (c === 'KeyC' || c === 'view') { L.view = (L.view + 1) % 3; if (!hasExp()) L.view = 0; }
+  else if (c === 'KeyB' || c === 'bg') L.bg = (L.bg + 1) % LAB_BG.length;
+  else if (c === 'KeyP' || c === 'play') { const ex = L.view !== 0 && hasExp(); resetWorld(); G.lab = null; G.mode = 'play'; G.artExp = ex; G.p.x = 3010; G.p.y = 176; G.camX = 2830; G.zoom = 1; AU.init(); AU.cur = null; updateMusic(); announce(ex ? 'F2: V4 / V6' : 'PLAZA ALTAMIRA', '#80ffff'); }
+  else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; toTitle(); }
+}
+function updLab(dt) {
+  const L = G.lab; if (!L) return; G.t += dt;
+  while (L.keys.length) { labAct(L.keys.shift()); if (!G.lab) return; }
+  if (G.click) { const c = G.click; G.click = null; const b = L.btns.find(([x, y, w, h]) => c.x >= x && c.x <= x + w && c.y >= y && c.y <= y + h); if (b) { labAct(b[4]); if (!G.lab) return; } }
+  IN.p = {};
+  if (!L.pause) L.t += dt * L.speed;
+}
+// frame index for a sheet/anim at the lab clock (attacks: play, then hold 0.4 s, repeat)
+function labFrame(d, name) {
+  const L = G.lab, a = d.anims[name]; if (!a) return null; const n = a.frames.length;
+  if (L.pause) return { k: L.k % n, n };
+  if (a.sync === 'attack') { const dur = LAB_ATK_DUR[name] || 0.4, cyc = dur + 0.4, tt = L.t % cyc; if (tt > dur) return { k: n - 1, n, hold: 1 }; const f = animFrame(d, name, 0, tt / dur); return { k: a.frames.findIndex(x => (typeof x === 'number' ? x : x.i) === f.i), n }; }
+  const f = animFrame(d, name, L.t, null); const k = a.frames.findIndex(x => (typeof x === 'number' ? x : x.i) === f.i); L.k = k; return { k, n };
+}
+function labDraw(key, name, x, y, label) {
+  const d = sheetForRaw(key); if (!d) { drawText(g, label + ': -', x, y - 40, '#f88', { align: 'c', ol: '#000' }); return; }
+  const nm = d.anims[name] ? name : resolveAnim(d, name), L = G.lab;
+  if (!nm) { drawText(g, label + ': ' + tr('sin animación|no anim'), x, y - 40, '#f88', { align: 'c', ol: '#000' }); return; }
+  const fi = labFrame(d, nm), fr = d.anims[nm].frames, get = k => { const f = fr[(k + fr.length) % fr.length]; return typeof f === 'number' ? { i: f } : f; };
+  const air = nm === 'jump' || nm === 'jumpkick' || nm === 'bellyslam' ? 14 : 0;
+  drawShadow(x, y, air, 14);
+  if (L.onion && fr.length > 1) { g.globalAlpha = 0.3; drawSheetFrame(g, d, get(fi.k - 1), x, y - air, 1, false); g.globalAlpha = 1; }
+  const f = get(fi.k); drawSheetFrame(g, d, f, x, y - air, 1, false);
+  if (L.guides) {
+    const den = d.density, ax = d.anchor[0] / den, ay = d.anchor[1] / den;
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 0.5; g.strokeRect(x - ax + 0.5, y - air - ay + 0.5, d.frameW / den - 1, d.frameH / den - 1);
+    P(g, x - 30, y, 60, 1, 'rgba(255,60,60,0.8)'); P(g, x, y - 4, 1, 9, '#40a0ff'); P(g, x - 4, y, 9, 1, '#40a0ff');
+    P(g, x - 26, y - 67, 52, 1, 'rgba(80,220,100,0.7)');
+    const hit = LAB_HIT[nm]; if (hit) { g.fillStyle = 'rgba(255,150,30,0.35)'; g.fillRect(x + hit[0], y - 50, hit[1] - hit[0], 30); }
+    const h = sheetHand(d, nm, f); if (h) { P(g, Math.round(x + h[0]) - 1, Math.round(y - air + h[1]) - 1, 3, 3, '#ff40ff'); }
+  }
+  drawText(g, label, x, y + 6, key === 'ricardo' ? '#ffd060' : '#80ffff', { align: 'c', ol: '#000' });
+  drawText(g, `${fi.k + 1}/${fi.n}${fi.hold ? ' ·' : ''}`, x, y + 15, '#fff', { align: 'c', ol: '#000' });
+  return { nm, n: fi.n, a: d.anims[nm] };
+}
+function renderLab() {
+  const L = G.lab; if (!L) return; const A = labAnims(), name = A[L.i % A.length], bg = LAB_BG[L.bg];
+  if (bg === 'flat') { g.fillStyle = '#5a5a66'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 8) for (let x = (y / 8) % 2 * 8; x < W; x += 16) P(g, x, y, 8, 8, '#626270'); }
+  else { const sid = bg === 'plaza' || bg === 'chacao' ? 'street' : bg; G.sc = scene(sid); G.camX = bg === 'plaza' ? 2830 : bg === 'chacao' ? 520 : 0; drawSkyAndBack(G.sc); }
+  const gy = bg === 'panaderia' ? 186 : 178; let info;
+  if (L.view === 2 && hasExp()) { info = labDraw('ricardo', name, W / 2 - 70, gy, 'V4 LIVE'); const i2 = labDraw('ricardo_exp', name, W / 2 + 70, gy, 'V6 EXP'); info = i2 || info; }
+  else info = labDraw(L.view === 1 && hasExp() ? 'ricardo_exp' : 'ricardo', name, W / 2, gy, L.view === 1 && hasExp() ? 'V6 EXP' : 'V4 LIVE');
+  const zx = L.view === 2 ? W / 2 : W / 2; G.zoom = L.zoom; G.zoomAt = [zx, gy - 34];
+  // header
+  g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, W, 31);
+  const delivered = ((AM().characters || {}).ricardo_exp || {}).delivered || [];
+  drawText(g, `LAB · ${name}${delivered.includes(name) ? ' ★V6' : ''}`, 4, 3, '#ffe040');
+  const a = info && info.a; const tim = !a ? '' : a.sync === 'attack' ? `attack-sync ${LAB_ATK_DUR[name] || '?'}s` : a.durations ? 'durations' : `${a.fps} fps`;
+  drawText(g, `${tim} · x${L.speed}${L.pause ? ' · PAUSA' : ''}${L.onion ? ' · ONION' : ''} · ${bg.toUpperCase()} · ${hasExp() ? ['V4', 'V6', 'V4 + V6'][L.view] : 'V4 (sin V6)'}`, 4, 12, '#ccc');
+  drawText(g, `${L.i % A.length + 1}/${A.length}`, W - 4, 3, '#aaa', { align: 'r' });
+  // touch/mouse buttons
+  const B = [['◄', 'prev'], ['►', 'next'], ['-', 'slower'], ['+', 'faster'], ['II', 'pause'], ['>|', 'step'], ['ONION', 'onion'], ['GUIA', 'guides'], ['ZOOM', 'zoom'], ['V4/V6', 'view'], ['FONDO', 'bg'], ['JUGAR', 'play'], ['SALIR', 'exit']];
+  L.btns = []; let x = 2; const y = H - 13;
+  g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, y - 2, W, 15);
+  for (const [lab, act] of B) { const w = textW(lab) + 6; g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(x, y, w, 11); drawText(g, lab, x + 3, y + 2, '#fff'); L.btns.push([x, y, w, 11, act]); x += w + 2; }
+  drawText(g, tr('FLECHAS anim/vel · ESPACIO · , . cuadro · ESC · F2 en juego|ARROWS anim/speed · SPACE · , . frame · ESC · F2 in game'), 4, 21, '#888');
+}
