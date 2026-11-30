@@ -792,24 +792,6 @@ function pausePage() {
   if (G.click && n > CAP) { const cy = G.click.y; if (cy < 100) { G.pscroll = Math.max(0, G.pscroll - CAP); G.click = null; return; } if (cy < 168) { G.pscroll = Math.min(G.pscroll + CAP, Math.max(0, n - CAP)); G.click = null; return; } }
   const r = menuNav(1); if (r && r !== 'left' && r !== 'right') { G.sub = null; G.sel = 0; G.pscroll = 0; }
 }
-function renderMap() {
-  renderPlay(); g.fillStyle = 'rgba(6,10,24,0.88)'; g.fillRect(0, 0, W, H);
-  drawText(g, T('map'), W / 2, 10, '#ffe040', { align: 'c', s: 2, ol: '#000' });
-  const mx = 20, mw = W - 40, my = 70;
-  // Ávila silhouette on map
-  for (let x = 0; x < mw; x++) P(g, mx + x, my - 30 + Math.round(Math.sin(x * 0.03) * 6 + Math.sin(x * 0.09) * 2), 1, 20, '#2a5a3a'); drawText(g, 'EL ÁVILA', W / 2, my - 40, '#80c080', { align: 'c' });
-  DISTRICTS.forEach((d, i) => { const x = mx + d.x0 / STREET_W * mw, w = (d.x1 - d.x0) / STREET_W * mw - 2; P(g, x, my, w, 30, ['#3a5a3a', '#3a4a6a', '#6a4a3a'][i]); P(g, x, my, w, 1, '#fff'); drawText(g, T('district_' + d.id), x + w / 2, my + 34, '#ffe8b0', { align: 'c' }); });
-  P(g, mx, my + 30, mw, 5, '#555'); for (let x = 0; x < mw; x += 8) P(g, mx + x, my + 32, 4, 1, '#ddd');
-  const marks = [[450, 'PLAZA BOLÍVAR', 0], [993, 'METRO', 1], [2000, 'SAN IGNACIO', 0], [3070, 'OBELISCO', 0], [3341, 'METRO', 1]];
-  marks.forEach(([x, t, r]) => { const px = mx + x / STREET_W * mw; P(g, px, my + 4, 2, 8, '#ffffff'); drawText(g, t, px, my + 14 + r * 8, '#ccd', { align: 'c' }); });
-  DOORS.forEach((d, i) => { const px = mx + d.x / STREET_W * mw; P(g, px - 2, my - 6, 5, 5, '#ffd040'); drawText(g, INAMES[d.to].split(' ').slice(0, 2).join(' '), px, my + 50 + (i % 3) * 9, '#ffd040', { align: 'c' }); P(g, px, my + 36, 1, 12 + (i % 3) * 9, '#665'); });
-  const ppx = G.sc.id === 'street' ? G.p.x : (DOORS.find(d => d.to === G.sc.id) || { x: 0 }).x; if (Math.floor(G.t * 4) % 2) P(g, mx + ppx / STREET_W * mw - 2, my + 18, 5, 5, '#ff4040'); drawText(g, 'RICARDO', mx + ppx / STREET_W * mw, my - 16, '#ff6060', { align: 'c' });
-  const tg = stepTarget(); if (tg) { const tx = tg.sc === 'street' ? tg.x : (DOORS.find(d => d.to === tg.sc) || {}).x; if (tx != null) drawText(g, '★', mx + tx / STREET_W * mw - 2, my + 20, '#40ffff'); }
-  if (G.mission) drawText(g, '★ ' + tr(curStep().txt), W / 2, H - 34, '#40ffff', { align: 'c' });
-  drawText(g, T('mapHint'), W / 2, H - 16, '#aaa', { align: 'c' });
-  if (inPressAny('map', 'pause', 'kick', 'act') || G.click) { G.click = null; G.mode = 'play'; }
-}
-
 // ---------- intro cinematic ----------
 function startIntro() {
   resetWorld(); G.mode = 'intro'; G.it = 0; G.introStep = 0; AU.play('salsa');

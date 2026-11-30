@@ -1,7 +1,8 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
-- Commission/paint original sheets from `assets/templates/` (Ricardo first, then choro/malandro, then bosses) and a Plaza Altamira background set (see ASSETS.md)
+- Raster-engine sheets for choro/malandro/bosses + mayor/secretary in-world sprites (reuse `tools/art`), then painted Plaza Altamira background layers (see ASSETS.md)
+- Optional: hand-painted cleanup pass over `assets/sprites/ricardo.png` (smoother chest planes)
 - Remaining bosses: El Fiscal de las Batatas, El Jefe de los Jefecitos (final)
 - Missions: El Último Cachito, La Guerra de las Arepas, El Permiso de las Batatas, La Cola que Nunca Avanza, El Jefecito Invitational, Batatas Sin Fronteras
 - Los Palos Grandes / Av. Luis Roche branch, Parque del Este

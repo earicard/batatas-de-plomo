@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg=b.new_page(viewport={'width':1152,'height':648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
     pg.goto('file:///home/claude/batatas/dist/index.html'); time.sleep(1)
-    pg.keyboard.press('Enter'); time.sleep(0.4); pg.screenshot(path=f'{out}/60_title.png'); pg.keyboard.press('Enter'); time.sleep(16.5); pg.screenshot(path=f'{out}/61_intro_zoom.png'); pg.keyboard.press('j'); time.sleep(1.2)
+    pg.keyboard.press('Enter'); time.sleep(0.4); pg.screenshot(path=f'{out}/60_title.png'); pg.keyboard.press('Enter'); time.sleep(0.5); pg.keyboard.press('Escape'); time.sleep(16.5); pg.screenshot(path=f'{out}/61_intro_zoom.png'); pg.keyboard.press('j'); time.sleep(1.2)
     pg.screenshot(path=f'{out}/62_play.png')
     # --- prop bug: plain punches break a trash can
     pg.evaluate("__G.sc.ents.filter(e=>e.kind==='enemy').forEach(e=>e.dead=true)")
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     print('continue ->', pg.evaluate("[__G.sc.id, Math.round(__G.p.x), __G.p.weapon, __G.p.wdur, __G.mission&&__G.mission.id]"))
     # language switch
     pg.evaluate("__G.mode='title'"); time.sleep(0.3)
-    for i in range(5): pg.keyboard.press('ArrowDown'); time.sleep(0.05)
+    pg.evaluate("__G.sel=6")
     pg.keyboard.press('Enter'); time.sleep(0.5); pg.screenshot(path=f'{out}/70_title_en.png'); print('lang', pg.evaluate("__G.sv.lang"))
     b.close()
 print('ERRORS', len(errs)); [print(e) for e in errs[:10]]

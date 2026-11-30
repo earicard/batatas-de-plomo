@@ -8,10 +8,10 @@ Retro 2D beat 'em up set in Altamira/Chacao, Caracas. "Un hombre. Dos batatas. C
 - Title "BATATAS DE PLOMO" is never translated. Spanish (Caraqueño) first; every string is `"es|en"` and goes through `tr()` / `T()`.
 - Cartoon slapstick only: no blood/gore; characters go unconscious (stars/Z) and recover or flee. No score for hitting civilians.
 - Real businesses are scenery only; all villains/gangs are fictional.
-- Art: procedural by default (5x7 bitmap font, outlined rect sprites); logic at 384x216, backbuffer 2x (768x432), nearest-neighbor. External PNG sheets/backgrounds via assets/manifest.json override it (see ASSETS.md) — never copy existing game sprites. Music is original pattern data synthesized with Web Audio — never copy existing melodies.
+- Art: Ricardo's look is defined by `tools/art/ricardo.py` (raster engine `tools/art/raster.py`), rendered to `assets/sprites/ricardo.png` + portraits by `tools/art/build_ricardo.py`; cinematic panels by `tools/art/cinema.py`. Re-run those scripts after changing the design, never hand-edit the PNGs. Other characters: procedural by default (5x7 bitmap font, outlined rect sprites); logic at 384x216, backbuffer 2x (768x432), nearest-neighbor. External PNG sheets/backgrounds via assets/manifest.json override it (see ASSETS.md) — never copy existing game sprites. Music is original pattern data synthesized with Web Audio — never copy existing melodies.
 
 ## Workflow
-Edit `src/*.js` (and optional `assets/`) → `python3 build.py` (concatenates src in name order into `shell.html` → `dist/index.html`) → run `test/*.py` (Playwright) → commit → republish `dist/index.html` to the claude.ai artifact (slug ad2ea3d7-98fd-4a05-add9-b925ea2d7324) with publish_files. Debug hooks in the page: `window.__G` (state) and `window.__B` (enterScene, startMission, spawnGroup, ...).
+Edit `src/*.js` (and optional `assets/`) → `python3 build.py` (concatenates src in name order into `shell.html` → `dist/index.html`) → run `test/*.py` (Playwright) → commit → republish `dist/index.html` to the claude.ai artifact (slug ad2ea3d7-98fd-4a05-add9-b925ea2d7324) with publish_files. Debug hooks in the page: `window.__G` (state) and `window.__B` (enterScene, startMission, spawnGroup, startCinema, mayorCall, ...).
 
 ## Modules
 1. 01_core — utils, bitmap font (`GL` glyphs + `ACC` accents), input (keyboard/gamepad/touch → `IN`, `inPress`, `inHeld`, `buffered`)
@@ -26,6 +26,7 @@ Edit `src/*.js` (and optional `assets/`) → `python3 build.py` (concatenates sr
 7b. 07b_v3 — La Castellana + new interiors (`V3_INTERIORS`), connected scenes (`exits`, `parentOf`, `routeX`), bosses mototaxi/trafico/dolar (`BOSS_HOOKS`), missions metromalandro/mototaxi/trafico/pagomovil/reto, `failMission`
 5b. 05b_world_v3 — Castellana + San Ignacio/Metro/Alazán/Miga's backgrounds, metro train
 7a. 07a_v2 — v2 data hooks (boss rivalry lines, new achievements), `saveWorld`/`loadWorld` (versioned save), `drawImpact`, `portraitEx`
+7c. 07c_cinema — data-driven cutscene player (`CINEMAS`, `startCinema`, `SPEAKERS`), `MAYOR_CALLS` + `mayorCall()`, schematic metro-style `renderMap()`
 8. 08_touch — touch pad/buttons + responsive layout; `shell.html` holds CSS
 
 ## Conventions

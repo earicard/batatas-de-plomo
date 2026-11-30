@@ -20,7 +20,7 @@ step = lambda pg: pg.evaluate("__B.curStep()&&__B.curStep().k")
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg=b.new_page(viewport={'width':1152,'height':648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(URL); time.sleep(1); pg.keyboard.press('Enter'); time.sleep(0.3); pg.keyboard.press('Enter'); time.sleep(1); pg.keyboard.press('j'); time.sleep(1)
+    pg.goto(URL); time.sleep(1); pg.keyboard.press('Enter'); time.sleep(0.3); pg.keyboard.press('Enter'); time.sleep(0.5); pg.keyboard.press('Escape'); time.sleep(1); pg.keyboard.press('j'); time.sleep(1)
     pg.evaluate("__G.sc.ents.filter(e=>e.kind==='enemy').forEach(e=>e.dead=true); __G.meter=100")
     # walk to Castellana through the edge
     pg.evaluate("__G.p.x=3800; __G.p.y=170"); pg.keyboard.down('d'); time.sleep(1.2); pg.keyboard.up('d'); time.sleep(1.2)

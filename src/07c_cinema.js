@@ -60,7 +60,7 @@ function startCinema(id, onEnd, opts = {}) {
   const shots = Array.isArray(id) ? id : CINEMAS[id]; if (!shots || !shots.length) { onEnd && onEnd(); return; }
   AU.init(); const prevMode = G.mode;
   let snap = null; if (opts.snap) { snap = mkCanvas(W * SS, H * SS)[0]; snap.getContext('2d').drawImage(GC, 0, 0); }
-  G.cine = { id: typeof id === 'string' ? id : 'custom', shots, si: -1, li: 0, t: 0, lt: 0, total: 0, onEnd, prevMode, snap, keepMusic: !!opts.keepMusic, hold: 0.25 };
+  G.cine = { id: typeof id === 'string' ? id : 'custom', shots, si: -1, li: 0, t: 0, lt: 0, total: 0, onEnd, prevMode, snap, keepMusic: !!opts.keepMusic, hold: 0.25, guard: 0.25 };
   G.mode = 'cine'; G.zoom = 1; G.shake = 0; IN.p = {}; G.click = null; cineShot(0);
 }
 function cineShot(i) {
@@ -92,7 +92,7 @@ function endCinema(skipped) {
 const SKIP_RECT = [W - 74, 3, 71, 13];
 function updCine(dt) {
   const C = G.cine; if (!C) { G.mode = 'play'; return; }
-  C.t += dt; C.lt += dt; C.total += dt; C.hold = Math.max(0, C.hold - dt); if (C.flash > 0) C.flash = Math.max(0, C.flash - dt * 3);
+  C.t += dt; C.lt += dt; C.total += dt; C.hold = Math.max(0, C.hold - dt); C.guard = Math.max(0, C.guard - dt); if (C.flash > 0) C.flash = Math.max(0, C.flash - dt * 3);
   const S = C.shots[C.si], L = cineLine();
   const txt = L ? tr(L.t) : '', speed = (L && L.speed) || 38;
   C.chars = Math.min(txt.length, C.chars + dt * speed);
@@ -101,7 +101,7 @@ function updCine(dt) {
   // skip: ESC / P / gamepad START / touch SKIP button
   const ck = G.click; let tapSkip = false, tap = false;
   if (ck) { G.click = null; const [x, y, w, h] = SKIP_RECT; if (ck.x >= x && ck.x <= x + w && ck.y >= y && ck.y <= y + h) tapSkip = true; else tap = true; }
-  if (C.hold <= 0 && (inPress('pause') || tapSkip)) { AU.sfx('blip'); return endCinema(true); }
+  if (C.guard <= 0 && (inPress('pause') || tapSkip)) { AU.sfx('blip'); return endCinema(true); }
   const adv = C.hold <= 0 && (tap || inPressAny('punch', 'kick', 'act', 'jump', 'start', 'special'));
   if (adv) {
     C.hold = 0.12;
@@ -179,4 +179,66 @@ function mayorCall(tries = 0) {
   const lines = [{ who: 'narr', t: '*RIIING* ...el teléfono público de la esquina. Es para Ricardo.|*RIIING* ...the corner payphone. It\'s for Ricardo.', sfx: 'ring', auto: 1.6 }]
     .concat(MAYOR_CALLS[i].map(([who, t, ex]) => ({ who, t, ex })));
   startCinema([{ id: 'call', bg: '@snap', dim: 0.35, lines }], null, { snap: true, keepMusic: true });
+}
+
+// ---- schematic Metro-style map: districts, Castellana branch, metro line, establishments, objective, bosses ----
+const MAP_Y = 120, MAP_X0 = 18, MAP_X1 = 258, CAS_Y = 84, CAS_X0 = 282, CAS_X1 = 368;
+function mapPt(sid, x) {
+  if (sid === 'street') return [MAP_X0 + clamp(x, 0, STREET_W) / STREET_W * (MAP_X1 - MAP_X0), MAP_Y];
+  if (sid === 'castellana') { const w = scene('castellana').w; return [CAS_X0 + clamp(x, 0, w) / w * (CAS_X1 - CAS_X0), CAS_Y]; }
+  const par = IPARENT[sid] || 'street', d = ((scene(par).doors) || []).find(d => d.to === sid);
+  return d ? mapPt(par, d.x) : null;
+}
+function mapLabel(placed, txt, x, y0, dirs, col) {
+  const w = textW(txt) + 2, x0 = clamp(Math.round(x - w / 2), 2, W - w - 2);
+  for (const dy of dirs) { const y = y0 + dy, r = [x0, y, w, 8]; if (!placed.some(q => r[0] < q[0] + q[2] && q[0] < r[0] + r[2] && r[1] < q[1] + q[3] && q[1] < r[1] + r[3])) { placed.push(r); return y; } }
+  return null;
+}
+function renderMap() {
+  g.fillStyle = '#060a18'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 12) P(g, 0, y, W, 1, '#0c1226'); for (let x = 0; x < W; x += 12) P(g, x, 0, 1, H, '#0c1226');
+  drawText(g, T('map'), W / 2, 6, '#ffe040', { align: 'c', s: 2, ol: '#000' });
+  // El Ávila along the top
+  for (let x = 0; x < W; x++) P(g, x, 30 + Math.round(Math.sin(x * 0.025) * 5 + Math.sin(x * 0.08) * 2), 1, 8, '#1e4a2e');
+  drawText(g, 'EL ÁVILA', 40, 24, '#70b080', {});
+  const placed = [[0, 0, W, 22]];
+  // districts: coloured line segments (Chacao / Av. Miranda / Altamira) + Castellana branch
+  const DC = { chacao: '#40c060', miranda: '#4080e0', altamira: '#e04848' };
+  DISTRICTS.forEach(d => { const [a] = mapPt('street', d.x0), [b] = mapPt('street', d.x1); P(g, a, MAP_Y - 2, b - a, 5, DC[d.id]); P(g, a, MAP_Y - 2, 1, 5, '#000');
+    const nm = { chacao: 'CHACAO', miranda: 'AV. MIRANDA', altamira: 'ALTAMIRA' }[d.id]; placed.push([(a + b) / 2 - textW(nm) / 2 - 1, MAP_Y + 44, textW(nm) + 2, 8]); drawText(g, nm, (a + b) / 2, MAP_Y + 44, DC[d.id], { align: 'c' }); });
+  for (let i = 0; i <= 24; i++) P(g, MAP_X1 + i, MAP_Y - 2 - Math.round(i * (MAP_Y - CAS_Y) / 24), 4, 5, '#b060e0');
+  P(g, CAS_X0, CAS_Y - 2, CAS_X1 - CAS_X0, 5, '#b060e0');
+  { const cw = textW('LA CASTELLANA'); placed.push([CAS_X1 - cw - 1, CAS_Y + 30, cw + 2, 8]); drawText(g, 'LA CASTELLANA', CAS_X1 - cw, CAS_Y + 30, '#d090ff'); }
+  // metro line (orange) between the two stations
+  const m1 = mapPt('street', 993), m2 = mapPt('street', 3341), my = MAP_Y + 18;
+  for (let x = m1[0]; x < m2[0]; x += 6) P(g, x, my, 4, 2, '#ff9020');
+  for (const m of [m1, m2]) { P(g, m[0], MAP_Y + 3, 1, my - MAP_Y - 3, '#ff9020'); g.fillStyle = '#ff9020'; g.beginPath(); g.arc(m[0] + 0.5, my + 1, 5, 0, 7); g.fill(); drawText(g, 'M', m[0] + 1, my - 2, '#000', { align: 'c' }); placed.push([m[0] - 6, my - 5, 12, 12]); }
+  drawText(g, 'METRO', (m1[0] + m2[0]) / 2, my + 5, '#ff9020', { align: 'c' }); placed.push([(m1[0] + m2[0]) / 2 - 14, my + 5, 28, 8]);
+  // bosses still standing (from mission data)
+  const bossMarks = [];
+  for (const id in MISSIONS) { if (G.sv.missions[id]) continue; const st = MISSIONS[id].steps; st.forEach((s, i) => { if (s.k !== 'boss') return; const at = s.at || (st[i - 1] && st[i - 1].at); if (!at) return; const pt = mapPt(at.sc, at.x != null ? at.x : (scene(at.sc).w || 400) / 2); if (pt) bossMarks.push([pt, s.boss]); }); }
+  bossMarks.forEach(([[x, y], b], i) => { const dx = bossMarks.slice(0, i).filter(([q]) => Math.abs(q[0] - x) < 8 && q[1] === y).length * 8; P(g, x - 3 + dx, y - 13, 7, 7, '#c00000'); drawText(g, '!', x + 1 + dx, y - 12, '#fff', { align: 'c' }); placed.push([x - 4 + dx, y - 14, 9, 9]); });
+  // objective + Ricardo
+  const tg = stepTarget(), tp = tg && mapPt(tg.sc, tg.x != null ? tg.x : (scene(tg.sc).w || 400) / 2);
+  const rp = mapPt(G.sc.id, G.p.x);
+  const rlab = rp ? mapLabel(placed, 'RICARDO', rp[0], rp[1], [-24, 18, -33, 27]) : null;
+  // landmarks
+  [[450, 'PLAZA BOLÍVAR'], [3070, 'OBELISCO']].forEach(([x, t]) => { const [px] = mapPt('street', x); P(g, px, MAP_Y - 6, 1, 4, '#fff'); const y = mapLabel(placed, t, px, MAP_Y, [-16, -25], '#ccd'); if (y != null) drawText(g, t, px, y, '#aab', { align: 'c' }); });
+  // establishments (doors): yellow squares, labels placed without overlaps (alternating above/below with leader lines)
+  const doors = DOORS.map(d => ['street', d]).concat((scene('castellana').doors || []).map(d => ['castellana', d]));
+  doors.sort((a, b) => mapPt(a[0], a[1].x)[0] - mapPt(b[0], b[1].x)[0]).forEach(([sid, d], i) => {
+    const [px, py] = mapPt(sid, d.x), name = (INAMES[d.to] || d.to).split(' · ')[0], lab = name.length > 15 ? name.slice(0, 14) + '.' : name;
+    const here = G.sc.id === d.to; P(g, px - 2, py - 2, 5, 5, here ? '#ffffff' : '#ffd040'); P(g, px - 1, py - 1, 3, 3, '#000');
+    const dirs = i % 2 ? [-16, -25, -34, -43, -52, 9, 18, 27, 36] : [9, 18, 27, 36, -16, -25, -34, -43, -52];
+    const y = mapLabel(placed, lab, px, py, dirs);
+    if (y != null) { const top = Math.min(py + 3, y + 8), bot = Math.max(py - 3, y); P(g, px, y < py ? y + 8 : py + 3, 1, Math.max(0, y < py ? py - 3 - (y + 8) : y - (py + 3)), '#665'); const lw = textW(lab), lx = clamp(Math.round(px - lw / 2), 3, W - lw - 3); drawText(g, lab, lx, y, here ? '#fff' : '#ffd878'); }
+  });
+  if (tp && Math.floor(G.t * 3) % 2) drawText(g, '★', tp[0] + 1, tp[1] + 4, '#40ffff', { align: 'c', ol: '#000' });
+  if (rp) { const bl = Math.floor(G.t * 4) % 2; g.fillStyle = bl ? '#ff3030' : '#ffffff'; g.beginPath(); g.arc(rp[0] + 0.5, rp[1] + 0.5, 4, 0, 7); g.fill(); if (rlab != null) drawText(g, 'RICARDO', rp[0], rlab, '#ff7070', { align: 'c', ol: '#000' }); }
+  // legend + objective text
+  const ly = H - 40; hudBox(4, ly - 3, W - 8, 37);
+  const leg = [['dot', '#ff3030', 'Ricardo|Ricardo'], ['★', '#40ffff', 'Objetivo|Objective'], ['sq', '#ffd040', 'Local|Venue'], ['M', '#ff9020', 'Metro|Metro'], ['!', '#c00000', 'Jefe pendiente|Boss to beat']];
+  let lx = W / 2 - 150; leg.forEach(([ic, c, t]) => { if (ic === 'dot') { g.fillStyle = c; g.beginPath(); g.arc(lx + 3, ly + 3, 3, 0, 7); g.fill(); } else if (ic === 'sq') { P(g, lx + 1, ly + 1, 5, 5, c); P(g, lx + 2, ly + 2, 3, 3, '#000'); } else if (ic === '!') { P(g, lx, ly - 1, 7, 7, c); drawText(g, '!', lx + 4, ly, '#fff', { align: 'c' }); } else drawText(g, ic, lx, ly, c); drawText(g, tr(t), lx + 10, ly, '#ddd'); lx += 20 + textW(tr(t)); });
+  drawText(g, G.mission && curStep() ? '★ ' + tr(curStep().txt) : tr('Sin misión activa. Habla con la gente (!).|No active mission. Talk to people (!).'), W / 2, ly + 12, '#40ffff', { align: 'c' });
+  drawText(g, T('mapHint'), W / 2, ly + 23, '#888', { align: 'c' });
+  if (inPressAny('map', 'pause', 'kick', 'act') || G.click) { G.click = null; G.mode = 'play'; IN.p = {}; }
 }
