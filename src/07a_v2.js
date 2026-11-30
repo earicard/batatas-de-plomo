@@ -15,29 +15,35 @@ function drawImpact(im) {
   for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3, rr2 = i % 2 ? r * 0.55 : r; for (let d = 4; d < rr2; d += 1.5) P(g, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, 2, 2, d > rr2 * 0.6 ? '#ff9020' : '#fff4a0'); }
   P(g, x - 4, y - 4, 9, 9, '#ffffff');
 }
-// ---- versioned save of the live world (v2) ----
+// ---- versioned save of the live world (v3; reads v2) ----
+const MD_KEYS = ['remaining', 'bossHp', 'bossPhase', 'amb', 'got', 'wave', 'cakeHp', 'started'];
 function saveWorld() {
   if (!G.p || (G.mode !== 'play' && G.mode !== 'pause' && G.mode !== 'map') || !G.sc) return;
-  const m = G.mission && curStep() && curStep().k !== 'shirts' ? { id: G.mission.id, step: G.mission.step } : null;
-  G.sv.world = { v: 2, sc: G.sc.id, x: Math.round(G.p.x), y: Math.round(G.p.y), weapon: G.p.weapon, wdur: G.p.wdur, mission: m, coffee: G.carry ? Math.round(G.carry.coffee) : null, day: G.day, score: G.score, meter: Math.round(G.meter), best: G.bestCombo, stats: G.stats, cachito: G.cachitoFound || 0 };
+  let m = null;
+  if (G.mission && curStep()) { const md = {}; for (const k of MD_KEYS) if (G.mission.d[k] != null) md[k] = G.mission.d[k]; m = { id: G.mission.id, step: G.mission.step, d: md }; }
+  const scenes = {};
+  for (const id in G.scenes) { const sc = G.scenes[id]; scenes[id] = { broken: sc.brokenSids || [], picks: sc.picks.filter(pk => !pk.id.startsWith('f_') || pk.keep).map(pk => ({ id: pk.id, x: Math.round(pk.x), y: Math.round(pk.y), dur: pk.dur })) }; }
+  G.sv.world = { v: 3, sc: G.sc.id, x: Math.round(G.p.x), y: Math.round(G.p.y), weapon: G.p.weapon, wdur: G.p.wdur, mission: m, coffee: G.carry ? Math.round(G.carry.coffee) : null, day: G.day, score: G.score, meter: Math.round(G.meter), best: G.bestCombo, stats: G.stats, cachito: G.cachitoFound || 0, brave: G.braveDone || 0, scenes };
   saveGame();
 }
 function loadWorld() {
-  const w = G.sv.world; if (!w || w.v !== 2) return false;
+  const w = G.sv.world; if (!w || (w.v !== 2 && w.v !== 3)) return false;
   try {
-    const sid = (w.sc === 'street' || INTERIORS[w.sc]) ? w.sc : 'street';
+    if (w.scenes) for (const id in w.scenes) { if (id !== 'street' && id !== 'castellana' && !INTERIORS[id]) continue; const sc = scene(id), st = w.scenes[id]; sc.brokenSids = st.broken.slice(); sc.props = sc.props.filter(pr => !st.broken.includes(pr.sid)); sc.picks = st.picks.map(pk => ({ id: pk.id, x: pk.x, y: pk.y, z: 0, vz: 0, t: 0, dur: pk.dur })).filter(pk => WEAPONS[pk.id] || /^[fcm]_/.test(pk.id)); }
+    const sid = (w.sc === 'street' || w.sc === 'castellana' || INTERIORS[w.sc]) ? w.sc : 'street';
     G.sc = scene(sid); G.p.x = clamp(w.x || 3440, 10, G.sc.w - 10); G.p.y = clamp(w.y || 160, G.sc.top, G.sc.bot);
     G.camX = clamp(G.p.x - W / 2, 0, G.sc.w - W);
     if (w.weapon && WEAPONS[w.weapon]) { G.p.weapon = w.weapon; G.p.wdur = w.wdur || WEAPONS[w.weapon].dur; }
-    G.day = w.day != null ? w.day : G.day; G.score = w.score || 0; G.meter = w.meter != null ? w.meter : 40; G.bestCombo = w.best || 0; G.cachitoFound = w.cachito || 0;
+    G.day = w.day != null ? w.day : G.day; G.score = w.score || 0; G.meter = w.meter != null ? w.meter : 40; G.bestCombo = w.best || 0; G.cachitoFound = w.cachito || 0; G.braveDone = w.brave || 0;
     if (w.stats) Object.assign(G.stats, w.stats);
     if (w.mission && MISSIONS[w.mission.id] && !G.sv.missions[w.mission.id] && MISSIONS[w.mission.id].steps[w.mission.step]) {
       G.mission = { id: w.mission.id, step: w.mission.step, d: {} }; const st = curStep();
+      beginStepV3(st, G.mission.d); Object.assign(G.mission.d, w.mission.d || {}); G.mission.d.started = 0;
       if (st.k === 'carry') G.carry = { coffee: w.coffee != null ? w.coffee : 100 };
       else if (st.k === 'find') beginStep();
-      else if (st.k === 'collect') dropItem(st.item, G.p.x + 20, G.p.y);
+      else if (st.k === 'collect' && !Object.values(G.scenes).some(sc => sc.picks.some(pk => pk.id === st.item))) dropItem(st.item, G.p.x + 20, G.p.y);
     }
-    if (sid !== 'street') { G.distName = G.sc.name; G.distT = 2.5; }
+    if (!G.sc.outdoor || sid === 'castellana') { G.distName = G.sc.name; G.distT = 2.5; }
     return true;
   } catch (e) { console.warn('save restore failed', e); G.mission = null; G.carry = null; return false; }
 }

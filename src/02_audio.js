@@ -29,11 +29,13 @@ const AU = window.AU = {
     if (id && TRACKS[id] && !TRACKS[id].comp) compileTrack(TRACKS[id]);
   },
   stop() { this.cur = null; this.pend = null; },
+  stinger(id, bars) { if (!this.c || !TRACKS[id]) return; const ret = this.cur; this._start(id); const T2 = TRACKS[id]; this.stEnd = this.c.currentTime + bars * 16 * 60 / T2.bpm / 4; this.stRet = ret; },
   tick() {
     const c = this.c; if (!c || !this.cur) { if (c && this.pend) this._start(this.pend); return; }
     const T = TRACKS[this.cur]; if (!T) return;
     const sd = 60 / T.bpm / 4;
     while (this.next < c.currentTime + 0.14) {
+      if (this.step === 0 && this.stEnd && this.next >= this.stEnd - 0.05) { const r = this.stRet; this.stEnd = 0; this._start(r || 'salsa'); return; }
       if (this.step === 0 && this.pend !== null && this.pend !== undefined) {
         const p = this.pend; this.pend = null;
         if (!p) { this.cur = null; return; }

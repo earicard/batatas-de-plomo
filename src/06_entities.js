@@ -124,7 +124,7 @@ function physics(e, dt) {
     e.x += e.vx * dt; e.y += e.vy * dt;
     const f = Math.pow(0.0015, dt); e.vx *= f; e.vy *= f;
   }
-  if (e.kind !== 'ricardo' && (e.st === 'ko' || e.st === 'fall') && Math.abs(e.vx) > 110) for (const pr of sc.props) if (!pr.dead && Math.abs(pr.x - e.x) < (pr.w || 6) + 4 && Math.abs(pr.y - e.y) < 10) { breakProp(pr, e); e.vx *= -0.45; G.shake = Math.max(G.shake, 4); addFloat(e.x, e.y - 30, '¡CRAC!', '#ffb040'); break; }
+  if (e.kind !== 'ricardo' && (e.st === 'ko' || e.st === 'fall') && Math.abs(e.vx) > 110) for (const pr of sc.props) if (!pr.dead && !PROPS[pr.kind].protect && Math.abs(pr.x - e.x) < (pr.w || 6) + 4 && Math.abs(pr.y - e.y) < 10) { breakProp(pr, e); e.vx *= -0.45; G.shake = Math.max(G.shake, 4); addFloat(e.x, e.y - 30, '¡CRAC!', '#ffb040'); break; }
   // bounds
   const minX = 8, maxX = sc.w - 8;
   if (e.x < minX) { e.x = minX; if (e.kind !== 'ricardo' && e.vx < -120) { e.vx = -e.vx * 0.4; G.shake = Math.max(G.shake, 3); } }
@@ -152,7 +152,7 @@ function doHits(p, A, a) {
     if (A.weapon && p.weapon) { p.wdur--; if (p.wdur <= 0) breakWeapon(p); }
   }
   for (const pr of sc.props) {
-    if (pr.dead || a.hit.has('p' + pr.id) || pr.kind === 'scale') continue;
+    if (pr.dead || a.hit.has('p' + pr.id) || pr.kind === 'scale' || PROPS[pr.kind].protect) continue;
     if (!hitBox(p, A, pr)) continue; a.hit.add('p' + pr.id); hitProp(pr, A, p); any = true;
   }
   if (any) { trinidad(a.name || (A.pose === 'charge' ? 'charge' : ''), A); if (A.belly) unlockAch('lipa'); if (A.big) G.impact = { x: p.x + p.dir * 22, y: p.y - 30, t: 0 };
@@ -169,6 +169,7 @@ function hitEnt(e, A, src) {
   if (A.big && chance(0.5)) addFloat(e.x + rr(-8, 8), e.y - 30, pick(POWS), '#ff5030', 1);
   if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)) * (G.foodBuff > 0 ? 2 : 1); comboCheck(); }
   if (e.kind === 'npc') onCivHit(e);
+  if (e.boss && BOSS_HOOKS[e.boss] && BOSS_HOOKS[e.boss].onHit && e.hp > 0) BOSS_HOOKS[e.boss].onHit(e, dmg);
   if (e.boss && e.hp <= 0) { if (!e.beaten) { e.beaten = 1; bossDefeat(e); } return; }
   if (e.boss) { e.vx = dir * Math.min(A.kb, 120) * 0.5; e.st = e.st === 'windup' || e.st === 'charge' ? e.st : 'hurt'; e.stT = 0; if (A.launch > 200 || A.ult) { e.vz = 120; e.z = 0.1; e.st = 'fall'; } bossHurt(e); return; }
   e.vx = dir * A.kb * (e.heavy ? 0.6 : 1); e.dir = -dir;
@@ -183,7 +184,7 @@ function hitProp(pr, A, src) {
   if (pr.hp <= 0) breakProp(pr, src);
 }
 function breakProp(pr, src) {
-  pr.dead = true; const d = PROPS[pr.kind]; AU.sfx('brk');
+  pr.dead = true; const bsc = G.sc; (bsc.brokenSids = bsc.brokenSids || []).push(pr.sid); const d = PROPS[pr.kind]; AU.sfx('brk');
   for (let i = 0; i < 14; i++) spawnPart(pr.x + rr(-6, 6), pr.y, rr(4, 18), { col: pick(d.debris.length ? d.debris : ['#aaa']), vx: rr(-90, 90), vy: rr(-20, 20), vz: rr(60, 200), life: rr(0.6, 1.4), sz: ri(1, 3), grav: 1 });
   if (pr.kind === 'crate') for (let i = 0; i < 6; i++) spawnPart(pr.x, pr.y, 10, { col: pick(['#e8a020', '#e03030', '#60b030', '#f0d040']), vx: rr(-140, 140), vy: rr(-30, 30), vz: rr(80, 220), life: 2.2, sz: 3, grav: 1 });
   G.stats.broken++;
@@ -257,7 +258,7 @@ function spawnGroup(types, tag, side) {
 function aiTokens() { return G.sc.ents.filter(e => e.kind === 'enemy' && (e.st === 'windup' || e.st === 'strike')).length; }
 function updEnemy(e, dt) {
   e.t += dt; e.stT += dt; if (e.flash > 0) e.flash -= dt; if (e.sayCD > 0) e.sayCD -= dt; if (e.spinT > 0) { e.spinT -= dt; if (Math.floor(e.spinT * 25) % 2) e.dir *= -1; }
-  const p = G.p, d = ETYPES[e.etype] || { spd: 50, cd: 1.2 }, dx = p.x - e.x, dy = p.y - e.y, adx = Math.abs(dx);
+  const p = (e.tgt && !e.tgt.dead) ? e.tgt : G.p, d = ETYPES[e.etype] || { spd: 50, cd: 1.2 }, dx = p.x - e.x, dy = p.y - e.y, adx = Math.abs(dx);
   if (G.talk && !e.boss) { physics(e, dt); return; }
   if (e.boss) { updBoss(e, dt); physics(e, dt); return; }
   switch (e.st) {
@@ -281,7 +282,7 @@ function updEnemy(e, dt) {
       break;
     }
     case 'windup': e.dir = dx > 0 ? 1 : -1; if (e.stT > 0.38) { e.st = 'strike'; e.stT = 0; AU.sfx('whoosh', 0.5); } break;
-    case 'strike': if (e.stT > 0.06 && !e.didHit) { e.didHit = 1; if (adx < 34 && Math.abs(dy) < 10) ricardoHit(e); } if (e.stT > 0.25) { e.didHit = 0; e.st = 'recover'; e.stT = 0; } break;
+    case 'strike': if (e.stT > 0.06 && !e.didHit) { e.didHit = 1; if (adx < 34 && Math.abs(dy) < 10) { if (p !== G.p) cakeHit(e, p); else ricardoHit(e); } } if (e.stT > 0.25) { e.didHit = 0; e.st = 'recover'; e.stT = 0; } break;
     case 'recover': if (e.stT > 0.4) { e.st = 'approach'; e.cd = d.cd + rr(0, 1); } break;
     case 'ouch': if (e.stT > 1.0) { e.st = 'approach'; e.cd = d.cd + rr(0.5, 1.2); } break;
     case 'flex': if (e.stT > 1.6) e.st = 'approach'; break;
@@ -386,7 +387,7 @@ function updBoss(e, dt) {
   e.t += dt; e.stT += dt; if (e.flash > 0) e.flash -= dt; if (e.sayCD > 0) e.sayCD -= dt;
   const p = G.p, dx = p.x - e.x, adx = Math.abs(dx), B = BOSSES[e.boss];
   if (G.talk) return;
-  e.moving = false;
+  e.moving = false; if (BOSS_HOOKS[e.boss] && BOSS_HOOKS[e.boss].tick && e.st !== 'kod' && e.st !== 'ko') BOSS_HOOKS[e.boss].tick(e, dt); if (e.dead) return;
   switch (e.st) {
     case 'bidle': case 'approach': {
       e.dir = dx > 0 ? 1 : -1; e.cd -= dt;
@@ -396,7 +397,7 @@ function updBoss(e, dt) {
       if (e.cd <= 0) {
         const r = Math.random();
         if (r < 0.45 && adx < 44) { e.st = 'windup'; e.stT = 0; }
-        else if (r < 0.75) { e.st = 'charge'; e.stT = 0; e.chDir = e.dir; say(e, null, { text: e.boss === 'temu' ? tr('¡EMBESTIDA DE PROTEÍNA!|PROTEIN RUSH!') : tr('¡A UN LADO, QUE PASO YO!|OUT OF MY WAY!') }); AU.sfx('horn'); }
+        else if (r < 0.75) { e.st = 'charge'; e.stT = 0; e.chDir = e.dir; say(e, null, { text: e.boss === 'temu' ? tr('¡EMBESTIDA DE PROTEÍNA!|PROTEIN RUSH!') : B.charge ? tr(B.charge) : tr('¡A UN LADO, QUE PASO YO!|OUT OF MY WAY!') }); AU.sfx('horn'); }
         else { e.st = 'slam'; e.stT = 0; }
       }
       break;
@@ -408,7 +409,7 @@ function updBoss(e, dt) {
       if (e.stT < 0.5) { e.moving = false; break; }
       e.x += e.chDir * 220 * dt; e.moving = true;
       for (const n of G.sc.ents) if (n !== e && n.kind === 'npc' && Math.abs(n.x - e.x) < 14 && Math.abs(n.y - e.y) < 12 && n.st !== 'kod') { n.st = 'fall'; n.vz = 150; n.z = 1; n.vx = e.chDir * 150; }
-      for (const pr of G.sc.props) if (!pr.dead && Math.abs(pr.x - e.x) < 12 && Math.abs(pr.y - e.y) < 12) breakProp(pr, e);
+      for (const pr of G.sc.props) if (!pr.dead && !PROPS[pr.kind].protect && Math.abs(pr.x - e.x) < 12 && Math.abs(pr.y - e.y) < 12) breakProp(pr, e);
       if (!e.didHit && Math.abs(p.x - e.x) < 14 && Math.abs(p.y - e.y) < 12) { e.didHit = 1; ricardoHit(e); e.st = 'stagger'; e.stT = 0; G.shake = 6; AU.sfx('clang'); addFloat(e.x, e.y - 60, tr('¡BOING!|BOING!'), '#fff'); }
       if (e.stT > 2.2 || e.x < 20 || e.x > G.sc.w - 20) { e.didHit = 0; e.st = 'approach'; e.cd = 1.5; }
       break;
@@ -429,7 +430,7 @@ function bossDefeat(e) {
   announce(tr('¡JEFE CAYÓ!|BOSS DOWN!'), '#ffe040'); AU.sfx('secret'); G.score += 5000;
   G.boss = null;
   for (const x of G.sc.ents) if (x.kind === 'enemy' && x !== e && !x.counted) { x.st = 'flee'; x.defeated = true; onEnemyKO(x, true); if (chance(0.5)) say(x, 'flee'); }
-  setTimeout(() => { say(e, null, { text: tr(B.defeat), force: 1, dur: 3.5 }); G.p.react = 'salsa'; G.p.reactT = 3; G.p.st = 'idle'; AU.play(G.sc.music || 'salsa'); }, 1400);
+  setTimeout(() => { say(e, null, { text: tr(B.defeat), force: 1, dur: 3.5 }); G.victoryT = 3; G.p.react = 'salsa'; G.p.reactT = 3; G.p.st = 'idle'; AU.play(G.sc.music || 'salsa'); }, 1400);
   setTimeout(() => missionEvent('boss', e), 2600);
 }
 
@@ -439,5 +440,5 @@ function trinidad(name, A) {
   const last = G.trin[G.trin.length - 1];
   if (!last || last.n !== name) G.trin.push({ n: name, t: now });
   const seq = G.trin.map(x => x.n).join(',');
-  if (/charge,lipazo,batatazo$/.test(seq)) { G.trin = []; announce(tr('¡LA SANTÍSIMA TRINIDAD!|THE HOLY TRINITY!'), '#ffe040'); AU.sfx('secret'); G.score += 2500; G.meter = 100; G.zoomPulse = 0.6; G.slowT = 0.5; unlockAch('trinidad'); if (G.sv.tracks && !G.sv.tracks.trinidad) unlockTrack('trinidad'); }
+  if (/charge,lipazo,batatazo$/.test(seq)) { G.trin = []; announce(tr('¡LA SANTÍSIMA TRINIDAD!|THE HOLY TRINITY!'), '#ffe040'); AU.sfx('secret'); G.score += 2500; G.meter = 100; G.zoomPulse = 0.6; G.slowT = 0.5; unlockAch('trinidad'); if (G.sv.tracks && !G.sv.tracks.trinidad) unlockTrack('trinidad'); AU.stinger('trinidad', 2); G.stingerT = 3.6; }
 }

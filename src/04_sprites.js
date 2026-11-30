@@ -165,6 +165,7 @@ function mkEnemyLook(type) {
   return p;
 }
 function mkBossLook(id) {
+  if (typeof BOSS_LOOKS !== 'undefined' && BOSS_LOOKS[id]) return Object.assign({}, BOSS_LOOKS[id]);
   if (id === 'jefecito') return { lH: 24, tH: 22, hH: 9, tw: 24, lw: 6, aw: 6, aL: 18, skin: '#b87a4a', hair: '#101010', hs: 'slick', glass: 'sun', top: '#efe9da', topT: 'jacket', acc2: '#e03838', chain: true, bot: '#efe9da', botT: 'pants', shoe: '#7a3a10', sleeve: true, belly: 6, must: true };
   if (id === 'temu') return { lH: 22, tH: 23, hH: 8, tw: 28, lw: 2, aw: 8, aL: 18, skin: '#d87a38', hair: '#202020', hs: 'short', glass: null, top: '#d87a38', topT: 'bare', bot: '#e02040', botT: 'shorts', shoe: '#f0f0f0', sleeve: false, belly: 0, must: false, beard: true };
 }

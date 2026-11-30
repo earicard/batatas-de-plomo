@@ -20,12 +20,12 @@ function initTouch() {
   const setDir = (dx, dy) => {
     const dirs = { left: dx < -14, right: dx > 14, up: dy < -14, down: dy > 14 };
     for (const d in dirs) { if (dirs[d] && !IN.t[d]) inFire(d); IN.t[d] = dirs[d]; }
-    IN.t.run = Math.abs(dx) > 44;
+    IN.t.runStick = Math.abs(dx) > 44;
     const m = Math.min(1, 46 / Math.max(1, Math.hypot(dx, dy))); kn.style.transform = `translate(${dx * m}px,${dy * m}px)`;
   };
   st.addEventListener('pointerdown', e => { e.preventDefault(); AU.init(); id = e.pointerId; const r = st.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; try { st.setPointerCapture(id); } catch (_) { } setDir(e.clientX - ox, e.clientY - oy); });
   st.addEventListener('pointermove', e => { if (e.pointerId !== id) return; e.preventDefault(); setDir(e.clientX - ox, e.clientY - oy); });
-  const rel = e => { if (e.pointerId !== id) return; id = null; setDir(0, 0); IN.t.run = false; };
+  const rel = e => { if (e.pointerId !== id) return; id = null; setDir(0, 0); IN.t.runStick = false; };
   st.addEventListener('pointerup', rel); st.addEventListener('pointercancel', rel);
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturestart', e => e.preventDefault());

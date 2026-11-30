@@ -11,10 +11,10 @@ const IMUSIC = { mercado: 'salsa', arepera: 'salsa', gym: 'gym', ropa: 'jazz', a
 const IEXIT = { panaderia: 30, arepera: 400, arturos: 24, mercado: 24, gym: 460, ropa: 364, tasca: 24 };
 
 // ---------- scene construction ----------
-function addProp(s, kind, x, y, o) { const p = Object.assign({ id: EID++, kind, x, y, hp: PROPS[kind].hp, w: PROPS[kind].w, flash: 0, shk: 0 }, o); s.props.push(p); return p; }
+function addProp(s, kind, x, y, o) { const p = Object.assign({ id: EID++, sid: s.id + ':' + (s._pc = (s._pc || 0) + 1), kind, x, y, hp: PROPS[kind].hp, w: PROPS[kind].w, flash: 0, shk: 0 }, o); s.props.push(p); return p; }
 function newScene(id) {
   if (id === 'street') {
-    const s = { id, w: STREET_W, top: 140, bot: 197, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [] };
+    const s = { id, w: STREET_W, top: 140, bot: 197, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [], outdoor: true, cv: STREET, cvN: STREET_N, doors: DOORS, exits: [{ x: STREET_W - 6, to: 'castellana', label: 'LA CASTELLANA →' }], name: 'CARACAS' };
     for (const x of [90, 300, 640, 900, 1120, 1330, 1460, 1700, 1950, 2050, 2240, 2470, 2700, 3380, 3620, 3800]) addProp(s, 'trash', x, 146, {});
     for (const x of [60, 70, 230, 245]) addProp(s, 'crate', x, rr(150, 160), { fruit: pick(['#e8a020', '#e03030', '#60b030', '#f0d040']) });
     for (const x of [1200, 1640, 2000, 2420, 3600]) addProp(s, 'box', x, rr(150, 175), {});
@@ -39,9 +39,11 @@ function newScene(id) {
       { x: 1520, label: 'Flexionar frente al gym|Flex at the gym', fn: () => { G.p.react = 'flex'; G.p.reactT = 2.4; AU.sfx('flex'); G.gymSign = 8; announce(tr('¡EL TRONCO SE RINDE!|EL TRONCO SURRENDERS!'), '#ffe040'); } });
     return s;
   }
-  const bg = INTERIORS[id], s = { id, w: bg.width, top: 152, bot: 206, bg, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [], exitX: IEXIT[id], music: IMUSIC[id], name: INAMES[id] };
+  if (id === 'castellana') return newCastellana();
+  const bg = INTERIORS[id], s = { id, w: bg.width, top: 152, bot: 206, bg, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [], exitX: IEXIT[id], music: IMUSIC[id], name: INAMES[id], parent: IPARENT[id] || 'street' };
   const staff = (x, role, o) => { const e = mkCiv(x, 152, role, Object.assign({ fixed: true, st: 'idle', role: 'staff', faceDir: 1 }, o)); e.look = mkPerson(o && o.look || 'staff'); s.ents.push(e); return e; };
   const cust = n => { for (let i = 0; i < n; i++) s.ents.push(mkCiv(rr(40, s.w - 40), rr(s.top, s.bot), pick(ROLES), { home: s.w / 2 })); };
+  if (V3_INTERIORS[id]) { V3_INTERIORS[id](s, staff, cust); return s; }
   if (id === 'panaderia') {
     staff(250, 'staff', { npcId: 'panadero', talk: 'giver', giver: 'marroncito', shopCat: 'panaderia' }); cust(3); s.ents.push(mkCiv(150, 190, 'senora', { fixed: true, st: 'idle', talk: 'qa', qa: qi('¿Te despacho'), faceDir: 1 }));
     addProp(s, 'table', 80, 182, {}); addProp(s, 'chair', 60, 180, {}); addProp(s, 'chair', 100, 184, {}); addProp(s, 'table', 330, 190, {}); addProp(s, 'chair', 310, 188, {});
@@ -78,26 +80,27 @@ function newScene(id) {
   }
   return s;
 }
-function scene(id) { if (!G.scenes[id]) G.scenes[id] = newScene(id); return G.scenes[id]; }
+function scene(id) { if (!G.scenes[id]) { G.scenes[id] = newScene(id); v3SceneExtras(G.scenes[id]); } return G.scenes[id]; }
 function enterScene(id, x) {
   const from = G.sc ? G.sc.id : null;
   G.fadeTo = () => {
     G.sc = scene(id); const sc = G.sc; G.bubbles = []; G.parts = [];
-    if (id === 'street') { const d = DOORS.find(d => d.to === from); G.p.x = x != null ? x : d ? d.x : 3440; G.p.y = sc.top + 4; G.p.dir = 1; }
+    if (sc.outdoor) { const d = (sc.doors || []).find(d => d.to === from), ex = (sc.exits || []).find(e => e.to === from); G.p.x = x != null ? x : d ? d.x : ex ? (ex.x < sc.w / 2 ? ex.x + 34 : ex.x - 34) : 3440; G.p.y = d ? sc.top + 4 : clamp(G.p.y, sc.top, sc.bot); G.p.dir = ex && ex.x > sc.w / 2 ? -1 : 1; if (ex || !d) { G.distName = sc.id === 'castellana' ? 'LA CASTELLANA' : null; G.distT = 2.5; G.curDist = null; } }
     else { G.p.x = sc.exitX; G.p.y = sc.top + 6; G.p.dir = sc.exitX > sc.w / 2 ? -1 : 1; G.distName = sc.name; G.distT = 2.5; }
     G.camX = clamp(G.p.x - W / 2, 0, sc.w - W); G.p.st = 'idle'; G.p.atk = null; G.p.z = 0; G.p.vz = 0;
     updateMusic(true); AU.sfx('door');
-    if (id !== 'street' && chance(0.25)) setTimeout(() => say(G.p, 'rDoor', { force: 1 }), 600);
+    if (!sc.outdoor && chance(0.25)) setTimeout(() => say(G.p, 'rDoor', { force: 1 }), 600);
     saveWorld();
     if (id === 'ropa' && chance(0.7)) setTimeout(() => { const v = sc.ents.find(e => e.npcId === 'vendedora'); if (v) say(v, 'ropa', { force: 1 }); }, 800);
     missionTick(0);
   };
 }
 function updateMusic(force) {
-  if (G.mode !== 'play' && G.mode !== 'intro') return;
+  if (G.mode !== 'play' && G.mode !== 'intro') return; if (G.stingerT > 0) return;
   let m;
   if (G.boss) m = 'boss';
-  else if (G.sc.id !== 'street') m = G.sc.music;
+  else if (!G.sc.outdoor) m = G.sc.music;
+  else if (G.sc.id === 'castellana' && !G.sc.ents.some(e => e.kind === 'enemy' && !e.counted)) m = nightness(G.day) > 0.6 ? 'noche' : 'lipa';
   else if (G.salsaT > 0) m = 'salsa';
   else if (G.bassT > 0) m = 'pause';
   else { const fight = G.sc.ents.some(e => e.kind === 'enemy' && !e.counted && Math.abs(e.x - G.p.x) < 260); m = fight ? 'combat' : nightness(G.day) > 0.6 ? 'noche' : districtAt(G.p.x).music; }
@@ -148,10 +151,10 @@ function interactables() {
   for (const pk of sc.picks) if (WEAPONS[pk.id]) out.push({ x: pk.x, y: pk.y, pri: 3, label: T('pick') + ': ' + itemName(pk.id), fn: () => pickWeapon(pk) });
   for (const pr of sc.props) if (!pr.dead && PROPS[pr.kind].weapon && !G.p.weapon) out.push({ x: pr.x, y: pr.y, pri: 1, label: T('pick') + ': ' + tr(WEAPONS[PROPS[pr.kind].weapon].n), fn: () => { pr.dead = true; G.p.weapon = PROPS[pr.kind].weapon; G.p.wdur = WEAPONS[G.p.weapon].dur; AU.sfx('pickup'); discover(G.p.weapon); } });
   for (const pr of sc.props) if (!pr.dead && PROPS[pr.kind].interact) out.push({ x: pr.x, y: pr.y, pri: 2, label: T('use'), fn: () => propInteract(pr) });
-  for (const e of sc.ents) if (e.kind === 'npc' && e.talk && !['kod', 'down', 'fall', 'ko', 'getup'].includes(e.st)) out.push({ x: e.x, y: e.y, pri: 2, label: T('talk') + (e.giver && missionAvail(e.giver) ? ' (!)' : ''), fn: () => talkTo(e) });
-  for (const s of sc.spots) out.push({ x: s.x, y: s.y || sc.top, pri: 1, ry: 16, label: tr(s.label), fn: s.fn });
-  if (sc.id === 'street') for (const d of DOORS) out.push({ x: d.x, y: sc.top, ry: 14, pri: 2, label: T('enter') + ': ' + INAMES[d.to], fn: () => enterScene(d.to) });
-  else out.push({ x: sc.exitX, y: sc.top, ry: 16, pri: 2, label: T('exit'), fn: () => enterScene('street') });
+  for (const e of sc.ents) if (e.kind === 'npc' && e.talk && !['kod', 'down', 'fall', 'ko', 'getup'].includes(e.st)) out.push({ x: e.x, y: e.y, pri: 3, label: T('talk') + (e.giver && missionAvail(e.giver) ? ' (!)' : ''), fn: () => talkTo(e) });
+  for (const s of sc.spots) out.push({ x: s.x, y: s.y || sc.top, pri: s.pri || 1, ry: 16, label: tr(s.label), fn: s.fn });
+  if (sc.outdoor) for (const d of sc.doors || []) out.push({ x: d.x, y: sc.top, ry: 14, pri: 2, label: T('enter') + ': ' + INAMES[d.to], fn: () => enterScene(d.to) });
+  else out.push({ x: sc.exitX, y: sc.top, ry: 16, pri: 2, label: T('exit'), fn: () => enterScene(sc.parent || 'street') });
   return out;
 }
 function nearestInteract() {
@@ -242,6 +245,7 @@ function mapLines(lines, gid) { const g = G.sc.ents.find(x => x.npcId === gid) |
 function talkTo(e) {
   const p = G.p; e.dir = p.x > e.x ? 1 : -1;
   if (e.talkFn) { e.talkFn(); return; }
+  if (e.talk === 'witness') { witnessTalk(e); return; }
   if (e.talk === 'qa') { const q = QA[e.qa % QA.length]; runTalk([[e, tr(q[0])], [p, '...'], [p, tr(q[1])]]); return; }
   if (e.talk === 'perez' || e.talk === 'giver') {
     const s = curStep();
@@ -253,38 +257,44 @@ function talkTo(e) {
     runTalk(mapLines(MISSIONS[id].intro, MISSIONS[id].giver), () => startMission(id));
   }
 }
-function startMission(id) { G.mission = { id, step: 0, d: {} }; announce(T('missionNew') + ' ' + tr(MISSIONS[id].t), '#80ffff'); AU.sfx('mission'); beginStep(); }
+function startMission(id) { if (G.sv.missions[id]) return; G.mission = { id, step: 0, d: {} }; announce(T('missionNew') + ' ' + tr(MISSIONS[id].t), '#80ffff'); AU.sfx('mission'); beginStep(); }
 function beginStep() {
   const s = curStep(); if (!s) return finishMission(); G.mission.d = {};
   if (s.k === 'carry') { G.carry = { coffee: 100 }; }
   if (s.k === 'find') { const cans = scene('street').props.filter(pr => pr.kind === 'trash' && pr.x > 1280 && pr.x < 2560 && !pr.dead); const c = cans[Math.min(2, cans.length - 1)] || cans[0]; if (c) { c.drop = 'm_susy'; G.mission.d.target = c; } else dropItem('m_susy', 1950, 160); }
-  if (s.k === 'shirts') shirtSequence();
+  if (s.k === 'shirts' && G.sc.id === 'ropa') { G.mission.d.started = 1; shirtSequence(); }
+  beginStepV3(s, G.mission.d);
 }
 function stepTarget() {
   const s = curStep(); if (!s) return null;
   if (s.to) { const sc = GIVER_SCENE[s.to]; const e = findNPC(s.to); return { sc, x: e ? e.x : (s.at && s.at.x) || 200 }; }
   if (s.k === 'collect') { const pk = G.sc.picks.find(p => p.id === s.item); return pk ? { sc: G.sc.id, x: pk.x } : null; }
   if (s.k === 'find' && G.mission.d.target && !G.mission.d.target.dead) return { sc: 'street', x: G.mission.d.target.x };
+  if (s.k === 'clues') { const n = s.need.find(w => !(G.mission.d.got || []).includes(w)); if (n) { const e = findNPC(n); return { sc: GIVER_SCENE[n], x: e ? e.x : 200 }; } }
   return s.at ? { sc: s.at.sc, x: s.at.x != null ? s.at.x : null } : null;
 }
 function missionTick(dt) {
   const s = curStep(); if (!s) return; const d = G.mission.d, p = G.p, sc = G.sc;
+  missionTickV3(s, d, dt); if (!G.mission || curStep() !== s) return;
+  if (s.k === 'shirts' && !d.started && sc.id === 'ropa' && !G.talk) { d.started = 1; shirtSequence(); }
+  if (G.boss && s.k === 'boss') { d.bossHp = G.boss.hp; d.bossPhase = G.boss.phase; }
+  if (s.k === 'defeat' && d.list) d.remaining = d.list.filter(e => !e.counted).length;
   const inPlace = s.at && sc.id === s.at.sc && (s.at.x == null || Math.abs(p.x - s.at.x) < 170);
   if (s.k === 'defeat' && !d.spawned && inPlace) {
     d.spawned = 1; d.list = [];
-    s.spawn.forEach((t, i) => { const side = i % 2 ? 1 : -1; const x = clamp(p.x + side * rr(110, 170), 16, sc.w - 16); const e = mkEnemy(t, x, clamp(p.y + rr(-20, 20), sc.top, sc.bot), 'm'); e.dir = -side; if (t === 'motorizado') e.rv = -side * 150; sc.ents.push(e); d.list.push(e); });
+    (d.remaining ? s.spawn.slice(0, d.remaining) : s.spawn).forEach((t, i) => { const side = i % 2 ? 1 : -1; const x = clamp(p.x + side * rr(110, 170), 16, sc.w - 16); const e = mkEnemy(t, x, clamp(p.y + rr(-20, 20), sc.top, sc.bot), 'm'); e.dir = -side; if (t === 'motorizado') e.rv = -side * 150; sc.ents.push(e); d.list.push(e); });
     say(d.list[0], d.list[0].etype === 'gymbro' ? 'gymbro' : 'choroTaunt', { force: 1 });
   }
   if (s.k === 'goto' && inPlace && Math.abs(p.x - s.at.x) < 40) advanceStep();
   if (s.k === 'boss' && !d.spawned && inPlace) {
-    d.spawned = 1; const bx = clamp(p.x + 120, 40, sc.w - 30), b = mkBoss(s.boss, bx, clamp(p.y, sc.top, sc.bot)); b.dir = -1; sc.ents.push(b); G.boss = b; AU.play('boss');
+    d.spawned = 1; const bx = clamp(p.x + 120, 40, sc.w - 30), b = mkBoss(s.boss, bx, clamp(p.y, sc.top, sc.bot)); b.dir = -1; if (d.bossHp) { b.hp = d.bossHp; b.phase = d.bossPhase || 0; } sc.ents.push(b); G.boss = b; AU.play('boss');
     announce(tr(BOSSES[s.boss].name), '#ff6040'); G.shake = 6; AU.sfx('boom');
     runTalk(BOSSES[s.boss].intro.map(([w, t]) => [w === 'b' ? b : G.p, t === '...' ? '...' : tr(t)]));
   }
   if (s.k === 'carry') {
     const c = G.carry; if (!c) return;
-    if (s.ambush && sc.id === 'street') for (const a of s.ambush) if (!a.done && Math.abs(p.x - a.x) < 120) { a.done = 1; spawnGroup(a.types, null); }
-    if (c.coffee <= 0) { G.carry = null; G.mission = null; for (const a of s.ambush) a.done = 0; announce(T('missionFail'), '#ff4040'); AU.sfx('trombone'); runTalk([[p, tr('Se me cayó el café.|I dropped the coffee.')], [p, '...'], [p, tr('Qué tristeza. Vuelvo a la panadería.|So sad. Back to the bakery.')]]); }
+    d.amb = d.amb || []; if (s.ambush && sc.id === 'street') s.ambush.forEach((a, i) => { if (!d.amb[i] && Math.abs(p.x - a.x) < 120) { d.amb[i] = 1; spawnGroup(a.types, null); } });
+    if (c.coffee <= 0) { G.carry = null; G.mission = null; announce(T('missionFail'), '#ff4040'); AU.sfx('trombone'); runTalk([[p, tr('Se me cayó el café.|I dropped the coffee.')], [p, '...'], [p, tr('Qué tristeza. Vuelvo a la panadería.|So sad. Back to the bakery.')]]); }
   }
 }
 function missionEvent(type, obj) {
@@ -297,6 +307,7 @@ function missionEvent(type, obj) {
 }
 function advanceStep() { G.mission.step++; AU.sfx('combo'); if (curStep()) { beginStep(); announce(tr(curStep().txt).split(':')[0], '#80ffff'); } else finishMission(); }
 function finishMission() {
+  if (G.sv.missions[G.mission.id]) { G.mission = null; return; }
   const id = G.mission.id, M = MISSIONS[id]; G.mission = null; G.carry = null; G.sv.missions[id] = 1; const endBy = M.endBy || M.giver;
   const rw = M.reward; G.score += rw.score || 0;
   runTalk(mapLines(M.end, endBy), () => {
@@ -344,7 +355,7 @@ const EVENTS = {
   photo() { const e = mkCiv(clamp(G.p.x + 100, 20, STREET_W - 20), G.p.y, 'tourist', { st: 'walk', talk: 'qa', qa: 6, chase: 1 }); e.tx = G.p.x + 20; G.sc.ents.push(e); },
 };
 function tickEvents(dt) {
-  if (G.sc.id !== 'street') return;
+  if (!G.sc.outdoor) return;
   G.evT -= dt; if (G.evT <= 0 && !G.talk && !G.boss) { G.evT = rr(30, 55); const k = pick(Object.keys(EVENTS)); EVENTS[k](); }
   G.ambT -= dt; if (G.ambT <= 0) { G.ambT = rr(28, 48); if (!G.boss && !G.sc.ents.some(e => e.kind === 'enemy' && !e.counted) && (!G.mission || (curStep() || {}).k !== 'carry')) EVENTS.ambush(); }
   if (G.rain > 0) { G.rain -= dt; if (chance(dt * 0.05)) AU.sfx('thunder', 0.4); }
@@ -359,6 +370,7 @@ function tickEvents(dt) {
   // runaway carts
   for (const ct of G.sc.carts) { ct.x += ct.vx * dt; ct.t += dt; for (const e of G.sc.ents) if (Math.abs(e.x - ct.x) < 10 && Math.abs(e.y - ct.y) < 10 && !['kod', 'fall', 'ko', 'down'].includes(e.st)) { if (e.kind === 'enemy') hitEnt(e, { dmg: 20, kb: 160, launch: 120, big: 1 }, { x: ct.x - 10, dir: 1 }); else { e.st = 'fall'; e.vz = 120; e.z = 1; e.vx = 120; say(e, 'civHit', { force: 1 }); } AU.sfx('brk', 0.6); } if (Math.abs(G.p.x - ct.x) < 10 && Math.abs(G.p.y - ct.y) < 10) { ct.vx = 0; ct.stop = 1; AU.sfx('clang'); say(G.p, null, { text: tr('Carrito detenido. Por las batatas.|Cart stopped. By the calves.'), force: 1 }); } }
   G.sc.carts = G.sc.carts.filter(c => !c.stop && c.t < 20);
+  if (G.sc.id === 'castellana') unlockAch('castellana');
   // pigeons
   for (const b of G.sc.birds) {
     b.t += dt;
@@ -409,6 +421,7 @@ function updPlay(dt) {
   if (G.ann) { G.ann.t += dt; if (G.ann.t > 1.8) G.ann = null; }
   if (G.achQ.length) { G.achQ[0].t += dt; if (G.achQ[0].t > 3) G.achQ.shift(); }
   // district banner
+  if (sc.outdoor && sc.exits) for (const ex of sc.exits) if (!G.fadeTo && !G.talk && ((ex.x < sc.w / 2 && p.x < ex.x + 4) || (ex.x > sc.w / 2 && p.x > ex.x - 4))) enterScene(ex.to);
   if (sc.id === 'street') { const d = districtAt(p.x); if (G.curDist !== d.id) { G.curDist = d.id; G.distName = T('district_' + d.id); G.distT = 2.5; } }
   if (G.distT > 0) G.distT -= dt;
   // camera
@@ -418,14 +431,15 @@ function updPlay(dt) {
   if (inPress('map')) { G.mode = 'map'; AU.sfx('blip'); }
   if (Math.floor(G.t * 2) !== Math.floor((G.t - dt) * 2)) updateMusic();
   if (G.ultT > 0) { G.ultT -= dt; if (G.ultT <= 0) unlockAch('demasiada'); }
-  if (G.foodBuff > 0) G.foodBuff -= dt; if (G.impact) { G.impact.t += dt; if (G.impact.t > 0.18) G.impact = null; }
+  if (G.foodBuff > 0) G.foodBuff -= dt; if (G.stingerT > 0) G.stingerT -= dt; if (G.victoryT > 0) G.victoryT -= dt; if (G.impact) { G.impact.t += dt; if (G.impact.t > 0.18) G.impact = null; }
   if (G.bigShadow > 0) G.bigShadow -= dt; else if (p.st === 'idle' && chance(dt * 0.01)) { G.bigShadow = 3; }
   G.saveT = (G.saveT || 0) + dt; if (G.saveT > 15) { G.saveT = 0; saveWorld(); }
   if (G.zoomPulse > 0) { G.zoomPulse -= dt; G.zoom = 1 + 0.28 * Math.min(1, G.zoomPulse * 3); G.zoomAt = [p.x - G.camX, p.y - 32]; } else if (G.zoom > 1 && G.mode === 'play') G.zoom = 1;
 }
 
 // ---------- rendering ----------
-const [GC, g] = mkCanvas(W, H);
+const SS = 2; // backbuffer supersampling: logic stays 384x216, art can be drawn at 2x detail
+const [GC, g] = mkCanvas(W * SS, H * SS);
 let LID = 0;
 let D, CV;
 function rPose(p) {
@@ -510,14 +524,16 @@ function drawEntity(e) {
   const x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z);
   if (x < -60 || x > W + 60) return;
   drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? (G.bigShadow ? 22 : 14) : e.boss ? 15 : 8);
-  if (e.mount && (e.st === 'ride' || e.st === 'rideaway')) drawMoto(g, x, e.y, e.dir, e.mount);
+  if (e.mount && (e.st === 'ride' || e.st === 'rideaway' || e.boss)) drawMoto(g, x, e.y, e.dir, e.mount);
   const fl = e.flash > 0 && Math.floor(e.flash * 40) % 2 === 0, yy = y + (e.st === 'ride' || e.st === 'rideaway' ? -6 : 0);
-  if (e.kind === 'ricardo') { const o = rPose(e); blitSprite(g, ricardoSprite(o), x, yy, e.dir, false); e._o = o; }
+  e._hand = null; const fromSheet = drawFromSheet(e, x, yy, fl);
+  if (fromSheet) { if (e.kind === 'ricardo') e._o = rPose(e); }
+  else if (e.kind === 'ricardo') { const o = rPose(e); blitSprite(g, ricardoSprite(o), x, yy, e.dir, false); e._o = o; }
   else { const L = e.look; if (!L.__id) L.__id = ++LID; const ly = ['kod', 'ko', 'fall', 'down'].includes(e.st); const o = ly ? null : hPose(e); blitSprite(g, sprite('H' + L.__id + (ly ? 'L' : JSON.stringify(o)), c => ly ? drawLying(c, L, {}) : drawHuman(c, L, o)), x, yy, e.dir, fl); }
   g.save(); g.translate(x, yy); g.scale(e.dir, 1);
   if (e.kind === 'ricardo') {
     const o = e._o;
-    if (e.weapon) { const h = HANDS[o.armF] || HANDS.hold; drawWeapon(g, e.weapon, h[0] + (o.lean || 0), h[1], h[2]); }
+    if (e.weapon) { const h = e._hand || HANDS[o.armF] || HANDS.hold; drawWeapon(g, e.weapon, h[0] + (e._hand ? 0 : o.lean || 0), h[1], h[2]); }
     if (G.carry) { P(g, 5 + (o.lean || 0), -38, 4, 5, '#f8f8f0'); P(g, 5 + (o.lean || 0), -38, 4, 1, '#6a3a1a'); if (G.carry.coffee < 40 && Math.floor(G.t * 6) % 2) P(g, 9, -36, 1, 2, '#6a3a1a'); }
     if (G.shoulderBird > 0) drawBird(g, -2, -38, G.t, 'paloma');
   }
@@ -547,37 +563,43 @@ function drawPick(pk) {
   else if (pk.id === 'm_susy') { P(g, x - 5, y - 5 + bob, 10, 4, '#e8c838'); P(g, x - 5, y - 4 + bob, 10, 1, '#c02020'); }
 }
 function drawSkyAndBack(sc) {
-  if (sc.id !== 'street') { g.drawImage(sc.bg, Math.round(G.camX), 0, W, H, 0, 0, W, H); return; }
+  if (!sc.outdoor) { if (!drawLayersById(sc.id, 'room')) g.drawImage(sc.bg, Math.round(G.camX), 0, W, H, 0, 0, W, H); if (sc.live) sc.live(); drawExtraLayers(sc.id, false); return; }
   const [top, bot] = skyCols(G.day), nt = nightness(G.day);
+  if (drawLayersById(sc.id, 'sky')) return drawStreetRest(nt, top);
   const gr = g.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, G.rain > 0 ? mix(top, '#606878', 0.6) : top); gr.addColorStop(1, G.rain > 0 ? mix(bot, '#8890a0', 0.6) : bot); g.fillStyle = gr; g.fillRect(0, 0, W, 132);
   if (nt > 0.3) { const r = srand(9); g.fillStyle = `rgba(255,255,255,${nt * 0.8})`; for (let i = 0; i < 50; i++) { const sx = (r() * W * 2 - G.camX * 0.02) % W; g.fillRect(Math.round((sx + W) % W), Math.round(r() * 80), 1, 1); } }
-  const k = ((G.day - 0.22) / 0.62); if (k > 0 && k < 1) { const sx = 30 + k * (W - 60), sy = 100 - Math.sin(k * Math.PI) * 80; g.fillStyle = '#fff4c0'; g.fillRect(sx - 5, sy - 5, 10, 10); g.fillRect(sx - 7, sy - 3, 14, 6); g.fillRect(sx - 3, sy - 7, 6, 14); }
+  drawStreetRest(nt, top);
+}
+function drawStreetRest(nt, top) {
+  const sc = G.sc, sid = sc.id, pc = G.camX + (sc.pOff || 0);
+  const k = ((G.day - 0.22) / 0.62); if (!bgLayers(sid).some(L => L.id === 'sky') && k > 0 && k < 1) { const sx = 30 + k * (W - 60), sy = 100 - Math.sin(k * Math.PI) * 80; g.fillStyle = '#fff4c0'; g.fillRect(sx - 5, sy - 5, 10, 10); g.fillRect(sx - 7, sy - 3, 14, 6); g.fillRect(sx - 3, sy - 7, 6, 14); }
   else { const k2 = ((G.day + 0.16) % 1) / 0.38; const mx = 40 + k2 * (W - 80), my = 90 - Math.sin(k2 * Math.PI) * 60; g.fillStyle = '#f0f0e0'; g.fillRect(mx - 4, my - 4, 8, 8); g.fillStyle = top; g.fillRect(mx - 1, my - 5, 6, 7); }
-  for (const c of G.clouds) { const cx = Math.round(((c.x - G.camX * 0.04 + G.t * c.s) % (W + 80) + W + 80) % (W + 80) - 40); g.fillStyle = G.rain > 0 ? '#8a90a0' : nt > 0.5 ? '#3a4060' : '#ffffff'; g.fillRect(cx, c.y, c.w, 5); g.fillRect(cx + 4, c.y - 3, c.w - 10, 3); g.fillRect(cx + c.w * 0.3, c.y - 6, c.w * 0.35, 3); }
+  if (!drawLayersById(sid, 'clouds')) for (const c of G.clouds) { const cx = Math.round(((c.x - G.camX * 0.04 + G.t * c.s) % (W + 80) + W + 80) % (W + 80) - 40); g.fillStyle = G.rain > 0 ? '#8a90a0' : nt > 0.5 ? '#3a4060' : '#ffffff'; g.fillRect(cx, c.y, c.w, 5); g.fillRect(cx + 4, c.y - 3, c.w - 10, 3); g.fillRect(cx + c.w * 0.3, c.y - 6, c.w * 0.35, 3); }
   if (G.flock) { G.flock.t += 1 / 60; G.flock.x += 1.2; for (let i = 0; i < 6; i++) drawBird(g, G.flock.x - G.camX + i * 14 - (i % 2) * 6, 40 + (i % 3) * 8 + Math.sin(G.flock.t * 3 + i) * 3, G.t + i * 0.3, 'guaca'); if (G.flock.x - G.camX > W + 100) G.flock = null; }
-  g.drawImage(AVILA_FAR, Math.round(G.camX * 0.04), 0, W, 130, 0, -4, W, 130);
-  g.drawImage(AVILA, Math.round(G.camX * 0.08), 0, W, 130, 0, 6, W, 130);
+  if (!drawLayersById(sid, 'avila')) { g.drawImage(AVILA_FAR, Math.round(pc * 0.04), 0, W, 130, 0, -4, W, 130); g.drawImage(AVILA, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); }
   g.fillStyle = nt > 0.5 ? 'rgba(120,130,170,0.18)' : 'rgba(255,255,255,0.35)'; for (let i = 0; i < 7; i++) { const cx = Math.round(((i * 97 + G.t * 4 - G.camX * 0.06) % (W + 120) + W + 120) % (W + 120) - 60); g.fillRect(cx, 58 + (i % 3) * 6, 46 + (i % 2) * 20, 4); g.fillRect(cx + 8, 55 + (i % 3) * 6, 28, 3); }
-  g.drawImage(SKYLINE, Math.round(G.camX * 0.3), 0, W, BASE, 0, 0, W, BASE);
-  g.drawImage(STREET, Math.round(G.camX), 0, W, H, 0, 0, W, H);
+  if (!drawLayersById(sid, 'skyline')) g.drawImage(SKYLINE, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE);
+  if (!drawLayersById(sid, 'street')) g.drawImage(sc.cv, Math.round(G.camX), 0, W, H, 0, 0, W, H);
+  if (sid !== 'street') { drawExtraLayers(sid, false); return; }
+  drawExtraLayers(sid, false);
   // animated fountain in Plaza Francia
   const fx0 = 2844 - G.camX; if (fx0 < W && fx0 > -460) { for (let i = 0; i < 12; i++) { const jx = Math.round(fx0 + 20 + i * 38), h = 10 + Math.round(Math.sin(G.t * 3 + i) * 4); for (let k = 0; k < h; k++) { g.fillStyle = k % 3 ? '#c8ecff' : '#ffffff'; g.fillRect(jx, BASE - 4 - k, 1, 1); } g.fillStyle = '#e8f8ff'; g.fillRect(jx - 2, BASE - 4 - h, 5, 1); } g.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 20; i++) g.fillRect(Math.round(fx0 + 4 + ((i * 53 + G.t * 20) % 450)), BASE - 12 + (i % 3) * 3, 3, 1); }
   // gym sign gag
   const gx = 1512 - G.camX; if (gx > -150 && gx < W && (Math.abs(G.p.x - 1582) < 70 || G.gymSign > 0)) { P(g, gx, BASE - 40, 140, 11, '#ffe040'); drawText(g, tr('RICARDO, ¿CUÁL ES TU SECRETO?|RICARDO, WHAT\'S YOUR SECRET?'), gx + 70, BASE - 38, '#e02020', { align: 'c' }); }
 }
 function drawRoadFront(sc) {
-  if (sc.id !== 'street') return;
+  if (!sc.outdoor) return;
   for (const c of G.cars) drawCar(g, c.x - G.camX, 216, c.dir, c.col, c.kind);
 }
 function drawWeather(sc) {
-  if (sc.id === 'street' && G.rain > 0) { g.fillStyle = 'rgba(40,50,80,0.18)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(200,220,255,0.6)'; for (let i = 0; i < 90; i++) { const x = (i * 37 + G.t * 300 * (1 + (i % 3) * 0.2)) % (W + 40) - 20, y = (i * 61 + G.t * 520) % H; g.fillRect(Math.round(x), Math.round(y), 1, 5); } }
+  if (sc.outdoor && G.rain > 0) { g.fillStyle = 'rgba(40,50,80,0.18)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(200,220,255,0.6)'; for (let i = 0; i < 90; i++) { const x = (i * 37 + G.t * 300 * (1 + (i % 3) * 0.2)) % (W + 40) - 20, y = (i * 61 + G.t * 520) % H; g.fillRect(Math.round(x), Math.round(y), 1, 5); } }
 }
 function drawNight(sc) {
-  if (sc.id !== 'street') return; const nt = nightness(G.day); if (nt <= 0.02) return;
+  if (!sc.outdoor) return; const nt = nightness(G.day); if (nt <= 0.02) return; const pc = G.camX + (sc.pOff || 0);
   g.fillStyle = `rgba(14,18,60,${0.5 * nt})`; g.fillRect(0, 0, W, H);
   if (G.outage > 0) { g.fillStyle = `rgba(0,0,10,${0.35 * nt})`; g.fillRect(0, 0, W, H); return; }
   g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
-  g.drawImage(AVILA_N, Math.round(G.camX * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(G.camX * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(STREET_N, Math.round(G.camX), 0, W, H, 0, 0, W, H);
+  g.drawImage(AVILA_N, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(sc.cvN, Math.round(G.camX), 0, W, H, 0, 0, W, H);
   for (const c of G.cars) { const x = c.x - G.camX + c.dir * 22; g.fillStyle = 'rgba(255,240,180,0.25)'; g.fillRect(Math.round(x), 200, c.dir * 30, 10); }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
 }
@@ -591,8 +613,7 @@ function drawParts() {
 }
 function drawBubble(b) {
   const e = b.e; let x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z - headH(e) - 4);
-  const w = Math.max(...b.lines.map(l => textW(l))) + 8, h = b.lines.length * 10 + 4;
-  let bx = clamp(x - w / 2, 2, W - w - 2), by = clamp(y - h - 4, 22, H - h - 2);
+  const w = b.w, h = b.h, bx = b.rx, by = b.ry;
   const bc = e.kind === 'ricardo' ? '#e0a020' : e.kind === 'enemy' ? '#c02020' : '#305080';
   P(g, bx - 1, by, w + 2, h, bc); P(g, bx, by - 1, w, h + 2, bc); P(g, bx, by, w, h, '#ffffff');
   if (x > bx + 2 && x < bx + w - 2) { P(g, x - 2, by + h, 5, 1, bc); P(g, x - 1, by + h, 3, 2, '#fff'); P(g, x - 2, by + h + 1, 1, 2, bc); P(g, x + 2, by + h + 1, 1, 1, bc); P(g, x - 1, by + h + 2, 2, 1, bc); }
@@ -603,7 +624,7 @@ function hudBox(x, y, w, h) { g.fillStyle = 'rgba(10,12,30,0.72)'; g.fillRect(x,
 function drawHUD() {
   const p = G.p, sc = G.sc;
   hudBox(2, 2, 150, 36); P(g, 3, 3, 34, 34, '#3a2a5a'); P(g, 3, 3, 34, 1, '#6a5a9a');
-  g.save(); g.beginPath(); g.rect(3, 3, 34, 34); g.clip(); drawPortrait(g, 2, 0, portraitEx()); g.restore(); P(g, 37, 3, 1, 34, '#6a5a9a');
+  if (!drawPortraitAsset(g, 3, 3, portraitEx(), 34)) { g.save(); g.beginPath(); g.rect(3, 3, 34, 34); g.clip(); drawPortrait(g, 2, 0, portraitEx()); g.restore(); } P(g, 37, 3, 1, 34, '#6a5a9a');
   drawText(g, 'RICARDO', 42, 5, '#ffe040', { sh: '#000' }); if (G.foodBuff > 0) drawText(g, 'X2', 146, 5, Math.floor(G.t * 6) % 2 ? '#ffe080' : '#ff8040', { align: 'r' });
   P(g, 42, 15, 70, 7, '#402000'); P(g, 42, 15, 70, 7, '#e8b020'); P(g, 42, 15, 70, 2, '#ffe080'); P(g, 42, 21, 70, 1, '#a06010'); drawText(g, '∞', 73, 15, '#6a2000');
   drawText(g, T('health'), 115, 15, '#fff');
@@ -629,11 +650,12 @@ function drawHUD() {
   // combo
   if (G.combo >= 2) { const s2 = G.combo >= 10 ? 3 : 2; drawText(g, String(G.combo), W - 8, 70, G.combo >= 10 ? '#ff60a0' : '#ffe040', { align: 'r', s: s2, ol: '#000' }); drawText(g, T('hits'), W - 8, 72 + 7 * s2, '#fff', { align: 'r', ol: '#000' }); P(g, W - 60, 84 + 7 * s2, Math.round(52 * G.comboT / 1.8), 2, '#ffe040'); }
   // boss bar
-  if (G.boss && !G.boss.counted) { const b = G.boss, bw = 220; hudBox(W / 2 - bw / 2 - 4, H - 30, bw + 8, 26); drawText(g, tr(BOSSES[b.boss].name), W / 2, H - 27, '#ff8060', { align: 'c' }); P(g, W / 2 - bw / 2, H - 16, bw, 7, '#400'); const frac = Math.max(0, b.hp / b.maxhp); P(g, W / 2 - bw / 2, H - 16, Math.round(bw * frac), 7, '#e83020'); P(g, W / 2 - bw / 2, H - 16, Math.round(bw * frac), 2, '#ff9070'); if (b.boss === 'jefecito' && Math.floor(G.t) % 4 === 0) drawText(g, tr('HAY TRÁFICO|TRAFFIC JAM'), W / 2, H - 9, '#ffe040', { align: 'c' }); }
+  if (G.boss && !G.boss.counted) { const b = G.boss, bw = 220; hudBox(W / 2 - bw / 2 - 4, H - 30, bw + 8, 26); drawText(g, tr(BOSSES[b.boss].name), W / 2, H - 27, '#ff8060', { align: 'c' }); P(g, W / 2 - bw / 2, H - 16, bw, 7, '#400'); const frac = Math.max(0, b.hp / b.maxhp); P(g, W / 2 - bw / 2, H - 16, Math.round(bw * frac), 7, '#e83020'); P(g, W / 2 - bw / 2, H - 16, Math.round(bw * frac), 2, '#ff9070'); if (b.boss === 'trafico' && b.jam > 0) drawText(g, tr('HAY TRÁFICO: BARRA DETENIDA|TRAFFIC JAM: BAR STALLED'), W / 2, H - 9, '#ffe040', { align: 'c' }); if (b.boss === 'dolar') drawText(g, '1 $ = BS. ' + (b.rate || 36).toFixed(2) + (Math.floor(G.t * 3) % 2 ? ' ▲' : ''), W / 2, H - 9, '#80ff80', { align: 'c' }); }
+  { const s3 = curStep(), d3 = G.mission && G.mission.d; if (s3 && d3 && d3.timer != null && (s3.k === 'combo' || (s3.k === 'boss' && d3.spawned))) { const tt = Math.max(0, Math.ceil(d3.timer)); hudBox(W / 2 - 30, 40, 60, 16); drawText(g, '⏱ ' + tt, W / 2, 44, tt <= 10 && Math.floor(G.t * 4) % 2 ? '#ff4040' : '#ffe040', { align: 'c' }); if (s3.k === 'combo') drawText(g, G.combo + '/' + s3.n, W / 2, 60, '#fff', { align: 'c', ol: '#000' }); } if (s3 && s3.k === 'protect' && d3.cake && !d3.cake.dead) { hudBox(W / 2 - 50, 40, 100, 14); drawText(g, tr('TORTA|CAKE'), W / 2 - 46, 44, '#ff80a0'); P(g, W / 2 - 10, 45, 56, 5, '#400'); P(g, W / 2 - 10, 45, Math.round(56 * d3.cake.hp / 60), 5, '#ff80a0'); } }
   // prompt
   if (G.prompt && G.mode === 'play') { const it = G.prompt, x = Math.round(it.x - G.camX), lab = 'E: ' + it.label, w = textW(lab) + 8; const bx = clamp(x - w / 2, 2, W - w - 2); hudBox(bx, 118, w, 12); drawText(g, lab, bx + 4, 121, '#ffe040'); }
   // objective arrow
-  const tg = stepTarget(); if (tg && !G.talk) { let tx = null; if (tg.sc === sc.id) tx = tg.x; else if (sc.id === 'street') tx = (DOORS.find(d => d.to === tg.sc) || {}).x; else tx = sc.exitX; if (tx != null) { const sx = tx - G.camX; const bob = Math.round(Math.sin(G.t * 6) * 2); if (sx < 4) drawText(g, '<', 4, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else if (sx > W - 4) drawText(g, '>', W - 14, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else drawText(g, 'V', sx - 2, 104 + bob, '#40ffff', { ol: '#000' }); } }
+  const tg = stepTarget(); if (tg && !G.talk) { const tx = routeX(sc, tg); if (tx != null) { const sx = tx - G.camX; const bob = Math.round(Math.sin(G.t * 6) * 2); if (sx < 4) drawText(g, '<', 4, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else if (sx > W - 4) drawText(g, '>', W - 14, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else drawText(g, 'V', sx - 2, 104 + bob, '#40ffff', { ol: '#000' }); } }
   // district banner
   if (G.distT > 0 && G.distName && !G.ann) { const a = Math.min(1, G.distT), dw = textW(G.distName, 2) + 20; g.globalAlpha = a; hudBox(W / 2 - dw / 2, 140, dw, 20); P(g, W / 2 - dw / 2, 140, dw, 1, '#ffe8b0'); drawText(g, G.distName, W / 2, 143, '#ffe8b0', { align: 'c', s: 2, sh: '#000' }); g.globalAlpha = 1; }
   // announcement
@@ -647,23 +669,25 @@ function renderPlay() {
   // birds on ground
   for (const b of sc.birds) if (b.st !== 'gone') { const x = b.x - G.camX; if (x > -10 && x < W + 10) { drawBird(g, x, b.y - b.z, G.t, 'paloma'); if (b.st === 'brave') { P(g, x - 4, b.y - 7, 9, 5, '#9a9aa8'); drawText(g, '¡RRRÚ!', x, b.y - 20, '#fff', { align: 'c', ol: '#000' }); } } }
   for (const m of sc.motos) drawMoto(g, m.x - G.camX, m.y, m.dir, m.col);
-  for (const ct of sc.carts) { g.save(); g.translate(Math.round(ct.x - G.camX), Math.round(ct.y)); PROPS.cart.draw(g); g.restore(); }
+  for (const ct of sc.carts) { if (ct.car) { drawCar(g, ct.x - G.camX, ct.y + 2, 1, ct.car, 'car'); continue; } g.save(); g.translate(Math.round(ct.x - G.camX), Math.round(ct.y)); PROPS.cart.draw(g); g.restore(); }
   const list = []; for (const e of sc.ents) list.push(['e', e.y, e]); list.push(['e', G.p.y + 0.1, G.p]); for (const pr of sc.props) list.push(['p', pr.y, pr]); for (const pk of sc.picks) list.push(['k', pk.y - 0.5, pk]);
   list.sort((a, b) => a[1] - b[1]);
   for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
-  drawParts(); if (G.impact) drawImpact(G.impact); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
+  drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
   if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; blitSprite(g, ricardoSprite(rPose(p)), p.x - G.camX, p.y, p.dir, false); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
   for (const f of G.floats) drawText(g, f.txt, Math.round(f.x - G.camX), Math.round(f.y - f.t * 24), f.col, { align: 'c', ol: '#000', s: f.big ? 2 : 1 });
-  for (const b of G.bubbles) drawBubble(b);
+  layoutBubbles(); for (const b of G.bubbles) drawBubble(b);
   if (G.mode !== 'intro') drawHUD();
 }
 
 // ---------- menus: title, pause, map, settings, jukebox ----------
 function menuDraw(items, x, y, opts = {}) {
-  G.menuRects = [];
+  G.menuRects = []; const max = opts.max || 99; G.menuOff = clamp(Math.min(G.menuOff || 0, G.sel), G.sel - max + 1, Math.max(0, items.length - max));
+  if (items.length > max) { if (G.menuOff > 0) drawText(g, '▲', x, y - 11, '#ffe040', { align: 'c' }); if (G.menuOff + max < items.length) drawText(g, '▼', x, y + max * (opts.gap || 14) - 2, '#ffe040', { align: 'c' }); }
   items.forEach((it, i) => {
-    const sel = i === G.sel, lab = typeof it === 'string' ? it : it.label, w = Math.max(opts.w || 0, textW(lab) + 16), bx = opts.align === 'l' ? x : x - w / 2, by = y + i * (opts.gap || 14);
+    if (i < G.menuOff || i >= G.menuOff + max) { G.menuRects.push([-99, -99, 0, 0]); return; } const row = i - G.menuOff;
+    const sel = i === G.sel, lab = typeof it === 'string' ? it : it.label, w = Math.max(opts.w || 0, textW(lab) + 16), bx = opts.align === 'l' ? x : x - w / 2, by = y + row * (opts.gap || 14);
     if (sel) { P(g, bx, by - 3, w, 12, 'rgba(255,224,64,0.22)'); drawText(g, '>', bx - 2, by, '#ffe040'); }
     drawText(g, lab, opts.align === 'l' ? bx + 8 : x, by, sel ? '#ffe040' : (it.dim ? '#777' : '#fff'), { align: opts.align === 'l' ? 'l' : 'c', sh: '#000' });
     G.menuRects.push([bx, by - 3, w, 12]);
@@ -729,7 +753,7 @@ function settingsMenu(y) {
 function jukeboxMenu(y) {
   hudBox(60, y - 8, W - 120, 108);
   const items = TRACK_ORDER.map(id => ({ label: (G.sv.tracks[id] ? '♪ ' + TRACKS[id].name : '♪ ' + T('locked')) + (AU.cur === id ? ' ◄' : ''), dim: !G.sv.tracks[id] })).concat([T('back')]);
-  menuDraw(items, W / 2, y, { w: 200, gap: 11 });
+  menuDraw(items, W / 2, y + 4, { w: 200, gap: 11, max: 8 });
   const r = menuNav(items.length);
   if (r === 'ok') { if (G.sel === items.length - 1) { G.sub = null; G.sel = 0; if (G.mode === 'title') AU.play('title'); else AU.play('pause'); } else { const id = TRACK_ORDER[G.sel]; if (G.sv.tracks[id]) { AU.cur = null; AU.play(id); } } }
   if (r === 'back') { G.sub = null; G.sel = 0; }
@@ -752,16 +776,19 @@ function renderPause() {
   if (r === 'back' && !inPress('pause')) { G.mode = 'play'; AU.cur = null; updateMusic(); } else if (r === 'back') { G.mode = 'play'; AU.cur = null; updateMusic(); }
 }
 function pausePage() {
-  hudBox(86, 30, W - 96, 150); let y = 36; const X = 92;
-  const line = (t, c = '#fff') => { wrapText(t, W - 112).forEach(l => { if (y < 172) drawText(g, l, X, y, c); y += 9; }); };
+  hudBox(86, 30, W - 96, 150); let y = 36, n = 0; const X = 92, CAP = 14; G.pscroll = G.pscroll || 0;
+  const line = (t, c = '#fff') => { wrapText(t, W - 112).forEach(l => { if (n >= G.pscroll && n < G.pscroll + CAP) { drawText(g, l, X, y, c); y += 9; } n++; }); };
   if (G.sub === 'missions') { MORDER.forEach(id => { const M = MISSIONS[id], done = G.sv.missions[id], act = G.mission && G.mission.id === id; line((done ? '✓ ' : act ? '► ' : '· ') + tr(M.t), done ? '#80ff80' : act ? '#40ffff' : '#fff'); line('  ' + tr(M.d), '#aab'); }); }
   if (G.sub === 'weapons') { const ids = Object.keys(WEAPONS); const seen = ids.filter(i => G.sv.weapons[i]); line(seen.length + '/' + ids.length, '#ffe040'); seen.slice(-7).forEach(i => { line(tr(WEAPONS[i].n) + ' · ' + WEAPONS[i].dmg, '#ffe080'); line('  ' + tr(WEAPONS[i].d), '#aab'); }); if (!seen.length) line(tr('Todavía no has agarrado nada. Rompe cosas.|You haven\'t grabbed anything yet. Break stuff.')); }
   if (G.sub === 'ach') { const ids = Object.keys(ACH); line(ids.filter(i => G.sv.ach[i]).length + '/' + ids.length, '#ffe040'); ids.forEach(i => line((G.sv.ach[i] ? '★ ' + tr(ACH[i]) : '☆ ???'), G.sv.ach[i] ? '#ffe040' : '#666')); }
   if (G.sub === 'stats') { unlockAch('incognito'); ['Salud: ∞|Health: ∞', 'Pecho: Barril industrial|Chest: Industrial barrel', 'Batatas: Patrimonio nacional|Calves: National heritage', 'Lipa: Senda|Belly: Massive', 'Definición muscular: En veremos|Muscle definition: We\'ll see', 'Camisa: No existe de esa talla|Shirt: Not made in that size', 'Aerodinámica: Cuestionable|Aerodynamics: Questionable', 'Resistencia: Sobrenatural|Stamina: Supernatural', 'Fuerza: Qué molleja|Strength: Holy molleja', 'Volumen: Permanente|Bulk: Permanent', 'Abdominales: Clasificados|Abs: Classified'].forEach(s => line(tr(s), '#ffe080'));
     line(tr('Malandros desmayados|Thugs knocked out') + ': ' + G.stats.ko); line(tr('Golpes recibidos (sin efecto)|Hits taken (no effect)') + ': ' + G.stats.absorbed); line(tr('Objetos destruidos|Objects destroyed') + ': ' + G.stats.broken); line(tr('Civiles ofendidos|Civilians offended') + ': ' + G.stats.civ); line(tr('Mejor combo|Best combo') + ': ' + Math.max(G.bestCombo, G.sv.best)); }
   if (G.sub === 'controls') CONTROLS_TXT.forEach(l => line(tr(l)));
+  if (n > CAP) { drawText(g, (G.pscroll > 0 ? '▲ ' : '  ') + (G.pscroll + 1) + '-' + Math.min(n, G.pscroll + CAP) + '/' + n + (G.pscroll + CAP < n ? ' ▼' : ''), W - 16, 34, '#ffe040', { align: 'r' }); }
   drawText(g, T('back') + ' (K / ESC)', W / 2 + 40, 172, '#ffe040', { align: 'c' });
-  const r = menuNav(1); if (r) { G.sub = null; G.sel = 0; }
+  if (inPress('down')) { G.pscroll = Math.min(G.pscroll + 3, Math.max(0, n - CAP)); AU.sfx('blip'); return; } if (inPress('up')) { G.pscroll = Math.max(0, G.pscroll - 3); AU.sfx('blip'); return; }
+  if (G.click && n > CAP) { const cy = G.click.y; if (cy < 100) { G.pscroll = Math.max(0, G.pscroll - CAP); G.click = null; return; } if (cy < 168) { G.pscroll = Math.min(G.pscroll + CAP, Math.max(0, n - CAP)); G.click = null; return; } }
+  const r = menuNav(1); if (r && r !== 'left' && r !== 'right') { G.sub = null; G.sel = 0; G.pscroll = 0; }
 }
 function renderMap() {
   renderPlay(); g.fillStyle = 'rgba(6,10,24,0.88)'; g.fillRect(0, 0, W, H);
@@ -837,7 +864,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   pollGamepad();
-  g.imageSmoothingEnabled = false;
+  g.setTransform(SS, 0, 0, SS, 0, 0); g.imageSmoothingEnabled = false;
   try {
     if (G.mode === 'title') { G.t += dt; renderTitle(dt); }
     else if (G.mode === 'intro') { updIntro(dt); renderIntro(); }
@@ -855,18 +882,33 @@ function frame(now) {
   // present with shake + zoom
   if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 30);
   const sx = G.shake > 0.3 ? Math.round(rr(-G.shake, G.shake)) : 0, sy = G.shake > 0.3 ? Math.round(rr(-G.shake, G.shake) * 0.6) : 0;
-  D.fillStyle = '#000'; D.fillRect(0, 0, W, H); D.imageSmoothingEnabled = false;
-  if (G.zoom > 1.01 && G.zoomAt) { const zw = W / G.zoom, zh = H / G.zoom, zx = clamp(G.zoomAt[0] - zw / 2, 0, W - zw), zy = clamp(G.zoomAt[1] - zh / 2, 0, H - zh); D.drawImage(GC, zx, zy, zw, zh, sx, sy, W, H); }
-  else D.drawImage(GC, sx, sy);
+  D.fillStyle = '#000'; D.fillRect(0, 0, W * SS, H * SS); D.imageSmoothingEnabled = false;
+  if (G.zoom > 1.01 && G.zoomAt) { const zw = W / G.zoom, zh = H / G.zoom, zx = clamp(G.zoomAt[0] - zw / 2, 0, W - zw), zy = clamp(G.zoomAt[1] - zh / 2, 0, H - zh); D.drawImage(GC, zx * SS, zy * SS, zw * SS, zh * SS, sx * SS, sy * SS, W * SS, H * SS); }
+  else D.drawImage(GC, sx * SS, sy * SS);
   if (G.mode === 'play') G.click = null;
   endInputFrame();
 }
 function boot() {
-  CV = document.getElementById('cv'); D = CV.getContext('2d');
+  CV = document.getElementById('cv'); CV.width = W * SS; CV.height = H * SS; D = CV.getContext('2d');
   G.sv = loadSave(); LANG = G.sv.lang || 'es'; AU.setVol(G.sv.mv, G.sv.sv);
-  buildAvila(); buildSkyline(); buildStreet(); buildInteriors();
-  resetWorld(); G.mode = 'title';
+  buildAvila(); buildSkyline(); buildStreet(); buildInteriors(); buildCastellana(); buildInteriorsV3(); signStreetExit();
+  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch }; requestAnimationFrame(frame);
+}
+
+// speech bubbles: stack without overlapping each other or the HUD
+function layoutBubbles() {
+  const placed = [], hud = [[0, 0, 154, 40], [W - 114, 0, 114, 32]];
+  if (G.mission && !G.talk) hud.push([0, 38, 200, 34]);
+  const list = G.bubbles.slice().sort((a, b) => (b.talk || 0) - (a.talk || 0) || (a.e.kind === 'ricardo' ? -1 : 1));
+  const hit = (x, y, w, h) => placed.concat(hud).find(r => x < r[0] + r[2] + 2 && x + w + 2 > r[0] && y < r[1] + r[3] + 2 && y + h + 2 > r[1]);
+  for (const b of list) {
+    const e = b.e, x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z - headH(e) - 4);
+    b.w = Math.max(...b.lines.map(l => textW(l))) + 8; b.h = b.lines.length * 10 + 4;
+    let bx = clamp(x - b.w / 2, 2, W - b.w - 2), by = clamp(y - b.h - 4, 2, H - b.h - 30);
+    for (let k = 0; k < 8; k++) { const r = hit(bx, by, b.w, b.h); if (!r) break; const up = r[1] - b.h - 3, down = r[1] + r[3] + 3; by = (up >= 2 && k < 4 && !hud.includes(r)) ? up : down; if (by + b.h > H - 26) { by = clamp(y - b.h - 4, 2, H - b.h - 30); bx = clamp(bx + (x < W / 2 ? b.w + 4 : -b.w - 4), 2, W - b.w - 2); } }
+    b.rx = bx; b.ry = by; placed.push([bx, by, b.w, b.h]);
+  }
 }

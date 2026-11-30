@@ -1,0 +1,103 @@
+// ===== ASSETS: external sprite sheets, portraits and background layers (procedural fallback) =====
+// Rendering only. Combat, hitboxes and timing stay in 06_entities; sheets just pick frames.
+const ASSETS = { img: {}, white: {}, ready: false };
+function loadAssets(cb) {
+  const keys = Object.keys(ASSET_DATA); let n = keys.length;
+  const done = () => { ASSETS.ready = true; cb && cb(); };
+  if (!n) return done();
+  keys.forEach(k => { const im = new Image(); im.onload = () => { ASSETS.img[k] = im; if (--n === 0) done(); }; im.onerror = () => { console.warn('asset failed to load:', k); if (--n === 0) done(); }; im.src = ASSET_DATA[k]; });
+}
+const AM = () => ASSET_MANIFEST || {};
+function sheetFor(key) {
+  const d = (AM().characters || {})[key]; if (!d) return null;
+  const im = ASSETS.img[d.image]; if (!im) return null;
+  if (!d._cols) { d._cols = Math.max(1, Math.floor(im.width / d.frameW)); d._im = im; d.anchor = d.anchor || [d.frameW / 2, d.frameH]; d.density = d.density || 1; d.anims = d.anims || {}; }
+  return d;
+}
+// When an animation is missing, fall back along this chain, then to procedural art.
+const ANIM_FALLBACK = { cross: 'punch', slap: 'punch', uppercut: 'punch', mandarria: 'punch', weapon: 'punch', roundhouse: 'kick', jumpkick: 'kick', batatazo: 'roundhouse',
+  pechazo: 'run', barrigazo: 'lipazo', lipazo: 'belly', bellyslam: 'jump', terremoto: 'volumen', nacional: 'volumen', volumen: 'flex', run: 'walk', jump: 'idle', land: 'idle',
+  belly: 'idle', pat: 'belly', scratchb: 'pat', scratch: 'idle', flex: 'idle', breath: 'idle', laugh: 'idle', watch: 'idle', yawn: 'idle', stretch: 'idle', salsa: 'idle', victory: 'salsa', bellyhit: 'idle',
+  windup: 'idle', strike: 'punch', ouch: 'hurt', hurt: 'idle', getup: 'idle', dizzy: 'idle', surrender: 'idle', flee: 'walk', dance: 'idle', ride: 'idle', taunt: 'idle', charge: 'walk', slam: 'strike', nego: 'idle', fall: 'ko', down: 'ko', kod: 'ko' };
+function resolveAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 8) n = ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
+function animFrame(d, name, t, sync) {
+  const a = d.anims[name], fr = a.frames; let k;
+  if (sync != null) k = Math.min(fr.length - 1, Math.floor(clamp(sync, 0, 0.999) * fr.length));
+  else if (a.durations) { const tot = a.durations.reduce((x, y) => x + y, 0); let tt = a.loop === false ? Math.min(t, tot - 1e-3) : t % tot; k = 0; while (tt >= a.durations[k] && k < fr.length - 1) { tt -= a.durations[k]; k++; } }
+  else { const step = Math.floor(t * (a.fps || 8)); k = a.loop === false ? Math.min(fr.length - 1, step) : step % fr.length; }
+  const f = fr[k]; return typeof f === 'number' ? { i: f } : f;
+}
+function sheetWhite(d) { if (!ASSETS.white[d.image]) { const [cv, c] = mkCanvas(d._im.width, d._im.height); c.drawImage(d._im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); ASSETS.white[d.image] = cv; } return ASSETS.white[d.image]; }
+function drawSheetFrame(c, d, f, x, y, dir, white, sc = 1) {
+  const den = d.density, col = f.i % d._cols, row = Math.floor(f.i / d._cols), ax = f.ax != null ? f.ax : d.anchor[0], ay = f.ay != null ? f.ay : d.anchor[1];
+  c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir * (d.facing || 1) * sc / den, sc / den);
+  c.drawImage(white ? sheetWhite(d) : d._im, col * d.frameW, row * d.frameH, d.frameW, d.frameH, -ax, -ay, d.frameW, d.frameH); c.restore();
+}
+// weapon attachment point in game pixels relative to the feet (facing right)
+function sheetHand(d, name, f) { const h = f.hand || d.anims[name].hand || d.hand; if (!h) return null; return [(h[0] - d.anchor[0]) / d.density, (h[1] - d.anchor[1]) / d.density, h[2] != null ? h[2] : -1]; }
+const POSE2ANIM = { punch: 'punch', punch2: 'cross', slap: 'slap', kick: 'kick', kickhi: 'roundhouse', jkick: 'jumpkick', upper: 'uppercut', mandarria: 'mandarria', charge: 'pechazo', lipazo: 'lipazo', barrigazo: 'barrigazo', slam: 'bellyslam', spin: 'batatazo', quake: 'terremoto', nacional: 'nacional', volumen: 'volumen', weapon: 'weapon' };
+const REACT2ANIM = { flex: 'flex', pat: 'pat', scratchb: 'scratchb', scratch: 'scratch', salsa: 'salsa', belly: 'belly', breath: 'breath', laugh: 'laugh', watch: 'watch', yawn: 'yawn', calves: 'flex', lookbelly: 'belly', stretch: 'stretch', stare: 'idle' };
+function ricardoAnim(p) {
+  if (p.st === 'atk') return [POSE2ANIM[p.atk.A.pose] || 'punch', p.atk.t / p.atk.A.d];
+  if (p.st === 'walk' || p.st === 'run' || p.st === 'jump') return [p.st, null];
+  if (p.landT > 0) return ['land', null];
+  if (p.jigT > 0 && !p.react) return ['bellyhit', null];
+  if (p.react) return [G.victoryT > 0 ? 'victory' : (REACT2ANIM[p.react] || 'idle'), null];
+  return ['idle', null];
+}
+function npcAnim(e) {
+  const st = e.st;
+  if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
+  if (['fall', 'ko', 'down', 'kod'].includes(st)) return ['ko', null];
+  return [st, null];
+}
+function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; if (e.boss) return e.boss; if (e.kind === 'enemy') return e.etype; return 'civ_' + e.role; }
+// returns true if the entity was drawn from a sheet
+function drawFromSheet(e, x, y, white) {
+  const d = sheetFor(sheetKey(e)); if (!d) return false;
+  const [want, sync] = e.kind === 'ricardo' ? ricardoAnim(e) : npcAnim(e);
+  const name = resolveAnim(d, want); if (!name) return false;
+  const f = animFrame(d, name, e.kind === 'ricardo' ? e.p_animT || e.t : e.t, sync);
+  drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); return true;
+}
+function drawPortraitAsset(c, x, y, ex, size) {
+  const d = (AM().portraits || {}).ricardo; if (!d || !ASSETS.img[d.image]) return false;
+  const im = ASSETS.img[d.image], fr = d.frames || {}, i = fr[ex] != null ? fr[ex] : fr.smirk || 0, cols = Math.max(1, Math.floor(im.width / d.frameW));
+  c.drawImage(im, (i % cols) * d.frameW, Math.floor(i / cols) * d.frameH, d.frameW, d.frameH, x, y, size, size); return true;
+}
+// ---- background layers ----
+// manifest.backgrounds[sceneId] = [{ id, image, parallax, x, y, density, repeat, front }]
+// ids that replace procedural layers: sky, clouds, avila, skyline, street (exteriors) / room (interiors). Other ids are extra layers.
+function bgLayers(sid) { return ((AM().backgrounds || {})[sid] || []).filter(L => ASSETS.img[L.image]); }
+function drawLayer(L) {
+  const im = ASSETS.img[L.image], den = L.density || 1, w = im.width / den, h = im.height / den;
+  let px = -G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0); const py = L.y || 0;
+  if (L.repeat) { px = ((px % w) + w) % w - w; for (let x = px; x < W; x += w) g.drawImage(im, 0, 0, im.width, im.height, Math.round(x), py, w, h); }
+  else if (px < W && px + w > 0) g.drawImage(im, 0, 0, im.width, im.height, Math.round(px), py, w, h);
+}
+function drawLayersById(sid, id) { let any = false; for (const L of bgLayers(sid)) if (L.id === id) { drawLayer(L); any = true; } return any; }
+function drawExtraLayers(sid, front) { for (const L of bgLayers(sid)) if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && !!L.front === !!front) drawLayer(L); }
+
+// ---- template exporter: renders the procedural Ricardo into a sheet + manifest to paint over ----
+const TEMPLATE_ANIMS = [
+  ['idle', 4, () => [0, 0.63].map(t => ({ t }))], ['walk', 10, () => [0, 1, 2, 3].map(i => ({ st: 'walk', t: i * Math.PI / 2 / 11 }))],
+  ['run', 14, () => [0, 1, 2, 3].map(i => ({ st: 'run', t: i * Math.PI / 2 / 17 }))], ['jump', 6, () => [{ st: 'jump', vz: 100 }, { st: 'jump', vz: -100 }]], ['land', 8, () => [{ landT: 0.1 }]],
+  ['bellyhit', 10, () => [{ jigT: 0.5, t: 0 }, { jigT: 0.5, t: 0.1 }]],
+  ...Object.entries(POSE2ANIM).map(([pose, name]) => [name, 0, () => { const key = { punch: 'jab', punch2: 'cross', kickhi: 'round', jkick: 'jkick', spin: 'batatazo', quake: 'terremoto' }[pose] || pose; const A = key === 'weapon' ? weaponAtk('bate') : ATK[key]; return A ? [0.12, 0.38, 0.62, 0.88].map(f => ({ st: 'atk', atk: { A, t: f * A.d } })) : []; }]),
+  ...['flex', 'pat', 'scratchb', 'belly', 'breath', 'laugh', 'watch', 'yawn', 'stretch'].map(r => [r, 6, () => [0, 0.1].map(t => ({ react: r, t }))]),
+  ['salsa', 5, () => [0, 0.2, 0.4, 0.6].map(t => ({ react: 'salsa', t }))], ['victory', 5, () => [0, 0.2, 0.4, 0.6].map(t => ({ react: 'salsa', t }))],
+];
+function exportRicardoTemplate() {
+  const FW = 80, FH = 76, DEN = 2, AX = 34, AY = 72, cols = 8, frames = [];
+  for (const [name, fps, gen] of TEMPLATE_ANIMS) { const list = gen(); if (!list.length) continue; frames.push(...list.map(o => ({ name, fps, o }))); }
+  const rows = Math.ceil(frames.length / cols), [cv, c] = mkCanvas(cols * FW * DEN, rows * FH * DEN), anims = {};
+  frames.forEach((fr, i) => {
+    const p = Object.assign({ t: 0, st: 'idle', dir: 1, vz: 0 }, fr.o), o = rPose(p), s = ricardoSprite(o);
+    c.drawImage(s.cv, SPOX - AX, SPOY - AY, FW, FH, (i % cols) * FW * DEN, Math.floor(i / cols) * FH * DEN, FW * DEN, FH * DEN);
+    (anims[fr.name] = anims[fr.name] || { frames: [], fps: fr.fps || undefined }).frames.push(i);
+  });
+  for (const k in anims) { if (!anims[k].fps) { delete anims[k].fps; anims[k].sync = 'attack'; } }
+  const man = { image: 'sprites/ricardo.png', frameW: FW * DEN, frameH: FH * DEN, density: DEN, anchor: [AX * DEN, AY * DEN], facing: 1, hand: [(AX + 16) * DEN, (AY - 37) * DEN, -1.0], anims };
+  return { png: cv.toDataURL('image/png'), manifest: man };
+}
+function exportBackgroundTemplates() { const out = {}; for (const [k, cv] of Object.entries({ sky_avila_far: AVILA_FAR, avila: AVILA, skyline: SKYLINE, street: STREET, street_night_lights: STREET_N })) out[k] = cv.toDataURL('image/png'); for (const k in INTERIORS) out['room_' + k] = INTERIORS[k].toDataURL('image/png'); return out; }
