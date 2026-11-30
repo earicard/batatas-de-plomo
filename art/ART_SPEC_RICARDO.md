@@ -135,14 +135,15 @@ assets/sprites/ricardo.png          LIVE sheet — replaced only after approval
 ```
 python3 tools/pipeline/import_art.py SRC.png --pose kick --canvas 1024 --out art/ricardo/wip/vs01/ricardo_kick_02.png   # Option S, guide canvas
 python3 tools/pipeline/import_art.py SRC.png --pose kick --scale 0.0948 --out ...    # Option S, scale locked to the batch idle report
-python3 tools/pipeline/preview.py --cells art/ricardo/wip/vs01 --src-dir art/ricardo/sources/vs01 --name vs01
-python3 tools/pipeline/sheet.py validate --manifest assets/preview/vs01/manifest.json
+python3 tools/pipeline/import_anim.py art/ricardo/sources/<batch>/ --anim idle --batch <batch> --fps 8   # transparent frames, one shared scale/offset
+python3 tools/pipeline/preview.py --batch vs01
+python3 tools/pipeline/sheet.py validate --manifest assets/preview/vs01/manifest.json --key ricardo_exp
 ```
 `preview.py --batch <batch>` assembles the cells as `characters.ricardo_exp` next to the untouched live sheet and builds `dist/preview_<batch>.html`: it opens in the **animation lab** (Plaza Altamira / Chacao / interior / flat; V4 | V6 | side by side; pause, frame step, speed, onion skin, guides with anchor, ground, 67-px height line, hit range and grip point; zoom 1–3×). JUGAR plays the real game with the V6 frames; **F2 toggles V4/V6** during play. Live builds have no V6 sheet and open the lab only via `#lab`.
 Batch import of transparent frames: `import_anim.py <dir|strip.png> --anim idle --batch <batch> [--strip 6] [--fps 8]` (one shared scale + offset, shared palette, loop GIF, drift report). Longer animations (e.g. 6-frame idle) are allowed in previews (`--allow-extend`, `timing.json`); the live contract stays 83 frames until a change is approved.
 Complete per-frame inventory: `art/RICARDO_FRAME_INVENTORY.md|csv|json`.
 
-**Automatic rejection:** wrong cell size · semi-transparent pixels · touching the cell edge · feet off the ground line (grounded anims) · standing height outside 134±8 · grip point outside the cell · structure/order mismatch. **Warnings:** > 64 colours · attack contact frame shorter than the hit range.
+**Automatic rejection:** wrong cell size · semi-transparent pixels · touching the cell edge · feet off the ground line (grounded anims) · standing height outside 134±8 · grip point outside the cell · structure/order mismatch. **Warnings:** > 64 colours · attack contact frame shorter than the hit range or more than 14 game px beyond it · grounded attack with no boot where an idle boot is (foot pop) · feet moving > 2 px across a standing loop.
 
 **Human approval gates:** (1) vertical slice: idle, stance, punch contact, kick contact → (2) full idle loop → (3) remaining sets. Only after approval are cells copied to `art/ricardo/production/v6/` and assembled into `assets/sprites/ricardo.png`.
 
