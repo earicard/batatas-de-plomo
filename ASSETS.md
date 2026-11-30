@@ -46,7 +46,9 @@ Frames are either a cell index or `{ "i", "ax", "ay", "hand" }`. `"loop": false`
 
 Missing names fall back along a chain (e.g. `cross → punch`, `barrigazo → lipazo → belly → idle`, `batatazo → roundhouse → kick`), then to procedural art, so you can ship a few great frames first.
 
-**Design rules that must survive any art:** Ricardo is shirtless with jet-black slicked hair, a barrel chest, a big round beer belly (never a six-pack), comically huge calves, blue jeans and white sneakers.
+**Design rules that must survive any art:** see `art/ART_SPEC_RICARDO.md` §3 (V6 identity: shirtless, slicked-back black hair, stubble, barrel chest, big round beer belly — never a six-pack — normal thighs, absurd calves, blue jeans, brown leather belt and boots).
+
+**Grip points (`hand`) are CELL coordinates** (x right, y down from the cell's top-left), not offsets from the anchor. (V4 bug fixed 2026-11-30: the generated sheet stored anchor-relative values, so held weapons floated ~125 game px above Ricardo.)
 
 ## Portraits — `portraits.ricardo`
 ```json

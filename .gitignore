@@ -1,3 +1,5 @@
 test/shots/
 __pycache__/
 .DS_Store
+dist/preview_*.html
+assets/preview/*/game_*.png

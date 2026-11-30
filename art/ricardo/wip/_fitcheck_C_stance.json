@@ -1,0 +1,29 @@
+{
+ "pose": "stance",
+ "src": "art/ricardo/concepts/v6/approved/ricardo_v6_C_hybrid_PREFERRED.png",
+ "src_bbox": [
+  40,
+  16,
+  1037,
+  1428
+ ],
+ "scale": 0.09483,
+ "sprite_wh": [
+  95,
+  134
+ ],
+ "cell_offset": [
+  33,
+  27
+ ],
+ "anchor": [
+  80,
+  160
+ ],
+ "anchor_x_src": 538.5,
+ "reach_ahead_px": 47,
+ "reach_behind_px": 47,
+ "colors": 49,
+ "game_px_tall": 67.0,
+ "warnings": []
+}

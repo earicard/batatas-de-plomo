@@ -1,8 +1,9 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
-- Raster-engine sheets for choro/malandro/bosses + mayor/secretary in-world sprites (reuse `tools/art`), then painted Plaza Altamira background layers (see ASSETS.md)
-- Optional: hand-painted cleanup pass over `assets/sprites/ricardo.png` (smoother chest planes)
+- **V6 art (external):** vertical slice `vs01` (idle, stance, punch contact, kick contact) per `art/ART_SPEC_RICARDO.md` → preview → approval → full idle loop → remaining 83 frames → portraits → cinema panels
+- Re-tune weapon grip points from the approved V6 art (cell coordinates)
+- After Ricardo V6: external sheets for choro/malandro/bosses + mayor/secretary, then painted Plaza Altamira background layers (same pipeline)
 - Remaining bosses: El Fiscal de las Batatas, El Jefe de los Jefecitos (final)
 - Missions: El Último Cachito, La Guerra de las Arepas, El Permiso de las Batatas, La Cola que Nunca Avanza, El Jefecito Invitational, Batatas Sin Fronteras
 - Los Palos Grandes / Av. Luis Roche branch, Parque del Este

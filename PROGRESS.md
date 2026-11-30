@@ -1,6 +1,14 @@
 # PROGRESS — Batatas de Plomo
 
-Last update: 2026-11-30 · **Version 4.0**
+Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
+
+## V6 art pipeline prep (repo only; live artifact unchanged)
+- Art direction change: external raster art is the source of truth; code-drawn Ricardo is retired (kept as fallback). Concepts A/B/C stored as approved references in `art/ricardo/concepts/v6/approved/`.
+- Contract audited and frozen in `art/ART_SPEC_RICARDO.md` (176×168, density 2, anchor [80,160], 83 frames/38 anims, binary alpha, 134±8 px standing height, reach ≤95 px ahead, contact ranges, naming, folders, approval gates).
+- `tools/pipeline/`: `import_art.py` (bg/shadow removal, crop, area-downsample, palette, outline, anchor alignment, clipping report), `sheet.py` (split/assemble/validate; round-trip of the live sheet is byte-identical; live sheet passes), `preview.py` (isolated `dist/preview_<batch>.html` + contact sheet + in-game shots), `make_templates.py` (guide canvases). `build.py --out`.
+- Fit check: concept C at live scale fits the cell (47 px spare each side) and reads well at Plaza Altamira.
+- **Bug found + fixed in repo:** V4 per-frame grip points were anchor-relative but read as cell coordinates → weapons drawn ~125 game px above Ricardo. Data converted to cell coordinates; generator fixed. Not yet republished.
+
 
 ## v4.0 (verified in headless Chrome: 0 console errors, 60 FPS, Ricardo hp stays Infinity)
 - **Ricardo redesign:** new raster art engine (`tools/art/raster.py`: shaded ellipsoids/capsules, banded palette ramps, Bayer dithering, outline) and a definitive Ricardo (`tools/art/ricardo.py`): three-quarter view, barrel chest with pec planes, a round belly that sits *in* the torso and overhangs the belt (no more arm-like lump), slim thighs + absurd posterior calves, slicked hair, jeans, white sneakers. Acceptance renders: `test/art/accept.png` (reference, stance, profile, punch, kick, Lipazo).

@@ -12,7 +12,7 @@ for name, plist in POSES.items():
         c, hand = render(p, FW, FH, AX, AY)
         frames.append(c.image())
         ang = WEAPON_ANGLE.get(name, [-1.0] * 9)[min(k, len(WEAPON_ANGLE.get(name, [-1.0] * 9)) - 1)]
-        ids.append({'i': len(frames) - 1, 'hand': [round(hand[0]), round(hand[1]), ang]})
+        ids.append({'i': len(frames) - 1, 'hand': [round(hand[0]) + AX, round(hand[1]) + AY, ang]})  # cell coordinates (ASSETS.md contract)
     a = {'frames': ids}
     if name in ATTACK_SYNC: a['sync'] = 'attack'
     else: a['fps'] = FPS.get(name, 6)
