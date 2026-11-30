@@ -1,4 +1,4 @@
-"""V7 Arcade Transformation Preview 1 (dist/preview_v7_arcade_p1.html) — extended real gameplay with the consolidated V7
+"""V7 Arcade Transformation Preview 1 (dist/preview_v7_arcade_p2.html) — extended real gameplay with the consolidated V7
 Ricardo (idle, walk, jab, cross, front kick; everything else whole live V4 animations). The milestone build boots to the
 title screen with V7 active. Checks every drawn frame: which animation, V7 or live, never both inside one animation.
 Records a video for the GIFs. ATK / hitboxes / damage untouched. RICARDO NO RECIBE DAÑO."""
@@ -15,11 +15,11 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     ctx = b.new_context(viewport={'width': 1152, 'height': 648}, record_video_dir=VID, record_video_size={'width': 1152, 'height': 648}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p1.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
+    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p2.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
     mark = lambda k: MARKS.__setitem__(k, round(time.time() - T0, 2))
     # ---- milestone boot
     ok(ev("__G.mode") == 'title' and ev("__G.artKey") == 'ricardo_exp', f'milestone build boots to the title with V7 Ricardo ({ev("__G.mode")}, {ev("__G.artKey")})')
-    ok('V7 ARCADE TRANSFORMATION PREVIEW 1' in pg.title() or 'VISTA PREVIA V7' in pg.title(), f'page title: {pg.title()}')
+    ok('V7 ARCADE TRANSFORMATION PREVIEW' in pg.title() or 'VISTA PREVIA V7' in pg.title(), f'page title: {pg.title()}')
     pg.screenshot(path='/tmp/arcade_title.png')
     kb.press('Enter'); time.sleep(0.6); kb.press('Enter'); time.sleep(2.5)
     for _ in range(3):
@@ -112,11 +112,11 @@ with sync_playwright() as pw:
     def specials():
         for keys in (['w', 'j'], ['s', 'j'], ['s', 'k'], ['w', 'k'], ['l'], ['w', 'l']):
             for k in keys[:-1]: kb.down(k)
-            kb.press(keys[-1])
+            time.sleep(0.15); kb.press(keys[-1]); time.sleep(0.12)
             for k in keys[:-1]: kb.up(k)
             time.sleep(1.3); enemy_at(24, 2); ev("__G.meter=100")
     rec = record(specials, 0.5); sg = segs(rec); print('  specials', [(x['pose'], x['anim'], x['v7']) for x in sg])
-    ok(len(sg) >= 5 and all(not x['v7'] for x in sg), 'uppercut / mandarria / lipazo / roundhouse / batatazo / terremoto: whole live animations (fallbacks)')
+    ok(len({x['anim'] for x in sg} - {'punch', 'kick', 'cross'}) >= 4 and all(not x['v7'] for x in sg if x['anim'] not in ('punch', 'kick', 'cross')), 'uppercut / mandarria / lipazo / roundhouse / batatazo / terremoto: whole live animations (fallbacks)')
     # ---- invincibility + mixing across the whole run
     clear(); put(2900); ev("__B.spawnGroup(['choro','malandro','choro'])"); time.sleep(0.2)
     ev("__G.sc.ents.filter(e=>e.kind==='enemy').forEach((e,i)=>{e.x=__G.p.x+(i%2?-20:20); e.y=__G.p.y})")

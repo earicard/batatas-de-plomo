@@ -71,6 +71,8 @@ function npcAnim(e) {
   if (['fall', 'ko', 'down', 'kod'].includes(st)) return ['ko', null];
   return [st, null];
 }
+// standing height in game px of an entity drawn from a sheet (manifest "height"), used for speech bubbles / effects; null = procedural
+function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height ? d.height : null; }
 function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; if (e.boss) return e.boss; if (e.kind === 'enemy') return e.etype; return 'civ_' + e.role; }
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
@@ -80,8 +82,12 @@ function drawFromSheet(e, x, y, white) {
   const f = animFrame(d, name, e.kind === 'ricardo' ? e.p_animT || e.t : e.t, sync);
   drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); return true;
 }
-function drawPortraitAsset(c, x, y, ex, size) {
-  const d = (AM().portraits || {}).ricardo; if (!d || !ASSETS.img[d.image]) return false;
+// portraits.<who> (any speaker: ricardo, alcalde, secretaria, enemy types, bosses). Ricardo follows the active art: an experimental
+// sheet may name its own portrait set (characters.ricardo_exp.portrait = "ricardo_v7"), so V7 art never shows a V4 face.
+function portraitKey(who) { if (who === 'ricardo' && G.artKey) { const c = (AM().characters || {})[G.artKey]; if (c && c.portrait && (AM().portraits || {})[c.portrait]) return c.portrait; } return who; }
+function hasPortraitAsset(who) { const d = (AM().portraits || {})[portraitKey(who)]; return !!(d && ASSETS.img[d.image]); }
+function drawPortraitAsset(c, x, y, ex, size, who = 'ricardo') {
+  const d = (AM().portraits || {})[portraitKey(who)]; if (!d || !ASSETS.img[d.image]) return false;
   const im = ASSETS.img[d.image], fr = d.frames || {}, i = fr[ex] != null ? fr[ex] : fr.smirk || 0, cols = Math.max(1, Math.floor(im.width / d.frameW));
   c.drawImage(im, (i % cols) * d.frameW, Math.floor(i / cols) * d.frameH, d.frameW, d.frameH, x, y, size, size); return true;
 }

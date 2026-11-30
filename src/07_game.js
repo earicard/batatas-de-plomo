@@ -1,5 +1,9 @@
 // ===== GAME: state, scenes, missions, comedy engine, events, rendering, menus =====
-const SAVE_KEY = 'batatas_plomo_v1';
+const PROD_SAVE_KEY = 'batatas_plomo_v1';
+// experimental/preview builds keep their own progress so they can never overwrite production progress on the same origin
+const SAVE_KEY = (typeof ASSET_MANIFEST !== 'undefined' && ASSET_MANIFEST && (ASSET_MANIFEST.milestone || ASSET_MANIFEST.preview)) ? PROD_SAVE_KEY + '_v7preview' : PROD_SAVE_KEY;
+// preview builds only: explicit one-way copy of the production save into the preview namespace (production is only read)
+function importProdSave() { try { const raw = localStorage.getItem(PROD_SAVE_KEY); if (!raw || SAVE_KEY === PROD_SAVE_KEY) return false; JSON.parse(raw); localStorage.setItem(SAVE_KEY, raw); G.sv = loadSave(); LANG = G.sv.lang || LANG; return true; } catch (e) { return false; } }
 function defSave() { return { lang: 'es', mv: 0.55, sv: 0.75, touch: 'auto', missions: {}, ach: {}, weapons: {}, tracks: { title: 1, salsa: 1, chacao: 1 }, unlock: { terremoto: 0, nacional: 0 }, best: 0, score: 0, played: 0 }; }
 function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) { const d = defSave(); return Object.assign(d, s, { unlock: Object.assign(d.unlock, s.unlock), tracks: Object.assign(d.tracks, s.tracks) }); } } catch (e) { } return defSave(); }
 function saveGame() { try { G.sv.score = Math.max(G.sv.score, G.score); G.sv.best = Math.max(G.sv.best, G.bestCombo); localStorage.setItem(SAVE_KEY, JSON.stringify(G.sv)); } catch (e) { } }
@@ -415,6 +419,7 @@ function updPlay(dt) {
   for (const m of sc.ents) if (m.dog) { m.dogX = m.dogX == null ? m.x : lerp(m.dogX, m.x + m.dir * 14, Math.min(1, dt * 3)); }
   tickEvents(dt); missionTick(dt);
   // particles / floats / bubbles
+  juiceUpdate(dt);
   for (const q of G.parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (q.grav) { q.vz -= GRAV * dt; if (q.z < 0) { q.z = 0; q.vz = -q.vz * 0.3; q.vx *= 0.6; } } }
   G.parts = G.parts.filter(q => q.t < q.life);
   for (const f of G.floats) f.t += dt; G.floats = G.floats.filter(f => f.t < 1);
@@ -519,10 +524,10 @@ function hPose(e) {
   if (G.talk && G.talk.lines[G.talk.i] && G.talk.lines[G.talk.i][0] === e) { o.armF = Math.floor(e.t * 4) % 2 ? 'guard' : 'down'; o.shout = Math.floor(e.t * 8) % 2; }
   return o;
 }
-function headH(e) { if (e.kind === 'ricardo') return sheetFor('ricardo') ? 66 : 58; const L = e.look; return L.lH + L.tH + L.hH + 4; }
+function headH(e) { if (e.kind === 'ricardo') return sheetFor('ricardo') ? 66 : 58; const sh = sheetHeight(e); if (sh) return sh + 4; const L = e.look; return L.lH + L.tH + L.hH + 4; }
 function drawShadow(x, y, z, w) { const s = Math.max(0.4, 1 - z / 120); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(Math.round(x - w * s), Math.round(y - 1), Math.round(w * 2 * s), 3); g.fillRect(Math.round(x - w * s + 2), Math.round(y - 2), Math.round(w * 2 * s - 4), 1); }
 function drawEntity(e) {
-  const x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z);
+  const x = Math.round(e.x - G.camX) + juiceOffset(e), y = Math.round(e.y - e.z);
   if (x < -60 || x > W + 60) return;
   drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? (G.bigShadow ? 22 : 14) : e.boss ? 15 : 8);
   if (e.mount && (e.st === 'ride' || e.st === 'rideaway' || e.boss)) drawMoto(g, x, e.y, e.dir, e.mount);
@@ -609,6 +614,7 @@ function drawParts() {
     const x = Math.round(q.x - G.camX), y = Math.round(q.y - q.z), a = 1 - q.t / q.life;
     if (q.type === 'flash') { g.fillStyle = `rgba(255,255,255,${a})`; const s = Math.round(q.sz * (1 + q.t * 8)); g.fillRect(x - s / 2, y - 1, s, 3); g.fillRect(x - 1, y - s / 2, 3, s); continue; }
     if (q.type === 'ring') { const r = q.sz * (q.t / q.life); g.fillStyle = `rgba(255,255,230,${a})`; for (let i = 0; i < 40; i++) { const an = i / 40 * Math.PI * 2; g.fillRect(Math.round(x + Math.cos(an) * r), Math.round(q.y + Math.sin(an) * r * 0.3), 2, 1); } continue; }
+    if (q.type && juiceDrawPart(q, x, y, a)) continue;
     g.fillStyle = q.col; g.fillRect(x, y, q.sz, q.sz);
   }
 }
@@ -731,14 +737,15 @@ function renderTitle(dt) {
   if (G.sub === 'settings') return settingsMenu(130);
   if (G.sub === 'jukebox') return jukeboxMenu(108);
   const has = G.sv.played > 0, items = [T('newgame'), { label: T('cont'), dim: !has }, tr('Ver intro|Watch intro'), T('controls'), T('settings'), T('jukebox'), { label: tr(UI.lang) }];
+  if (SAVE_KEY !== PROD_SAVE_KEY) items.push({ label: tr('Importar progreso|Import progress'), dim: !localStorage.getItem(PROD_SAVE_KEY) });
   menuDraw(items, W / 2 + 30, 116, { w: 120, gap: 13 }); milestoneTag();
   const r = menuNav(items.length);
   if (r === 'ok') {
     AU.sfx('blip'); const s = G.sel;
-    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; G.sv.world = null; G.sv.calls = 0; saveGame(); startCinema('operacion', () => startIntro()); }
+    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; G.sv.world = null; G.sv.calls = 0; saveGame(); startCinema('operacion', skipped => { startIntro(); if (skipped) endIntro(); }); }   // one skip skips the whole introduction; startIntro still builds the world
     else if (s === 1 && has) startGame(false);
     else if (s === 2) startCinema('operacion', () => { G.mode = 'title'; G.sel = 2; AU.cur = null; AU.play('title'); });
-    else if (s === 3) G.sub = 'controls'; else if (s === 4) { G.sub = 'settings'; G.sel = 0; } else if (s === 5) { G.sub = 'jukebox'; G.sel = 0; } else if (s === 6) toggleLang();
+    else if (s === 3) G.sub = 'controls'; else if (s === 4) { G.sub = 'settings'; G.sel = 0; } else if (s === 5) { G.sub = 'jukebox'; G.sel = 0; } else if (s === 6) toggleLang(); else if (s === 7) { const ok = importProdSave(); announce(ok ? tr('PROGRESO IMPORTADO (COPIA)|PROGRESS IMPORTED (COPY)') : tr('NO HAY PROGRESO QUE IMPORTAR|NO PROGRESS TO IMPORT'), ok ? '#80ff80' : '#ff8080'); }
   }
   if (Math.floor(G.t / 4) !== Math.floor((G.t - dt) / 4)) G.slogan++;
 }
@@ -880,10 +887,10 @@ function boot() {
   CV = document.getElementById('cv'); CV.width = W * SS; CV.height = H * SS; D = CV.getContext('2d');
   G.sv = loadSave(); LANG = G.sv.lang || 'es'; AU.setVol(G.sv.mv, G.sv.sv);
   buildAvila(); buildSkyline(); buildStreet(); buildInteriors(); buildCastellana(); buildInteriorsV3(); signStreetExit();
-  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
+  resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

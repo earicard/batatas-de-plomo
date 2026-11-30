@@ -1,0 +1,224 @@
+{
+ "jab": {
+  "37": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 37,
+   "frac": 1.37,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  },
+  "44": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 44,
+   "frac": 1.15,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  },
+  "48": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 48,
+   "frac": 1.06,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  },
+  "52": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 52,
+   "frac": 0.97,
+   "zone": "CABEZA",
+   "dmgEdge": 29.5
+  },
+  "56": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 56,
+   "frac": 0.9,
+   "zone": "CABEZA",
+   "dmgEdge": 29.5
+  },
+  "60": {
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 60,
+   "frac": 0.84,
+   "zone": "CABEZA",
+   "dmgEdge": 29.5
+  }
+ },
+ "cross": {
+  "37": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 37,
+   "frac": 1.41,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  },
+  "44": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 44,
+   "frac": 1.19,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  },
+  "48": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 48,
+   "frac": 1.09,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  },
+  "52": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 52,
+   "frac": 1,
+   "zone": "CABEZA",
+   "dmgEdge": 31.5
+  },
+  "56": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 56,
+   "frac": 0.93,
+   "zone": "CABEZA",
+   "dmgEdge": 31.5
+  },
+  "60": {
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 60,
+   "frac": 0.87,
+   "zone": "CABEZA",
+   "dmgEdge": 31.5
+  }
+ },
+ "kick": {
+  "37": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 37,
+   "frac": 1.18,
+   "zone": "ENCIMA",
+   "dmgEdge": 37.5
+  },
+  "44": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 44,
+   "frac": 1,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  },
+  "48": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 48,
+   "frac": 0.91,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  },
+  "52": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 52,
+   "frac": 0.84,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  },
+  "56": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 56,
+   "frac": 0.78,
+   "zone": "CUELLO",
+   "dmgEdge": 37.5
+  },
+  "60": {
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 60,
+   "frac": 0.73,
+   "zone": "PECHO",
+   "dmgEdge": 37.5
+  }
+ }
+}

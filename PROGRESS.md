@@ -2,6 +2,15 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 2 (experimental, 2026-11-30; live unchanged)
+- `dist/preview_v7_arcade_p2.html`: same V7 art/timing/mechanics as Preview 1 (preserved: tag `v7-arcade-preview-1`, `releases/`).
+- Lab character-scale test (ESCALA / H: dummies 37–60 px, contact point from the sheet pixels, body zones, DMG edge); recommended scale + revised contact heights (`art/scale/v7_character_scale.json`, review `art/ricardo/wip/v7_arcade_p2_REVIEW.md`).
+- Optional combat feedback `src/07e_juice.js` (preview only, F3): sparks, speed lines, kick ring, recoil, dust trails, layered sound, per-attack hitstop/shake; mechanics identical.
+- Fixes (production too): one Escape skips Operación Batata + bakery intro (world still initialised, no input leak); timed missions restore the exact saved time (valid / expired / missing / invalid).
+- Preview saves isolated (`batatas_plomo_v1_v7preview`) + one-way "Importar progreso".
+- Supporting-art manifest: `portraits.<who>`, `characters.ricardo_exp.portrait` (V7 HUD portrait), NPC sheet `height`; contract `art/ART_SPEC_SUPPORTING_V7.md`; validator `tools/pipeline/support_sheet.py`.
+- Tests: `v7_p2` (37), `v7_scale`, `v7_support`; `v4_cine` updated for the single skip.
+
 ## V7 Arcade Transformation Preview 1 (experimental, 2026-11-30; live unchanged)
 - `dist/preview_v7_arcade_p1.html` (standalone, boots to the title with V7 Ricardo; manifest `milestone`; F2 = V4; `#lab` = lab): V7 idle, walk, **run (A5)**, **jab (B1)**, **cross (B2)**, **front kick (B3)**; everything else whole live V4 animations.
 - Attack art synced to the unchanged `ATK` clock with `syncWeights`; contact cell 4 on screen for every display frame of every damage window (jab/cross/kick), hp drops on cell 4. Run: foot-matched durations (net slide ≈ 0 vs 2.3 game px at 70 ms; speed 135 unchanged).

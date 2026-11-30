@@ -1,6 +1,6 @@
 """V7 A5 run: (1) planted-foot slide measured in real gameplay at the engine's run speed (135 game px/s, unchanged) for
 matched durations, 70 ms, 13/14/15/16 fps (dist/preview_v7_run_fps.html); (2) run transitions in the consolidated
-milestone build (dist/preview_v7_arcade_p1.html). RICARDO NO RECIBE DAÑO."""
+milestone build (dist/preview_v7_arcade_p2.html). RICARDO NO RECIBE DAÑO."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 errs, fails = [], []
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         ok(abs(speed - 135) < 4, f'{lab}: world run speed unchanged ({speed:.1f} px/s)')
         ok(all(r['v7'] for r in rec if r['n'] in ('run', 'walk', 'idle')), f'{lab}: run drawn with V7 cells only')
     # ---------- (2) transitions in the consolidated milestone build
-    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p1.html'); time.sleep(2)
+    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p2.html'); time.sleep(2)
     ok(ev("__G.artKey") == 'ricardo_exp', 'milestone build: V7 Ricardo')
     kb.press('Enter'); time.sleep(0.6); kb.press('Enter'); time.sleep(2.5)
     for _ in range(3):

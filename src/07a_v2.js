@@ -38,8 +38,10 @@ function loadWorld() {
     if (w.stats) Object.assign(G.stats, w.stats);
     if (w.mission && MISSIONS[w.mission.id] && !G.sv.missions[w.mission.id] && MISSIONS[w.mission.id].steps[w.mission.step]) {
       G.mission = { id: w.mission.id, step: w.mission.step, d: {} }; const st = curStep();
-      beginStepV3(st, G.mission.d); Object.assign(G.mission.d, w.mission.d || {}); G.mission.d.started = 0;
-      if (G.mission.d.timer != null) G.mission.d.timer = Math.max(10, G.mission.d.timer); // resume timed steps (never restore an already-expired clock)
+      beginStepV3(st, G.mission.d); const t0 = G.mission.d.timer; Object.assign(G.mission.d, w.mission.d || {}); G.mission.d.started = 0;
+      // timed steps resume with the exact saved remaining time; an expired clock (<= 0) stays expired (the step fails as it
+      // would have); missing / invalid data falls back to the step's own start value (or none, for boss timers not yet running)
+      const tv = G.mission.d.timer; if (typeof tv !== 'number' || !isFinite(tv)) { if (t0 != null) G.mission.d.timer = t0; else delete G.mission.d.timer; }
       if (st.k === 'carry') G.carry = { coffee: w.coffee != null ? w.coffee : 100 };
       else if (st.k === 'find') beginStep();
       else if (st.k === 'collect' && !Object.values(G.scenes).some(sc => sc.picks.some(pk => pk.id === st.item))) dropItem(st.item, G.p.x + 20, G.p.y);

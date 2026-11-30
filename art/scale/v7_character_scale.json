@@ -1,0 +1,23 @@
+{
+ "note": "EXPERIMENTAL future character scale (2026-11-30, Arcade Transformation Preview 2). Standing height in logical game px, feet on the anchor. Art targets only: hitboxes (w), damage and AI are NOT changed by this file. Sheets are drawn at density 2 (sheet px = 2 x game px).",
+ "ricardo": {"height": 67, "band": [65, 69]},
+ "classes": {
+  "civilian":    {"band": [46, 50], "keys": ["civ_business", "civ_jogger", "civ_senora", "civ_viejo", "civ_worker", "civ_trendy", "civ_tourist", "civ_none", "civ_staff", "civ_police"]},
+  "choro":       {"band": [48, 52], "recommended": [50, 52], "keys": ["choro"]},
+  "malandro":    {"band": [50, 54], "keys": ["malandro", "motorizado", "buscapleitos", "pavosaurio"]},
+  "gymbro":      {"band": [54, 60], "keys": ["gymbro", "civ_gym"]},
+  "jefecito":    {"band": [62, 76], "keys": ["jefecito"]},
+  "major_boss":  {"band": [70, 88], "keys": ["temu", "mototaxi", "trafico", "dolar"]}
+ },
+ "standard_target": {"height": 50, "why": "most frequent opponents (choros / malandros) are 48-54 px; contact heights below are set so blows land correctly from 44 to 60 px"},
+ "contact": {
+  "note": "Ricardo V7 contact point (centre of fist / boot sole on the contact cell) in game px above the ground; sheet cell y = 160 - 2 * h. Measured = current V7 art (lab scale test). Zones as % of target height: head 84-100, neck 74-84, chest 55-74, belly 36-55.",
+  "jab":        {"target": [42, 46], "measured": 50.6, "zone_on_50px": "face (84-92 %)"},
+  "cross":      {"target": [40, 45], "measured": 52.2, "zone_on_50px": "face / jaw (80-90 %)"},
+  "front_kick": {"target": [24, 30], "measured": 43.8, "zone_on_50px": "belly / lower chest (48-60 %)"},
+  "slap":       {"target": [42, 46], "zone_on_50px": "face"},
+  "roundhouse": {"target": [40, 46], "zone_on_50px": "head"},
+  "uppercut":   {"target": [38, 46], "zone_on_50px": "chin (rising)"},
+  "jumpkick":   {"target": [30, 40], "zone_on_50px": "chest"}
+ }
+}

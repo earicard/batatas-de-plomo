@@ -83,3 +83,6 @@ Flagship target: **Plaza Altamira** (`street`, x 2560–3840) — Plaza Francia,
 
 ## Cinematic panels — `cinema.<id>`
 `{ "image": "cinema/c1_caracas.png" }`. Panels are 768×432 (2× the logic resolution); the player pans/zooms inside them. Shots reference them by image path in `CINEMAS` (`src/07c_cinema.js`). Dialogue portraits are square (any size, drawn at 44 px).
+
+## V7 supporting art (prepared, 2026-11-30)
+Contract: `art/ART_SPEC_SUPPORTING_V7.md`. New manifest fields: `portraits.<who>` for any speaker (cinema / mayor calls use them before the cinema image), `characters.ricardo_exp.portrait` (portrait set used while that experimental Ricardo sheet is active), `characters.<enemy|boss|civ_role>.height` (game px; bubbles and hit effects follow the art, hitboxes unchanged). Validate with `python3 tools/pipeline/support_sheet.py --manifest <file>`; scale targets `art/scale/v7_character_scale.json`.

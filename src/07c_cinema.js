@@ -162,7 +162,7 @@ function cineBox(L, C) {
   if (!narr && L.who !== 'tv') {
     const px = bx + 4, py = by + 3, ps = 44; g.fillStyle = '#000'; g.fillRect(px - 1, py - 1, ps + 2, ps + 2);
     if (L.who === 'ricardo') { if (!drawPortraitAsset(g, px, py, L.ex || 'smirk', ps)) drawPortrait(g, px, py, L.ex || 'smirk', 1); }
-    else { const im = cineImg(sp.img); if (im) g.drawImage(im, 0, 0, im.width, im.height, px, py, ps, ps); }
+    else if (!drawPortraitAsset(g, px, py, L.ex || 'neutral', ps, L.who)) { const im = cineImg(sp.img); if (im) g.drawImage(im, 0, 0, im.width, im.height, px, py, ps, ps); }
     tx = px + ps + 8;
   }
   if (sp.name) drawText(g, tr(sp.name), tx, by + 5, sp.col, { sh: '#000' });

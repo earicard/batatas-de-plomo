@@ -30,12 +30,12 @@ with sync_playwright() as pw:
     # no accidental attack right after: Ricardo not attacking
     time.sleep(0.2); ok(ev("__G.p.st") != 'atk', 'no attack leaked after advancing')
     # 2) new game again + skip immediately
-    title(); key('Enter'); time.sleep(0.3); key('Escape'); time.sleep(0.4); ok(mode() == 'intro', 'skip immediately -> intro')
+    title(); key('Enter'); time.sleep(0.3); key('Escape'); time.sleep(0.4); ok(mode() == 'play', 'skip immediately -> gameplay (one skip skips the whole introduction)')
     ok(ev("__G.p.st") != 'atk', 'skip does not trigger an attack')
     # 3) skip halfway
     title(); key('Enter'); time.sleep(0.5)
     for _ in range(6): key('j'); time.sleep(0.12); key('j'); time.sleep(0.12)
-    mid = shot(); key('Escape'); time.sleep(0.4); ok(mode() == 'intro' and mid not in (None, 'panorama'), f'skip halfway from {mid}')
+    mid = shot(); key('Escape'); time.sleep(0.4); ok(mode() == 'play' and mid not in (None, 'panorama'), f'skip halfway from {mid} -> gameplay')
     # 4) continue does not replay the cinematic
     time.sleep(0.3); ev("__G.mode='play'"); ev("__B.startMission && 0"); time.sleep(0.2)
     pg.reload(); time.sleep(1.2); key('Enter'); time.sleep(0.4); key('s'); time.sleep(0.15); key('Enter'); time.sleep(0.6)

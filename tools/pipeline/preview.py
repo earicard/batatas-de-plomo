@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from contract import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True, action='append', help='wip batch, optionally batch:LABEL; repeat to compare several sheets')
-ap.add_argument('--name'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--milestone', help='playable milestone build: "es title|en title" — boots to the title screen with the first experimental sheet as Ricardo (lab via #lab, F2 still cycles)'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
+ap.add_argument('--name'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--milestone', help='playable milestone build: "es title|en title" — boots to the title screen with the first experimental sheet as Ricardo (lab via #lab, F2 still cycles)'); ap.add_argument('--juice', action='store_true', help='milestone builds: optional combat feedback on (F3 toggles in game)'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
 # batch spec: dir[:LABEL[:timing_override.json]] — the same cells can be previewed with different timing (no duplicate images)
 batches = [(b.split(':')[0], b.split(':')[1] if b.count(':') >= 1 else b.split(':')[0].upper(), b.split(':')[2] if b.count(':') >= 2 else None) for b in a.batch]
 name = a.name or batches[0][0]; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', batches[0][0])
@@ -34,7 +34,7 @@ for n, (b, label, tover) in enumerate(batches):
     print(f'--- {label} ({key})'); print(v.stdout[-1200:])
 out_html = f'dist/preview_{name}.html'
 if a.milestone:
-    mm = json.load(open(man, encoding='utf-8')); mm['milestone'] = {'title': a.milestone, 'artKey': 'ricardo_exp'}
+    mm = json.load(open(man, encoding='utf-8')); mm['milestone'] = {'title': a.milestone, 'artKey': 'ricardo_exp', **({'juice': True} if a.juice else {})}
     json.dump(mm, open(man, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 subprocess.run([py, os.path.join(ROOT, 'build.py'), '--manifest', os.path.relpath(os.path.join(pdir, 'manifest.json'), ROOT), '--out', out_html], check=True, cwd=ROOT)
 delivered = json.load(open(man))['characters']['ricardo_exp']['delivered']

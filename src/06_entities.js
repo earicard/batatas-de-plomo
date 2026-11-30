@@ -162,7 +162,7 @@ function doHits(p, A, a) {
     if (!hitBox(p, A, pr)) continue; a.hit.add('p' + pr.id); hitProp(pr, A, p); any = true;
   }
   if (any) { trinidad(a.name || (A.pose === 'charge' ? 'charge' : ''), A); if (A.belly) unlockAch('lipa'); if (A.big) G.impact = { x: p.x + p.dir * 22, y: p.y - 30, t: 0 };
-    G.freeze = A.big ? 0.13 : 0.07; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } }
+    G.freeze = A.big ? 0.13 : 0.07; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } juiceAfterHits(); }
   if (A.shock && !a.sh && a.t > A.a[0]) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); AU.sfx('boom', 0.6); G.shake = 5; }
 }
 const POWS = ['¡PAF!', '¡POW!', '¡TAS!', '¡PUM!', '¡ZAS!', '¡CRAC!', '¡PLOMO!'];
@@ -173,6 +173,7 @@ function hitEnt(e, A, src) {
   spark(e.x - dir * 2, e.y - e.z - (e.boss ? 34 : 22), A.big);
   addFloat(e.x, e.y - e.z - (e.boss ? 52 : 40), String(dmg), A.big ? '#ffe040' : '#ffffff');
   if (A.big && chance(0.5)) addFloat(e.x + rr(-8, 8), e.y - 30, pick(POWS), '#ff5030', 1);
+  juiceHit(e, A, src, dir);   // optional presentation (experimental builds only)
   if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)) * (G.foodBuff > 0 ? 2 : 1); comboCheck(); }
   if (e.kind === 'npc') onCivHit(e);
   if (e.boss && BOSS_HOOKS[e.boss] && BOSS_HOOKS[e.boss].onHit && e.hp > 0) BOSS_HOOKS[e.boss].onHit(e, dmg);

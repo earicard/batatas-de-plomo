@@ -9,6 +9,23 @@ const LAB_HIT = { punch: [2, 26], cross: [2, 28], slap: [2, 30], kick: [4, 34], 
 // (multi-sheet compare: V4 + every ricardo_exp* sheet)
 const LAB_BG = ['plaza', 'chacao', 'panaderia', 'flat'], LAB_VIEW = ['live', 'exp', 'side'];
 // transition chains: [anim, seconds] (attacks use their real duration when seconds is omitted)
+// ---- character-scale test (experimental, lab only): the dummy is drawn scaled to a target height; its hitbox (w 7) is NOT changed
+const LAB_SCALES = [37, 44, 48, 52, 56, 60];
+// body zones as fractions of the target's height (feet = 0): where a blow lands
+const LAB_ZONES = [[0.84, 1.01, 'CABEZA|HEAD'], [0.74, 0.84, 'CUELLO|NECK'], [0.55, 0.74, 'PECHO|CHEST'], [0.36, 0.55, 'BARRIGA|BELLY'], [0.0, 0.36, 'PIERNAS|LEGS']];
+function labZone(f) { if (f > 1.01) return 'ENCIMA|ABOVE'; const z = LAB_ZONES.find(([a, b]) => f >= a && f < b); return z ? z[2] : 'PIERNAS|LEGS'; }
+// leading tip of a cell (rightmost opaque column above the boots' rows) -> [game px ahead of the anchor, game px above the ground]
+function labTip(d, f) {
+  if (!d._px) { const [cv, c] = mkCanvas(d._im.width, d._im.height); c.drawImage(d._im, 0, 0); d._px = c.getImageData(0, 0, cv.width, cv.height); }
+  d._tips = d._tips || {}; if (d._tips[f.i] !== undefined) return d._tips[f.i];
+  const P_ = d._px, cols = d._cols, cx = (f.i % cols) * d.frameW, cy = Math.floor(f.i / cols) * d.frameH, ax = f.ax != null ? f.ax : d.anchor[0], ay = f.ay != null ? f.ay : d.anchor[1];
+  const lim = Math.round(d.frameH * 0.86); let best = -1, ys = [];
+  for (let x = d.frameW - 1; x >= 0 && best < 0; x--) for (let y = 0; y < lim; y++) if (P_.data[((cy + y) * P_.width + cx + x) * 4 + 3] > 127) { best = x; break; }
+  if (best < 0) return (d._tips[f.i] = null);
+  for (let x = best; x > best - 4; x--) for (let y = 0; y < lim; y++) if (P_.data[((cy + y) * P_.width + cx + x) * 4 + 3] > 127) ys.push(y);
+  const ym = ys.reduce((a, b) => a + b, 0) / ys.length;
+  return (d._tips[f.i] = [(best - ax) / d.density, (ay - ym) / d.density, (ay - Math.min(...ys)) / d.density, (ay - Math.max(...ys)) / d.density]);
+}
 const LAB_SEQ = [
   { n: 'idle > walk > run > idle', s: [['idle', 1.0], ['walk', 1.4], ['run', 1.4], ['idle', 1.0]] },
   { n: 'idle > jab > cross > kick > idle', s: [['idle', 0.8], ['punch'], ['idle', 0.15], ['cross'], ['idle', 0.15], ['kick'], ['idle', 1.0]] },
@@ -33,7 +50,7 @@ function labAnims() {
 }
 function startLab() {
   resetWorld(); G.mode = 'lab'; G.zoom = 1; G.artKey = null;
-  G.lab = { i: 0, t: 0, speed: 1, pause: false, k: 0, onion: false, guides: true, zoom: 1, view: hasExp() ? 0 : 1, bg: 0, seq: 0, dummy: true, tread: true, keys: [], btns: [] };
+  G.lab = { i: 0, t: 0, speed: 1, pause: false, k: 0, onion: false, guides: true, zoom: 1, view: hasExp() ? 0 : 1, bg: 0, seq: 0, dummy: true, tread: true, scaleI: 0, keys: [], btns: [] };
 }
 window.addEventListener('keydown', e => {
   if (e.code === 'F2' && hasExp() && G.mode !== 'lab') { const ks = [null].concat(expKeys()); G.artKey = ks[(ks.indexOf(G.artKey || null) + 1) % ks.length]; announce(tr('ARTE|ART') + ': ' + artLabel(G.artKey), '#80ffff'); e.preventDefault(); return; }
@@ -55,6 +72,7 @@ function labAct(c) {
   else if (c === 'KeyB' || c === 'bg') L.bg = (L.bg + 1) % LAB_BG.length;
   else if (c === 'KeyS' || c === 'seq') { L.seq = (L.seq + 1) % (LAB_SEQ.length + 1); L.t = 0; L.pause = false; }
   else if (c === 'KeyD' || c === 'dummy') L.dummy = !L.dummy;
+  else if (c === 'KeyH' || c === 'scale') { L.scaleI = (L.scaleI + 1) % (LAB_SCALES.length + 1); L.dummy = true; }
   else if (c === 'KeyT' || c === 'tread') L.tread = !L.tread;
   else if (c === 'KeyP' || c === 'play') { const vk = labViews()[L.view], ex = vk === 'all' ? expKeys().slice(-1)[0] || null : vk === 'ricardo' ? null : vk; resetWorld(); G.lab = null; G.mode = 'play'; G.artKey = ex; G.p.x = 3010; G.p.y = 176; G.camX = 2830; G.zoom = 1; AU.init(); AU.cur = null; updateMusic(); announce(ex ? artLabel(ex) + ' · F2' : 'PLAZA ALTAMIRA', '#80ffff'); }
   else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; G.artKey = (AM().milestone || {}).artKey || null; toTitle(); }
@@ -92,7 +110,24 @@ function labDraw(key, name, x, y, label) {
     const hit = LAB_HIT[nm]; if (hit) { g.fillStyle = 'rgba(255,150,30,0.35)'; g.fillRect(x + hit[0], y - 50, hit[1] - hit[0], 30); }
     if (hit && L.dummy && (labViews()[L.view] !== 'all' || expKeys().length < 2)) {   // a real enemy whose centre sits at the furthest distance the engine still counts as a hit
       const e = L._dummy || (L._dummy = mkEnemy('choro', 0, 0, null)); e.x = x + hit[1] + (e.w || 6) * 0.5 + G.camX; e.y = y; e.dir = -1; e.st = 'idle'; e.flash = 0; e.t = 0;
-      drawEntity(e); drawText(g, 'MAX', x + hit[1] + 3, y + 6, '#ffb060', { align: 'c', ol: '#000' });
+      const tH = L.scaleI ? LAB_SCALES[L.scaleI - 1] : 0, base = e.look.lH + e.look.tH + e.look.hH, sc = tH ? tH / base : 1, ex = Math.round(e.x - G.camX);
+      g.save(); g.translate(ex, y); g.scale(sc, sc); g.translate(-ex, -y); drawEntity(e); g.restore();
+      drawText(g, 'MAX', x + hit[1] + 3, y + 6, '#ffb060', { align: 'c', ol: '#000' });
+      if (tH) {   // scale test overlays: target height, body zones, dummy ground anchor, damage-registration edge, actual contact point
+        const dh = Math.round(base * sc), right = ex + 10;
+        P(g, ex - 12, y - dh, 24, 1, '#ffffff'); drawText(g, dh + 'px', right + 2, y - dh - 3, '#fff', { ol: '#000' });
+        LAB_ZONES.forEach(([a, b], zi) => P(g, right, Math.round(y - dh * b), 2, Math.max(1, Math.round(dh * (b - a))), ['#ff6060', '#ffa040', '#60d0ff', '#ffe040', '#80ff80'][zi]));
+        P(g, ex - 3, y, 7, 1, '#40a0ff'); P(g, ex, y - 2, 1, 5, '#40a0ff');
+        P(g, x + hit[1] + 3, y - dh - 6, 1, dh + 6, 'rgba(255,150,30,0.9)'); drawText(g, 'DMG', x + hit[1] + 3, y - dh - 13, '#ffb060', { align: 'c', ol: '#000' });
+        const tip = labTip(d, f);
+        if (tip) {
+          const tx = Math.round(x + tip[0]), ty = Math.round(y - air - tip[1]);
+          P(g, tx - 4, ty, 9, 1, '#ff2020'); P(g, tx, ty - 4, 1, 9, '#ff2020'); P(g, tx - 1, ty - 1, 3, 3, '#ffff60');
+          const frac = tip[1] / dh, zone = labZone(frac);
+          L._contact = { anim: nm, k: fi.k, tipAhead: tip[0], tipH: +tip[1].toFixed(1), tipTop: +tip[2].toFixed(1), tipBot: +tip[3].toFixed(1), dummyH: dh, frac: +frac.toFixed(2), zone: tr(zone), dmgEdge: hit[1] + 3.5 };
+          drawText(g, `${tr('CONTACTO|CONTACT')} ${tip[1].toFixed(0)}px = ${Math.round(frac * 100)}% ${tr(zone)}`, W / 2, 40, frac > 1.01 ? '#ff6060' : '#80ff80', { align: 'c', ol: '#000' });
+        }
+      }
     }
     const h = sheetHand(d, nm, f); if (h) { P(g, Math.round(x + h[0]) - 1, Math.round(y - air + h[1]) - 1, 3, 3, '#ff40ff'); }
   }
@@ -120,7 +155,7 @@ function renderLab() {
   drawText(g, `${tim} · x${L.speed}${L.pause ? ' · PAUSA' : ''}${L.onion ? ' · ONION' : ''} · ${bg.toUpperCase()} · ${vk === 'all' ? tr('TODOS|ALL') : artLabel(vk)}`, 4, 12, '#ccc');
   drawText(g, `${L.i % A.length + 1}/${A.length}`, W - 4, 3, '#aaa', { align: 'r' });
   // touch/mouse buttons
-  const B = [['◄', 'prev'], ['►', 'next'], ['-', 'slower'], ['+', 'faster'], ['II', 'pause'], ['>|', 'step'], ['ONION', 'onion'], ['GUIA', 'guides'], ['ZOOM', 'zoom'], ['VISTA', 'view'], ['FONDO', 'bg'], ['SEC', 'seq'], ['MUÑECO', 'dummy'], ['CINTA', 'tread'], ['JUGAR', 'play'], ['SALIR', 'exit']];
+  const B = [['◄', 'prev'], ['►', 'next'], ['-', 'slower'], ['+', 'faster'], ['II', 'pause'], ['>|', 'step'], ['ONION', 'onion'], ['GUIA', 'guides'], ['ZOOM', 'zoom'], ['VISTA', 'view'], ['FONDO', 'bg'], ['SEC', 'seq'], ['MUÑECO', 'dummy'], ['ESCALA', 'scale'], ['CINTA', 'tread'], ['JUGAR', 'play'], ['SALIR', 'exit']];
   L.btns = []; const rowsN = B.reduce((acc, [lab]) => { const w = textW(lab) + 6; if (acc.x + w > W - 2) { acc.r++; acc.x = 2; } acc.x += w + 2; return acc; }, { r: 1, x: 2 }).r;
   let x = 2, y = H - 13 * rowsN; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, y - 2, W, 13 * rowsN + 2);
   for (const [lab, act] of B) { const w = textW(lab) + 6; if (x + w > W - 2) { x = 2; y += 13; } g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(x, y, w, 11); drawText(g, lab, x + 3, y + 2, '#fff'); L.btns.push([x, y, w, 11, act]); x += w + 2; }
