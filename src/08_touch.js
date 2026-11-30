@@ -5,10 +5,11 @@ function initTouch() {
   const T = document.getElementById('touch');
   T.innerHTML = `<div id="stick"><div id="knob"></div></div>
   <div id="btns">
-    <button data-a="special" class="b sp">L<small>BATATAZO</small></button><button data-a="act" class="b">E<small>ACCIÓN</small></button><button data-a="drop" class="b">Q<small>LANZAR</small></button>
-    <button data-a="punch" class="b big">J<small>PUÑO</small></button><button data-a="kick" class="b big">K<small>PATADA</small></button><button data-a="jump" class="b big">⤒<small>SALTO</small></button>
+    <button data-a="special" class="b sp">L<small data-k="t_special"></small></button><button data-a="act" class="b">E<small data-k="t_act"></small></button><button data-a="drop" class="b">Q<small data-k="t_drop"></small></button>
+    <button data-a="punch" class="b big">J<small data-k="t_punch"></small></button><button data-a="kick" class="b big">K<small data-k="t_kick"></small></button><button data-a="jump" class="b big">⤒<small data-k="t_jump"></small></button>
   </div>
-  <div id="tops"><button data-a="map" class="b sm">MAPA</button><button data-a="pause" class="b sm">II</button></div>`;
+  <div id="tops"><button data-a="map" class="b sm" data-k="t_map"></button><button data-a="run" class="b sm">⇧</button><button data-a="pause" class="b sm">II</button></div>`;
+  relabelTouch();
   T.querySelectorAll('button').forEach(b => {
     const a = b.dataset.a;
     const dn = e => { e.preventDefault(); AU.init(); if (!IN.t[a]) inFire(a); IN.t[a] = true; b.classList.add('on'); try { b.setPointerCapture(e.pointerId); } catch (_) { } };
@@ -30,6 +31,7 @@ function initTouch() {
   document.addEventListener('gesturestart', e => e.preventDefault());
   applyTouch();
 }
+window.relabelTouch = function relabelTouch() { document.querySelectorAll('#touch [data-k]').forEach(el => { el.textContent = T(el.dataset.k); }); };
 function applyTouch() { document.body.classList.toggle('touch', touchOn()); resize(); }
 function resize() {
   const vw = window.innerWidth, vh = window.innerHeight, t = touchOn(), portrait = vh > vw * 1.1;

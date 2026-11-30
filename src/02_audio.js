@@ -186,7 +186,29 @@ const TRACKS = {
     brass: ['Em:1 . . . . . . . . . Em:1 . Em:1 . . .', 'C:1 . . . . . . . . . D:1 . B7:1 . . .'],
     dr: ['k.o.s.o.k.o.s.oh'], pc: ['c.c.c.c.c.c.c.c.'] } },
 };
-const TRACK_ORDER = ['title', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym'];
+Object.assign(TRACKS, {
+  lipa: { name: 'Senda Lipa Funk', bpm: 94, len: 4, swing: 0.1, ch: {
+    bass: ['E1:3 . . E2^ . . G1 A1 . . E1 . D2^ . B1 G1', 'E1:3 . . E2^ . . G1 A1 . A1 C2 . D2^ D#2^ E2^ .', 'A1:3 . . A2^ . . C2 D2 . . A1 . G2^ . E2 D2', 'B1:2 . B2^ . A1:2 . A2^ . G1:2 . G2^ . F#1 F#2^ B1 .'],
+    brass: ['', 'E7:1 . . E7:1 . . . . . . . . E7:2 . . .', '', 'B7:2 . . . A7:2 . . . G7:2 . . . F#7:1 . B7:1 .'],
+    lead: ['. . . . B4 . D5 . E5:3 . . D5 . B4 . .', '. . . . . . . . G5 . E5 . D5 . B4 .', '. . . . C5 . E5 . A5:3 . . G5 . E5 . .', 'D#5:2 . F#5 . B5:4 . . . A5 . F#5 . D#5 . . .'],
+    dr: ['k..ks.h.k.hks.h.', 'k..ks.h.k.hks.h.', 'k..ks.h.k.hks.h.', 'k.k.s.ssk.k.ssss'], pc: ['c..c..c...c.c...'] }, vol: { bass: 1.25 } },
+  gaita: { name: 'Gaitas de Plomo', bpm: 118, len: 4, swing: 0.16, ch: {
+    bass: ['G1:2 . D2 . G1:2 . D2 . G1 . D2 . G1 . B1 .', 'D2:2 . A1 . D2:2 . A1 . D2 . A1 . D2 . F#1 .', 'C2:2 . G1 . C2:2 . G1 . D2:2 . A1 . D2 . F#2 .', 'G1:2 . D2 . G1:2 . D2 . G1 . B1 . D2 . G1 .'],
+    pno: ['G:1 . G:1 G:1 . G:1 G:1 . G:1 . G:1 G:1 . G:1 G:1 .', 'D7:1 . D7:1 D7:1 . D7:1 D7:1 . D7:1 . D7:1 D7:1 . D7:1 D7:1 .', 'C:1 . C:1 C:1 . C:1 C:1 . D7:1 . D7:1 D7:1 . D7:1 D7:1 .', 'G:1 . G:1 G:1 . G:1 G:1 . G:1 . G:1 G:1 . G:1 G:1 .'],
+    lead: ['B4 . D5 . G5:2 . F#5 E5 D5:2 . B4 . D5 . .', 'A4 . C5 . F#5:2 . E5 D5 C5:2 . A4 . F#4 . .', 'E5 . G5 . E5 . C5 . F#5 . A5 . F#5 . D5 .', 'G5:3 . . F#5 . D5 . B4:2 . G4:4 . . . . .'],
+    dr: ['g.GgG.g.g.GgG.gG'], pc: ['h.hhh.hhh.hhh.hh'], pc2: ['k.....k.....k...'] }, vol: { pno: 1.1 } },
+  noche: { name: 'Caracas de Noche', bpm: 82, len: 4, swing: 0.1, ch: {
+    tri: ['D2:3 . . A2 . . C3:2 . D2:3 . . F2 . . A2:2 .', 'G1:3 . . D2 . . F2:2 . G1:3 . . B1 . . D2:2 .', 'C2:3 . . G2 . . Bb2:2 . C2:3 . . E2 . . G2:2 .', 'A1:3 . . E2 . . G2:2 . A1:3 . . C#2 . . E2:2 .'],
+    pno: ['Dm9:6 . . . . . . . Dm9:4 . . . . . . .', 'G9:6 . . . . . . . G9:4 . . . . . . .', 'Cm9:6 . . . . . . . C9:4 . . . . . . .', 'A7:6 . . . . . . . A7:4 . . . . . . .'],
+    lead: ['. . . . F5:4 . . . E5:2 . D5:2 . A4:4 . . .', '. . . . B4:2 . D5:2 . F5:6 . . . . . . .', '. . . . Eb5:4 . . . D5:2 . C5:2 . G4:4 . . .', 'C#5:4 . . . E5:4 . . . G5:6 . . . . . . .'],
+    dr: ['k...h...k.k.h...'], pc: ['..r...r...r...r.'] }, vol: { lead: 0.6, pno: 1.3 } },
+  trinidad: { name: 'La Santísima Trinidad', bpm: 146, len: 4, ch: {
+    bass: ['C2 C3^ C2 C2 G1 G2^ G1 G1 A1 A2^ A1 A1 F1 F2^ G1 G2^', 'C2 C3^ C2 C2 G1 G2^ G1 G1 A1 A2^ A1 A1 F1 F2^ G1 G2^', 'F1 F2^ F1 F1 C2 C3^ C2 C2 D2 D3^ D2 D2 G1 G2^ G1 B1', 'C2 C3^ E2 G2 C3^ G2 E2 C2 G1 G2^ B1 D2 G2^ . G1 .'],
+    brass: ['C:2 . . . G:2 . . . Am:2 . . . F:1 . G:1 .', 'C:2 . . . G:2 . . . Am:2 . . . F:1 . G:1 .', 'F:2 . . . C:2 . . . Dm:2 . . . G:2 . . .', 'C:1 . C:1 . C:1 . . . G:1 . G:1 . G7:3 . . .'],
+    lead: ['G5:2 . E5 . G5 . C6:3 . . B5 . A5 . G5 .', 'E5:2 . D5 . C5 . D5:3 . . E5 . F5 . D5 .', 'A5:2 . F5 . A5 . C6:3 . . D6 . C6 . B5 .', 'C6:3 . . B5 . G5 . E5 . D5 . C5:4 . . .'],
+    dr: ['k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.s.s.ssk.s.ssss'], pc: ['x.......c.c.c.c.', '', '', ''] } },
+});
+const TRACK_ORDER = ['title', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym', 'lipa', 'gaita', 'noche', 'trinidad'];
 // salsa extras: merge cowbell & conga into percussion via extra channels
 TRACKS.salsa.ch.pc2 = [TRACKS.salsa.extra.cow]; TRACKS.salsa.ch.pc3 = [TRACKS.salsa.extra.conga];
 // patch compile for extra perc channels
@@ -221,5 +243,8 @@ const SFX = {
   voice(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.12 * v, 0.15, 0.4, t + 0.2); const f1 = filt(c, 'bandpass', 800, 5, g), f2 = filt(c, 'bandpass', 1200, 5, g); const base = 110 + Math.random() * 60; const o = osc(c, 'sawtooth', base, t, f1); o.connect(f2); o.frequency.linearRampToValueAtTime(base * 1.4, t + 0.06); o.frequency.linearRampToValueAtTime(base * 0.8, t + 0.25); o.start(t); o.stop(t + 0.3); },
   bark(c, t, v, d) { SFX.voice(c, t, 1.4 * v, d); },
   splash(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.3 * v, 0.5, 0.01, t + 0.5); noiseSrc(c, t, 0.6, filt(c, 'bandpass', 1500, 0.6, g)); },
+  boing(c, t, v, d) { const g = gainEnv(c, d, t, 0.002, 0.4 * v, 0.35, 0.01, t + 0.4); const o = osc(c, 'sine', 90, t, g); o.frequency.setValueAtTime(90, t); o.frequency.linearRampToValueAtTime(240, t + 0.06); o.frequency.exponentialRampToValueAtTime(70, t + 0.35); const l = c.createOscillator(); l.frequency.value = 22; const lg = c.createGain(); lg.gain.value = 30; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + 0.4); o.start(t); o.stop(t + 0.42); DRUM.k(c, t, 0.7 * v, d); },
+  pat(c, t, v, d) { for (let i = 0; i < 2; i++) { const e = t + i * 0.16; const g = gainEnv(c, d, e, 0.001, 0.35 * v, 0.07, 0.01, e + 0.07); noiseSrc(c, e, 0.08, filt(c, 'lowpass', 900, 1, g)); const g2 = gainEnv(c, d, e, 0.001, 0.4 * v, 0.1, 0.01, e + 0.1); const o = osc(c, 'sine', 110, e, g2); o.frequency.exponentialRampToValueAtTime(70, e + 0.1); o.start(e); o.stop(e + 0.12); } },
+  eat(c, t, v, d) { for (let i = 0; i < 3; i++) { const e = t + i * 0.11; const g = gainEnv(c, d, e, 0.001, 0.25 * v, 0.05, 0.01, e + 0.05); noiseSrc(c, e, 0.06, filt(c, 'bandpass', 1400 + i * 300, 2, g)); } },
   bird(c, t, v, d) { for (let i = 0; i < 3; i++) { const e = t + i * 0.09; const g = gainEnv(c, d, e, 0.002, 0.06 * v, 0.06, 0.01, e + 0.06); const o = osc(c, 'sine', 2200, e, g); o.frequency.exponentialRampToValueAtTime(3400, e + 0.05); o.start(e); o.stop(e + 0.08); } },
 };

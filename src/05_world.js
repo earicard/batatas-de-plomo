@@ -8,7 +8,7 @@ const SKYK = [[0, '#0b0e2a', '#1c2050'], [0.22, '#2a2050', '#e07850'], [0.3, '#5
 function skyCols(t) { for (let i = 0; i < SKYK.length - 1; i++) { const a = SKYK[i], b = SKYK[i + 1]; if (t >= a[0] && t <= b[0]) { const k = (t - a[0]) / (b[0] - a[0]); return [mix(a[1], b[1], k), mix(a[2], b[2], k)]; } } return ['#3a8ae0', '#a8d8f8']; }
 function nightness(t) { if (t < 0.2 || t > 0.86) return 1; if (t < 0.3) return 1 - (t - 0.2) / 0.1; if (t > 0.76) return (t - 0.76) / 0.1; return 0; }
 
-let AVILA, AVILA_N, SKYLINE, SKYLINE_N;
+let AVILA, AVILA_N, AVILA_FAR, SKYLINE, SKYLINE_N;
 function buildAvila() {
   const w = W + Math.ceil(STREET_W * 0.08) + 40, h = 130; const [cv, c] = mkCanvas(w, h); const [nv, n] = mkCanvas(w, h);
   const r = srand(77); const hts = [];
@@ -25,7 +25,14 @@ function buildAvila() {
   for (let i = 0; i < 6; i++) { c.fillStyle = '#5a6a7a'; c.fillRect(px - 2, hy - 15 + i * 2.6, 5, 1); n.fillStyle = '#ffe9a0'; if (i % 2) n.fillRect(px - 2, Math.round(hy - 15 + i * 2.6), 5, 1); }
   c.fillStyle = '#d0d0c8'; c.fillRect(px - 5, hy - 1, 11, 2);
   c.fillStyle = '#3a4a4a'; for (let x = px + 10; x < px + 150; x++) { const y = Math.round(hy + (x - px - 10) * 0.42); c.fillRect(x, y, 1, 1); }
+  // forest texture: clumps of tree crowns with light on top
+  const r2 = srand(5);
+  for (let i = 0; i < 2600; i++) { const x = Math.floor(r2() * w), top = Math.round(hts[x] || 60), y = top + 3 + Math.floor(r2() * (h - top - 6)); const d = (y - top) / (h - top); c.fillStyle = mix('#7cb07a', '#244a30', d); c.fillRect(x, y, 2, 1); c.fillStyle = mix('#5a8a5a', '#1c3a26', d); c.fillRect(x, y + 1, 2, 1); }
   AVILA = cv; AVILA_N = nv;
+  // distant blue ridge behind El Ávila (atmospheric depth)
+  const fw = W + Math.ceil(STREET_W * 0.04) + 40; const [fv, f] = mkCanvas(fw, 130);
+  for (let x = 0; x < fw; x++) { const t = x / fw, top = Math.round(30 + Math.sin(t * 7 + 2) * 12 + Math.sin(t * 17) * 5 + Math.sin(t * 3.1) * 8); for (let y = top; y < 130; y++) { f.fillStyle = mix('#9ab8c8', '#7a98a8', (y - top) / 100); f.fillRect(x, y, 1, 1); } }
+  AVILA_FAR = fv;
 }
 function buildSkyline() {
   const w = W + Math.ceil(STREET_W * 0.3) + 40, h = BASE; const [cv, c] = mkCanvas(w, h); const [nv, n] = mkCanvas(w, h); const r = srand(1234);
@@ -134,7 +141,7 @@ function buildStreet() {
   building(c, n, r, 704, 150, 58, { wall: '#f0d878', rail: true, store: { sign: 'AREPERA LA REINA', sbg: '#e05020', door: 75, awn: ['#e05020', '#f8e8c0'], goods: ['#f0e0b0', '#f8f0d0'] } });
   building(c, n, r, 858, 104, 80, { wall: '#c8d8e0', store: { sign: SIGNS[1].split('|')[0], sbg: '#3050a0', grill: true, goods: ['#222', '#3a8ae0'] }, tank: true });
   metroEntrance(c, n, 970, 'METRO CHACAO');
-  building(c, n, r, 1024, 120, 90, { wall: '#e0b890', rail: true, store: { sign: 'LICORERÍA EL DESPECHO', sbg: '#6a1a8a', grill: true, goods: ['#3a6a2a', '#8a2a2a', '#e8c040'] }, antenna: true });
+  building(c, n, r, 1024, 120, 90, { wall: '#e0b890', rail: true, store: { sign: 'TASCA Y LICORERÍA EL DESPECHO', sbg: '#6a1a8a', door: 60, goods: ['#3a6a2a', '#8a2a2a', '#e8c040'] }, antenna: true });
   building(c, n, r, 1148, 132, 68, { wall: '#f0e8d8', store: { sign: SIGNS[5].split('|')[0], sbg: '#2a8a4a', awn: ['#e8c838', '#2a8a4a'], goods: ['#e03030', '#f0d040', '#e8e8e8'] } });
   // ===== AV. FRANCISCO DE MIRANDA =====
   building(c, n, r, 1280, 120, 118, { wall: '#a8aeb4', glass: '#4a6a8a', ww: 8, gx: 12, gy: 12, band: true, store: { sign: SIGNS[8].split('|')[0], sbg: '#444', grill: true }, antenna: true });
@@ -164,9 +171,10 @@ function buildStreet() {
   palm(c, 2800, BASE + 4, 56); palm(c, 2860, BASE + 2, 48); palm(c, 3290, BASE + 2, 52); palm(c, 3350, BASE + 4, 58);
   { const ox = 3070; P(c, 2840, BASE - 18, 460, 18, '#d8d0c0'); P(c, 2840, BASE - 18, 460, 2, '#f0e8d8'); P(c, 2844, BASE - 15, 452, 13, '#3a8ac0');
     P(c, ox - 22, BASE - 30, 44, 12, '#e8e4dc'); P(c, ox - 26, BASE - 33, 52, 4, '#f4f0e8'); P(c, ox - 18, BASE - 38, 36, 6, '#dcd8d0');
-    for (let y = 0; y < 118; y++) { const hw = Math.round(9 - y * 0.035); P(c, ox - hw, BASE - 38 - y, hw, 1, '#f2f0ea'); P(c, ox, BASE - 38 - y, hw, 1, '#c8c6be'); }
-    for (let y = 0; y < 8; y++) { P(c, ox - (8 - y) / 2, BASE - 156 - y, (8 - y), 1, y < 4 ? '#e8e6de' : '#d8d6ce'); }
-    n.fillStyle = 'rgba(255,240,200,0.35)'; n.fillRect(ox - 10, BASE - 156, 20, 120);
+    for (let y = 0; y < 84; y++) { const hw = Math.round(8 - y * 0.04); P(c, ox - hw, BASE - 38 - y, hw, 1, '#f4f2ec'); P(c, ox - hw, BASE - 38 - y, 1, 1, '#ffffff'); P(c, ox, BASE - 38 - y, hw, 1, '#c4c2ba'); P(c, ox + hw - 1, BASE - 38 - y, 1, 1, '#a8a69e'); if (y % 14 === 0) { P(c, ox - hw, BASE - 38 - y, hw * 2, 1, '#dedcd4'); } }
+    for (let y = 0; y < 9; y++) { const w2 = Math.max(1, Math.round((9 - y) / 2)); P(c, ox - w2, BASE - 122 - y, w2, 1, '#eeece4'); P(c, ox, BASE - 122 - y, w2, 1, '#bcbab2'); }
+    P(c, ox - 1, BASE - 132, 2, 2, '#e8d070');
+    n.fillStyle = 'rgba(255,240,200,0.35)'; n.fillRect(ox - 10, BASE - 132, 20, 96);
     drawText(c, 'PLAZA FRANCIA', ox, BASE - 28 + 1, '#8a7a5a', { align: 'c' }); }
   metroEntrance(c, n, 3318, 'METRO ALTAMIRA');
   building(c, n, r, 3376, 180, 84, { wall: '#f8e8c8', rail: true, store: { sign: 'PANADERÍA LA FLOR DE ALTAMIRA', sbg: '#8a4a1a', sfg: '#ffe8b0', door: 90, awn: ['#8a4a1a', '#f8e8c8'], goods: ['#d8a050', '#e8c070', '#b87830'] } });
@@ -178,6 +186,23 @@ function buildStreet() {
   for (let x = 120; x < STREET_W; x += 220) { P(c, x, BASE - 46, 2, 48, '#3a3a3a'); P(c, x - 4, BASE - 48, 10, 3, '#3a3a3a'); P(c, x - 3, BASE - 45, 8, 2, '#f8f0c0'); n.fillStyle = 'rgba(255,230,150,0.9)'; n.fillRect(x - 3, BASE - 45, 8, 2); n.fillStyle = 'rgba(255,220,140,0.12)'; n.beginPath(); n.moveTo(x - 3, BASE - 43); n.lineTo(x - 22, BASE + 30); n.lineTo(x + 24, BASE + 30); n.lineTo(x + 5, BASE - 43); n.fill(); }
   for (const x of [380, 520, 2900, 3220]) { P(c, x, BASE + 4, 24, 3, '#7a5a3a'); P(c, x, BASE - 2, 24, 2, '#7a5a3a'); P(c, x + 2, BASE + 7, 2, 4, '#444'); P(c, x + 20, BASE + 7, 2, 4, '#444'); }
   for (const x of [1350, 1490, 1850, 2230, 2520]) tree(c, x, BASE + 2, 30, pick(['#3a8a3a', '#c84040', '#2f7f3a']));
+  // overhead cables between posts (Caracas has plenty)
+  for (let x = 120; x + 220 < STREET_W; x += 220) { for (let k = 0; k <= 220; k++) { const yy = BASE - 52 + Math.round(Math.sin(k / 220 * Math.PI) * 9); c.fillStyle = 'rgba(20,20,26,0.75)'; c.fillRect(x + k, yy, 1, 1); if (k % 3 === 0) c.fillRect(x + k, yy + 4, 1, 1); } }
+  // traffic lights at the intersections
+  for (const x of [1270, 2550]) { P(c, x, BASE - 58, 2, 60, '#2a2a2a'); P(c, x - 3, BASE - 72, 8, 16, '#1a1a1a'); P(c, x - 1, BASE - 70, 4, 3, '#e03020'); P(c, x - 1, BASE - 66, 4, 3, '#5a4a10'); P(c, x - 1, BASE - 62, 4, 3, '#1a4a1a'); n.fillStyle = '#ff4030'; n.fillRect(x - 1, BASE - 70, 4, 3); P(c, x - 20, BASE - 56, 22, 2, '#2a2a2a'); }
+  // tropical bushes and flowers at building bases
+  const rb = srand(31);
+  for (let x = 30; x < STREET_W; x += 90 + Math.floor(rb() * 60)) { if ((x > 2840 && x < 3300) || (x > 330 && x < 570)) continue; for (let i = 0; i < 14; i++) P(c, x + rb() * 18, BASE - 6 + rb() * 6, 3, 3, rb() < 0.5 ? '#2f7f3a' : '#3f9a48'); for (let i = 0; i < 4; i++) P(c, x + rb() * 18, BASE - 6 + rb() * 5, 2, 2, pick(['#e04070', '#f0a020', '#e8e040', '#ff6090'])); }
+  // parked motorbikes + manholes + drains
+  for (const [x, col] of [[1240, '#c02020'], [1750, '#2050c0'], [2210, '#202020'], [3530, '#e0b020']]) drawMoto(c, x, BASE + 12, 1, col);
+  for (let x = 200; x < STREET_W; x += 410) { P(c, x, 186, 12, 5, '#6a665c'); P(c, x + 1, 187, 10, 3, '#5a564c'); for (let k = 2; k < 11; k += 3) P(c, x + k, 188, 1, 1, '#7a766c'); }
+  for (let x = 90; x < STREET_W; x += 160) { P(c, x, 197, 10, 2, '#3a3a3a'); for (let k = 1; k < 10; k += 2) P(c, x + k, 197, 1, 2, '#1a1a1a'); }
+  // extra palms through Chacao and Altamira
+  for (const x of [20, 690, 1010, 2575, 3555, 3700, 3830]) palm(c, x, BASE + 3, 44 + (x % 17));
+  // Venezuelan ads
+  signBoard(c, n, 1416, BASE - 90, 76, 'MALTA FRÍA', '#c02030', '#ffe060', true);
+  signBoard(c, n, 2408, BASE - 96, 80, 'COCOSETTE', '#3a2010', '#f8e0a0', true);
+  signBoard(c, n, 3700, BASE - 70, 120, 'POLAR: LA QUE NOS UNE', '#1a5ab0', '#ffffff', true);
   // street name signs
   for (const [x, t] of [[300, 'CALLE ELICE'], [1300, 'AV. FCO. DE MIRANDA'], [2580, 'AV. LUIS ROCHE'], [3700, 'AV. SAN JUAN BOSCO']]) { P(c, x, BASE - 40, 2, 42, '#555'); P(c, x - 30, BASE - 48, 62, 9, '#1a6a3a'); P(c, x - 30, BASE - 48, 62, 1, '#fff'); drawText(c, t, x + 1, BASE - 47, '#fff', { align: 'c' }); }
   // graffiti
@@ -205,6 +230,9 @@ function buildInteriors() {
     for (let i = 0; i < 18; i++) { const x = 128 + i * 13; if (i < 7) { P(c, x, 99, 9, 4, '#e8a848'); P(c, x + 1, 98, 7, 1, '#f0c070'); } else if (i < 12) { P(c, x, 97, 8, 6, '#c87a3a'); P(c, x + 3, 99, 2, 2, '#8a4a1a'); } else { P(c, x, 98, 11, 5, '#d89a50'); P(c, x + 3, 100, 1, 1, '#c02020'); P(c, x + 7, 100, 1, 1, '#30a030'); } }
     P(c, 40, 74, 50, 30, '#c8c8d0'); P(c, 44, 78, 42, 16, '#9a9aa8'); P(c, 50, 94, 6, 8, '#333'); P(c, 74, 94, 6, 8, '#333'); P(c, 46, 70, 38, 4, '#e8e8f0');
     P(c, 20, 30, 100, 36, '#2a2a2a'); drawText(c, 'MARRONCITO', 70, 34, '#fff', { align: 'c' }); drawText(c, 'CACHITO', 70, 44, '#ffe080', { align: 'c' }); drawText(c, 'GOLFEADO', 70, 54, '#ffe080', { align: 'c' });
+    for (let i = 0; i < 3; i++) { const bx = 296 + i * 26; P(c, bx, 118, 22, 20, '#a06a30'); for (let k = 0; k < 5; k++) P(c, bx + 2 + k * 4, 106 - (k % 2) * 3, 3, 14, '#e0a858'); }
+    P(c, 20, 120, 60, 3, '#c8c8d0'); for (let k = 0; k < 5; k++) P(c, 24 + k * 11, 113, 8, 7, '#e8a848');
+    signBoard(c, null, 196, 4, 120, 'PAN DE JAMÓN TODO EL AÑO', '#8a4a1a', '#ffe8b0');
     doorExit(c, 20 + 10); INTERIORS.panaderia = cv;
   }
   { // AREPERA
@@ -224,6 +252,8 @@ function buildInteriors() {
     for (let i = 0; i < 6; i++) { const x = 176 + i * 36; P(c, x, 76, 14, 14, '#d01818'); P(c, x, 76, 14, 3, '#fff'); P(c, x + 2, 72, 10, 5, '#e8a040'); }
     P(c, 160, 22, 240, 46, '#1a1a1a'); drawText(c, "ARTURO'S", 280, 28, '#ffe040', { align: 'c', s: 2 }); drawText(c, 'COMBO FAMILIAR · POLLO · PAPAS', 280, 48, '#fff', { align: 'c' });
     P(c, 30, 30, 40, 40, '#ffe040'); P(c, 38, 38, 24, 24, '#d01818'); P(c, 56, 34, 6, 6, '#d01818');
+    for (let i = 0; i < 4; i++) { P(c, 60 + i * 22, 118, 18, 3, '#d01818'); P(c, 62 + i * 22, 112, 14, 6, '#e8a040'); }
+    signBoard(c, null, 20, 76, 110, 'NUEVO: COMBO LIPA', '#d01818', '#ffe040');
     doorExit(c, 24); INTERIORS.arturos = cv;
   }
   { // MERCADO
@@ -240,7 +270,21 @@ function buildInteriors() {
     P(c, 20, 60, 80, 6, '#555'); for (let i = 0; i < 6; i++) P(c, 24 + i * 12, 52, 8, 14, ['#c03030', '#3060c0', '#202020'][i % 3]);
     signBoard(c, null, 140, 18, 220, 'NUNCA TE SALTES LEG DAY', '#e02020', '#ffe040');
     P(c, 410, 30, 56, 70, '#e8e040'); drawText(c, 'PROTEÍNA', 438, 40, '#202020', { align: 'c' }); drawText(c, 'BOLIVARIANA', 438, 52, '#202020', { align: 'c' }); P(c, 428, 64, 20, 28, '#202020');
+    for (const tx of [130, 186]) { P(c, tx, 120, 40, 6, '#333'); P(c, tx + 30, 98, 4, 24, '#555'); P(c, tx + 26, 96, 12, 5, '#222'); P(c, tx + 28, 97, 8, 3, '#40e080'); }
+    P(c, 250, 112, 80, 3, '#888'); P(c, 246, 104, 6, 18, '#c03030'); P(c, 328, 104, 6, 18, '#c03030'); P(c, 260, 126, 60, 4, '#3a2a5a');
+    signBoard(c, null, 20, 24, 90, 'DEFINICIÓN OPCIONAL', '#202020', '#ffe040');
     doorExit(c, 470 - 10); INTERIORS.gym = cv;
+  }
+  { // TASCA EL DESPECHO
+    const [cv, c] = interiorBase(420, '#5a2a1a', '#7a4a2a', '#6a3a20');
+    for (let x = 0; x < 420; x += 6) P(c, x, 20, 3, 124, '#4a2010');
+    P(c, 180, 92, 230, 52, '#3a1a0a'); P(c, 180, 90, 230, 4, '#a06a30');
+    for (let i = 0; i < 14; i++) { const bx = 190 + i * 15; P(c, bx, 34, 4, 14, ['#2a6a2a', '#8a2a2a', '#d8b040', '#2a4a8a'][i % 4]); P(c, bx + 1, 30, 2, 4, '#222'); P(c, bx, 54, 4, 14, ['#d8b040', '#2a6a2a', '#8a2a2a'][i % 3]); P(c, bx + 1, 50, 2, 4, '#222'); }
+    P(c, 186, 48, 220, 2, '#8a5a2a'); P(c, 186, 68, 220, 2, '#8a5a2a');
+    signBoard(c, null, 200, 6, 190, 'TASCA EL DESPECHO', '#1a5ab0', '#ffffff');
+    P(c, 30, 30, 50, 60, '#1a5ab0'); drawText(c, 'POLAR', 55, 36, '#fff', { align: 'c' }); P(c, 46, 48, 18, 34, '#e8e8f0'); P(c, 50, 54, 10, 10, '#1a5ab0');
+    P(c, 100, 40, 54, 70, '#3a2a1a'); P(c, 104, 44, 46, 30, '#c84040'); drawText(c, 'ROCOLA', 127, 80, '#ffe040', { align: 'c' }); for (let k = 0; k < 5; k++) P(c, 108 + k * 8, 92, 5, 10, ['#ff4040', '#40ff80', '#4080ff', '#ffe040', '#ff40ff'][k]);
+    doorExit(c, 24); INTERIORS.tasca = cv;
   }
   { // ROPA
     const [cv, c] = interiorBase(384, '#f8e0ec', '#f4f0f0', '#e8d8e0');

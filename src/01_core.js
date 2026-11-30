@@ -106,6 +106,7 @@ function inHeld(a) { return !!(IN.k[a] || IN.t[a] || IN.g[a]); }
 function inPress(a) { return !!IN.p[a]; }
 function inPressAny(...a) { return a.some(x => IN.p[x]); }
 function inFire(a) { IN.p[a] = true; IN.last[a] = performance.now() / 1000; IN.anyKey = true; if (window.AU) AU.init();
+  if (a === 'punch' || a === 'kick' || a === 'special') { const h = d => IN.k[d] || IN.t[d] || IN.g[d]; IN.pdir = IN.pdir || {}; IN.pdir[a] = (h('down') ? 1 : 0) - (h('up') ? 1 : 0); }
   if (a === 'left' || a === 'right') { const now = performance.now() / 1000; IN.dashRun = now - IN.tapDir[a] < 0.28; IN.tapDir[a] = now; } }
 window.addEventListener('keydown', e => {
   const a = KEYMAP[e.code]; if (!a) { IN.anyKey = true; if (window.AU) AU.init(); return; }

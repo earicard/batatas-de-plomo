@@ -16,6 +16,10 @@ const ATK = {
   charge: { d: 0.46, a: [0.05, 0.42], r: [0, 24], dmg: 20, kb: 230, launch: 110, sfx: 'kick', pose: 'charge', move: 210, name: '¡EL PECHAZO!|THE CHEST BUMP!', shake: 4, multi: 0.12, big: 1 },
   batatazo: { d: 0.62, a: [0.1, 0.52], r: [-42, 42], around: 1, dmg: 28, kb: 230, launch: 160, sfx: 'kick', pose: 'spin', cost: 25, name: '¡EL BATATAZO!', shake: 5, multi: 0.16, big: 1 },
   terremoto: { d: 1.15, a: [0.55, 0.65], r: [-220, 220], dy: 70, around: 1, dmg: 16, kb: 70, launch: 210, sfx: 'boom', pose: 'quake', cost: 50, name: '¡EL TERREMOTO DE ALTAMIRA!|THE ALTAMIRA EARTHQUAKE!', shake: 10, quake: 1, big: 1 },
+  lipazo: { d: 0.48, a: [0.15, 0.27], r: [0, 32], dmg: 24, kb: 250, launch: 130, sfx: 'boing', pose: 'lipazo', name: '¡EL LIPAZO!|THE BELLY BUMP!', shake: 4, big: 1, belly: 1 },
+  barrigazo: { d: 0.62, a: [0.05, 0.56], r: [0, 28], dmg: 26, kb: 290, launch: 160, sfx: 'boing', pose: 'barrigazo', move: 250, multi: 0.12, name: '¡EL BARRIGAZO NACIONAL!|THE NATIONAL BELLY CHARGE!', shake: 5, big: 1, belly: 1 },
+  slam: { d: 0.9, a: [9, 9], r: [-50, 50], dy: 24, around: 1, dmg: 30, kb: 200, launch: 190, sfx: 'boom', pose: 'slam', air: 1, slam: 1, name: '¡LA LIPA DE PLOMO!|THE LEAD BELLY SLAM!', shake: 8, big: 1, belly: 1 },
+  volumen: { d: 1.25, a: [0.62, 0.72], r: [-120, 120], dy: 50, around: 1, dmg: 20, kb: 170, launch: 190, sfx: 'boom', pose: 'volumen', cost: 40, name: '¡VOLUMEN PERMANENTE!|PERMANENT BULK!', shake: 9, big: 1, volumen: 1 },
   nacional: { d: 2.3, a: [1.65, 1.85], r: [-240, 240], dy: 80, around: 1, dmg: 70, kb: 420, launch: 320, sfx: 'thunder', pose: 'nacional', cost: 100, name: '¡EL BATATAZO NACIONAL!|THE NATIONAL BATATAZO!', shake: 14, ult: 1, big: 1 },
 };
 function weaponAtk(id) { const w = WEAPONS[id]; return { d: w.spd + 0.12, a: [w.spd * 0.4, w.spd * 0.8], r: [2, w.rng], dmg: w.dmg, kb: 70 + w.dmg * 2.6, launch: w.dmg > 40 ? 120 : 0, stun: 0.45, sfx: w.sfx, pose: 'weapon', weapon: id, shake: w.dmg > 40 ? 4 : 2, big: w.dmg >= 45 }; }
@@ -25,38 +29,41 @@ function mkRicardo(x, y) { return mkEnt('ricardo', x, y, { hp: Infinity, maxhp: 
 function startAtk(p, name, A) {
   A = A || ATK[name];
   if (A.cost) { if (G.meter < A.cost) { say(p, null, { text: T('needMeter'), force: 1 }); AU.sfx('trombone', 0.6); return false; } G.meter -= A.cost; }
-  p.atk = { A, name, t: 0, hit: new Set(), mt: 0, chained: false };
+  p.atk = { A, name, t: 0, hit: new Set(), mt: 0, chained: false, t0: performance.now() / 1000 };
   p.st = 'atk'; p.stT = 0; p.react = null;
   if (A.name) announce(tr(A.name), A.ult ? '#ffe040' : '#ffffff');
   if (A.ult) { G.ultT = A.d; AU.sfx('secret'); }
   if (A.quake) { AU.sfx('flex'); }
+  if (name === 'barrigazo') { const m = G.sc.ents.find(e => e.kind === 'enemy' && !e.counted && e.etype === 'malandro'); if (m && chance(0.6)) { say(m, null, { text: tr('¡No vas a poder correr con esa barriga!|You can\'t run with that belly!'), force: 1 }); sayLater(m, tr('Bueno, tampoco había que demostrarlo.|Well, you didn\'t have to prove it.'), 1.5); } }
   if (!A.ult && !A.quake) AU.sfx('whoosh', 0.6);
   if (G.carry) G.carry.coffee -= A.cost ? 25 : 6;
   return true;
 }
 function updPlayer(p, dt) {
-  p.t += dt; p.stT += dt; if (p.flash > 0) p.flash -= dt; if (p.sayCD > 0) p.sayCD -= dt;
+  p.t += dt; p.stT += dt; if (p.flash > 0) p.flash -= dt; if (p.sayCD > 0) p.sayCD -= dt; if (p.landT > 0) p.landT -= dt; if (p.jigT > 0) p.jigT -= dt;
   const sc = G.sc;
   if (G.talk || G.mode !== 'play') { p.vx = 0; p.vy = 0; if (p.st !== 'atk') p.st = 'idle'; physics(p, dt); return; }
-  let mx = (inHeld('right') ? 1 : 0) - (inHeld('left') ? 1 : 0), my = (inHeld('down') ? 1 : 0) - (inHeld('up') ? 1 : 0);
+  const hp = a => inHeld(a) || inPress(a); // a tap in the same frame as the button still counts
+  let mx = (hp('right') ? 1 : 0) - (hp('left') ? 1 : 0), my = (hp('down') ? 1 : 0) - (hp('up') ? 1 : 0);
   if (!inHeld('left') && !inHeld('right')) IN.dashRun = false;
   const running = (inHeld('run') || IN.dashRun) && mx !== 0;
   // attack in progress
   if (p.st === 'atk') {
     const a = p.atk, A = a.A; a.t += dt;
     if (A.move) p.x += p.dir * A.move * dt * (a.t < A.d * 0.8 ? 1 : 0.3);
-    if (A.air) { p.x += p.vx * dt; if (p.z <= 0 && a.t > 0.05) { p.st = 'idle'; p.atk = null; AU.sfx('land', 0.6); return physics(p, dt); } }
+    if (A.air) { p.x += p.vx * dt; if (A.slam && p.z > 0) p.vz = Math.min(p.vz, -260); if (p.z <= 0 && a.t > 0.05) { if (A.slam) { a.t = A.a[0]; const A2 = Object.assign({}, A, { a: [0, 1] }); doHits(p, A2, a); ring(p.x, p.y, 70); AU.sfx('boom'); AU.sfx('boing'); G.shake = 9; G.freeze = 0.12; dust(p.x - 10, p.y); dust(p.x + 10, p.y); for (const pr of G.sc.props) if (Math.abs(pr.x - p.x) < 80 && !pr.dead) pr.shk = 0.4; unlockAch('barriga'); p.landT = 0.3; } p.st = 'idle'; p.atk = null; AU.sfx('land', 0.6); return physics(p, dt); } }
     if (A.pose === 'spin' && Math.floor(a.t / 0.07) !== Math.floor((a.t - dt) / 0.07)) p.dir *= -1;
     if (A.multi) { a.mt += dt; if (a.mt > A.multi) { a.mt = 0; a.hit.clear(); } }
     if (a.t >= A.a[0] && a.t <= A.a[1]) doHits(p, A, a);
     if (A.ult && a.t > 0.2 && a.t < 1.6) { G.shake = Math.max(G.shake, 2); if (Math.random() < 0.3) spawnPart(p.x + rr(-20, 20), p.y, 30, { col: '#ffe040', vz: 60, life: 0.5 }); }
     if (A.quake && a.t > 0.5 && !a.q) { a.q = 1; doQuake(); }
+    if (A.volumen && a.t > 0.6 && !a.q) { a.q = 1; ring(p.x, p.y, 120); ring(p.x, p.y, 70); AU.sfx('flex'); AU.sfx('boing'); G.zoomPulse = 0.5; unlockAch('volumen'); setTimeout(() => { const e = G.sc.ents.find(x => x.kind === 'enemy' && !x.counted); if (e) say(e, null, { text: tr('¡MARICO, ESO TIENE GRAVEDAD PROPIA!|DUDE, THAT THING HAS ITS OWN GRAVITY!'), force: 1, dur: 3 }); }, 500); }
     // chaining
     if (A.chain && a.t > A.ch && !a.chained) {
       const btn = A.chk ? 'kick' : 'punch';
       if (buffered(btn, 0.25) && IN.last[btn] > a.startPress + 0.01) { a.chained = true; consume(btn); startAtk(p, A.chain); p.atk.startPress = performance.now() / 1000; return; }
     }
-    if (a.t >= A.d) { p.st = 'idle'; p.atk = null; if (A.air && p.z > 0) p.st = 'jump'; }
+    if (a.t >= A.d) { p.st = 'idle'; p.atk = null; if (A.air && p.z > 0) p.st = 'jump'; for (const btn of ['special', 'kick', 'punch']) if ((IN.last[btn] || 0) > a.t0 + 0.05 && buffered(btn, 0.4)) { p.buf = btn; consume(btn); break; } }
     if (p.z > 0 || p.vz) physics(p, dt);
     return;
   }
@@ -64,23 +71,24 @@ function updPlayer(p, dt) {
   if (p.z > 0 || p.vz > 0) {
     p.st = 'jump'; p.x += p.vx * dt; p.y += my * 30 * dt;
     if (mx) { p.vx = mx * Math.max(70, Math.abs(p.vx)); p.dir = mx; }
-    if (inPress('kick') && !p.jkUsed) { p.jkUsed = true; startAtk(p, 'jkick'); p.atk.startPress = 99; }
+    if (inPress('kick') && !p.jkUsed) { p.jkUsed = true; startAtk(p, my > 0 ? 'slam' : 'jkick'); p.atk.startPress = 99; }
     else if (inPress('punch') && !p.jkUsed) { p.jkUsed = true; startAtk(p, 'jkick'); p.atk.startPress = 99; }
     physics(p, dt); return;
   }
   p.jkUsed = false;
-  // actions
-  const now = performance.now() / 1000;
+  // actions (with input buffering from the previous attack)
+  const now = performance.now() / 1000, buf = p.buf; p.buf = null; const pr = b2 => inPress(b2) || buf === b2; if (buf && IN.pdir && IN.pdir[buf] != null) my = IN.pdir[buf];
   if (inPress('jump')) { p.vz = 230; p.z = 0.1; p.vx = mx * (running ? 130 : 70); AU.sfx('jump'); if (G.carry) { G.carry.coffee -= 22; say(p, null, { text: tr('¡Epa, el café!|Whoa, the coffee!'), force: 1 }); } return physics(p, dt); }
-  if (inPress('punch')) {
+  if (pr('punch')) {
     let nm = 'jab';
     if (p.weapon) { const ok = startAtk(p, 'weapon', weaponAtk(p.weapon)); p.atk.startPress = now; return; }
     if (running) nm = 'charge'; else if (my < 0) nm = 'upper'; else if (my > 0) nm = 'mandarria';
     startAtk(p, nm); p.atk.startPress = now; return;
   }
-  if (inPress('kick')) { startAtk(p, my < 0 ? 'round' : 'kick'); p.atk.startPress = now; return; }
-  if (inPress('special')) {
+  if (pr('kick')) { startAtk(p, running ? 'barrigazo' : my < 0 ? 'round' : my > 0 ? 'lipazo' : 'kick'); p.atk.startPress = now; if (running && chance(0.3)) G.sprintGag = 1; return; }
+  if (pr('special')) {
     let nm = 'batatazo';
+    if (inHeld('run') && !mx) { if (startAtk(p, 'volumen')) p.atk.startPress = now; return; }
     if (my < 0) { if (!G.sv.unlock.terremoto) { say(p, null, { text: tr('Eso lo aprendo en el gimnasio El Tronco.|I\'ll learn that at El Tronco gym.'), force: 1 }); return; } nm = 'terremoto'; }
     if (my > 0) { if (!G.sv.unlock.nacional) { say(p, null, { text: tr('Para eso tengo que ganarme Altamira.|I need to earn Altamira for that.'), force: 1 }); return; } nm = 'nacional'; }
     if (startAtk(p, nm)) p.atk.startPress = now; return;
@@ -96,7 +104,7 @@ function updPlayer(p, dt) {
   else {
     p.st = 'idle'; p.idleT += dt;
     if (p.react) { p.reactT -= dt; if (p.reactT <= 0) p.react = null; }
-    else if (p.idleT > 3.5) { p.react = pick(['flex', 'watch', 'scratch', 'salsa', 'calves', 'flex', 'stretch']); p.reactT = 2.2; p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
+    else if (p.idleT > 3.5) { p.react = pick(['flex', 'watch', 'scratch', 'salsa', 'calves', 'belly', 'pat', 'breath', 'scratchb', 'stretch']); p.reactT = 2.2; if (p.react === 'pat') AU.sfx('pat'); p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
   }
   physics(p, dt);
 }
@@ -109,13 +117,14 @@ function physics(e, dt) {
     if (e.z <= 0) {
       e.z = 0;
       if (e.vz < -260 && (e.st === 'fall' || e.st === 'ko')) { e.vz = -e.vz * 0.35; e.z = 0.1; AU.sfx('land', 0.7); dust(e.x, e.y); G.shake = Math.max(G.shake, 2); }
-      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; dust(e.x, e.y); } onLand(e); }
+      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; e.landT = 0.18; dust(e.x, e.y); AU.sfx('land', 0.5); } onLand(e); }
     }
     if (e.kind !== 'ricardo') e.x += e.vx * dt;
   } else if (e.kind !== 'ricardo') {
     e.x += e.vx * dt; e.y += e.vy * dt;
     const f = Math.pow(0.0015, dt); e.vx *= f; e.vy *= f;
   }
+  if (e.kind !== 'ricardo' && (e.st === 'ko' || e.st === 'fall') && Math.abs(e.vx) > 110) for (const pr of sc.props) if (!pr.dead && Math.abs(pr.x - e.x) < (pr.w || 6) + 4 && Math.abs(pr.y - e.y) < 10) { breakProp(pr, e); e.vx *= -0.45; G.shake = Math.max(G.shake, 4); addFloat(e.x, e.y - 30, '¡CRAC!', '#ffb040'); break; }
   // bounds
   const minX = 8, maxX = sc.w - 8;
   if (e.x < minX) { e.x = minX; if (e.kind !== 'ricardo' && e.vx < -120) { e.vx = -e.vx * 0.4; G.shake = Math.max(G.shake, 3); } }
@@ -130,7 +139,7 @@ function hitBox(p, A, e) {
   const dy = Math.abs(e.y - p.y); if (dy > (A.dy || 12)) return false;
   const rel = (e.x - p.x) * (A.around ? 1 : p.dir);
   if (A.around) return Math.abs(rel) <= A.r[1];
-  return rel >= A.r[0] - (e.w || 6) && rel <= A.r[1] + (e.w || 6) * 0.5 && Math.abs(p.z - e.z) < 40;
+  return rel >= A.r[0] - (e.w || 6) && rel <= A.r[1] + (e.w || 6) * 0.5 && Math.abs((p.z || 0) - (e.z || 0)) < 40;
 }
 function doHits(p, A, a) {
   const sc = G.sc; let any = false;
@@ -146,7 +155,8 @@ function doHits(p, A, a) {
     if (pr.dead || a.hit.has('p' + pr.id) || pr.kind === 'scale') continue;
     if (!hitBox(p, A, pr)) continue; a.hit.add('p' + pr.id); hitProp(pr, A, p); any = true;
   }
-  if (any) { G.freeze = A.big ? 0.11 : 0.06; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } }
+  if (any) { trinidad(a.name || (A.pose === 'charge' ? 'charge' : ''), A); if (A.belly) unlockAch('lipa'); if (A.big) G.impact = { x: p.x + p.dir * 22, y: p.y - 30, t: 0 };
+    G.freeze = A.big ? 0.13 : 0.07; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } }
   if (A.shock && !a.sh && a.t > A.a[0]) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); AU.sfx('boom', 0.6); G.shake = 5; }
 }
 const POWS = ['¡PAF!', '¡POW!', '¡TAS!', '¡PUM!', '¡ZAS!', '¡CRAC!', '¡PLOMO!'];
@@ -157,12 +167,12 @@ function hitEnt(e, A, src) {
   spark(e.x - dir * 2, e.y - e.z - (e.boss ? 34 : 22), A.big);
   addFloat(e.x, e.y - e.z - (e.boss ? 52 : 40), String(dmg), A.big ? '#ffe040' : '#ffffff');
   if (A.big && chance(0.5)) addFloat(e.x + rr(-8, 8), e.y - 30, pick(POWS), '#ff5030', 1);
-  if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)); comboCheck(); }
+  if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)) * (G.foodBuff > 0 ? 2 : 1); comboCheck(); }
   if (e.kind === 'npc') onCivHit(e);
   if (e.boss && e.hp <= 0) { if (!e.beaten) { e.beaten = 1; bossDefeat(e); } return; }
   if (e.boss) { e.vx = dir * Math.min(A.kb, 120) * 0.5; e.st = e.st === 'windup' || e.st === 'charge' ? e.st : 'hurt'; e.stT = 0; if (A.launch > 200 || A.ult) { e.vz = 120; e.z = 0.1; e.st = 'fall'; } bossHurt(e); return; }
   e.vx = dir * A.kb * (e.heavy ? 0.6 : 1); e.dir = -dir;
-  if (A.spin) e.spinT = 0.5;
+  if (A.spin || (A.big && A.launch && chance(0.45))) e.spinT = A.spin ? 0.5 : 0.35;
   if (e.hp <= 0) { e.st = 'ko'; e.stT = 0; e.vz = Math.max(A.launch || 0, 150); e.z = Math.max(e.z, 0.5); e.vx = dir * Math.max(A.kb, 170); if (A.ult || A.big) G.slowT = 0.35; if (e.kind === 'enemy') { G.score += 100; } }
   else if (A.launch || A.kb > 150 || e.z > 0) { e.st = 'fall'; e.stT = 0; e.vz = Math.max(A.launch || 0, e.z > 0 ? 80 : 90); e.z = Math.max(e.z, 0.5); }
   else { e.st = 'hurt'; e.stT = 0; e.stun = A.stun || 0.3; if (chance(0.25) && e.kind === 'enemy') say(e, null, { text: tr(pick(['¡AY!|OW!', '¡Coño!|Dammit!', '¡Mamá!|Mommy!', '¡Uf!|Oof!'])) }); }
@@ -207,11 +217,14 @@ function ricardoHit(att) {
   const p = G.p; AU.sfx('clang', 0.8); spark(p.x + att.dir * -4, p.y - 32, false, '#c8e8ff');
   G.stats.absorbed++; if (G.stats.absorbed >= 50) unlockAch('nodano');
   if (chance(0.25)) setTimeout(() => AU.sfx('trombone', 0.7), 150);
-  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratch', 'stare', 'calves']); p.reactT = 1.2; p.idleT = 0; }
+  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratchb', 'stare', 'lookbelly', 'laugh', 'pat']); p.reactT = 1.2; p.idleT = 0; }
   if (p.sayCD <= 0 && chance(0.55)) say(p, 'rHit', { cd: 2.5 });
   if (G.carry) { G.carry.coffee -= 12; }
-  att.st = 'ouch'; att.stT = 0; att.fails = (att.fails || 0) + 1; att.vx = -att.dir * 40;
-  if (chance(0.5)) say(att, 'ouch');
+  p.jigT = 0.6; G.stats.rebote = (G.stats.rebote || 0) + 1; if (G.stats.rebote >= 15) unlockAch('blindaje');
+  AU.sfx('boing', 0.8); addFloat(p.x + att.dir * -6, p.y - 40, pick(['¡BOING!', '¡BOIIING!', '¡PLONK!']), '#ffd0a0');
+  att.fails = (att.fails || 0) + 1;
+  if (!att.boss && chance(0.35)) { att.st = 'fall'; att.stT = 0; att.vz = 120; att.z = 1; att.vx = -att.dir * 150; say(att, null, { text: tr(pick(['¡ME REBOTÓ LA LIPA!|THE BELLY BOUNCED ME!', '¡Eso es un colchón de acero!|That\'s a steel mattress!', '¡¿Qué es esa barriga?!|What IS that belly?!'])), force: 1 }); }
+  else { att.st = 'ouch'; att.stT = 0; att.vx = -att.dir * 40; if (chance(0.5)) say(att, 'ouch'); }
 }
 
 // ---------- enemies ----------
@@ -274,7 +287,7 @@ function updEnemy(e, dt) {
     case 'flex': if (e.stT > 1.6) e.st = 'approach'; break;
     case 'hurt': if (e.stT > (e.stun || 0.3)) { e.st = 'approach'; e.cd = Math.min(e.cd, 0.6); if (d.dodge && chance(d.dodge)) { e.y += chance(0.5) ? 16 : -16; } } break;
     case 'down': if (e.stT > 0.8) { e.st = 'getup'; e.stT = 0; } break;
-    case 'getup': if (e.stT > 0.35) { e.st = 'approach'; e.cd = 0.8; if (e.fails >= 2 && chance(0.4)) { e.st = 'flee'; say(e, 'flee', { force: 1 }); } } break;
+    case 'getup': if (e.stT > 0.35) { e.st = 'approach'; e.cd = 0.8; if (chance(0.15)) say(e, null, { text: tr(pick(['¿¡Qué!?|What?!', '¿Eso fue una barriga?|Was that a belly?', 'Ya va, ya va...|Hold on, hold on...'])) }); if (e.fails >= 2 && chance(0.4)) { e.st = 'flee'; say(e, 'flee', { force: 1 }); } } break;
     case 'kod': if (e.stT > 2.6) { e.st = 'dizzy'; e.stT = 0; } break;
     case 'dizzy': if (e.stT > 1.0) { e.st = 'flee'; e.stT = 0; e.defeated = true; } break;
     case 'surrender': if (e.stT > 2.6) { e.st = 'flee'; e.stT = 0; if (!e.defeated) { e.defeated = true; onEnemyKO(e, true); } } break;
@@ -418,4 +431,13 @@ function bossDefeat(e) {
   for (const x of G.sc.ents) if (x.kind === 'enemy' && x !== e && !x.counted) { x.st = 'flee'; x.defeated = true; onEnemyKO(x, true); if (chance(0.5)) say(x, 'flee'); }
   setTimeout(() => { say(e, null, { text: tr(B.defeat), force: 1, dur: 3.5 }); G.p.react = 'salsa'; G.p.reactT = 3; G.p.st = 'idle'; AU.play(G.sc.music || 'salsa'); }, 1400);
   setTimeout(() => missionEvent('boss', e), 2600);
+}
+
+// La Santísima Trinidad: Pechazo -> Lipazo -> Batatazo, each landing within 2.5s
+function trinidad(name, A) {
+  if (!name) return; const now = G.t; G.trin = (G.trin || []).filter(x => now - x.t < 2.5);
+  const last = G.trin[G.trin.length - 1];
+  if (!last || last.n !== name) G.trin.push({ n: name, t: now });
+  const seq = G.trin.map(x => x.n).join(',');
+  if (/charge,lipazo,batatazo$/.test(seq)) { G.trin = []; announce(tr('¡LA SANTÍSIMA TRINIDAD!|THE HOLY TRINITY!'), '#ffe040'); AU.sfx('secret'); G.score += 2500; G.meter = 100; G.zoomPulse = 0.6; G.slowT = 0.5; unlockAch('trinidad'); if (G.sv.tracks && !G.sv.tracks.trinidad) unlockTrack('trinidad'); }
 }

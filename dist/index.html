@@ -146,6 +146,7 @@ function inHeld(a) { return !!(IN.k[a] || IN.t[a] || IN.g[a]); }
 function inPress(a) { return !!IN.p[a]; }
 function inPressAny(...a) { return a.some(x => IN.p[x]); }
 function inFire(a) { IN.p[a] = true; IN.last[a] = performance.now() / 1000; IN.anyKey = true; if (window.AU) AU.init();
+  if (a === 'punch' || a === 'kick' || a === 'special') { const h = d => IN.k[d] || IN.t[d] || IN.g[d]; IN.pdir = IN.pdir || {}; IN.pdir[a] = (h('down') ? 1 : 0) - (h('up') ? 1 : 0); }
   if (a === 'left' || a === 'right') { const now = performance.now() / 1000; IN.dashRun = now - IN.tapDir[a] < 0.28; IN.tapDir[a] = now; } }
 window.addEventListener('keydown', e => {
   const a = KEYMAP[e.code]; if (!a) { IN.anyKey = true; if (window.AU) AU.init(); return; }
@@ -358,7 +359,29 @@ const TRACKS = {
     brass: ['Em:1 . . . . . . . . . Em:1 . Em:1 . . .', 'C:1 . . . . . . . . . D:1 . B7:1 . . .'],
     dr: ['k.o.s.o.k.o.s.oh'], pc: ['c.c.c.c.c.c.c.c.'] } },
 };
-const TRACK_ORDER = ['title', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym'];
+Object.assign(TRACKS, {
+  lipa: { name: 'Senda Lipa Funk', bpm: 94, len: 4, swing: 0.1, ch: {
+    bass: ['E1:3 . . E2^ . . G1 A1 . . E1 . D2^ . B1 G1', 'E1:3 . . E2^ . . G1 A1 . A1 C2 . D2^ D#2^ E2^ .', 'A1:3 . . A2^ . . C2 D2 . . A1 . G2^ . E2 D2', 'B1:2 . B2^ . A1:2 . A2^ . G1:2 . G2^ . F#1 F#2^ B1 .'],
+    brass: ['', 'E7:1 . . E7:1 . . . . . . . . E7:2 . . .', '', 'B7:2 . . . A7:2 . . . G7:2 . . . F#7:1 . B7:1 .'],
+    lead: ['. . . . B4 . D5 . E5:3 . . D5 . B4 . .', '. . . . . . . . G5 . E5 . D5 . B4 .', '. . . . C5 . E5 . A5:3 . . G5 . E5 . .', 'D#5:2 . F#5 . B5:4 . . . A5 . F#5 . D#5 . . .'],
+    dr: ['k..ks.h.k.hks.h.', 'k..ks.h.k.hks.h.', 'k..ks.h.k.hks.h.', 'k.k.s.ssk.k.ssss'], pc: ['c..c..c...c.c...'] }, vol: { bass: 1.25 } },
+  gaita: { name: 'Gaitas de Plomo', bpm: 118, len: 4, swing: 0.16, ch: {
+    bass: ['G1:2 . D2 . G1:2 . D2 . G1 . D2 . G1 . B1 .', 'D2:2 . A1 . D2:2 . A1 . D2 . A1 . D2 . F#1 .', 'C2:2 . G1 . C2:2 . G1 . D2:2 . A1 . D2 . F#2 .', 'G1:2 . D2 . G1:2 . D2 . G1 . B1 . D2 . G1 .'],
+    pno: ['G:1 . G:1 G:1 . G:1 G:1 . G:1 . G:1 G:1 . G:1 G:1 .', 'D7:1 . D7:1 D7:1 . D7:1 D7:1 . D7:1 . D7:1 D7:1 . D7:1 D7:1 .', 'C:1 . C:1 C:1 . C:1 C:1 . D7:1 . D7:1 D7:1 . D7:1 D7:1 .', 'G:1 . G:1 G:1 . G:1 G:1 . G:1 . G:1 G:1 . G:1 G:1 .'],
+    lead: ['B4 . D5 . G5:2 . F#5 E5 D5:2 . B4 . D5 . .', 'A4 . C5 . F#5:2 . E5 D5 C5:2 . A4 . F#4 . .', 'E5 . G5 . E5 . C5 . F#5 . A5 . F#5 . D5 .', 'G5:3 . . F#5 . D5 . B4:2 . G4:4 . . . . .'],
+    dr: ['g.GgG.g.g.GgG.gG'], pc: ['h.hhh.hhh.hhh.hh'], pc2: ['k.....k.....k...'] }, vol: { pno: 1.1 } },
+  noche: { name: 'Caracas de Noche', bpm: 82, len: 4, swing: 0.1, ch: {
+    tri: ['D2:3 . . A2 . . C3:2 . D2:3 . . F2 . . A2:2 .', 'G1:3 . . D2 . . F2:2 . G1:3 . . B1 . . D2:2 .', 'C2:3 . . G2 . . Bb2:2 . C2:3 . . E2 . . G2:2 .', 'A1:3 . . E2 . . G2:2 . A1:3 . . C#2 . . E2:2 .'],
+    pno: ['Dm9:6 . . . . . . . Dm9:4 . . . . . . .', 'G9:6 . . . . . . . G9:4 . . . . . . .', 'Cm9:6 . . . . . . . C9:4 . . . . . . .', 'A7:6 . . . . . . . A7:4 . . . . . . .'],
+    lead: ['. . . . F5:4 . . . E5:2 . D5:2 . A4:4 . . .', '. . . . B4:2 . D5:2 . F5:6 . . . . . . .', '. . . . Eb5:4 . . . D5:2 . C5:2 . G4:4 . . .', 'C#5:4 . . . E5:4 . . . G5:6 . . . . . . .'],
+    dr: ['k...h...k.k.h...'], pc: ['..r...r...r...r.'] }, vol: { lead: 0.6, pno: 1.3 } },
+  trinidad: { name: 'La Santísima Trinidad', bpm: 146, len: 4, ch: {
+    bass: ['C2 C3^ C2 C2 G1 G2^ G1 G1 A1 A2^ A1 A1 F1 F2^ G1 G2^', 'C2 C3^ C2 C2 G1 G2^ G1 G1 A1 A2^ A1 A1 F1 F2^ G1 G2^', 'F1 F2^ F1 F1 C2 C3^ C2 C2 D2 D3^ D2 D2 G1 G2^ G1 B1', 'C2 C3^ E2 G2 C3^ G2 E2 C2 G1 G2^ B1 D2 G2^ . G1 .'],
+    brass: ['C:2 . . . G:2 . . . Am:2 . . . F:1 . G:1 .', 'C:2 . . . G:2 . . . Am:2 . . . F:1 . G:1 .', 'F:2 . . . C:2 . . . Dm:2 . . . G:2 . . .', 'C:1 . C:1 . C:1 . . . G:1 . G:1 . G7:3 . . .'],
+    lead: ['G5:2 . E5 . G5 . C6:3 . . B5 . A5 . G5 .', 'E5:2 . D5 . C5 . D5:3 . . E5 . F5 . D5 .', 'A5:2 . F5 . A5 . C6:3 . . D6 . C6 . B5 .', 'C6:3 . . B5 . G5 . E5 . D5 . C5:4 . . .'],
+    dr: ['k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.s.s.ssk.s.ssss'], pc: ['x.......c.c.c.c.', '', '', ''] } },
+});
+const TRACK_ORDER = ['title', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym', 'lipa', 'gaita', 'noche', 'trinidad'];
 // salsa extras: merge cowbell & conga into percussion via extra channels
 TRACKS.salsa.ch.pc2 = [TRACKS.salsa.extra.cow]; TRACKS.salsa.ch.pc3 = [TRACKS.salsa.extra.conga];
 // patch compile for extra perc channels
@@ -393,6 +416,9 @@ const SFX = {
   voice(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.12 * v, 0.15, 0.4, t + 0.2); const f1 = filt(c, 'bandpass', 800, 5, g), f2 = filt(c, 'bandpass', 1200, 5, g); const base = 110 + Math.random() * 60; const o = osc(c, 'sawtooth', base, t, f1); o.connect(f2); o.frequency.linearRampToValueAtTime(base * 1.4, t + 0.06); o.frequency.linearRampToValueAtTime(base * 0.8, t + 0.25); o.start(t); o.stop(t + 0.3); },
   bark(c, t, v, d) { SFX.voice(c, t, 1.4 * v, d); },
   splash(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.3 * v, 0.5, 0.01, t + 0.5); noiseSrc(c, t, 0.6, filt(c, 'bandpass', 1500, 0.6, g)); },
+  boing(c, t, v, d) { const g = gainEnv(c, d, t, 0.002, 0.4 * v, 0.35, 0.01, t + 0.4); const o = osc(c, 'sine', 90, t, g); o.frequency.setValueAtTime(90, t); o.frequency.linearRampToValueAtTime(240, t + 0.06); o.frequency.exponentialRampToValueAtTime(70, t + 0.35); const l = c.createOscillator(); l.frequency.value = 22; const lg = c.createGain(); lg.gain.value = 30; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + 0.4); o.start(t); o.stop(t + 0.42); DRUM.k(c, t, 0.7 * v, d); },
+  pat(c, t, v, d) { for (let i = 0; i < 2; i++) { const e = t + i * 0.16; const g = gainEnv(c, d, e, 0.001, 0.35 * v, 0.07, 0.01, e + 0.07); noiseSrc(c, e, 0.08, filt(c, 'lowpass', 900, 1, g)); const g2 = gainEnv(c, d, e, 0.001, 0.4 * v, 0.1, 0.01, e + 0.1); const o = osc(c, 'sine', 110, e, g2); o.frequency.exponentialRampToValueAtTime(70, e + 0.1); o.start(e); o.stop(e + 0.12); } },
+  eat(c, t, v, d) { for (let i = 0; i < 3; i++) { const e = t + i * 0.11; const g = gainEnv(c, d, e, 0.001, 0.25 * v, 0.05, 0.01, e + 0.05); noiseSrc(c, e, 0.06, filt(c, 'bandpass', 1400 + i * 300, 2, g)); } },
   bird(c, t, v, d) { for (let i = 0; i < 3; i++) { const e = t + i * 0.09; const g = gainEnv(c, d, e, 0.002, 0.06 * v, 0.06, 0.01, e + 0.06); const o = osc(c, 'sine', 2200, e, g); o.frequency.exponentialRampToValueAtTime(3400, e + 0.05); o.start(e); o.stop(e + 0.08); } },
 };
 
@@ -529,76 +555,52 @@ const SIGNS = [
   'Se busca personal con experiencia en esperar.|Hiring: experienced waiters. Of lines.', 'Batatas de origen desconocido.|Calves of unknown origin.',
 ];
 
+// ===== TEXT v2: senda lipa comedy, new slogans/tips, gym rivalry =====
+SLOGANS.push('Mucho pecho. Senda lipa. Batatas de plomo.|Big chest. Big belly. Lead calves.', 'Pecho de barril. Lipa de acero. Batatas de plomo.|Barrel chest. Steel belly. Lead calves.',
+  'Caracas no estaba preparada para tanta batata.|Caracas wasn\'t ready for this much calf.', 'Volumen desde el 98.|Bulking since \'98.', 'No es gordura. Es blindaje.|It\'s not fat. It\'s armor.',
+  'Dos batatas, una lipa y cero daño.|Two calves, one belly, zero damage.', 'Nunca se saltó el día de piernas. Ni el almuerzo.|Never skipped leg day. Or lunch.', 'La definición muscular está sobrevalorada.|Muscle definition is overrated.');
+TIPS.push('La barriga de Ricardo no es un punto débil. Es una zona de impacto.|Ricardo\'s belly isn\'t a weak spot. It\'s an impact zone.',
+  'Los abdominales de Ricardo están protegidos por razones de seguridad nacional.|Ricardo\'s abs are classified for national security reasons.',
+  'Ricardo no está gordo. Está preparado para contingencias.|Ricardo isn\'t fat. He\'s prepared for contingencies.',
+  'El secreto de Ricardo es una dieta balanceada: un cachito en cada mano.|Ricardo\'s secret is a balanced diet: a cachito in each hand.',
+  'La lipa de Ricardo cumple una función estructural.|Ricardo\'s belly is load-bearing.', 'No intentes calcular el IMC de Ricardo. El juego podría colapsar.|Don\'t calculate Ricardo\'s BMI. The game might crash.',
+  'Las batatas generan potencia. La lipa proporciona estabilidad.|The calves generate power. The belly provides stability.',
+  'Abajo+K: Lipazo · Correr+K: Barrigazo · En el aire Abajo+K: Lipa de Plomo · Shift+L: Volumen Permanente.|Down+K: Belly Bump · Run+K: Belly Charge · Air Down+K: Lead Belly · Shift+L: Permanent Bulk.',
+  'Pechazo, Lipazo y Batatazo seguidos = La Santísima Trinidad.|Chest Bump, Belly Bump, Batatazo in a row = The Holy Trinity.');
+ANNOUNCE.push('¡SENDA LIPA!|WHAT A BELLY!', '¡PECHO, LIPA Y BATATA!|CHEST, BELLY & CALF!', '¡BLINDAJE CERVECERO!|BEER-BELLY ARMOR!', '¡VOLUMEN PERMANENTE!|PERMANENT BULK!');
+L.rIdle.push('Esta lipa no se mantiene sola.|This belly doesn\'t maintain itself.', 'Me provoca una Polar. Bien fría.|I could go for a cold Polar.', 'Cuatro cachitos y estoy listo.|Four cachitos and I\'m ready.',
+  'Abdominales tengo. Guardados.|I do have abs. In storage.', 'Volumen desde el 98.|Bulking since \'98.');
+L.rHit.push('Le diste a la lipa. Error de principiante.|You hit the belly. Rookie mistake.', 'Eso rebotó, ¿verdad?|That bounced, right?', 'La lipa no siente. La lipa absorbe.|The belly doesn\'t feel. The belly absorbs.',
+  'Cuidado, que acabo de comer.|Careful, I just ate.');
+L.civSee.push('¡Marico, senda lipa!|Dude, what a belly!', 'Ese tipo tiene barriga de cervecero y piernas de caballo.|That guy has a beer belly and horse legs.', '¿Eso es una barriga o un chaleco antibalas?|Is that a belly or a bulletproof vest?',
+  '¿Esto es por el estacionamiento?|Is this about the parking spot?', 'Mira, el señor de la lipa y las batatas.|Look, the belly-and-calves guy.', 'Mi esposo tiene la misma barriga. Pero sin las batatas.|My husband has the same belly. Without the calves.',
+  'Se le ve la fuerza desde aquí.|You can see the strength from here.');
+L.choroTaunt.push('¡Pégale en la barriga!|Hit him in the belly!', '¡Estás gordo!|You\'re fat!', '¡Te voy a sacar la lipa!|I\'m gonna knock the belly off you!');
+L.malandroThreat.push('¡Eso no son batatas, eso es yuca industrial!|Those aren\'t calves, that\'s industrial cassava!', '¡Con esa barriga no vas a llegar ni a Chacaíto!|With that belly you won\'t even make it to Chacaíto!');
+L.ouch.push('¡Le pegué a la lipa y me rebotó!|I hit the belly and it bounced!', '¡Es como pegarle a un colchón de concreto!|It\'s like punching a concrete mattress!');
+L.gymbro.push('¿Y cuándo empiezas la definición?|When does your cut start?', '¿Estás en volumen?|Are you bulking?', '¿Qué pre-entreno usas?|What pre-workout do you use?');
+L.argue.push(['¡Pégale en la barriga!|Hit him in the belly!', '¡Pégale tú, que todavía me duele la mano!|You hit him, my hand still hurts!', '...|...']);
+L.panaderia.push('¿Te despacho un cachito?|Want a cachito?', 'Para usted tenemos el combo familiar. Individual.|For you, the family combo. Single serving.');
+L.ropa.push('Caballero, aquí exigimos camisa.|Sir, shirts are required here.', 'Tenemos camisas talla "Ricardo". Es una sábana.|We have a "Ricardo" size. It\'s a bedsheet.');
+L.arturos.push('Le traje dos menús, por si acaso.|I brought you two menus, just in case.', '¿El cubo familiar es para la familia o para usted?|Is the family bucket for the family or for you?');
+L.tasca = ['¿Otra Polar?|Another Polar?', 'Aquí el que no paga se queda lavando vasos.|Whoever doesn\'t pay washes the glasses.', 'Pon una de Oscar D\'León, que esto está muy serio.|Put on some salsa, it\'s too serious in here.', 'Se fue la luz pero la cerveza sigue fría.|Power\'s out but the beer is still cold.'];
+L.rDoor = ['La lipa entró primero.|The belly went in first.', 'Permiso. Paso yo, y después la lipa.|Excuse me. Me first, then the belly.', 'Puerta estrecha. O lipa ancha.|Narrow door. Or wide belly.'];
+L.rEat = ['*palmadita en la lipa*|*pats belly*', 'Proteína caraqueña.|Caracas protein.', 'Esto va directo a las batatas.|Straight to the calves.', 'Uno más y empiezo la dieta. Mañana.|One more and I start dieting. Tomorrow.'];
+QA.push(['¡Marico, senda lipa!|Dude, what a belly!', 'Es volumen.|It\'s bulk.'], ['¿Y cuándo empiezas la definición?|When does your cut start?', '¿La definición de qué?|Define "cut".'],
+  ['¿Cuánto tienes de grasa corporal?|What\'s your body fat?', 'No sé. ¿Cuánto pesa una Polar?|Dunno. How much does a Polar weigh?'], ['Ricardo, tienes que bajar esa barriga.|Ricardo, you need to lose that belly.', '¿Y dónde pongo la fuerza?|Then where do I keep the strength?'],
+  ['¿Estás en volumen?|Are you bulking?', 'Desde el 98.|Since \'98.'], ['Ricardo, ¿tú haces abdominales?|Ricardo, do you do crunches?', 'Los tengo guardados.|I keep them in storage.'],
+  ['¿Eso es una barriga o un chaleco antibalas?|Is that a belly or a bulletproof vest?', 'Sí.|Yes.'], ['¿Otra Polar?|Another Polar?', 'Estoy entrenando.|I\'m training.'],
+  ['¿Qué pre-entreno usas?|What pre-workout do you use?', 'Café con leche.|Café con leche.'], ['Caballero, aquí exigimos camisa.|Sir, shirts are required here.', 'Perfecto. Tráigame una que sirva.|Perfect. Bring me one that fits.'],
+  ['¿Te despacho un cachito?|Want a cachito?', 'Empieza por cuatro.|Start with four.'], ['Déjame calcular tu masa corporal...|Let me calculate your body mass...', '¿Y? ¿Qué dice?|And? What does it say?'],
+  ['¿Me dejas medirte la cintura?|Can I measure your waist?', 'Trae otra cinta.|Bring another tape.']);
+UI.tagline2 = 'Mucho pecho. Senda lipa. Batatas de plomo.|Big chest. Big belly. Lead calves.';
+UI.travel = 'Viajar en Metro|Ride the Metro'; UI.saved = 'Partida guardada|Game saved';
+UI.t_punch = 'PUÑO|PUNCH'; UI.t_kick = 'PATADA|KICK'; UI.t_special = 'BATATAZO|SPECIAL'; UI.t_jump = 'SALTO|JUMP'; UI.t_act = 'ACCIÓN|ACTION'; UI.t_drop = 'LANZAR|THROW'; UI.t_map = 'MAPA|MAP';
+CONTROLS_TXT.splice(5, 0, 'Abajo+K: Lipazo · Correr+K: Barrigazo · Aire+Abajo+K: Lipa de Plomo|Down+K: Belly Bump · Run+K: Belly Charge · Air+Down+K: Lead Belly', 'Shift+L: Volumen Permanente · Pechazo>Lipazo>Batatazo: Santísima Trinidad|Shift+L: Permanent Bulk · Chest>Belly>Batatazo: Holy Trinity');
+
 // ===== SPRITES: procedural pixel-art characters, weapons, props =====
 let FLASH = false;
 function P(c, x, y, w, h, col) { c.fillStyle = FLASH ? '#ffffff' : col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
-
-// ---------- RICARDO ----------
-const RSK = '#c68657', RSD = '#9c6239', RSL = '#e3a877', RJ = '#3a62b0', RJD = '#27457f', RJL = '#7aa2e0', RH = '#111114';
-const CW = [5, 6, 8, 10, 11, 12, 12, 12, 11, 9]; // calf row widths ankle->knee: LAS BATATAS
-const TWR = [13, 13, 14, 14, 15, 16, 17, 19, 20, 21, 22, 22, 23, 23, 22, 19];
-function rLeg(c, x, lift, back, cf) {
-  const col = back ? RJD : RJ, dk = back ? '#1c3260' : RJD, lt = back ? RJ : RJL;
-  P(c, x - 3, -20 - Math.min(lift, 2), 7, 8, col);
-  P(c, x - 3, -20, 1, 8, dk);
-  for (let i = 0; i < 10; i++) {
-    const w = CW[i] + cf, y = -3 - i - lift, left = x - Math.ceil(w * 0.62);
-    P(c, left, y, w, 1, col); P(c, left, y, 1, 1, dk); P(c, left + w - 1, y, 1, 1, lt);
-  }
-  if (!back) { P(c, x - 4 - cf, -9 - lift, 1, 3, RJL); P(c, x, -13 - lift, 3, 1, RJL); }
-  P(c, x - 3, -3 - lift, 8, 3, back ? '#cfcfcf' : '#f6f6f6'); P(c, x - 3, -1 - lift, 8, 1, '#9a9a9a'); P(c, x, -3 - lift, 2, 1, '#bbb');
-}
-function rKickLeg(c, x, hi, cf) {
-  const y = hi ? -30 : -21;
-  P(c, x - 3, -20, 7, 6, RJ);
-  P(c, x + 1, y, 9, 7, RJ); P(c, x + 1, y, 9, 1, RJL);
-  for (let i = 0; i < 10; i++) { const h = CW[9 - i] + cf, xx = x + 10 + i; P(c, xx, y, 1, h, RJ); P(c, xx, y + h - 1, 1, 1, RJD); P(c, xx, y, 1, 1, RJL); }
-  P(c, x + 20, y - 2, 3, 9, '#f6f6f6'); P(c, x + 23, y - 2, 1, 9, '#9a9a9a');
-}
-function rArm(c, st, x, back, t) {
-  const s = back ? RSD : RSK, d = back ? '#7a4a2a' : RSD, l = back ? RSK : RSL;
-  switch (st) {
-    case 'punch': P(c, x, -37, 7, 5, s); P(c, x + 7, -36, 7, 4, s); P(c, x + 1, -37, 5, 1, l); P(c, x + 13, -38, 5, 6, l); P(c, x + 13, -33, 5, 1, d); break;
-    case 'up': P(c, x, -46, 5, 10, s); P(c, x + 4, -44, 1, 6, l); P(c, x - 1, -51, 6, 5, l); break;
-    case 'guard': P(c, x, -37, 5, 7, s); P(c, x + 2, -32, 8, 4, s); P(c, x + 9, -34, 4, 5, l); P(c, x + 4, -36, 1, 3, l); break;
-    case 'flex': P(c, x, -37, 7, 5, s); P(c, x + 2, -40, 5, 3, l); P(c, x + 5, -47, 5, 10, s); P(c, x + 5, -50, 5, 3, l); P(c, x + 9, -46, 1, 8, d); break;
-    case 'watch': P(c, x, -37, 5, 6, s); P(c, x - 1, -35, 10, 4, s); P(c, x + 3, -35, 2, 4, '#d8d8d8'); P(c, x + 4, -34, 1, 1, '#333'); break;
-    case 'chest': { const w = Math.floor(t * 10) % 2; P(c, x, -37, 5, 7, s); P(c, x + 1 + w, -32, 6, 4, s); P(c, x + 5 + w, -33, 3, 4, l); break; }
-    case 'hold': P(c, x, -37, 5, 6, s); P(c, x + 2, -33, 8, 4, s); P(c, x + 9, -35, 4, 5, l); break;
-    case 'back': P(c, x - 9, -36, 10, 5, s); P(c, x - 12, -37, 4, 6, l); break;
-    case 'swing': P(c, x, -37, 6, 5, s); P(c, x + 5, -35, 8, 4, s); P(c, x + 12, -36, 4, 5, l); break;
-    case 'slap': P(c, x, -37, 7, 4, s); P(c, x + 7, -37, 8, 4, s); P(c, x + 14, -39, 3, 8, l); P(c, x + 17, -38, 1, 6, l); break;
-    default: P(c, x, -37, 5, 8, s); P(c, x + 4, -35, 1, 5, l); P(c, x, -29, 5, 6, s); P(c, x, -37, 1, 14, d); P(c, x, -23, 5, 3, l);
-  }
-}
-function drawRicardo(c, o) {
-  const ln = o.lean || 0, b = o.bob || 0, cf = o.cf || 0, t = o.t || 0;
-  rArm(c, o.armB || 'down', ln - 4, true, t);
-  if (o.kickB) rKickLeg(c, -2, false, cf); else rLeg(c, -2 + (o.lb || 0), o.lbl || 0, true, cf);
-  if (o.kick) rKickLeg(c, 1, o.kick === 2, cf); else rLeg(c, 2 + (o.lf || 0), o.lfl || 0, false, cf);
-  // belt + torso
-  P(c, ln - 6, -22 + b, 14, 2, '#4a2a14'); P(c, ln + 5, -22 + b, 2, 2, '#e0bc44');
-  for (let i = 0; i < 16; i++) {
-    const w = TWR[i] + (o.chest || 0) * (i > 6 ? 2 : 1), y = -23 - i + b, left = ln - 6 - Math.floor((w - 13) * 0.4);
-    P(c, left, y, w, 1, RSK); P(c, left, y, 1, 1, RSD); P(c, left + w - 1, y, 1, 1, RSL);
-    if (i === 9) { P(c, left + w - 11, y, 10, 1, RSD); P(c, left + w - 4, y - 2, 1, 1, '#7a3e22'); }
-    if (i === 14) P(c, left + 2, y, w - 6, 1, RSL);
-  }
-  P(c, ln + 1, -28 + b, 2, 1, RSD); P(c, ln + 4, -28 + b, 2, 1, RSD); P(c, ln + 1, -26 + b, 2, 1, RSD); P(c, ln + 4, -26 + b, 2, 1, RSD); P(c, ln + 3, -24 + b, 1, 1, RSD);
-  P(c, ln + 4, -34 + b, 1, 1, '#3a2416'); P(c, ln + 6, -35 + b, 1, 1, '#3a2416'); P(c, ln + 5, -33 + b, 1, 1, '#3a2416');
-  // neck + head
-  const hy = -49 + b + (o.headDown ? 1 : 0), hx = ln - 3 + (o.headDown ? 1 : 0);
-  P(c, ln - 1, -41 + b, 7, 3, RSD);
-  P(c, hx, hy, 9, 9, RSK); P(c, hx, hy, 1, 9, RSD); P(c, hx + 8, hy + 6, 2, 2, RSK);
-  P(c, hx + 4, hy + 6, 5, 3, '#a8734d');
-  P(c, hx - 1, hy - 2, 10, 3, RH); P(c, hx - 1, hy + 1, 3, 4, RH); P(c, hx + 6, hy, 3, 1, RH); P(c, hx + 2, hy - 2, 5, 1, '#3c3c4a');
-  P(c, hx + 2, hy + 3, 2, 3, RSD);
-  if (o.yawn) { P(c, hx + 6, hy + 6, 3, 2, '#4a1414'); P(c, hx + 6, hy + 3, 2, 1, RH); }
-  else if (o.shout) { P(c, hx + 6, hy + 6, 3, 2, '#4a1414'); P(c, hx + 6, hy + 3, 1, 1, '#111'); P(c, hx + 5, hy + 2, 3, 1, RH); }
-  else { P(c, hx + 6, hy + 4, 1, 1, '#111'); P(c, hx + 5, hy + 3, 3, 1, RH); P(c, hx + 6, hy + 7, 3, 1, RSD); }
-  if (o.glow) { P(c, hx + 6, hy + 4, 1, 1, '#ff4'); }
-  rArm(c, o.armF || 'down', ln + 3, false, t);
-}
 
 // ---------- GENERIC HUMAN RIG (NPCs, enemies, bosses) ----------
 function hArm(c, p, st, x, y, back, t) {
@@ -614,7 +616,7 @@ function hArm(c, p, st, x, y, back, t) {
     case 'shake': { const w = Math.floor(t * 20) % 2 * 2 - 1; P(c, x, y, aw, h2, s); P(c, x + w, y + h2, aw, h2, sk); P(c, x + w - 1, y + L - 1, aw + 2, 3, '#e8a0a0'); break; }
     case 'flex': P(c, x, y, h2 + 1, aw, s); P(c, x + h2, y - h2 + 1, aw, h2, sk); P(c, x + 1, y - 2, h2 - 1, 2, shade(sk, 0.15)); break;
     case 'grab': P(c, x, y + 2, h2, aw, s); P(c, x + h2, y + 2, h2, aw, sk); hx = x + L; hy = y + 2; break;
-    default: P(c, x, y, aw, h2, s); P(c, x, y + h2, aw, L - h2, sk); P(c, x, y + L, aw, 2, shade(sk, -0.1));
+    default: P(c, x, y, aw, h2, s); P(c, x, y + h2, aw, L - h2, sk); P(c, x, y + L, aw + 1, 2, shade(sk, 0.08)); P(c, x + aw, y + L + 1, 1, 1, shade(sk, -0.2));
   }
   return [hx, hy];
 }
@@ -632,7 +634,7 @@ function hTorso(c, p, ln, hipY, shY) {
   const tw = p.tw, x0 = -Math.floor(tw / 2) + ln, h = hipY - shY, top = p.top, dk = shade(top, -0.25), lt = shade(top, 0.18);
   if (p.botT === 'skirt') P(c, x0 - 1, hipY - 1, tw + 2, Math.round(p.lH * 0.5), p.bot);
   if (p.topT === 'dress') P(c, x0 - 1, hipY - 1, tw + 2, Math.round(p.lH * 0.55), top);
-  P(c, x0, shY, tw, h, top); P(c, x0, shY, 1, h, dk); P(c, x0 + tw - 1, shY + 1, 1, h - 2, lt);
+  P(c, x0, shY, tw, h, top); P(c, x0, shY, 1, h, dk); P(c, x0 + 1, shY + 1, 1, h - 1, shade(top, -0.12)); P(c, x0 + tw - 2, shY + 1, 1, h - 2, lt); P(c, x0, shY + h - 2, tw, 1, shade(top, -0.15)); P(c, x0 + 2, shY, tw - 4, 1, shade(top, 0.12));
   if (p.belly) { P(c, x0 + tw, shY + Math.floor(h * 0.45), p.belly, Math.ceil(h * 0.5), top); P(c, x0 + tw + p.belly - 1, shY + Math.floor(h * 0.45) + 1, 1, Math.ceil(h * 0.5) - 2, lt); }
   const fx = x0 + tw - 1;
   switch (p.topT) {
@@ -641,7 +643,7 @@ function hTorso(c, p, ln, hipY, shY) {
     case 'jacket': P(c, fx - 2, shY, 2, h, p.acc2 || '#ddd'); P(c, fx - 3, shY, 1, h, dk); break;
     case 'stripes': for (let i = 1; i < h; i += 3) P(c, x0, shY + i, tw, 1, p.acc2 || lt); break;
     case 'polo': P(c, fx - 3, shY, 4, 2, lt); break;
-    case 'bare': P(c, fx - 6, shY + Math.floor(h * 0.4), 6, 1, shade(p.skin, -0.25)); P(c, fx - 3, shY + h - 4, 1, 1, shade(p.skin, -0.25)); break;
+    case 'bare': { const sd = shade(p.skin, -0.28), sl = shade(p.skin, 0.22); P(c, fx - 9, shY + Math.floor(h * 0.38), 9, 1, sd); P(c, fx - 8, shY + 2, 7, 2, sl); for (let r = 0; r < 3; r++) { const ay = shY + Math.floor(h * 0.45) + r * 3; P(c, fx - 6, ay, 2, 2, sl); P(c, fx - 3, ay, 2, 2, sl); P(c, fx - 6, ay + 2, 5, 1, sd); P(c, fx - 4, ay, 1, 2, sd); } P(c, x0 + 1, shY + 1, 3, h - 3, shade(p.skin, -0.12)); break; }
     case 'vest': P(c, x0, shY, 3, h, p.acc2 || '#ff8a00'); P(c, fx - 2, shY, 3, h, p.acc2 || '#ff8a00'); P(c, x0, shY + 4, tw, 1, '#e8e8a0'); break;
   }
   if (p.chain) { P(c, fx - 6, shY + 3, 1, 1, '#ffd84a'); P(c, fx - 5, shY + 4, 3, 1, '#ffd84a'); P(c, fx - 2, shY + 3, 1, 1, '#ffd84a'); P(c, fx - 4, shY + 5, 2, 2, '#ffe680'); }
@@ -654,7 +656,7 @@ function hHead(c, p, ln, y, o) {
   P(c, hx, y, hw, hh, sk); P(c, hx, y, 1, hh, sd); P(c, hx + 2, y + 3, 1, 2, sd);
   const ey = y + 3;
   if (o.ko) { P(c, hx + 4, ey - 1, 1, 1, '#111'); P(c, hx + 6, ey - 1, 1, 1, '#111'); P(c, hx + 5, ey, 1, 1, '#111'); P(c, hx + 4, ey + 1, 1, 1, '#111'); P(c, hx + 6, ey + 1, 1, 1, '#111'); }
-  else { P(c, hx + 5, ey, 1, 1, '#140c0c'); if (o.scared) { P(c, hx + 4, ey - 1, 1, 1, '#fff'); P(c, hx + 6, ey - 1, 1, 1, '#fff'); } }
+  else { P(c, hx + 4, ey, 2, 1, '#f4f0ea'); P(c, hx + 5, ey, 1, 1, '#140c0c'); if (o.scared) { P(c, hx + 4, ey - 1, 3, 1, '#fff'); P(c, hx + 5, ey + 1, 1, 1, '#f4f0ea'); } }
   P(c, hx + 4, ey - 1, 3, 1, hr === '#e8e8e8' ? '#aaa' : hd);
   P(c, hx + 7, ey + 1, 1, 2, sk);
   const my = y + hh - 3;
@@ -664,9 +666,9 @@ function hHead(c, p, ln, y, o) {
   if (p.lips) P(c, hx + 5, my, 2, 1, '#b83a4a');
   const hs = p.hs, cc = p.capC || '#c03030';
   switch (hs) {
-    case 'short': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); break;
+    case 'short': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx + 2, y - 1, 3, 1, shade(hr, 0.3)); break;
     case 'bald': P(c, hx + 3, y, 2, 1, shade(sk, 0.3)); P(c, hx, y + 2, 2, 2, hr); break;
-    case 'long': P(c, hx - 1, y - 1, hw + 1, 2, hr); P(c, hx - 1, y, 3, hh + 3, hr); P(c, hx + 1, y, 1, 2, hr); break;
+    case 'long': P(c, hx - 1, y - 1, hw + 1, 2, hr); P(c, hx - 1, y, 3, hh + 3, hr); P(c, hx + 1, y, 1, 2, hr); P(c, hx + 1, y - 1, 4, 1, shade(hr, 0.35)); P(c, hx - 1, y + hh + 2, 3, 1, shade(hr, -0.3)); break;
     case 'bun': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx - 1, y - 3, 3, 3, hr); break;
     case 'afro': P(c, hx - 2, y - 4, hw + 3, 5, hr); P(c, hx - 2, y, 4, 5, hr); break;
     case 'pony': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx - 2, y + 1, 2, 2, hr); P(c, hx - 3, y + 3, 2, 5, hr); break;
@@ -720,11 +722,11 @@ function mkPerson(kind, rnd = Math.random) {
   const pk = a => a[Math.floor(rnd() * a.length)];
   const fem = rnd() < 0.5;
   const p = {
-    h: 0, lH: 15 + Math.floor(rnd() * 4), tH: 11 + Math.floor(rnd() * 3), hH: 7, tw: 8 + Math.floor(rnd() * 4), lw: 3, aw: 2, aL: 11,
+    h: 0, lH: 14 + Math.floor(rnd() * 6), tH: 10 + Math.floor(rnd() * 5), hH: 7, tw: 7 + Math.floor(rnd() * 6), gait: 0.8 + rnd() * 0.5, lw: 3, aw: 2, aL: 11,
     skin: pk(SKINS), hair: pk(HAIRC), top: pk(TOPC), bot: pk(BOTC), shoe: pk(SHOEC), topT: pk(['plain', 'plain', 'stripes', 'polo', 'jacket', 'tank']),
     botT: 'pants', sleeve: rnd() < 0.6, fem, hs: fem ? pk(['long', 'bun', 'pony', 'curly', 'afro', 'long']) : pk(['short', 'short', 'bald', 'curly', 'cap', 'slick', 'afro', 'gray']),
     beard: !fem && rnd() < 0.2, must: !fem && rnd() < 0.18, glass: rnd() < 0.15 ? (rnd() < 0.5 ? 'sun' : 'yes') : null, capC: pk(TOPC), acc2: pk(TOPC), lips: fem && rnd() < 0.5,
-    belly: rnd() < 0.2 ? 2 : 0, bag: fem && rnd() < 0.35 ? pk(['#a04a20', '#202020', '#e8c8a0', '#c03070']) : null,
+    belly: rnd() < 0.28 ? (fem ? 1 : 2 + Math.floor(rnd() * 3)) : 0, bag: fem && rnd() < 0.35 ? pk(['#a04a20', '#202020', '#e8c8a0', '#c03070']) : null,
   };
   if (fem) { p.tw = Math.max(8, p.tw - 1); if (rnd() < 0.35) p.botT = 'skirt'; else if (rnd() < 0.2) { p.topT = 'dress'; } }
   else if (rnd() < 0.15) p.botT = 'shorts';
@@ -763,8 +765,8 @@ function mkEnemyLook(type) {
   return p;
 }
 function mkBossLook(id) {
-  if (id === 'jefecito') return { lH: 22, tH: 19, hH: 8, tw: 20, lw: 5, aw: 5, aL: 16, skin: '#b87a4a', hair: '#101010', hs: 'slick', glass: 'sun', top: '#efe9da', topT: 'jacket', acc2: '#e03838', chain: true, bot: '#efe9da', botT: 'pants', shoe: '#7a3a10', sleeve: true, belly: 4, must: true };
-  if (id === 'temu') return { lH: 21, tH: 21, hH: 8, tw: 26, lw: 2, aw: 7, aL: 17, skin: '#d87a38', hair: '#202020', hs: 'short', glass: null, top: '#d87a38', topT: 'bare', bot: '#e02040', botT: 'shorts', shoe: '#f0f0f0', sleeve: false, belly: 0, must: false, beard: true };
+  if (id === 'jefecito') return { lH: 24, tH: 22, hH: 9, tw: 24, lw: 6, aw: 6, aL: 18, skin: '#b87a4a', hair: '#101010', hs: 'slick', glass: 'sun', top: '#efe9da', topT: 'jacket', acc2: '#e03838', chain: true, bot: '#efe9da', botT: 'pants', shoe: '#7a3a10', sleeve: true, belly: 6, must: true };
+  if (id === 'temu') return { lH: 22, tH: 23, hH: 8, tw: 28, lw: 2, aw: 8, aL: 18, skin: '#d87a38', hair: '#202020', hs: 'short', glass: null, top: '#d87a38', topT: 'bare', bot: '#e02040', botT: 'shorts', shoe: '#f0f0f0', sleeve: false, belly: 0, must: false, beard: true };
 }
 
 // ---------- vehicles & animals ----------
@@ -851,6 +853,140 @@ const PROPS = {
   vending: { hp: 70, w: 9, draw(c) { P(c, -9, -32, 18, 32, '#c02030'); P(c, -7, -29, 10, 22, '#1a1a24'); for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) P(c, -6 + k * 5, -28 + r * 5, 3, 3, ['#e8c040', '#30a050', '#e04040', '#4060e0'][(r + k) % 4]); P(c, 4, -26, 3, 6, '#e8e8e8'); drawText(c, 'MALTA', 0, -36, '#fff', { align: 'c' }); }, debris: ['#c02030', '#e8c040', '#30a050'], drop: 1, drops: ['frescolita'] },
 };
 
+// ===== RICARDO v2: heavyweight strongman — pecho de barril, senda lipa, batatas de plomo =====
+// Lighting: key light from the front-top (the side he faces). 4-5 shades per material.
+const RS = { sk: '#c98a58', sd: '#a2663b', sdd: '#7a4626', sl: '#e2a878', sll: '#f4c89c', hair: '#0e0e12', hair2: '#26263a', hair3: '#45455e', stub: '#9c6c44',
+  j: '#3a66b6', jd: '#2a4a8c', jdd: '#1b3062', jl: '#6c96da', jll: '#a2c0ee', shoe: '#f6f6f4', shoed: '#c4c4c8', sole: '#8a8a90', belt: '#3e2412', buckle: '#e8c448' };
+const CW = [6, 7, 9, 11, 12, 13, 14, 13, 12, 10];                  // LAS BATATAS: calf row widths, ankle -> knee
+const BF = [9, 13, 16, 18, 19, 19, 19, 18, 16, 14];                 // SENDA LIPA: belly front edge, rows bottom -> top
+const CF = [15, 16, 16, 16, 15, 15, 14, 12, 10, 7];                 // PECHO DE BARRIL: chest front edge
+const BK = [-7, -7, -7, -7, -8, -8, -8, -8, -9, -9, -9, -10, -10, -10, -10, -10, -10, -9, -8, -7]; // broad back
+function rLeg(c, x, lift, back, cf) {
+  const j = back ? RS.jd : RS.j, jd = back ? RS.jdd : RS.jd, jl = back ? RS.j : RS.jl;
+  const ty = -21 - Math.min(lift, 2);
+  P(c, x - 4, ty, 8, 9, j); P(c, x - 4, ty, 2, 9, jd); P(c, x + 3, ty + 1, 1, 7, jl); P(c, x - 1, ty + 7, 4, 1, jl);
+  for (let i = 0; i < 10; i++) {
+    const w = CW[i] + cf, y = -3 - i - lift, left = x - Math.ceil(w * 0.64);
+    P(c, left, y, w, 1, j); P(c, left, y, 2, 1, jd); P(c, left + w - 1, y, 1, 1, jl);
+    if (i >= 3 && i <= 7 && !back) P(c, left + 2, y, 1, 1, jl);
+  }
+  if (!back) { P(c, x - 5 - cf, -10 - lift, 1, 2, RS.jll); P(c, x - 3 - cf, -8 - lift, 1, 1, RS.jll); P(c, x + 1, -12 - lift, 2, 1, RS.jll); }
+  P(c, x - 4, -3 - lift, 10, 3, back ? RS.shoed : RS.shoe); P(c, x - 4, -1 - lift, 10, 1, RS.sole); P(c, x + 4, -3 - lift, 2, 2, back ? RS.shoed : '#ffffff');
+  P(c, x - 1, -3 - lift, 3, 1, RS.shoed); P(c, x - 4, -3 - lift, 1, 2, RS.shoed);
+}
+function rKickLeg(c, x, hi, cf) {
+  const y = hi ? -33 : -23;
+  P(c, x - 4, -21, 8, 7, RS.j); P(c, x - 4, -21, 2, 7, RS.jd);
+  P(c, x + 1, y, 10, 8, RS.j); P(c, x + 1, y, 10, 1, RS.jl); P(c, x + 1, y + 7, 10, 1, RS.jd);
+  for (let i = 0; i < 10; i++) { const h = CW[9 - i] + cf, xx = x + 11 + i; P(c, xx, y, 1, h, RS.j); P(c, xx, y + h - 2, 1, 2, RS.jd); P(c, xx, y, 1, 1, RS.jl); if (i > 2 && i < 7) P(c, xx, y + h - 4, 1, 1, RS.jll); }
+  P(c, x + 21, y - 2, 4, 10, RS.shoe); P(c, x + 25, y - 2, 1, 10, RS.sole); P(c, x + 21, y - 2, 4, 1, '#fff');
+}
+function rFist(c, x, y, s, l, d) { P(c, x, y, 6, 6, s); P(c, x, y, 6, 1, l); P(c, x + 5, y + 1, 1, 4, l); P(c, x + 1, y + 2, 1, 1, d); P(c, x + 1, y + 4, 1, 1, d); P(c, x + 3, y + 2, 1, 1, d); P(c, x, y + 5, 6, 1, d); }
+function rArm(c, st, x, back, t) {
+  const s = back ? RS.sd : RS.sk, d = back ? RS.sdd : RS.sd, l = back ? RS.sk : RS.sl, ll = back ? RS.sl : RS.sll;
+  const delt = () => { P(c, x - 1, -42, 8, 4, s); P(c, x, -42, 5, 1, ll); };
+  switch (st) {
+    case 'punch': delt(); P(c, x, -41, 9, 6, s); P(c, x + 1, -41, 7, 1, l); P(c, x + 9, -40, 9, 5, s); P(c, x + 9, -40, 8, 1, l); P(c, x + 9, -36, 9, 1, d); rFist(c, x + 17, -42, l, ll, d); break;
+    case 'up': delt(); P(c, x, -52, 7, 12, s); P(c, x + 5, -51, 1, 9, l); P(c, x, -52, 1, 12, d); rFist(c, x, -58, l, ll, d); break;
+    case 'guard': delt(); P(c, x, -41, 7, 8, s); P(c, x + 5, -40, 1, 6, l); P(c, x + 4, -37, 9, 5, s); P(c, x + 4, -37, 9, 1, l); rFist(c, x + 12, -40, l, ll, d); break;
+    case 'flex': delt(); P(c, x, -42, 9, 6, s); P(c, x + 2, -46, 6, 4, l); P(c, x + 3, -47, 4, 1, ll); P(c, x + 7, -53, 6, 12, s); P(c, x + 11, -52, 1, 10, l); rFist(c, x + 7, -58, l, ll, d); break;
+    case 'watch': delt(); P(c, x, -41, 6, 7, s); P(c, x - 2, -38, 12, 5, s); P(c, x - 2, -38, 12, 1, l); P(c, x + 3, -38, 3, 5, '#d8d8de'); P(c, x + 4, -37, 1, 2, '#333'); break;
+    case 'chest': { const w = Math.floor(t * 10) % 2; delt(); P(c, x, -41, 6, 8, s); P(c, x + 2 + w, -36, 7, 5, s); P(c, x + 7 + w, -38, 4, 5, l); break; }
+    case 'belly': delt(); P(c, x, -41, 6, 8, s); P(c, x + 3, -34, 13, 5, s); P(c, x + 3, -34, 13, 1, l); P(c, x + 15, -32, 5, 6, l); P(c, x + 16, -30, 1, 1, d); P(c, x + 18, -30, 1, 1, d); break;
+    case 'pat': { const w = Math.floor(t * 10) % 2; delt(); P(c, x, -41, 6, 8, s); P(c, x + 3, -34 + w, 13, 5, s); P(c, x + 15 + w * 2, -32 + w, 5, 6, l); P(c, x + 16 + w * 2, -30 + w, 1, 1, d); break; }
+    case 'hold': delt(); P(c, x, -41, 6, 7, s); P(c, x + 3, -37, 9, 5, s); P(c, x + 3, -37, 9, 1, l); rFist(c, x + 11, -39, l, ll, d); break;
+    case 'back': delt(); P(c, x - 10, -41, 12, 6, s); P(c, x - 10, -41, 12, 1, l); rFist(c, x - 15, -42, l, ll, d); break;
+    case 'swing': delt(); P(c, x, -41, 8, 6, s); P(c, x + 7, -39, 9, 5, s); P(c, x + 7, -39, 9, 1, l); rFist(c, x + 15, -40, l, ll, d); break;
+    case 'slap': delt(); P(c, x, -41, 9, 5, s); P(c, x + 9, -41, 9, 5, s); P(c, x + 17, -45, 4, 10, l); P(c, x + 21, -44, 1, 8, l); P(c, x + 18, -45, 1, 10, ll); break;
+    default: // hanging at the side, the belly sticks out in front of the hand
+      x -= 3; delt(); P(c, x, -41, 7, 10, s); P(c, x + 5, -40, 1, 7, l); P(c, x + 6, -38, 1, 3, ll); P(c, x, -41, 1, 10, d);
+      P(c, x + 1, -31, 7, 7, s); P(c, x + 6, -31, 1, 6, l); P(c, x + 1, -31, 1, 7, d); rFist(c, x + 1, -25, l, ll, d);
+  }
+}
+// expressions: smirk, shout, yawn, laugh, sad, hungry, serious
+function rHead(c, hx, hy, ex) {
+  P(c, hx, hy, 10, 10, RS.sk); P(c, hx, hy, 2, 10, RS.sd); P(c, hx + 9, hy + 2, 2, 6, RS.sk); P(c, hx + 8, hy + 1, 1, 1, RS.sl);
+  P(c, hx + 2, hy + 9, 8, 2, RS.sk); P(c, hx + 3, hy + 10, 7, 1, RS.sd); // jaw + double chin
+  P(c, hx + 4, hy + 7, 6, 3, RS.stub); P(c, hx + 10, hy + 7, 1, 2, RS.stub);
+  P(c, hx + 2, hy + 4, 2, 3, RS.sd); P(c, hx + 3, hy + 5, 1, 1, RS.sdd); // ear
+  P(c, hx - 1, hy - 3, 11, 4, RS.hair); P(c, hx - 2, hy - 1, 3, 6, RS.hair); P(c, hx + 8, hy - 2, 3, 2, RS.hair); P(c, hx + 4, hy, 1, 3, RS.hair);
+  P(c, hx + 1, hy - 3, 6, 1, RS.hair2); P(c, hx + 2, hy - 2, 3, 1, RS.hair3); P(c, hx - 1, hy - 1, 1, 3, RS.hair2);
+  P(c, hx + 9, hy + 4, 2, 3, RS.sk); P(c, hx + 10, hy + 5, 1, 2, RS.sl); P(c, hx + 9, hy + 7, 2, 1, RS.sd); // nose
+  const brow = ex === 'shout' || ex === 'serious' ? 1 : 0;
+  P(c, hx + 5, hy + 2 + brow, 4, 1, RS.hair); P(c, hx + 8, hy + 3, 1, 1, RS.hair);
+  if (ex === 'laugh' || ex === 'yawn') { P(c, hx + 6, hy + 4, 3, 1, RS.sdd); }
+  else { P(c, hx + 6, hy + 4, 3, 2, '#f4f0e6'); P(c, hx + 7 + (ex === 'sad' ? 0 : 1), hy + 4, 1, 2, '#141018'); if (ex !== 'shout' && ex !== 'serious') P(c, hx + 6, hy + 4, 3, 1, RS.sd); }
+  const my = hy + 8;
+  if (ex === 'shout') { P(c, hx + 6, my - 1, 4, 3, '#4a1414'); P(c, hx + 6, my - 1, 4, 1, '#f4f4f0'); }
+  else if (ex === 'yawn') { P(c, hx + 6, my - 1, 3, 3, '#4a1414'); }
+  else if (ex === 'laugh') { P(c, hx + 6, my - 1, 4, 2, '#4a1414'); P(c, hx + 6, my - 1, 4, 1, '#f4f4f0'); }
+  else if (ex === 'sad') { P(c, hx + 6, my, 3, 1, RS.sdd); P(c, hx + 6, my + 1, 1, 1, RS.sdd); }
+  else if (ex === 'hungry') { P(c, hx + 6, my, 4, 1, RS.sdd); P(c, hx + 8, my + 1, 2, 1, '#d84a5a'); }
+  else { P(c, hx + 6, my, 3, 1, RS.sdd); P(c, hx + 9, my - 1, 1, 1, RS.sdd); }
+}
+function drawRicardo(c, o) {
+  const ln = o.lean || 0, b = o.bob || 0, cf = o.cf || 0, t = o.t || 0, bel = (o.bel || 0), ch = o.chest || 0;
+  rArm(c, o.armB || 'down', ln - 7, true, t);
+  if (o.kickB) rKickLeg(c, -3, false, cf); else rLeg(c, -3 + (o.lb || 0), o.lbl || 0, true, cf);
+  if (o.kick) rKickLeg(c, 2, o.kick === 2, cf); else rLeg(c, 2 + (o.lf || 0), o.lfl || 0, false, cf);
+  // jeans waist + belt (belly overhangs the buckle)
+  P(c, ln - 7, -22 + b, 15, 2, RS.j); P(c, ln - 7, -23 + b, 15, 1, RS.belt); P(c, ln + 6, -23 + b, 2, 1, RS.buckle);
+  // torso: 10 rows of lipa (overhanging the belt) + 10 rows of barrel chest
+  for (let i = 0; i < 20; i++) {
+    const y = -22 - i + b, belly = i < 10;
+    const jig = belly && i > 1 && i < 9 ? bel + ((o.jig || 0) && (i % 2) ? 1 : 0) : 0;
+    const front = belly ? BF[i] + jig : CF[i - 10] + ch, back = BK[i] - (belly ? 0 : Math.max(0, ch - 1));
+    const left = ln + back, w = front - back;
+    P(c, left, y, w, 1, RS.sk); P(c, left, y, 2, 1, RS.sd); P(c, left + 2, y, Math.floor(w * 0.28), 1, '#b67a4b');
+    P(c, left + w - 5, y, 4, 1, RS.sl); P(c, left + w - 1, y, 1, 1, RS.sk);
+    if (belly) {
+      if (i < 2) { P(c, left + 2, y, w - 2, 1, i ? RS.sd : RS.sdd); }
+      if (i === 2) P(c, left + w - 6, y, 5, 1, RS.sd);
+      if (i >= 4 && i <= 6) P(c, ln + front - 6, y, 3, 1, RS.sll);
+    } else {
+      if (i === 10) P(c, ln + 3, y, front - 3, 1, RS.sdd);
+      if (i === 11) P(c, ln + 4, y, front - 6, 1, RS.sd);
+      if (i >= 12 && i <= 15) P(c, ln + front - 7, y, 3, 1, RS.sll);
+      if (i >= 17) P(c, left + 3, y, w - 6, 1, RS.sl);
+    }
+  }
+  P(c, ln + BF[4] + bel - 5, -26 + b, 1, 2, RS.sdd); // navel
+  P(c, ln + BF[2] - 6, -24 + b, 1, 2, '#4a2c1a'); P(c, ln + BF[3] - 7, -25 + b, 1, 1, '#4a2c1a');
+  P(c, ln + CF[3] + ch - 4, -35 + b, 2, 1, '#7e4024');
+  for (const [dx, dy] of [[5, -38], [7, -39], [6, -37], [9, -38], [4, -40], [8, -41]]) P(c, ln + dx, dy + b, 1, 1, '#3a2416');
+  // neck + head
+  P(c, ln - 4, -45 + b, 11, 4, RS.sd); P(c, ln + 2, -45 + b, 5, 4, RS.sk);
+  rHead(c, ln - 3 + (o.headDown ? 1 : 0), -55 + b + (o.headDown ? 2 : 0), o.ex || 'smirk');
+  if (o.glow) P(c, ln + 4, -50 + b, 1, 1, '#ffff60');
+  rArm(c, o.armF || 'down', ln + 2, false, t);
+}
+// portrait: head + shoulders at 3x for HUD / dialogue
+function drawPortrait(c, x, y, ex, sc = 2) {
+  c.save(); c.translate(x, y); c.scale(sc, sc);
+  P(c, 0, 13, 18, 6, RS.sk); P(c, 0, 13, 18, 1, RS.sl); P(c, 0, 13, 2, 6, RS.sd); P(c, 9, 16, 1, 1, '#3a2416'); P(c, 12, 15, 1, 1, '#3a2416');
+  P(c, 4, 10, 9, 4, RS.sd); rHead(c, 3, 2, ex);
+  c.restore();
+}
+
+// ---------- sprite cache with deliberate dark pixel outlines ----------
+const SPR = new Map(), SPW = 128, SPH = 116, SPOX = 60, SPOY = 104;
+function outlineCanvas(cv, c) {
+  const id = c.getImageData(0, 0, SPW, SPH), d = id.data, o = new Uint8ClampedArray(d);
+  for (let y = 0; y < SPH; y++) for (let x = 0; x < SPW; x++) {
+    const i = (y * SPW + x) * 4; if (d[i + 3]) continue;
+    if ((x > 0 && d[i - 1]) || (x < SPW - 1 && d[i + 7]) || (y > 0 && d[i - SPW * 4 + 3]) || (y < SPH - 1 && d[i + SPW * 4 + 3])) { o[i] = 24; o[i + 1] = 14; o[i + 2] = 30; o[i + 3] = 255; }
+  }
+  c.putImageData(new ImageData(o, SPW, SPH), 0, 0);
+}
+function sprite(key, draw) {
+  let s = SPR.get(key);
+  if (!s) { if (SPR.size > 2600) SPR.clear(); const [cv, c] = mkCanvas(SPW, SPH); c.save(); c.translate(SPOX, SPOY); draw(c); c.restore(); outlineCanvas(cv, c); s = { cv }; SPR.set(key, s); }
+  return s;
+}
+function spriteWhite(s) { if (!s.w) { const [cv, c] = mkCanvas(SPW, SPH); c.drawImage(s.cv, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#ffffff'; c.fillRect(0, 0, SPW, SPH); s.w = cv; } return s.w; }
+function ricardoSprite(o) { return sprite('R' + JSON.stringify(o), c => drawRicardo(c, o)); }
+function blitSprite(c, s, x, y, dir, white, sc = 1) { c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir * sc, sc); c.drawImage(white ? spriteWhite(s) : s.cv, -SPOX, -SPOY); c.restore(); }
+
 // ===== WORLD: Caracas backgrounds (Ávila, skyline, Chacao, Av. Miranda, Altamira) + interiors =====
 const BASE = 132, STREET_W = 3840;
 const DISTRICTS = [{ id: 'chacao', x0: 0, x1: 1280, music: 'chacao' }, { id: 'miranda', x0: 1280, x1: 2560, music: 'chacao' }, { id: 'altamira', x0: 2560, x1: 3840, music: 'salsa' }];
@@ -861,7 +997,7 @@ const SKYK = [[0, '#0b0e2a', '#1c2050'], [0.22, '#2a2050', '#e07850'], [0.3, '#5
 function skyCols(t) { for (let i = 0; i < SKYK.length - 1; i++) { const a = SKYK[i], b = SKYK[i + 1]; if (t >= a[0] && t <= b[0]) { const k = (t - a[0]) / (b[0] - a[0]); return [mix(a[1], b[1], k), mix(a[2], b[2], k)]; } } return ['#3a8ae0', '#a8d8f8']; }
 function nightness(t) { if (t < 0.2 || t > 0.86) return 1; if (t < 0.3) return 1 - (t - 0.2) / 0.1; if (t > 0.76) return (t - 0.76) / 0.1; return 0; }
 
-let AVILA, AVILA_N, SKYLINE, SKYLINE_N;
+let AVILA, AVILA_N, AVILA_FAR, SKYLINE, SKYLINE_N;
 function buildAvila() {
   const w = W + Math.ceil(STREET_W * 0.08) + 40, h = 130; const [cv, c] = mkCanvas(w, h); const [nv, n] = mkCanvas(w, h);
   const r = srand(77); const hts = [];
@@ -878,7 +1014,14 @@ function buildAvila() {
   for (let i = 0; i < 6; i++) { c.fillStyle = '#5a6a7a'; c.fillRect(px - 2, hy - 15 + i * 2.6, 5, 1); n.fillStyle = '#ffe9a0'; if (i % 2) n.fillRect(px - 2, Math.round(hy - 15 + i * 2.6), 5, 1); }
   c.fillStyle = '#d0d0c8'; c.fillRect(px - 5, hy - 1, 11, 2);
   c.fillStyle = '#3a4a4a'; for (let x = px + 10; x < px + 150; x++) { const y = Math.round(hy + (x - px - 10) * 0.42); c.fillRect(x, y, 1, 1); }
+  // forest texture: clumps of tree crowns with light on top
+  const r2 = srand(5);
+  for (let i = 0; i < 2600; i++) { const x = Math.floor(r2() * w), top = Math.round(hts[x] || 60), y = top + 3 + Math.floor(r2() * (h - top - 6)); const d = (y - top) / (h - top); c.fillStyle = mix('#7cb07a', '#244a30', d); c.fillRect(x, y, 2, 1); c.fillStyle = mix('#5a8a5a', '#1c3a26', d); c.fillRect(x, y + 1, 2, 1); }
   AVILA = cv; AVILA_N = nv;
+  // distant blue ridge behind El Ávila (atmospheric depth)
+  const fw = W + Math.ceil(STREET_W * 0.04) + 40; const [fv, f] = mkCanvas(fw, 130);
+  for (let x = 0; x < fw; x++) { const t = x / fw, top = Math.round(30 + Math.sin(t * 7 + 2) * 12 + Math.sin(t * 17) * 5 + Math.sin(t * 3.1) * 8); for (let y = top; y < 130; y++) { f.fillStyle = mix('#9ab8c8', '#7a98a8', (y - top) / 100); f.fillRect(x, y, 1, 1); } }
+  AVILA_FAR = fv;
 }
 function buildSkyline() {
   const w = W + Math.ceil(STREET_W * 0.3) + 40, h = BASE; const [cv, c] = mkCanvas(w, h); const [nv, n] = mkCanvas(w, h); const r = srand(1234);
@@ -987,7 +1130,7 @@ function buildStreet() {
   building(c, n, r, 704, 150, 58, { wall: '#f0d878', rail: true, store: { sign: 'AREPERA LA REINA', sbg: '#e05020', door: 75, awn: ['#e05020', '#f8e8c0'], goods: ['#f0e0b0', '#f8f0d0'] } });
   building(c, n, r, 858, 104, 80, { wall: '#c8d8e0', store: { sign: SIGNS[1].split('|')[0], sbg: '#3050a0', grill: true, goods: ['#222', '#3a8ae0'] }, tank: true });
   metroEntrance(c, n, 970, 'METRO CHACAO');
-  building(c, n, r, 1024, 120, 90, { wall: '#e0b890', rail: true, store: { sign: 'LICORERÍA EL DESPECHO', sbg: '#6a1a8a', grill: true, goods: ['#3a6a2a', '#8a2a2a', '#e8c040'] }, antenna: true });
+  building(c, n, r, 1024, 120, 90, { wall: '#e0b890', rail: true, store: { sign: 'TASCA Y LICORERÍA EL DESPECHO', sbg: '#6a1a8a', door: 60, goods: ['#3a6a2a', '#8a2a2a', '#e8c040'] }, antenna: true });
   building(c, n, r, 1148, 132, 68, { wall: '#f0e8d8', store: { sign: SIGNS[5].split('|')[0], sbg: '#2a8a4a', awn: ['#e8c838', '#2a8a4a'], goods: ['#e03030', '#f0d040', '#e8e8e8'] } });
   // ===== AV. FRANCISCO DE MIRANDA =====
   building(c, n, r, 1280, 120, 118, { wall: '#a8aeb4', glass: '#4a6a8a', ww: 8, gx: 12, gy: 12, band: true, store: { sign: SIGNS[8].split('|')[0], sbg: '#444', grill: true }, antenna: true });
@@ -1017,9 +1160,10 @@ function buildStreet() {
   palm(c, 2800, BASE + 4, 56); palm(c, 2860, BASE + 2, 48); palm(c, 3290, BASE + 2, 52); palm(c, 3350, BASE + 4, 58);
   { const ox = 3070; P(c, 2840, BASE - 18, 460, 18, '#d8d0c0'); P(c, 2840, BASE - 18, 460, 2, '#f0e8d8'); P(c, 2844, BASE - 15, 452, 13, '#3a8ac0');
     P(c, ox - 22, BASE - 30, 44, 12, '#e8e4dc'); P(c, ox - 26, BASE - 33, 52, 4, '#f4f0e8'); P(c, ox - 18, BASE - 38, 36, 6, '#dcd8d0');
-    for (let y = 0; y < 118; y++) { const hw = Math.round(9 - y * 0.035); P(c, ox - hw, BASE - 38 - y, hw, 1, '#f2f0ea'); P(c, ox, BASE - 38 - y, hw, 1, '#c8c6be'); }
-    for (let y = 0; y < 8; y++) { P(c, ox - (8 - y) / 2, BASE - 156 - y, (8 - y), 1, y < 4 ? '#e8e6de' : '#d8d6ce'); }
-    n.fillStyle = 'rgba(255,240,200,0.35)'; n.fillRect(ox - 10, BASE - 156, 20, 120);
+    for (let y = 0; y < 84; y++) { const hw = Math.round(8 - y * 0.04); P(c, ox - hw, BASE - 38 - y, hw, 1, '#f4f2ec'); P(c, ox - hw, BASE - 38 - y, 1, 1, '#ffffff'); P(c, ox, BASE - 38 - y, hw, 1, '#c4c2ba'); P(c, ox + hw - 1, BASE - 38 - y, 1, 1, '#a8a69e'); if (y % 14 === 0) { P(c, ox - hw, BASE - 38 - y, hw * 2, 1, '#dedcd4'); } }
+    for (let y = 0; y < 9; y++) { const w2 = Math.max(1, Math.round((9 - y) / 2)); P(c, ox - w2, BASE - 122 - y, w2, 1, '#eeece4'); P(c, ox, BASE - 122 - y, w2, 1, '#bcbab2'); }
+    P(c, ox - 1, BASE - 132, 2, 2, '#e8d070');
+    n.fillStyle = 'rgba(255,240,200,0.35)'; n.fillRect(ox - 10, BASE - 132, 20, 96);
     drawText(c, 'PLAZA FRANCIA', ox, BASE - 28 + 1, '#8a7a5a', { align: 'c' }); }
   metroEntrance(c, n, 3318, 'METRO ALTAMIRA');
   building(c, n, r, 3376, 180, 84, { wall: '#f8e8c8', rail: true, store: { sign: 'PANADERÍA LA FLOR DE ALTAMIRA', sbg: '#8a4a1a', sfg: '#ffe8b0', door: 90, awn: ['#8a4a1a', '#f8e8c8'], goods: ['#d8a050', '#e8c070', '#b87830'] } });
@@ -1031,6 +1175,23 @@ function buildStreet() {
   for (let x = 120; x < STREET_W; x += 220) { P(c, x, BASE - 46, 2, 48, '#3a3a3a'); P(c, x - 4, BASE - 48, 10, 3, '#3a3a3a'); P(c, x - 3, BASE - 45, 8, 2, '#f8f0c0'); n.fillStyle = 'rgba(255,230,150,0.9)'; n.fillRect(x - 3, BASE - 45, 8, 2); n.fillStyle = 'rgba(255,220,140,0.12)'; n.beginPath(); n.moveTo(x - 3, BASE - 43); n.lineTo(x - 22, BASE + 30); n.lineTo(x + 24, BASE + 30); n.lineTo(x + 5, BASE - 43); n.fill(); }
   for (const x of [380, 520, 2900, 3220]) { P(c, x, BASE + 4, 24, 3, '#7a5a3a'); P(c, x, BASE - 2, 24, 2, '#7a5a3a'); P(c, x + 2, BASE + 7, 2, 4, '#444'); P(c, x + 20, BASE + 7, 2, 4, '#444'); }
   for (const x of [1350, 1490, 1850, 2230, 2520]) tree(c, x, BASE + 2, 30, pick(['#3a8a3a', '#c84040', '#2f7f3a']));
+  // overhead cables between posts (Caracas has plenty)
+  for (let x = 120; x + 220 < STREET_W; x += 220) { for (let k = 0; k <= 220; k++) { const yy = BASE - 52 + Math.round(Math.sin(k / 220 * Math.PI) * 9); c.fillStyle = 'rgba(20,20,26,0.75)'; c.fillRect(x + k, yy, 1, 1); if (k % 3 === 0) c.fillRect(x + k, yy + 4, 1, 1); } }
+  // traffic lights at the intersections
+  for (const x of [1270, 2550]) { P(c, x, BASE - 58, 2, 60, '#2a2a2a'); P(c, x - 3, BASE - 72, 8, 16, '#1a1a1a'); P(c, x - 1, BASE - 70, 4, 3, '#e03020'); P(c, x - 1, BASE - 66, 4, 3, '#5a4a10'); P(c, x - 1, BASE - 62, 4, 3, '#1a4a1a'); n.fillStyle = '#ff4030'; n.fillRect(x - 1, BASE - 70, 4, 3); P(c, x - 20, BASE - 56, 22, 2, '#2a2a2a'); }
+  // tropical bushes and flowers at building bases
+  const rb = srand(31);
+  for (let x = 30; x < STREET_W; x += 90 + Math.floor(rb() * 60)) { if ((x > 2840 && x < 3300) || (x > 330 && x < 570)) continue; for (let i = 0; i < 14; i++) P(c, x + rb() * 18, BASE - 6 + rb() * 6, 3, 3, rb() < 0.5 ? '#2f7f3a' : '#3f9a48'); for (let i = 0; i < 4; i++) P(c, x + rb() * 18, BASE - 6 + rb() * 5, 2, 2, pick(['#e04070', '#f0a020', '#e8e040', '#ff6090'])); }
+  // parked motorbikes + manholes + drains
+  for (const [x, col] of [[1240, '#c02020'], [1750, '#2050c0'], [2210, '#202020'], [3530, '#e0b020']]) drawMoto(c, x, BASE + 12, 1, col);
+  for (let x = 200; x < STREET_W; x += 410) { P(c, x, 186, 12, 5, '#6a665c'); P(c, x + 1, 187, 10, 3, '#5a564c'); for (let k = 2; k < 11; k += 3) P(c, x + k, 188, 1, 1, '#7a766c'); }
+  for (let x = 90; x < STREET_W; x += 160) { P(c, x, 197, 10, 2, '#3a3a3a'); for (let k = 1; k < 10; k += 2) P(c, x + k, 197, 1, 2, '#1a1a1a'); }
+  // extra palms through Chacao and Altamira
+  for (const x of [20, 690, 1010, 2575, 3555, 3700, 3830]) palm(c, x, BASE + 3, 44 + (x % 17));
+  // Venezuelan ads
+  signBoard(c, n, 1416, BASE - 90, 76, 'MALTA FRÍA', '#c02030', '#ffe060', true);
+  signBoard(c, n, 2408, BASE - 96, 80, 'COCOSETTE', '#3a2010', '#f8e0a0', true);
+  signBoard(c, n, 3700, BASE - 70, 120, 'POLAR: LA QUE NOS UNE', '#1a5ab0', '#ffffff', true);
   // street name signs
   for (const [x, t] of [[300, 'CALLE ELICE'], [1300, 'AV. FCO. DE MIRANDA'], [2580, 'AV. LUIS ROCHE'], [3700, 'AV. SAN JUAN BOSCO']]) { P(c, x, BASE - 40, 2, 42, '#555'); P(c, x - 30, BASE - 48, 62, 9, '#1a6a3a'); P(c, x - 30, BASE - 48, 62, 1, '#fff'); drawText(c, t, x + 1, BASE - 47, '#fff', { align: 'c' }); }
   // graffiti
@@ -1058,6 +1219,9 @@ function buildInteriors() {
     for (let i = 0; i < 18; i++) { const x = 128 + i * 13; if (i < 7) { P(c, x, 99, 9, 4, '#e8a848'); P(c, x + 1, 98, 7, 1, '#f0c070'); } else if (i < 12) { P(c, x, 97, 8, 6, '#c87a3a'); P(c, x + 3, 99, 2, 2, '#8a4a1a'); } else { P(c, x, 98, 11, 5, '#d89a50'); P(c, x + 3, 100, 1, 1, '#c02020'); P(c, x + 7, 100, 1, 1, '#30a030'); } }
     P(c, 40, 74, 50, 30, '#c8c8d0'); P(c, 44, 78, 42, 16, '#9a9aa8'); P(c, 50, 94, 6, 8, '#333'); P(c, 74, 94, 6, 8, '#333'); P(c, 46, 70, 38, 4, '#e8e8f0');
     P(c, 20, 30, 100, 36, '#2a2a2a'); drawText(c, 'MARRONCITO', 70, 34, '#fff', { align: 'c' }); drawText(c, 'CACHITO', 70, 44, '#ffe080', { align: 'c' }); drawText(c, 'GOLFEADO', 70, 54, '#ffe080', { align: 'c' });
+    for (let i = 0; i < 3; i++) { const bx = 296 + i * 26; P(c, bx, 118, 22, 20, '#a06a30'); for (let k = 0; k < 5; k++) P(c, bx + 2 + k * 4, 106 - (k % 2) * 3, 3, 14, '#e0a858'); }
+    P(c, 20, 120, 60, 3, '#c8c8d0'); for (let k = 0; k < 5; k++) P(c, 24 + k * 11, 113, 8, 7, '#e8a848');
+    signBoard(c, null, 196, 4, 120, 'PAN DE JAMÓN TODO EL AÑO', '#8a4a1a', '#ffe8b0');
     doorExit(c, 20 + 10); INTERIORS.panaderia = cv;
   }
   { // AREPERA
@@ -1077,6 +1241,8 @@ function buildInteriors() {
     for (let i = 0; i < 6; i++) { const x = 176 + i * 36; P(c, x, 76, 14, 14, '#d01818'); P(c, x, 76, 14, 3, '#fff'); P(c, x + 2, 72, 10, 5, '#e8a040'); }
     P(c, 160, 22, 240, 46, '#1a1a1a'); drawText(c, "ARTURO'S", 280, 28, '#ffe040', { align: 'c', s: 2 }); drawText(c, 'COMBO FAMILIAR · POLLO · PAPAS', 280, 48, '#fff', { align: 'c' });
     P(c, 30, 30, 40, 40, '#ffe040'); P(c, 38, 38, 24, 24, '#d01818'); P(c, 56, 34, 6, 6, '#d01818');
+    for (let i = 0; i < 4; i++) { P(c, 60 + i * 22, 118, 18, 3, '#d01818'); P(c, 62 + i * 22, 112, 14, 6, '#e8a040'); }
+    signBoard(c, null, 20, 76, 110, 'NUEVO: COMBO LIPA', '#d01818', '#ffe040');
     doorExit(c, 24); INTERIORS.arturos = cv;
   }
   { // MERCADO
@@ -1093,7 +1259,21 @@ function buildInteriors() {
     P(c, 20, 60, 80, 6, '#555'); for (let i = 0; i < 6; i++) P(c, 24 + i * 12, 52, 8, 14, ['#c03030', '#3060c0', '#202020'][i % 3]);
     signBoard(c, null, 140, 18, 220, 'NUNCA TE SALTES LEG DAY', '#e02020', '#ffe040');
     P(c, 410, 30, 56, 70, '#e8e040'); drawText(c, 'PROTEÍNA', 438, 40, '#202020', { align: 'c' }); drawText(c, 'BOLIVARIANA', 438, 52, '#202020', { align: 'c' }); P(c, 428, 64, 20, 28, '#202020');
+    for (const tx of [130, 186]) { P(c, tx, 120, 40, 6, '#333'); P(c, tx + 30, 98, 4, 24, '#555'); P(c, tx + 26, 96, 12, 5, '#222'); P(c, tx + 28, 97, 8, 3, '#40e080'); }
+    P(c, 250, 112, 80, 3, '#888'); P(c, 246, 104, 6, 18, '#c03030'); P(c, 328, 104, 6, 18, '#c03030'); P(c, 260, 126, 60, 4, '#3a2a5a');
+    signBoard(c, null, 20, 24, 90, 'DEFINICIÓN OPCIONAL', '#202020', '#ffe040');
     doorExit(c, 470 - 10); INTERIORS.gym = cv;
+  }
+  { // TASCA EL DESPECHO
+    const [cv, c] = interiorBase(420, '#5a2a1a', '#7a4a2a', '#6a3a20');
+    for (let x = 0; x < 420; x += 6) P(c, x, 20, 3, 124, '#4a2010');
+    P(c, 180, 92, 230, 52, '#3a1a0a'); P(c, 180, 90, 230, 4, '#a06a30');
+    for (let i = 0; i < 14; i++) { const bx = 190 + i * 15; P(c, bx, 34, 4, 14, ['#2a6a2a', '#8a2a2a', '#d8b040', '#2a4a8a'][i % 4]); P(c, bx + 1, 30, 2, 4, '#222'); P(c, bx, 54, 4, 14, ['#d8b040', '#2a6a2a', '#8a2a2a'][i % 3]); P(c, bx + 1, 50, 2, 4, '#222'); }
+    P(c, 186, 48, 220, 2, '#8a5a2a'); P(c, 186, 68, 220, 2, '#8a5a2a');
+    signBoard(c, null, 200, 6, 190, 'TASCA EL DESPECHO', '#1a5ab0', '#ffffff');
+    P(c, 30, 30, 50, 60, '#1a5ab0'); drawText(c, 'POLAR', 55, 36, '#fff', { align: 'c' }); P(c, 46, 48, 18, 34, '#e8e8f0'); P(c, 50, 54, 10, 10, '#1a5ab0');
+    P(c, 100, 40, 54, 70, '#3a2a1a'); P(c, 104, 44, 46, 30, '#c84040'); drawText(c, 'ROCOLA', 127, 80, '#ffe040', { align: 'c' }); for (let k = 0; k < 5; k++) P(c, 108 + k * 8, 92, 5, 10, ['#ff4040', '#40ff80', '#4080ff', '#ffe040', '#ff40ff'][k]);
+    doorExit(c, 24); INTERIORS.tasca = cv;
   }
   { // ROPA
     const [cv, c] = interiorBase(384, '#f8e0ec', '#f4f0f0', '#e8d8e0');
@@ -1122,6 +1302,10 @@ const ATK = {
   charge: { d: 0.46, a: [0.05, 0.42], r: [0, 24], dmg: 20, kb: 230, launch: 110, sfx: 'kick', pose: 'charge', move: 210, name: '¡EL PECHAZO!|THE CHEST BUMP!', shake: 4, multi: 0.12, big: 1 },
   batatazo: { d: 0.62, a: [0.1, 0.52], r: [-42, 42], around: 1, dmg: 28, kb: 230, launch: 160, sfx: 'kick', pose: 'spin', cost: 25, name: '¡EL BATATAZO!', shake: 5, multi: 0.16, big: 1 },
   terremoto: { d: 1.15, a: [0.55, 0.65], r: [-220, 220], dy: 70, around: 1, dmg: 16, kb: 70, launch: 210, sfx: 'boom', pose: 'quake', cost: 50, name: '¡EL TERREMOTO DE ALTAMIRA!|THE ALTAMIRA EARTHQUAKE!', shake: 10, quake: 1, big: 1 },
+  lipazo: { d: 0.48, a: [0.15, 0.27], r: [0, 32], dmg: 24, kb: 250, launch: 130, sfx: 'boing', pose: 'lipazo', name: '¡EL LIPAZO!|THE BELLY BUMP!', shake: 4, big: 1, belly: 1 },
+  barrigazo: { d: 0.62, a: [0.05, 0.56], r: [0, 28], dmg: 26, kb: 290, launch: 160, sfx: 'boing', pose: 'barrigazo', move: 250, multi: 0.12, name: '¡EL BARRIGAZO NACIONAL!|THE NATIONAL BELLY CHARGE!', shake: 5, big: 1, belly: 1 },
+  slam: { d: 0.9, a: [9, 9], r: [-50, 50], dy: 24, around: 1, dmg: 30, kb: 200, launch: 190, sfx: 'boom', pose: 'slam', air: 1, slam: 1, name: '¡LA LIPA DE PLOMO!|THE LEAD BELLY SLAM!', shake: 8, big: 1, belly: 1 },
+  volumen: { d: 1.25, a: [0.62, 0.72], r: [-120, 120], dy: 50, around: 1, dmg: 20, kb: 170, launch: 190, sfx: 'boom', pose: 'volumen', cost: 40, name: '¡VOLUMEN PERMANENTE!|PERMANENT BULK!', shake: 9, big: 1, volumen: 1 },
   nacional: { d: 2.3, a: [1.65, 1.85], r: [-240, 240], dy: 80, around: 1, dmg: 70, kb: 420, launch: 320, sfx: 'thunder', pose: 'nacional', cost: 100, name: '¡EL BATATAZO NACIONAL!|THE NATIONAL BATATAZO!', shake: 14, ult: 1, big: 1 },
 };
 function weaponAtk(id) { const w = WEAPONS[id]; return { d: w.spd + 0.12, a: [w.spd * 0.4, w.spd * 0.8], r: [2, w.rng], dmg: w.dmg, kb: 70 + w.dmg * 2.6, launch: w.dmg > 40 ? 120 : 0, stun: 0.45, sfx: w.sfx, pose: 'weapon', weapon: id, shake: w.dmg > 40 ? 4 : 2, big: w.dmg >= 45 }; }
@@ -1131,38 +1315,41 @@ function mkRicardo(x, y) { return mkEnt('ricardo', x, y, { hp: Infinity, maxhp: 
 function startAtk(p, name, A) {
   A = A || ATK[name];
   if (A.cost) { if (G.meter < A.cost) { say(p, null, { text: T('needMeter'), force: 1 }); AU.sfx('trombone', 0.6); return false; } G.meter -= A.cost; }
-  p.atk = { A, name, t: 0, hit: new Set(), mt: 0, chained: false };
+  p.atk = { A, name, t: 0, hit: new Set(), mt: 0, chained: false, t0: performance.now() / 1000 };
   p.st = 'atk'; p.stT = 0; p.react = null;
   if (A.name) announce(tr(A.name), A.ult ? '#ffe040' : '#ffffff');
   if (A.ult) { G.ultT = A.d; AU.sfx('secret'); }
   if (A.quake) { AU.sfx('flex'); }
+  if (name === 'barrigazo') { const m = G.sc.ents.find(e => e.kind === 'enemy' && !e.counted && e.etype === 'malandro'); if (m && chance(0.6)) { say(m, null, { text: tr('¡No vas a poder correr con esa barriga!|You can\'t run with that belly!'), force: 1 }); sayLater(m, tr('Bueno, tampoco había que demostrarlo.|Well, you didn\'t have to prove it.'), 1.5); } }
   if (!A.ult && !A.quake) AU.sfx('whoosh', 0.6);
   if (G.carry) G.carry.coffee -= A.cost ? 25 : 6;
   return true;
 }
 function updPlayer(p, dt) {
-  p.t += dt; p.stT += dt; if (p.flash > 0) p.flash -= dt; if (p.sayCD > 0) p.sayCD -= dt;
+  p.t += dt; p.stT += dt; if (p.flash > 0) p.flash -= dt; if (p.sayCD > 0) p.sayCD -= dt; if (p.landT > 0) p.landT -= dt; if (p.jigT > 0) p.jigT -= dt;
   const sc = G.sc;
   if (G.talk || G.mode !== 'play') { p.vx = 0; p.vy = 0; if (p.st !== 'atk') p.st = 'idle'; physics(p, dt); return; }
-  let mx = (inHeld('right') ? 1 : 0) - (inHeld('left') ? 1 : 0), my = (inHeld('down') ? 1 : 0) - (inHeld('up') ? 1 : 0);
+  const hp = a => inHeld(a) || inPress(a); // a tap in the same frame as the button still counts
+  let mx = (hp('right') ? 1 : 0) - (hp('left') ? 1 : 0), my = (hp('down') ? 1 : 0) - (hp('up') ? 1 : 0);
   if (!inHeld('left') && !inHeld('right')) IN.dashRun = false;
   const running = (inHeld('run') || IN.dashRun) && mx !== 0;
   // attack in progress
   if (p.st === 'atk') {
     const a = p.atk, A = a.A; a.t += dt;
     if (A.move) p.x += p.dir * A.move * dt * (a.t < A.d * 0.8 ? 1 : 0.3);
-    if (A.air) { p.x += p.vx * dt; if (p.z <= 0 && a.t > 0.05) { p.st = 'idle'; p.atk = null; AU.sfx('land', 0.6); return physics(p, dt); } }
+    if (A.air) { p.x += p.vx * dt; if (A.slam && p.z > 0) p.vz = Math.min(p.vz, -260); if (p.z <= 0 && a.t > 0.05) { if (A.slam) { a.t = A.a[0]; const A2 = Object.assign({}, A, { a: [0, 1] }); doHits(p, A2, a); ring(p.x, p.y, 70); AU.sfx('boom'); AU.sfx('boing'); G.shake = 9; G.freeze = 0.12; dust(p.x - 10, p.y); dust(p.x + 10, p.y); for (const pr of G.sc.props) if (Math.abs(pr.x - p.x) < 80 && !pr.dead) pr.shk = 0.4; unlockAch('barriga'); p.landT = 0.3; } p.st = 'idle'; p.atk = null; AU.sfx('land', 0.6); return physics(p, dt); } }
     if (A.pose === 'spin' && Math.floor(a.t / 0.07) !== Math.floor((a.t - dt) / 0.07)) p.dir *= -1;
     if (A.multi) { a.mt += dt; if (a.mt > A.multi) { a.mt = 0; a.hit.clear(); } }
     if (a.t >= A.a[0] && a.t <= A.a[1]) doHits(p, A, a);
     if (A.ult && a.t > 0.2 && a.t < 1.6) { G.shake = Math.max(G.shake, 2); if (Math.random() < 0.3) spawnPart(p.x + rr(-20, 20), p.y, 30, { col: '#ffe040', vz: 60, life: 0.5 }); }
     if (A.quake && a.t > 0.5 && !a.q) { a.q = 1; doQuake(); }
+    if (A.volumen && a.t > 0.6 && !a.q) { a.q = 1; ring(p.x, p.y, 120); ring(p.x, p.y, 70); AU.sfx('flex'); AU.sfx('boing'); G.zoomPulse = 0.5; unlockAch('volumen'); setTimeout(() => { const e = G.sc.ents.find(x => x.kind === 'enemy' && !x.counted); if (e) say(e, null, { text: tr('¡MARICO, ESO TIENE GRAVEDAD PROPIA!|DUDE, THAT THING HAS ITS OWN GRAVITY!'), force: 1, dur: 3 }); }, 500); }
     // chaining
     if (A.chain && a.t > A.ch && !a.chained) {
       const btn = A.chk ? 'kick' : 'punch';
       if (buffered(btn, 0.25) && IN.last[btn] > a.startPress + 0.01) { a.chained = true; consume(btn); startAtk(p, A.chain); p.atk.startPress = performance.now() / 1000; return; }
     }
-    if (a.t >= A.d) { p.st = 'idle'; p.atk = null; if (A.air && p.z > 0) p.st = 'jump'; }
+    if (a.t >= A.d) { p.st = 'idle'; p.atk = null; if (A.air && p.z > 0) p.st = 'jump'; for (const btn of ['special', 'kick', 'punch']) if ((IN.last[btn] || 0) > a.t0 + 0.05 && buffered(btn, 0.4)) { p.buf = btn; consume(btn); break; } }
     if (p.z > 0 || p.vz) physics(p, dt);
     return;
   }
@@ -1170,23 +1357,24 @@ function updPlayer(p, dt) {
   if (p.z > 0 || p.vz > 0) {
     p.st = 'jump'; p.x += p.vx * dt; p.y += my * 30 * dt;
     if (mx) { p.vx = mx * Math.max(70, Math.abs(p.vx)); p.dir = mx; }
-    if (inPress('kick') && !p.jkUsed) { p.jkUsed = true; startAtk(p, 'jkick'); p.atk.startPress = 99; }
+    if (inPress('kick') && !p.jkUsed) { p.jkUsed = true; startAtk(p, my > 0 ? 'slam' : 'jkick'); p.atk.startPress = 99; }
     else if (inPress('punch') && !p.jkUsed) { p.jkUsed = true; startAtk(p, 'jkick'); p.atk.startPress = 99; }
     physics(p, dt); return;
   }
   p.jkUsed = false;
-  // actions
-  const now = performance.now() / 1000;
+  // actions (with input buffering from the previous attack)
+  const now = performance.now() / 1000, buf = p.buf; p.buf = null; const pr = b2 => inPress(b2) || buf === b2; if (buf && IN.pdir && IN.pdir[buf] != null) my = IN.pdir[buf];
   if (inPress('jump')) { p.vz = 230; p.z = 0.1; p.vx = mx * (running ? 130 : 70); AU.sfx('jump'); if (G.carry) { G.carry.coffee -= 22; say(p, null, { text: tr('¡Epa, el café!|Whoa, the coffee!'), force: 1 }); } return physics(p, dt); }
-  if (inPress('punch')) {
+  if (pr('punch')) {
     let nm = 'jab';
     if (p.weapon) { const ok = startAtk(p, 'weapon', weaponAtk(p.weapon)); p.atk.startPress = now; return; }
     if (running) nm = 'charge'; else if (my < 0) nm = 'upper'; else if (my > 0) nm = 'mandarria';
     startAtk(p, nm); p.atk.startPress = now; return;
   }
-  if (inPress('kick')) { startAtk(p, my < 0 ? 'round' : 'kick'); p.atk.startPress = now; return; }
-  if (inPress('special')) {
+  if (pr('kick')) { startAtk(p, running ? 'barrigazo' : my < 0 ? 'round' : my > 0 ? 'lipazo' : 'kick'); p.atk.startPress = now; if (running && chance(0.3)) G.sprintGag = 1; return; }
+  if (pr('special')) {
     let nm = 'batatazo';
+    if (inHeld('run') && !mx) { if (startAtk(p, 'volumen')) p.atk.startPress = now; return; }
     if (my < 0) { if (!G.sv.unlock.terremoto) { say(p, null, { text: tr('Eso lo aprendo en el gimnasio El Tronco.|I\'ll learn that at El Tronco gym.'), force: 1 }); return; } nm = 'terremoto'; }
     if (my > 0) { if (!G.sv.unlock.nacional) { say(p, null, { text: tr('Para eso tengo que ganarme Altamira.|I need to earn Altamira for that.'), force: 1 }); return; } nm = 'nacional'; }
     if (startAtk(p, nm)) p.atk.startPress = now; return;
@@ -1202,7 +1390,7 @@ function updPlayer(p, dt) {
   else {
     p.st = 'idle'; p.idleT += dt;
     if (p.react) { p.reactT -= dt; if (p.reactT <= 0) p.react = null; }
-    else if (p.idleT > 3.5) { p.react = pick(['flex', 'watch', 'scratch', 'salsa', 'calves', 'flex', 'stretch']); p.reactT = 2.2; p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
+    else if (p.idleT > 3.5) { p.react = pick(['flex', 'watch', 'scratch', 'salsa', 'calves', 'belly', 'pat', 'breath', 'scratchb', 'stretch']); p.reactT = 2.2; if (p.react === 'pat') AU.sfx('pat'); p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
   }
   physics(p, dt);
 }
@@ -1215,13 +1403,14 @@ function physics(e, dt) {
     if (e.z <= 0) {
       e.z = 0;
       if (e.vz < -260 && (e.st === 'fall' || e.st === 'ko')) { e.vz = -e.vz * 0.35; e.z = 0.1; AU.sfx('land', 0.7); dust(e.x, e.y); G.shake = Math.max(G.shake, 2); }
-      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; dust(e.x, e.y); } onLand(e); }
+      else { e.vz = 0; if (e.kind === 'ricardo' && e.st === 'jump') { e.st = 'idle'; e.landT = 0.18; dust(e.x, e.y); AU.sfx('land', 0.5); } onLand(e); }
     }
     if (e.kind !== 'ricardo') e.x += e.vx * dt;
   } else if (e.kind !== 'ricardo') {
     e.x += e.vx * dt; e.y += e.vy * dt;
     const f = Math.pow(0.0015, dt); e.vx *= f; e.vy *= f;
   }
+  if (e.kind !== 'ricardo' && (e.st === 'ko' || e.st === 'fall') && Math.abs(e.vx) > 110) for (const pr of sc.props) if (!pr.dead && Math.abs(pr.x - e.x) < (pr.w || 6) + 4 && Math.abs(pr.y - e.y) < 10) { breakProp(pr, e); e.vx *= -0.45; G.shake = Math.max(G.shake, 4); addFloat(e.x, e.y - 30, '¡CRAC!', '#ffb040'); break; }
   // bounds
   const minX = 8, maxX = sc.w - 8;
   if (e.x < minX) { e.x = minX; if (e.kind !== 'ricardo' && e.vx < -120) { e.vx = -e.vx * 0.4; G.shake = Math.max(G.shake, 3); } }
@@ -1236,7 +1425,7 @@ function hitBox(p, A, e) {
   const dy = Math.abs(e.y - p.y); if (dy > (A.dy || 12)) return false;
   const rel = (e.x - p.x) * (A.around ? 1 : p.dir);
   if (A.around) return Math.abs(rel) <= A.r[1];
-  return rel >= A.r[0] - (e.w || 6) && rel <= A.r[1] + (e.w || 6) * 0.5 && Math.abs(p.z - e.z) < 40;
+  return rel >= A.r[0] - (e.w || 6) && rel <= A.r[1] + (e.w || 6) * 0.5 && Math.abs((p.z || 0) - (e.z || 0)) < 40;
 }
 function doHits(p, A, a) {
   const sc = G.sc; let any = false;
@@ -1252,7 +1441,8 @@ function doHits(p, A, a) {
     if (pr.dead || a.hit.has('p' + pr.id) || pr.kind === 'scale') continue;
     if (!hitBox(p, A, pr)) continue; a.hit.add('p' + pr.id); hitProp(pr, A, p); any = true;
   }
-  if (any) { G.freeze = A.big ? 0.11 : 0.06; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } }
+  if (any) { trinidad(a.name || (A.pose === 'charge' ? 'charge' : ''), A); if (A.belly) unlockAch('lipa'); if (A.big) G.impact = { x: p.x + p.dir * 22, y: p.y - 30, t: 0 };
+    G.freeze = A.big ? 0.13 : 0.07; G.shake = Math.max(G.shake, A.shake || 1.5); if (A.weapon) AU.sfx(WEAPONS[A.weapon].sfx); else AU.sfx(A.sfx); if (A.shock && !a.sh) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); } }
   if (A.shock && !a.sh && a.t > A.a[0]) { a.sh = 1; ring(p.x + p.dir * 20, p.y, 50); AU.sfx('boom', 0.6); G.shake = 5; }
 }
 const POWS = ['¡PAF!', '¡POW!', '¡TAS!', '¡PUM!', '¡ZAS!', '¡CRAC!', '¡PLOMO!'];
@@ -1263,12 +1453,12 @@ function hitEnt(e, A, src) {
   spark(e.x - dir * 2, e.y - e.z - (e.boss ? 34 : 22), A.big);
   addFloat(e.x, e.y - e.z - (e.boss ? 52 : 40), String(dmg), A.big ? '#ffe040' : '#ffffff');
   if (A.big && chance(0.5)) addFloat(e.x + rr(-8, 8), e.y - 30, pick(POWS), '#ff5030', 1);
-  if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)); comboCheck(); }
+  if (e.kind === 'enemy') { G.combo++; G.comboT = 1.8; G.meter = Math.min(100, G.meter + (A.cost ? 1 : 3)); G.score += dmg * (1 + Math.floor(G.combo / 5)) * (G.foodBuff > 0 ? 2 : 1); comboCheck(); }
   if (e.kind === 'npc') onCivHit(e);
   if (e.boss && e.hp <= 0) { if (!e.beaten) { e.beaten = 1; bossDefeat(e); } return; }
   if (e.boss) { e.vx = dir * Math.min(A.kb, 120) * 0.5; e.st = e.st === 'windup' || e.st === 'charge' ? e.st : 'hurt'; e.stT = 0; if (A.launch > 200 || A.ult) { e.vz = 120; e.z = 0.1; e.st = 'fall'; } bossHurt(e); return; }
   e.vx = dir * A.kb * (e.heavy ? 0.6 : 1); e.dir = -dir;
-  if (A.spin) e.spinT = 0.5;
+  if (A.spin || (A.big && A.launch && chance(0.45))) e.spinT = A.spin ? 0.5 : 0.35;
   if (e.hp <= 0) { e.st = 'ko'; e.stT = 0; e.vz = Math.max(A.launch || 0, 150); e.z = Math.max(e.z, 0.5); e.vx = dir * Math.max(A.kb, 170); if (A.ult || A.big) G.slowT = 0.35; if (e.kind === 'enemy') { G.score += 100; } }
   else if (A.launch || A.kb > 150 || e.z > 0) { e.st = 'fall'; e.stT = 0; e.vz = Math.max(A.launch || 0, e.z > 0 ? 80 : 90); e.z = Math.max(e.z, 0.5); }
   else { e.st = 'hurt'; e.stT = 0; e.stun = A.stun || 0.3; if (chance(0.25) && e.kind === 'enemy') say(e, null, { text: tr(pick(['¡AY!|OW!', '¡Coño!|Dammit!', '¡Mamá!|Mommy!', '¡Uf!|Oof!'])) }); }
@@ -1313,11 +1503,14 @@ function ricardoHit(att) {
   const p = G.p; AU.sfx('clang', 0.8); spark(p.x + att.dir * -4, p.y - 32, false, '#c8e8ff');
   G.stats.absorbed++; if (G.stats.absorbed >= 50) unlockAch('nodano');
   if (chance(0.25)) setTimeout(() => AU.sfx('trombone', 0.7), 150);
-  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratch', 'stare', 'calves']); p.reactT = 1.2; p.idleT = 0; }
+  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratchb', 'stare', 'lookbelly', 'laugh', 'pat']); p.reactT = 1.2; p.idleT = 0; }
   if (p.sayCD <= 0 && chance(0.55)) say(p, 'rHit', { cd: 2.5 });
   if (G.carry) { G.carry.coffee -= 12; }
-  att.st = 'ouch'; att.stT = 0; att.fails = (att.fails || 0) + 1; att.vx = -att.dir * 40;
-  if (chance(0.5)) say(att, 'ouch');
+  p.jigT = 0.6; G.stats.rebote = (G.stats.rebote || 0) + 1; if (G.stats.rebote >= 15) unlockAch('blindaje');
+  AU.sfx('boing', 0.8); addFloat(p.x + att.dir * -6, p.y - 40, pick(['¡BOING!', '¡BOIIING!', '¡PLONK!']), '#ffd0a0');
+  att.fails = (att.fails || 0) + 1;
+  if (!att.boss && chance(0.35)) { att.st = 'fall'; att.stT = 0; att.vz = 120; att.z = 1; att.vx = -att.dir * 150; say(att, null, { text: tr(pick(['¡ME REBOTÓ LA LIPA!|THE BELLY BOUNCED ME!', '¡Eso es un colchón de acero!|That\'s a steel mattress!', '¡¿Qué es esa barriga?!|What IS that belly?!'])), force: 1 }); }
+  else { att.st = 'ouch'; att.stT = 0; att.vx = -att.dir * 40; if (chance(0.5)) say(att, 'ouch'); }
 }
 
 // ---------- enemies ----------
@@ -1380,7 +1573,7 @@ function updEnemy(e, dt) {
     case 'flex': if (e.stT > 1.6) e.st = 'approach'; break;
     case 'hurt': if (e.stT > (e.stun || 0.3)) { e.st = 'approach'; e.cd = Math.min(e.cd, 0.6); if (d.dodge && chance(d.dodge)) { e.y += chance(0.5) ? 16 : -16; } } break;
     case 'down': if (e.stT > 0.8) { e.st = 'getup'; e.stT = 0; } break;
-    case 'getup': if (e.stT > 0.35) { e.st = 'approach'; e.cd = 0.8; if (e.fails >= 2 && chance(0.4)) { e.st = 'flee'; say(e, 'flee', { force: 1 }); } } break;
+    case 'getup': if (e.stT > 0.35) { e.st = 'approach'; e.cd = 0.8; if (chance(0.15)) say(e, null, { text: tr(pick(['¿¡Qué!?|What?!', '¿Eso fue una barriga?|Was that a belly?', 'Ya va, ya va...|Hold on, hold on...'])) }); if (e.fails >= 2 && chance(0.4)) { e.st = 'flee'; say(e, 'flee', { force: 1 }); } } break;
     case 'kod': if (e.stT > 2.6) { e.st = 'dizzy'; e.stT = 0; } break;
     case 'dizzy': if (e.stT > 1.0) { e.st = 'flee'; e.stT = 0; e.defeated = true; } break;
     case 'surrender': if (e.stT > 2.6) { e.st = 'flee'; e.stT = 0; if (!e.defeated) { e.defeated = true; onEnemyKO(e, true); } } break;
@@ -1526,6 +1719,15 @@ function bossDefeat(e) {
   setTimeout(() => missionEvent('boss', e), 2600);
 }
 
+// La Santísima Trinidad: Pechazo -> Lipazo -> Batatazo, each landing within 2.5s
+function trinidad(name, A) {
+  if (!name) return; const now = G.t; G.trin = (G.trin || []).filter(x => now - x.t < 2.5);
+  const last = G.trin[G.trin.length - 1];
+  if (!last || last.n !== name) G.trin.push({ n: name, t: now });
+  const seq = G.trin.map(x => x.n).join(',');
+  if (/charge,lipazo,batatazo$/.test(seq)) { G.trin = []; announce(tr('¡LA SANTÍSIMA TRINIDAD!|THE HOLY TRINITY!'), '#ffe040'); AU.sfx('secret'); G.score += 2500; G.meter = 100; G.zoomPulse = 0.6; G.slowT = 0.5; unlockAch('trinidad'); if (G.sv.tracks && !G.sv.tracks.trinidad) unlockTrack('trinidad'); }
+}
+
 // ===== GAME: state, scenes, missions, comedy engine, events, rendering, menus =====
 const SAVE_KEY = 'batatas_plomo_v1';
 function defSave() { return { lang: 'es', mv: 0.55, sv: 0.75, touch: 'auto', missions: {}, ach: {}, weapons: {}, tracks: { title: 1, salsa: 1, chacao: 1 }, unlock: { terremoto: 0, nacional: 0 }, best: 0, score: 0, played: 0 }; }
@@ -1533,16 +1735,16 @@ function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY))
 function saveGame() { try { G.sv.score = Math.max(G.sv.score, G.score); G.sv.best = Math.max(G.sv.best, G.bestCombo); localStorage.setItem(SAVE_KEY, JSON.stringify(G.sv)); } catch (e) { } }
 
 const G = { mode: 'boot', t: 0, sv: defSave(), scenes: {}, sc: null, p: null, camX: 0, freeze: 0, shake: 0, slowT: 0, day: 0.36, rain: 0, outage: 0, score: 0, combo: 0, comboT: 0, bestCombo: 0, meter: 40, bubbles: [], floats: [], parts: [], ann: null, talk: null, mission: null, carry: null, boss: null, evT: 40, ambT: 25, carT: 1, cars: [], clouds: [], seeCD: 0, argueCD: 10, fade: 0, menu: null, sel: 0, click: null, stats: { ko: 0, civ: 0, broken: 0, absorbed: 0, seen: 0, dist: 0 }, achQ: [], distName: null, distT: 0, zoom: 1, flash: 0, slogan: 0 };
-const DOORS = [{ x: 151, to: 'mercado' }, { x: 779, to: 'arepera' }, { x: 1582, to: 'gym' }, { x: 1813, to: 'ropa' }, { x: 2181, to: 'arturos' }, { x: 3466, to: 'panaderia' }];
-const INAMES = { mercado: 'MERCADO MUNICIPAL DE CHACAO', arepera: 'AREPERA LA REINA', gym: 'GIMNASIO EL TRONCO', ropa: "BOUTIQUE PA' LUCIRSE", arturos: "ARTURO'S", panaderia: 'PANADERÍA LA FLOR DE ALTAMIRA', street: 'CARACAS' };
-const IMUSIC = { mercado: 'salsa', arepera: 'salsa', gym: 'gym', ropa: 'jazz', arturos: 'chacao', panaderia: 'jazz' };
-const IEXIT = { panaderia: 30, arepera: 400, arturos: 24, mercado: 24, gym: 460, ropa: 364 };
+const DOORS = [{ x: 151, to: 'mercado' }, { x: 779, to: 'arepera' }, { x: 1084, to: 'tasca' }, { x: 1582, to: 'gym' }, { x: 1813, to: 'ropa' }, { x: 2181, to: 'arturos' }, { x: 3466, to: 'panaderia' }];
+const INAMES = { mercado: 'MERCADO MUNICIPAL DE CHACAO', arepera: 'AREPERA LA REINA', gym: 'GIMNASIO EL TRONCO', ropa: "BOUTIQUE PA' LUCIRSE", arturos: "ARTURO'S", panaderia: 'PANADERÍA LA FLOR DE ALTAMIRA', tasca: 'TASCA EL DESPECHO', street: 'CARACAS' };
+const IMUSIC = { mercado: 'salsa', arepera: 'salsa', gym: 'gym', ropa: 'jazz', arturos: 'chacao', panaderia: 'jazz', tasca: 'noche' };
+const IEXIT = { panaderia: 30, arepera: 400, arturos: 24, mercado: 24, gym: 460, ropa: 364, tasca: 24 };
 
 // ---------- scene construction ----------
 function addProp(s, kind, x, y, o) { const p = Object.assign({ id: EID++, kind, x, y, hp: PROPS[kind].hp, w: PROPS[kind].w, flash: 0, shk: 0 }, o); s.props.push(p); return p; }
 function newScene(id) {
   if (id === 'street') {
-    const s = { id, w: STREET_W, top: 142, bot: 196, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [] };
+    const s = { id, w: STREET_W, top: 140, bot: 197, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [] };
     for (const x of [90, 300, 640, 900, 1120, 1330, 1460, 1700, 1950, 2050, 2240, 2470, 2700, 3380, 3620, 3800]) addProp(s, 'trash', x, 146, {});
     for (const x of [60, 70, 230, 245]) addProp(s, 'crate', x, rr(150, 160), { fruit: pick(['#e8a020', '#e03030', '#60b030', '#f0d040']) });
     for (const x of [1200, 1640, 2000, 2420, 3600]) addProp(s, 'box', x, rr(150, 175), {});
@@ -1557,11 +1759,11 @@ function newScene(id) {
     sp(470, 150, 'viejo', { npcId: 'perez', name: 'Sr. Pérez', talk: 'perez', faceDir: -1 });
     sp(398, 170, 'viejo', { faceDir: 1, shopCat: 'civAmb' }); sp(424, 170, 'viejo', { faceDir: -1, shopCat: 'civAmb' });
     sp(3000, 180, 'tourist', { talk: 'qa', qa: 6 }); sp(3150, 150, 'police', { npcId: 'vigilante', talk: 'giver', giver: 'jefecito' });
-    sp(1640, 150, 'gym', { talk: 'qa', qa: 3 }); sp(1200, 156, 'vendor', { talk: 'qa', qa: 5 }); sp(2600, 160, 'trendy', { talk: 'qa', qa: 8 }); sp(2260, 168, 'business', { talk: 'qa', qa: 9 });
+    sp(1640, 150, 'gym', { talk: 'qa', qa: 3 }); sp(2880, 186, 'business', { talk: 'qa', qa: qi('Déjame calcular') }); sp(900, 176, 'senora', { talk: 'qa', qa: qi('¿Eso es una barriga') }); sp(1990, 182, 'trendy', { talk: 'qa', qa: qi('¡Marico, senda') }); sp(1200, 156, 'vendor', { talk: 'qa', qa: 5 }); sp(2600, 160, 'trendy', { talk: 'qa', qa: 8 }); sp(2260, 168, 'business', { talk: 'qa', qa: 9 });
     const dw = mkCiv(2000, 170, 'senora'); dw.dog = pick(['#c89050', '#f0f0e8', '#3a3a3a']); s.ents.push(dw);
     for (let i = 0; i < 7; i++) s.birds.push({ x: rr(2880, 3260), y: rr(160, 190), z: 0, vz: 0, vx: 0, st: 'peck', t: rr(0, 9) });
     for (let i = 0; i < 4; i++) s.birds.push({ x: rr(360, 540), y: rr(150, 175), z: 0, vz: 0, vx: 0, st: 'peck', t: rr(0, 9) });
-    s.spots.push({ x: 993, label: 'Usar torniquete|Use turnstile', fn: metroGag }, { x: 3341, label: 'Usar torniquete|Use turnstile', fn: metroGag },
+    s.spots.push({ x: 993, label: 'Metro: torniquete / viajar|Metro: turnstile / travel', fn: metroGag }, { x: 3341, label: 'Metro: torniquete / viajar|Metro: turnstile / travel', fn: metroGag },
       { x: 3070, label: 'Mirarse en la fuente|Check reflection', fn: () => { G.p.react = 'flex'; G.p.reactT = 2; AU.sfx('flex'); runTalk([[G.p, tr('Ese tipo en el agua está fino.|That guy in the water looks good.')], [G.p, '...'], [G.p, tr('Soy yo.|It\'s me.')]]); } },
       { x: 2324, label: 'Leer valla|Read billboard', fn: () => runTalk([[G.p, tr('"Hoy sí hay sistema." Optimistas.|"The system works today." Optimists.')]]) },
       { x: 1520, label: 'Flexionar frente al gym|Flex at the gym', fn: () => { G.p.react = 'flex'; G.p.reactT = 2.4; AU.sfx('flex'); G.gymSign = 8; announce(tr('¡EL TRONCO SE RINDE!|EL TRONCO SURRENDERS!'), '#ffe040'); } });
@@ -1571,7 +1773,7 @@ function newScene(id) {
   const staff = (x, role, o) => { const e = mkCiv(x, 152, role, Object.assign({ fixed: true, st: 'idle', role: 'staff', faceDir: 1 }, o)); e.look = mkPerson(o && o.look || 'staff'); s.ents.push(e); return e; };
   const cust = n => { for (let i = 0; i < n; i++) s.ents.push(mkCiv(rr(40, s.w - 40), rr(s.top, s.bot), pick(ROLES), { home: s.w / 2 })); };
   if (id === 'panaderia') {
-    staff(250, 'staff', { npcId: 'panadero', talk: 'giver', giver: 'marroncito', shopCat: 'panaderia' }); cust(3);
+    staff(250, 'staff', { npcId: 'panadero', talk: 'giver', giver: 'marroncito', shopCat: 'panaderia' }); cust(3); s.ents.push(mkCiv(150, 190, 'senora', { fixed: true, st: 'idle', talk: 'qa', qa: qi('¿Te despacho'), faceDir: 1 }));
     addProp(s, 'table', 80, 182, {}); addProp(s, 'chair', 60, 180, {}); addProp(s, 'chair', 100, 184, {}); addProp(s, 'table', 330, 190, {}); addProp(s, 'chair', 310, 188, {});
     s.spots.push({ x: 180, label: 'Pedir un marroncito|Order a coffee', fn: orderCoffee }, { x: 330, y: 152, label: 'Mirar la vitrina|Look at the display', fn: cachitoSecret });
   } else if (id === 'arepera') {
@@ -1589,9 +1791,16 @@ function newScene(id) {
     addProp(s, 'crate', 556, 160, { fruit: '#ffd840', drop: 'dorada', secret: 1 }); addProp(s, 'box', 520, 196, { drop: 'c_pause' }); addProp(s, 'box', 500, 180, { drop: 'queso' });
   } else if (id === 'gym') {
     staff(70, 'gym', { npcId: 'recepcion', talk: 'giver', giver: 'legday', shopCat: 'gym', look: 'gym' });
-    for (const x of [200, 300]) { const e = mkCiv(x, rr(165, 195), 'gym', { fixed: true, st: 'idle', talk: 'qa', qa: x === 200 ? 0 : 3, shopCat: 'gym' }); s.ents.push(e); }
+    [[200, 0], [300, qi('¿Y cuándo empiezas')], [360, qi('¿Qué pre-entreno')], [420, qi('¿Me dejas medirte')]].forEach(([x, q]) => s.ents.push(mkCiv(x, rr(165, 195), 'gym', { fixed: true, st: 'idle', talk: 'qa', qa: q, shopCat: 'gym' })));
     addProp(s, 'scale', 120, 160, {}); addProp(s, 'barrel', 420, 170, { drop: 'mandarria' });
     s.spots.push({ x: 250, y: 152, label: 'Mirarse al espejo|Look in the mirror', fn: () => { G.p.react = 'flex'; G.p.reactT = 2.5; AU.sfx('flex'); runTalk([[G.p, tr('El espejo se empañó. De respeto.|The mirror fogged up. Out of respect.')]]); } });
+  } else if (id === 'tasca') {
+    staff(260, 'viejo', { npcId: 'tasquero', talk: 'qa', qa: qi('¿Otra Polar'), shopCat: 'tasca', look: 'viejo' });
+    s.ents.push(mkCiv(320, 186, 'worker', { fixed: true, st: 'idle', talk: 'qa', qa: qi('¿Cuánto tienes de grasa'), shopCat: 'tasca' }));
+    cust(3);
+    addProp(s, 'domino', 120, 176, {}); addProp(s, 'arcade', 380, 154, {}); for (const [x, y] of [[200, 190], [330, 172]]) { addProp(s, 'table', x, y, {}); addProp(s, 'chair', x - 18, y, {}); addProp(s, 'chair', x + 18, y, {}); }
+    addProp(s, 'box', 400, 196, { drop: 'frescolita' });
+    s.spots.push({ x: 127, y: 152, label: 'Usar la rocola|Use the jukebox', fn: () => { unlockTrack('noche'); AU.cur = null; AU.play('noche'); runTalk([[G.p, tr('Algo suavecito para la noche caraqueña.|Something smooth for a Caracas night.')]]); } });
   } else if (id === 'ropa') {
     staff(70, 'trendy', { npcId: 'vendedora', talk: 'giver', giver: 'camisa', shopCat: 'ropa', look: 'trendy' }); cust(2);
     for (const x of [150, 220, 290]) addProp(s, 'mannequin', x, 158, {});
@@ -1608,6 +1817,8 @@ function enterScene(id, x) {
     else { G.p.x = sc.exitX; G.p.y = sc.top + 6; G.p.dir = sc.exitX > sc.w / 2 ? -1 : 1; G.distName = sc.name; G.distT = 2.5; }
     G.camX = clamp(G.p.x - W / 2, 0, sc.w - W); G.p.st = 'idle'; G.p.atk = null; G.p.z = 0; G.p.vz = 0;
     updateMusic(true); AU.sfx('door');
+    if (id !== 'street' && chance(0.25)) setTimeout(() => say(G.p, 'rDoor', { force: 1 }), 600);
+    saveWorld();
     if (id === 'ropa' && chance(0.7)) setTimeout(() => { const v = sc.ents.find(e => e.npcId === 'vendedora'); if (v) say(v, 'ropa', { force: 1 }); }, 800);
     missionTick(0);
   };
@@ -1619,7 +1830,7 @@ function updateMusic(force) {
   else if (G.sc.id !== 'street') m = G.sc.music;
   else if (G.salsaT > 0) m = 'salsa';
   else if (G.bassT > 0) m = 'pause';
-  else { const fight = G.sc.ents.some(e => e.kind === 'enemy' && !e.counted && Math.abs(e.x - G.p.x) < 260); m = fight ? 'combat' : districtAt(G.p.x).music; }
+  else { const fight = G.sc.ents.some(e => e.kind === 'enemy' && !e.counted && Math.abs(e.x - G.p.x) < 260); m = fight ? 'combat' : nightness(G.day) > 0.6 ? 'noche' : districtAt(G.p.x).music; }
   AU.play(m);
 }
 
@@ -1691,7 +1902,7 @@ function autoPickups(p) {
     const pk = sc.picks[i]; if (WEAPONS[pk.id] || pk.z > 2) continue;
     if (Math.abs(pk.x - p.x) < 12 && Math.abs(pk.y - p.y) < 10) {
       sc.picks.splice(i, 1);
-      if (pk.id.startsWith('f_')) { G.meter = Math.min(100, G.meter + 25); G.score += 50; AU.sfx('pickup'); addFloat(p.x, p.y - 58, '+' + itemName(pk.id), '#ffe080'); if (chance(0.5)) say(p, null, { text: tr(pick(['¡Qué rico!|Delicious!', 'Proteína caraqueña.|Caracas protein.', 'Esto va directo a las batatas.|Straight to the calves.'])) }); }
+      if (pk.id.startsWith('f_')) { G.meter = Math.min(100, G.meter + 25); G.score += 50; G.foodBuff = 10; AU.sfx('eat'); addFloat(p.x, p.y - 62, '+' + itemName(pk.id) + ' · COMBO X2', '#ffe080'); p.react = 'pat'; p.reactT = 1.4; p.idleT = 0; setTimeout(() => AU.sfx('pat'), 300); G.stats.food = (G.stats.food || 0) + 1; if (G.stats.food >= 10) unlockAch('nutri'); if (chance(0.6)) say(p, 'rEat', { force: 1 }); }
       else if (pk.id.startsWith('c_')) unlockTrack(pk.id.slice(2));
       else if (pk.id.startsWith('m_')) { AU.sfx('pickup'); addFloat(p.x, p.y - 58, itemName(pk.id), '#80ffff'); missionEvent('pickup', pk.id); }
     }
@@ -1701,10 +1912,12 @@ function unlockTrack(id) { if (G.sv.tracks[id]) return; G.sv.tracks[id] = 1; ann
 function propInteract(pr) {
   const p = G.p;
   if (pr.kind === 'domino') { AU.sfx('brk', 0.3); const v = G.sc.ents.find(e => e.role === 'viejo' && Math.abs(e.x - pr.x) < 40); runTalk([[p, tr('¿Me dejan jugar una mano?|Mind if I play a hand?')], [v || p, tr('Dale, pero sin batatazos.|Sure, but no calf strikes.')], [p, tr('¡CAPICÚA!|CAPICÚA!')], [v || p, tr('Este tipo gana hasta en el dominó...|This guy even wins at dominoes...')]]); G.score += 200; }
-  if (pr.kind === 'arcade') { AU.sfx('combo'); runTalk([[p, tr('"RICARDO: BATATAS DE PLOMO". Qué juego tan realista.|"RICARDO: BATATAS DE PLOMO". Such a realistic game.')], [p, tr('Gané. Obvio.|I won. Obviously.')]], () => unlockTrack('pause')); }
-  if (pr.kind === 'scale') { if (pr.broken) { say(p, null, { text: tr('La báscula sigue en coma.|The scale is still in a coma.'), force: 1 }); return; } pr.broken = true; AU.sfx('brk'); G.shake = 4; addFloat(pr.x, pr.y - 40, 'ERROR: 9999 KG', '#ff4040'); unlockAch('proteina'); runTalk([[p, '...'], [p, tr('Debe ser la calibración.|Must be the calibration.')]]); }
+  if (pr.kind === 'arcade') { AU.sfx('combo'); runTalk([[p, tr('"RICARDO: BATATAS DE PLOMO". Qué juego tan realista.|"RICARDO: BATATAS DE PLOMO". Such a realistic game.')], [p, tr('Gané. Obvio.|I won. Obviously.')]], () => unlockTrack(G.sc.id === 'tasca' ? 'pause' : 'lipa')); }
+  if (pr.kind === 'scale') { if (pr.broken) { say(p, null, { text: tr('La báscula sigue en coma.|The scale is still in a coma.'), force: 1 }); return; } pr.broken = true; AU.sfx('brk'); G.shake = 4; addFloat(pr.x, pr.y - 40, tr('UNO A LA VEZ, POR FAVOR|ONE AT A TIME, PLEASE'), '#ff4040'); unlockAch('proteina'); unlockAch('gimnasio'); runTalk([[p, '...'], [p, tr('Debe ser la calibración.|Must be the calibration.')]]); }
 }
-function metroGag() { AU.sfx('trombone'); addFloat(G.p.x, G.p.y - 62, tr('ERROR: BATATAS DEMASIADO ANCHAS|ERROR: CALVES TOO WIDE'), '#ff6040'); unlockAch('metro'); setTimeout(() => say(G.p, null, { text: tr('El Metro no estaba preparado.|The Metro wasn\'t ready.'), force: 1 }), 700); }
+function metroGag() {
+  if (G.sv.metroGag) { const to = Math.abs(G.p.x - 993) < 60 ? 3341 : 993; AU.sfx('door'); unlockAch('metroviaje'); G.fadeTo = () => { G.p.x = to; G.p.y = G.sc.top + 4; G.camX = clamp(to - W / 2, 0, STREET_W - W); announce(to === 993 ? 'METRO CHACAO' : 'METRO ALTAMIRA', '#ffa040'); say(G.p, null, { text: tr(pick(['Llegué. Con las batatas de lado, pero llegué.|Made it. Calves sideways, but made it.', 'Ese vagón no estaba preparado.|That train car wasn\'t ready.', 'Me cedieron dos puestos. Por la lipa.|They gave me two seats. For the belly.'])), force: 1 }); }; return; }
+  G.sv.metroGag = 1; AU.sfx('trombone'); addFloat(G.p.x, G.p.y - 62, tr('ERROR: BATATAS DEMASIADO ANCHAS|ERROR: CALVES TOO WIDE'), '#ff6040'); unlockAch('metro'); setTimeout(() => say(G.p, null, { text: tr('El Metro no estaba preparado.|The Metro wasn\'t ready.'), force: 1 }), 700); }
 function orderCoffee() {
   const d = G.sc.ents.find(e => e.npcId === 'panadero'), p = G.p;
   runTalk([[p, tr('Dame un marroncito.|One marroncito, please.')], [d, tr('¿Grande o pequeño?|Large or small?')], [p, tr('Del tamaño de mi batata.|The size of my calf.')], [d, '...'], [d, tr('No tenemos ese vaso.|We don\'t have that cup.')]], () => { G.meter = Math.min(100, G.meter + 40); unlockAch('marroncito'); dropItem('f_cachito', p.x + 10, p.y); });
@@ -1748,7 +1961,7 @@ const MISSIONS = {
     intro: [['g', '¡Alguien se comió mi Susy! ¡La tenía aquí!|Someone ate my Susy! I had it right here!'], ['r', '¿Una Susy? Esto es grave.|A Susy? This is serious.'], ['g', 'Vi a un tipo sospechoso tirar algo en una papelera de la Miranda.|I saw a shady guy toss something in a trash can on Miranda.']],
     steps: [{ k: 'find', txt: 'Rompe las papeleras de la Av. Miranda buscando pistas|Smash the trash cans on Av. Miranda for clues', at: { sc: 'street', x: 1950 } }, { k: 'collect', item: 'm_susy', txt: 'Agarra la evidencia|Grab the evidence' }, { k: 'deliver', to: 'cliente', txt: 'Lleva la evidencia a Arturo\'s|Bring the evidence to Arturo\'s', at: { sc: 'arturos' } }],
     end: [['g', '¡Un envoltorio de Susy! ¿Quién habrá sido...?|A Susy wrapper! Who could it be...?'], ['g', '...'], ['g', 'Ah, verdad. Me la comí yo. Hace rato.|Oh, right. I ate it. Earlier.'], ['r', '...'], ['r', 'Caso cerrado.|Case closed.']],
-    reward: { ach: ['susy'], weapon: 'pollo', score: 1000 } },
+    reward: { ach: ['susy'], weapon: 'pollo', track: 'gaita', score: 1000 } },
 };
 const MORDER = ['tequeno', 'marroncito', 'legday', 'jefecito', 'camisa', 'susy'];
 const GIVER_SCENE = { carmen: 'arepera', panadero: 'panaderia', recepcion: 'gym', vigilante: 'street', vendedora: 'ropa', cliente: 'arturos', perez: 'street' };
@@ -1935,49 +2148,69 @@ function updPlay(dt) {
   if (inPress('map')) { G.mode = 'map'; AU.sfx('blip'); }
   if (Math.floor(G.t * 2) !== Math.floor((G.t - dt) * 2)) updateMusic();
   if (G.ultT > 0) { G.ultT -= dt; if (G.ultT <= 0) unlockAch('demasiada'); }
+  if (G.foodBuff > 0) G.foodBuff -= dt; if (G.impact) { G.impact.t += dt; if (G.impact.t > 0.18) G.impact = null; }
+  if (G.bigShadow > 0) G.bigShadow -= dt; else if (p.st === 'idle' && chance(dt * 0.01)) { G.bigShadow = 3; }
+  G.saveT = (G.saveT || 0) + dt; if (G.saveT > 15) { G.saveT = 0; saveWorld(); }
+  if (G.zoomPulse > 0) { G.zoomPulse -= dt; G.zoom = 1 + 0.28 * Math.min(1, G.zoomPulse * 3); G.zoomAt = [p.x - G.camX, p.y - 32]; } else if (G.zoom > 1 && G.mode === 'play') G.zoom = 1;
 }
 
 // ---------- rendering ----------
 const [GC, g] = mkCanvas(W, H);
+let LID = 0;
 let D, CV;
 function rPose(p) {
-  const o = { t: p.t }, s = Math.sin(p.t * (p.st === 'run' ? 16 : 11));
-  if (p.st === 'walk' || p.st === 'run') { o.lf = Math.round(s * 3); o.lb = -o.lf; o.lfl = s > 0.5 ? 1 : 0; o.lbl = s < -0.5 ? 1 : 0; o.bob = Math.abs(s) > 0.6 ? 0 : 1; o.lean = p.st === 'run' ? 2 : 1; o.armF = p.st === 'run' ? 'guard' : 'down'; o.armB = p.st === 'run' ? 'guard' : 'down'; if (G.carry) o.armF = 'watch'; }
-  else if (p.st === 'jump') { o.lf = 2; o.lfl = 4; o.lb = -2; o.lbl = 2; o.armF = 'guard'; o.armB = 'guard'; }
+  const o = {}, run = p.st === 'run', s = Math.sin(p.t * (run ? 17 : 11)), wq = Math.floor(p.t * 10) % 2;
+  o.t = wq * 0.1; o.ex = 'smirk';
+  if (p.st === 'walk' || run) { o.lf = Math.round(s * 3); o.lb = -o.lf; o.lfl = s > 0.5 ? 1 : 0; o.lbl = s < -0.5 ? 1 : 0; o.bob = Math.abs(s) > 0.6 ? 0 : 1; o.bel = Math.abs(s) > 0.6 ? 1 : 0; o.lean = run ? 3 : 1;
+    if (run) { o.armF = s > 0 ? 'guard' : 'back'; o.armB = s > 0 ? 'back' : 'guard'; o.ex = 'serious'; } else { o.armF = 'down'; o.armB = 'down'; } if (G.carry) { o.armF = 'watch'; o.ex = 'serious'; } }
+  else if (p.st === 'jump') { o.lf = 2; o.lfl = 4; o.lb = -2; o.lbl = 2; o.armF = 'guard'; o.armB = 'up'; o.bel = p.vz > 0 ? 0 : 2; }
   else if (p.st === 'atk') {
-    const a = p.atk, A = a.A, act = a.t >= A.a[0] && a.t <= A.a[1], pre = a.t < A.a[0];
+    const a = p.atk, A = a.A, act = a.t >= A.a[0] && a.t <= A.a[1], pre = a.t < A.a[0], q = Math.floor(a.t * 12) % 2;
     switch (A.pose) {
-      case 'punch': o.armF = act ? 'punch' : 'guard'; o.lean = act ? 2 : 1; o.armB = 'guard'; o.lf = 2; o.lb = -2; break;
-      case 'punch2': o.armF = act ? 'punch' : 'guard'; o.lean = act ? 3 : 1; o.chest = 1; o.lf = 3; o.lb = -1; break;
-      case 'slap': o.armF = pre ? 'back' : act ? 'slap' : 'guard'; o.lean = act ? 3 : -1; o.lf = 2; o.lb = -2; o.shout = act; break;
-      case 'kick': o.kick = act ? 1 : 0; o.lfl = pre ? 3 : 0; o.lean = act ? -2 : 0; o.armF = 'guard'; o.armB = 'back'; o.cf = act ? 1 : 0; break;
-      case 'kickhi': o.kick = act ? 2 : 0; o.lean = act ? -3 : 0; o.armF = 'back'; o.armB = 'guard'; o.cf = 1; break;
-      case 'upper': o.armF = pre ? 'guard' : 'up'; o.bob = pre ? 2 : -1; o.lean = act ? 1 : 0; o.lfl = act ? 1 : 0; break;
-      case 'mandarria': o.armF = pre ? 'up' : 'punch'; o.armB = pre ? 'up' : 'guard'; o.bob = pre ? -1 : 2; o.lean = pre ? -1 : 3; break;
-      case 'jkick': o.kick = 1; o.armF = 'back'; o.armB = 'guard'; o.lb = -3; o.lbl = 4; o.cf = 1; break;
-      case 'charge': o.lean = 3; o.chest = 2; o.armF = 'back'; o.armB = 'back'; o.lf = Math.round(s * 3); o.lb = -o.lf; o.shout = 1; break;
-      case 'spin': o.kick = 1; o.armF = 'guard'; o.armB = 'back'; o.cf = 2; o.shout = 1; break;
-      case 'quake': o.armF = 'flex'; o.armB = 'flex'; o.cf = a.t > 0.3 ? 2 + Math.floor(a.t * 12) % 2 : 1; o.chest = 1; o.shout = a.t > 0.45; break;
-      case 'nacional': if (a.t < 1.5) { o.armF = 'flex'; o.armB = 'flex'; o.cf = 2 + Math.floor(a.t * 10) % 2; o.chest = 2; o.glow = 1; } else { o.kick = 2; o.cf = 3; o.shout = 1; o.armF = 'back'; } break;
-      case 'weapon': o.armF = pre ? 'back' : act ? 'swing' : 'hold'; o.lean = act ? 2 : 0; o.lf = 2; o.lb = -2; break;
+      case 'punch': o.armF = act ? 'punch' : 'guard'; o.lean = act ? 2 : pre ? -1 : 1; o.armB = 'guard'; o.lf = 2; o.lb = -2; o.ex = act ? 'shout' : 'serious'; o.bel = act ? 1 : 0; break;
+      case 'punch2': o.armF = act ? 'punch' : 'back'; o.lean = act ? 3 : -1; o.chest = 1; o.lf = 3; o.lb = -1; o.ex = 'shout'; o.bel = 1; break;
+      case 'slap': o.armF = pre ? 'back' : act ? 'slap' : 'guard'; o.lean = act ? 3 : -2; o.lf = 2; o.lb = -2; o.ex = act ? 'shout' : 'serious'; o.bel = act ? 2 : 0; break;
+      case 'kick': o.kick = act ? 1 : 0; o.lfl = pre ? 3 : 0; o.lean = act ? -2 : 0; o.armF = 'guard'; o.armB = 'back'; o.cf = act ? 2 : 0; o.ex = 'serious'; o.bel = act ? 2 : 0; break;
+      case 'kickhi': o.kick = act ? 2 : 0; o.lean = act ? -3 : 0; o.armF = 'back'; o.armB = 'guard'; o.cf = 2; o.ex = 'shout'; o.bel = 2; break;
+      case 'upper': o.armF = pre ? 'guard' : 'up'; o.bob = pre ? 2 : -1; o.lean = act ? 1 : 0; o.lfl = act ? 1 : 0; o.ex = 'shout'; break;
+      case 'mandarria': o.armF = pre ? 'up' : 'punch'; o.armB = pre ? 'up' : 'guard'; o.bob = pre ? -1 : 2; o.lean = pre ? -1 : 3; o.ex = 'shout'; o.bel = pre ? 0 : 3; break;
+      case 'jkick': o.kick = 1; o.armF = 'back'; o.armB = 'guard'; o.lb = -3; o.lbl = 4; o.cf = 2; o.ex = 'shout'; o.bel = 2; break;
+      case 'charge': o.lean = 3; o.chest = 2; o.armF = 'back'; o.armB = 'back'; o.lf = q ? 3 : -3; o.lb = -o.lf; o.ex = 'shout'; break;
+      case 'lipazo': if (pre) { o.lean = -2; o.armF = 'back'; o.armB = 'back'; o.bel = 0; o.ex = 'serious'; } else { o.lean = act ? -1 : 0; o.bel = act ? 6 : 2; o.jig = 1; o.armF = 'back'; o.armB = 'back'; o.ex = act ? 'shout' : 'smirk'; o.lf = 3; o.lb = -2; } break;
+      case 'barrigazo': o.lean = -1; o.bel = 5; o.jig = q; o.armF = 'back'; o.armB = 'back'; o.lf = q ? 3 : -3; o.lb = -o.lf; o.lfl = q; o.ex = 'shout'; break;
+      case 'slam': o.armF = 'up'; o.armB = 'up'; o.bel = 4; o.lf = 3; o.lfl = 5; o.lb = -3; o.lbl = 5; o.ex = 'shout'; break;
+      case 'volumen': o.armF = 'flex'; o.armB = 'flex'; o.chest = a.t > 0.5 ? 2 : 1; o.bel = a.t > 0.5 ? 5 : 2; o.jig = q; o.cf = a.t > 0.5 ? 3 : 1; o.ex = a.t > 0.55 ? 'shout' : 'serious'; break;
+      case 'spin': o.kick = 1; o.armF = 'guard'; o.armB = 'back'; o.cf = 3; o.ex = 'shout'; o.bel = 2; break;
+      case 'quake': o.armF = 'flex'; o.armB = 'flex'; o.cf = a.t > 0.3 ? 2 + q : 1; o.chest = 1; o.bel = 2; o.ex = a.t > 0.45 ? 'shout' : 'serious'; break;
+      case 'nacional': if (a.t < 1.5) { o.armF = 'flex'; o.armB = 'flex'; o.cf = 2 + q; o.chest = 2; o.bel = 3; o.glow = 1; o.ex = 'serious'; } else { o.kick = 2; o.cf = 3; o.ex = 'shout'; o.armF = 'back'; o.bel = 2; } break;
+      case 'weapon': o.armF = pre ? 'back' : act ? 'swing' : 'hold'; o.lean = act ? 2 : pre ? -1 : 0; o.lf = 2; o.lb = -2; o.ex = act ? 'shout' : 'serious'; o.bel = act ? 1 : 0; break;
     }
   } else {
-    o.bob = Math.floor(p.t * 1.6) % 2; o.armF = p.weapon ? 'hold' : 'down';
-    if (G.carry) o.armF = 'watch';
+    o.bob = Math.floor(p.t * 1.6) % 2; o.bel = o.bob; o.armF = p.weapon ? 'hold' : 'down';
+    if (G.carry) { o.armF = 'watch'; o.ex = 'serious'; }
     const r = p.react;
-    if (r === 'flex') { o.armF = 'flex'; o.armB = 'flex'; o.cf = Math.floor(p.t * 6) % 2 + 1; o.chest = 1; }
-    else if (r === 'watch') o.armF = 'watch';
+    if (r === 'flex') { o.armF = 'flex'; o.armB = 'flex'; o.cf = Math.floor(p.t * 6) % 2 + 1; o.chest = 1; o.bel = 1; }
+    else if (r === 'watch') { o.armF = 'watch'; o.ex = 'serious'; }
     else if (r === 'scratch') o.armF = 'chest';
-    else if (r === 'yawn') { o.yawn = 1; o.armF = 'chest'; }
+    else if (r === 'scratchb') { o.armF = 'pat'; o.ex = 'serious'; }
+    else if (r === 'yawn') { o.ex = 'yawn'; o.armF = 'chest'; }
     else if (r === 'calves') { o.headDown = 1; o.cf = 1; }
-    else if (r === 'stretch') { o.armF = 'up'; o.armB = 'up'; o.chest = 1; }
-    else if (r === 'salsa') { const k = Math.floor(p.t * 5) % 4; o.lf = [2, 0, -2, 0][k]; o.lb = -o.lf; o.lfl = k % 2; o.armF = k < 2 ? 'guard' : 'up'; o.armB = k < 2 ? 'up' : 'guard'; o.bob = k % 2; }
+    else if (r === 'lookbelly') { o.headDown = 1; o.armF = 'belly'; o.bel = 2; }
+    else if (r === 'belly') { o.armF = 'belly'; o.armB = 'belly'; o.ex = 'smirk'; }
+    else if (r === 'pat') { o.armF = 'pat'; o.armB = 'belly'; o.ex = 'laugh'; o.bel = wq; o.jig = 1; }
+    else if (r === 'breath') { o.chest = 1 + wq; o.bel = 2 + wq * 2; o.ex = 'serious'; }
+    else if (r === 'laugh') { o.ex = 'laugh'; o.armF = 'belly'; o.jig = 1; o.bel = wq; }
+    else if (r === 'stare') o.ex = 'serious';
+    else if (r === 'stretch') { o.armF = 'up'; o.armB = 'up'; o.chest = 1; o.bel = 2; }
+    else if (r === 'salsa') { const k = Math.floor(p.t * 5) % 4; o.lf = [2, 0, -2, 0][k]; o.lb = -o.lf; o.lfl = k % 2; o.armF = k < 2 ? 'guard' : 'up'; o.armB = k < 2 ? 'up' : 'guard'; o.bob = k % 2; o.bel = k % 2 ? 2 : 0; o.ex = 'laugh'; }
   }
+  if (p.landT > 0) { o.bob = (o.bob || 0) + 2; o.bel = 3; o.jig = 1; }
+  if (p.jigT > 0) { o.bel = (o.bel || 0) + (wq ? 2 : 0); o.jig = 1; if (!p.react && p.st === 'idle') o.ex = 'sad'; }
   return o;
 }
-const HANDS = { hold: [14, -33, -1.0], back: [-8, -34, -2.4], swing: [17, -34, 0.45], punch: [18, -35, 0], up: [5, -50, -1.57], guard: [13, -32, -0.6], down: [5, -22, 1.3], flex: [8, -49, -1.57], watch: [5, -33, -0.3], chest: [7, -31, 0.8], slap: [17, -35, 0] };
+const HANDS = { hold: [16, -37, -1.0], back: [-10, -39, -2.4], swing: [20, -37, 0.45], punch: [22, -39, 0], up: [5, -56, -1.57], guard: [17, -37, -0.6], down: [3, -22, 1.3], flex: [12, -56, -1.57], watch: [6, -36, -0.3], chest: [10, -34, 0.8], slap: [20, -40, 0], belly: [18, -29, 0.6], pat: [18, -29, 0.6] };
 function hPose(e) {
-  const o = { t: e.t }, s = Math.sin(e.t * (e.st === 'flee' || e.st === 'scared' ? 18 : 10)), L = e.look, en = e.kind === 'enemy';
+  const o = { t: (Math.floor(e.t * 20) % 2) / 20 }, s = Math.sin(e.t * (e.st === 'flee' || e.st === 'scared' ? 18 : 10) * (e.look.gait || 1)), L = e.look, en = e.kind === 'enemy';
   const walk = () => { o.lf = Math.round(s * 2); o.lb = -o.lf; o.lfl = s > 0.6 ? 1 : 0; o.lbl = s < -0.6 ? 1 : 0; o.bob = Math.abs(s) > 0.7 ? 0 : 1; };
   switch (e.st) {
     case 'approach': case 'walk': case 'circle': case 'bidle': if (e.moving || e.st === 'walk') walk(); o.armF = en ? 'guard' : (e.phone ? 'phone' : 'down'); o.armB = en ? 'guard' : 'down'; break;
@@ -2001,25 +2234,24 @@ function hPose(e) {
   if (G.talk && G.talk.lines[G.talk.i] && G.talk.lines[G.talk.i][0] === e) { o.armF = Math.floor(e.t * 4) % 2 ? 'guard' : 'down'; o.shout = Math.floor(e.t * 8) % 2; }
   return o;
 }
-function headH(e) { if (e.kind === 'ricardo') return 54; const L = e.look; return L.lH + L.tH + L.hH + 4; }
+function headH(e) { if (e.kind === 'ricardo') return 58; const L = e.look; return L.lH + L.tH + L.hH + 4; }
 function drawShadow(x, y, z, w) { const s = Math.max(0.4, 1 - z / 120); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(Math.round(x - w * s), Math.round(y - 1), Math.round(w * 2 * s), 3); g.fillRect(Math.round(x - w * s + 2), Math.round(y - 2), Math.round(w * 2 * s - 4), 1); }
 function drawEntity(e) {
   const x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z);
   if (x < -60 || x > W + 60) return;
-  drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? 11 : e.boss ? 14 : 8);
+  drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? (G.bigShadow ? 22 : 14) : e.boss ? 15 : 8);
   if (e.mount && (e.st === 'ride' || e.st === 'rideaway')) drawMoto(g, x, e.y, e.dir, e.mount);
-  g.save(); g.translate(x, y + (e.st === 'ride' || e.st === 'rideaway' ? -6 : 0)); g.scale(e.dir, 1);
-  FLASH = e.flash > 0 && Math.floor(e.flash * 40) % 2 === 0;
+  const fl = e.flash > 0 && Math.floor(e.flash * 40) % 2 === 0, yy = y + (e.st === 'ride' || e.st === 'rideaway' ? -6 : 0);
+  if (e.kind === 'ricardo') { const o = rPose(e); blitSprite(g, ricardoSprite(o), x, yy, e.dir, false); e._o = o; }
+  else { const L = e.look; if (!L.__id) L.__id = ++LID; const ly = ['kod', 'ko', 'fall', 'down'].includes(e.st); const o = ly ? null : hPose(e); blitSprite(g, sprite('H' + L.__id + (ly ? 'L' : JSON.stringify(o)), c => ly ? drawLying(c, L, {}) : drawHuman(c, L, o)), x, yy, e.dir, fl); }
+  g.save(); g.translate(x, yy); g.scale(e.dir, 1);
   if (e.kind === 'ricardo') {
-    const o = rPose(e); drawRicardo(g, o);
+    const o = e._o;
     if (e.weapon) { const h = HANDS[o.armF] || HANDS.hold; drawWeapon(g, e.weapon, h[0] + (o.lean || 0), h[1], h[2]); }
     if (G.carry) { P(g, 5 + (o.lean || 0), -38, 4, 5, '#f8f8f0'); P(g, 5 + (o.lean || 0), -38, 4, 1, '#6a3a1a'); if (G.carry.coffee < 40 && Math.floor(G.t * 6) % 2) P(g, 9, -36, 1, 2, '#6a3a1a'); }
     if (G.shoulderBird > 0) drawBird(g, -2, -38, G.t, 'paloma');
-  } else {
-    if (e.st === 'kod' || e.st === 'ko' || e.st === 'fall' || e.st === 'down') { drawLying(g, e.look, {}); }
-    else drawHuman(g, e.look, hPose(e));
   }
-  FLASH = false; g.restore();
+  g.restore();
   if (e.st === 'kod' || e.st === 'dizzy') { const hx = e.st === 'dizzy' ? x : x - e.dir * (e.look.tH + 4), hy = e.st === 'dizzy' ? y - headH(e) - 2 : y - 12; for (let i = 0; i < 3; i++) { const a = G.t * 5 + i * 2.1; P(g, hx + Math.cos(a) * 7, hy + Math.sin(a) * 2, 2, 2, '#ffe040'); } if (e.st === 'kod' && Math.floor(G.t * 2) % 2) drawText(g, 'Z', hx + 6, hy - 10, '#fff', { ol: '#222' }); }
   if (e.dog) { const dx = Math.round((e.dogX || e.x) - G.camX); drawDog(g, dx, e.y + 4, e.dir, G.t, e.dog); }
   if (e.giver && missionAvail(e.giver) && Math.floor(G.t * 3) % 2) drawText(g, '!', x, y - headH(e) - 10, '#ffe040', { ol: '#000' });
@@ -2053,7 +2285,9 @@ function drawSkyAndBack(sc) {
   else { const k2 = ((G.day + 0.16) % 1) / 0.38; const mx = 40 + k2 * (W - 80), my = 90 - Math.sin(k2 * Math.PI) * 60; g.fillStyle = '#f0f0e0'; g.fillRect(mx - 4, my - 4, 8, 8); g.fillStyle = top; g.fillRect(mx - 1, my - 5, 6, 7); }
   for (const c of G.clouds) { const cx = Math.round(((c.x - G.camX * 0.04 + G.t * c.s) % (W + 80) + W + 80) % (W + 80) - 40); g.fillStyle = G.rain > 0 ? '#8a90a0' : nt > 0.5 ? '#3a4060' : '#ffffff'; g.fillRect(cx, c.y, c.w, 5); g.fillRect(cx + 4, c.y - 3, c.w - 10, 3); g.fillRect(cx + c.w * 0.3, c.y - 6, c.w * 0.35, 3); }
   if (G.flock) { G.flock.t += 1 / 60; G.flock.x += 1.2; for (let i = 0; i < 6; i++) drawBird(g, G.flock.x - G.camX + i * 14 - (i % 2) * 6, 40 + (i % 3) * 8 + Math.sin(G.flock.t * 3 + i) * 3, G.t + i * 0.3, 'guaca'); if (G.flock.x - G.camX > W + 100) G.flock = null; }
+  g.drawImage(AVILA_FAR, Math.round(G.camX * 0.04), 0, W, 130, 0, -4, W, 130);
   g.drawImage(AVILA, Math.round(G.camX * 0.08), 0, W, 130, 0, 6, W, 130);
+  g.fillStyle = nt > 0.5 ? 'rgba(120,130,170,0.18)' : 'rgba(255,255,255,0.35)'; for (let i = 0; i < 7; i++) { const cx = Math.round(((i * 97 + G.t * 4 - G.camX * 0.06) % (W + 120) + W + 120) % (W + 120) - 60); g.fillRect(cx, 58 + (i % 3) * 6, 46 + (i % 2) * 20, 4); g.fillRect(cx + 8, 55 + (i % 3) * 6, 28, 3); }
   g.drawImage(SKYLINE, Math.round(G.camX * 0.3), 0, W, BASE, 0, 0, W, BASE);
   g.drawImage(STREET, Math.round(G.camX), 0, W, H, 0, 0, W, H);
   // animated fountain in Plaza Francia
@@ -2098,12 +2332,13 @@ function drawBubble(b) {
 function hudBox(x, y, w, h) { g.fillStyle = 'rgba(10,12,30,0.72)'; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(255,255,255,0.15)'; g.fillRect(x, y, w, 1); }
 function drawHUD() {
   const p = G.p, sc = G.sc;
-  hudBox(2, 2, 124, 30);
-  drawText(g, 'RICARDO', 6, 5, '#ffe040', { sh: '#000' });
-  P(g, 6, 14, 70, 6, '#402000'); P(g, 6, 14, 70, 6, '#e8b020'); P(g, 6, 14, 70, 2, '#ffe080'); drawText(g, '∞', 37, 13, '#6a2000');
-  drawText(g, T('health'), 80, 14, '#fff');
-  P(g, 6, 23, 70, 5, '#202040'); P(g, 6, 23, Math.round(70 * G.meter / 100), 5, G.meter >= 100 ? (Math.floor(G.t * 8) % 2 ? '#ff80ff' : '#ff4080') : '#ff8020'); P(g, 6, 23, Math.round(70 * G.meter / 100), 1, '#ffd0a0');
-  drawText(g, T('meter'), 80, 22, '#fff');
+  hudBox(2, 2, 150, 36); P(g, 3, 3, 34, 34, '#3a2a5a'); P(g, 3, 3, 34, 1, '#6a5a9a');
+  g.save(); g.beginPath(); g.rect(3, 3, 34, 34); g.clip(); drawPortrait(g, 2, 0, portraitEx()); g.restore(); P(g, 37, 3, 1, 34, '#6a5a9a');
+  drawText(g, 'RICARDO', 42, 5, '#ffe040', { sh: '#000' }); if (G.foodBuff > 0) drawText(g, 'X2', 146, 5, Math.floor(G.t * 6) % 2 ? '#ffe080' : '#ff8040', { align: 'r' });
+  P(g, 42, 15, 70, 7, '#402000'); P(g, 42, 15, 70, 7, '#e8b020'); P(g, 42, 15, 70, 2, '#ffe080'); P(g, 42, 21, 70, 1, '#a06010'); drawText(g, '∞', 73, 15, '#6a2000');
+  drawText(g, T('health'), 115, 15, '#fff');
+  P(g, 42, 27, 70, 6, '#202040'); P(g, 42, 27, Math.round(70 * G.meter / 100), 6, G.meter >= 100 ? (Math.floor(G.t * 8) % 2 ? '#ff80ff' : '#ff4080') : '#ff8020'); P(g, 42, 27, Math.round(70 * G.meter / 100), 1, '#ffd0a0');
+  drawText(g, T('meter'), 115, 26, '#fff');
   // score + time
   hudBox(W - 112, 2, 110, 30);
   drawText(g, T('score'), W - 108, 5, '#aaa'); drawText(g, String(G.score).padStart(7, '0'), W - 6, 5, '#fff', { align: 'r' });
@@ -2115,8 +2350,8 @@ function drawHUD() {
   else drawText(g, sc.name, W - 6, 23, '#ffd0a0', { align: 'r' });
   // mission tracker
   const s = curStep();
-  if (G.mission && s) { const lines = wrapText('★ ' + tr(s.txt), 190); hudBox(2, 34, 196, lines.length * 9 + 12); drawText(g, tr(MISSIONS[G.mission.id].t), 6, 37, '#40ffff'); lines.forEach((l, i) => drawText(g, l, 6, 46 + i * 9, '#fff')); }
-  if (G.carry) { const y = G.mission ? 70 : 36; hudBox(2, y, 90, 12); drawText(g, T('coffee'), 5, y + 3, '#e0c090'); P(g, 36, y + 3, 52, 6, '#3a2010'); P(g, 36, y + 3, Math.max(0, Math.round(52 * G.carry.coffee / 100)), 6, G.carry.coffee < 35 ? '#e04020' : '#8a5a2a'); }
+  if (G.mission && s && !G.talk) { const lines = wrapText('★ ' + tr(s.txt), 190); hudBox(2, 40, 196, lines.length * 9 + 12); drawText(g, tr(MISSIONS[G.mission.id].t), 6, 43, '#40ffff'); lines.forEach((l, i) => drawText(g, l, 6, 52 + i * 9, '#fff')); }
+  if (G.carry) { const y = G.mission ? 76 : 42; hudBox(2, y, 90, 12); drawText(g, T('coffee'), 5, y + 3, '#e0c090'); P(g, 36, y + 3, 52, 6, '#3a2010'); P(g, 36, y + 3, Math.max(0, Math.round(52 * G.carry.coffee / 100)), 6, G.carry.coffee < 35 ? '#e04020' : '#8a5a2a'); }
   // weapon
   hudBox(2, H - 22, 128, 20);
   if (p.weapon) { const w = WEAPONS[p.weapon]; drawWeapon(g, p.weapon, 8, H - 12, 0); drawText(g, tr(w.n), 34, H - 19, '#fff'); for (let i = 0; i < Math.min(15, p.wdur); i++) P(g, 34 + i * 4, H - 9, 3, 3, w.legendary ? '#ffd840' : '#80e080'); }
@@ -2130,9 +2365,9 @@ function drawHUD() {
   // objective arrow
   const tg = stepTarget(); if (tg && !G.talk) { let tx = null; if (tg.sc === sc.id) tx = tg.x; else if (sc.id === 'street') tx = (DOORS.find(d => d.to === tg.sc) || {}).x; else tx = sc.exitX; if (tx != null) { const sx = tx - G.camX; const bob = Math.round(Math.sin(G.t * 6) * 2); if (sx < 4) drawText(g, '<', 4, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else if (sx > W - 4) drawText(g, '>', W - 14, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else drawText(g, 'V', sx - 2, 104 + bob, '#40ffff', { ol: '#000' }); } }
   // district banner
-  if (G.distT > 0 && G.distName) { const a = Math.min(1, G.distT); g.globalAlpha = a; hudBox(W / 2 - textW(G.distName, 2) / 2 - 8, 36, textW(G.distName, 2) + 16, 20); drawText(g, G.distName, W / 2, 39, '#ffe8b0', { align: 'c', s: 2, sh: '#000' }); g.globalAlpha = 1; }
+  if (G.distT > 0 && G.distName && !G.ann) { const a = Math.min(1, G.distT), dw = textW(G.distName, 2) + 20; g.globalAlpha = a; hudBox(W / 2 - dw / 2, 140, dw, 20); P(g, W / 2 - dw / 2, 140, dw, 1, '#ffe8b0'); drawText(g, G.distName, W / 2, 143, '#ffe8b0', { align: 'c', s: 2, sh: '#000' }); g.globalAlpha = 1; }
   // announcement
-  if (G.ann) { const t = G.ann.t, s = t < 0.08 ? 3 : 2; const lines = wrapText(G.ann.txt, W - 20, s); lines.forEach((l, i) => drawText(g, l, W / 2 + (t < 0.15 ? ri(-2, 2) : 0), 62 + i * 18, G.ann.col, { align: 'c', s, ol: '#000' })); }
+  if (G.ann) { const t = G.ann.t, s = t < 0.08 ? 3 : 2; const lines = wrapText(G.ann.txt, W - 20, s); lines.forEach((l, i) => drawText(g, l, W / 2 + (t < 0.15 ? ri(-2, 2) : 0), 88 + i * 18, G.ann.col, { align: 'c', s, ol: '#000' })); }
   // achievements
   if (G.achQ.length) { const a = G.achQ[0], y = H - 50 + Math.round(Math.max(0, 20 - a.t * 80) + (a.t > 2.7 ? (a.t - 2.7) * 120 : 0)); const w = Math.max(150, textW(a.txt) + 16), x0 = Math.round(W / 2 - w / 2 + 50); hudBox(x0, y, w, 22); P(g, x0, y, 2, 22, '#ffe040'); drawText(g, '★ ' + T('achUnlock'), x0 + w / 2, y + 3, '#ffe040', { align: 'c' }); drawText(g, a.txt, x0 + w / 2, y + 12, '#fff', { align: 'c' }); }
 }
@@ -2147,8 +2382,8 @@ function renderPlay() {
   list.sort((a, b) => a[1] - b[1]);
   for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
-  drawParts(); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
-  if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; g.save(); g.translate(Math.round(p.x - G.camX), Math.round(p.y)); g.scale(p.dir, 1); drawRicardo(g, rPose(p)); g.restore(); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
+  drawParts(); if (G.impact) drawImpact(G.impact); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
+  if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; blitSprite(g, ricardoSprite(rPose(p)), p.x - G.camX, p.y, p.dir, false); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
   for (const f of G.floats) drawText(g, f.txt, Math.round(f.x - G.camX), Math.round(f.y - f.t * 24), f.col, { align: 'c', ol: '#000', s: f.big ? 2 : 1 });
   for (const b of G.bubbles) drawBubble(b);
   if (G.mode !== 'intro') drawHUD();
@@ -2191,7 +2426,7 @@ function drawTitleLogo(y) {
 function renderTitle(dt) {
   renderTitleBG();
   // Ricardo flexing, scaled 2x
-  g.save(); g.translate(64, 206); g.scale(2, 2); const k = Math.floor(G.t * 1.2) % 2; drawRicardo(g, { armF: 'flex', armB: 'flex', cf: k + 1, chest: 1, t: G.t }); g.restore();
+  const k = Math.floor(G.t * 1.2) % 4; blitSprite(g, ricardoSprite(k < 2 ? { armF: 'flex', armB: 'flex', cf: k + 1, chest: 1, bel: 1, ex: 'smirk' } : { armF: 'pat', armB: 'belly', bel: k - 2, jig: 1, ex: 'laugh', t: (k - 2) * 0.1 }), 70, 210, 1, false, 2);
   drawTitleLogo(14);
   const sl = tr(SLOGANS[G.slogan % SLOGANS.length]); drawText(g, sl, W / 2 + 30, 98, '#ffe8b0', { align: 'c', sh: '#000' });
   if (!G.started) { if (Math.floor(G.t * 2) % 2) drawText(g, T('press'), W / 2 + 30, 150, '#fff', { align: 'c', ol: '#000' }); drawText(g, '© 1993 PANADERÍA SOFT · ALTAMIRA', W / 2 + 30, 204, '#aaa', { align: 'c', sh: '#000' }); if (IN.anyKey || G.click) { G.started = 1; G.click = null; AU.init(); AU.play('title'); IN.p = {}; } return; }
@@ -2203,13 +2438,13 @@ function renderTitle(dt) {
   const r = menuNav(items.length);
   if (r === 'ok') {
     AU.sfx('blip'); const s = G.sel;
-    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; saveGame(); startIntro(); }
+    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; G.sv.world = null; saveGame(); startIntro(); }
     else if (s === 1 && has) startGame(false);
     else if (s === 2) G.sub = 'controls'; else if (s === 3) { G.sub = 'settings'; G.sel = 0; } else if (s === 4) { G.sub = 'jukebox'; G.sel = 0; } else if (s === 5) toggleLang();
   }
   if (Math.floor(G.t / 4) !== Math.floor((G.t - dt) / 4)) G.slogan++;
 }
-function toggleLang() { LANG = LANG === 'es' ? 'en' : 'es'; G.sv.lang = LANG; saveGame(); }
+function toggleLang() { LANG = LANG === 'es' ? 'en' : 'es'; G.sv.lang = LANG; saveGame(); if (window.relabelTouch) relabelTouch(); }
 function settingsMenu(y) {
   hudBox(60, y - 8, W - 120, 92);
   const tv = G.sv.touch === 'auto' ? 'AUTO' : G.sv.touch === 'on' ? T('on') : T('off');
@@ -2234,7 +2469,7 @@ function renderPause() {
   renderPlay(); g.fillStyle = 'rgba(8,6,24,0.78)'; g.fillRect(0, 0, W, H);
   drawText(g, T('paused'), W / 2, 12, '#ffe040', { align: 'c', s: 2, ol: '#000' });
   // bouncing Ricardo dancing to the pause groove
-  g.save(); g.translate(46, 120); const k = Math.floor(G.t * 4) % 4; drawRicardo(g, { lf: [2, 0, -2, 0][k], lb: [-2, 0, 2, 0][k], armF: k < 2 ? 'flex' : 'guard', armB: k < 2 ? 'guard' : 'flex', bob: k % 2, cf: k % 2 + 1, t: G.t }); g.restore();
+  const k = Math.floor(G.t * 4) % 4; blitSprite(g, ricardoSprite({ lf: [2, 0, -2, 0][k], lb: [-2, 0, 2, 0][k], armF: k < 2 ? 'flex' : 'guard', armB: k < 2 ? 'guard' : 'flex', bob: k % 2, cf: k % 2 + 1, bel: k % 2 * 2, jig: 1, ex: 'laugh' }), 46, 120, 1, false);
   drawText(g, '♪ ' + TRACKS.pause.name, 46, 128, '#ff90ff', { align: 'c' });
   const tipLines = wrapText(tr(G.tip || TIPS[0]), 300); tipLines.forEach((l, i) => drawText(g, l, W / 2, H - 22 + i * 9, '#aab', { align: 'c' }));
   if (G.sub === 'settings') return settingsMenu(56);
@@ -2252,7 +2487,7 @@ function pausePage() {
   if (G.sub === 'missions') { MORDER.forEach(id => { const M = MISSIONS[id], done = G.sv.missions[id], act = G.mission && G.mission.id === id; line((done ? '✓ ' : act ? '► ' : '· ') + tr(M.t), done ? '#80ff80' : act ? '#40ffff' : '#fff'); line('  ' + tr(M.d), '#aab'); }); }
   if (G.sub === 'weapons') { const ids = Object.keys(WEAPONS); const seen = ids.filter(i => G.sv.weapons[i]); line(seen.length + '/' + ids.length, '#ffe040'); seen.slice(-7).forEach(i => { line(tr(WEAPONS[i].n) + ' · ' + WEAPONS[i].dmg, '#ffe080'); line('  ' + tr(WEAPONS[i].d), '#aab'); }); if (!seen.length) line(tr('Todavía no has agarrado nada. Rompe cosas.|You haven\'t grabbed anything yet. Break stuff.')); }
   if (G.sub === 'ach') { const ids = Object.keys(ACH); line(ids.filter(i => G.sv.ach[i]).length + '/' + ids.length, '#ffe040'); ids.forEach(i => line((G.sv.ach[i] ? '★ ' + tr(ACH[i]) : '☆ ???'), G.sv.ach[i] ? '#ffe040' : '#666')); }
-  if (G.sub === 'stats') { [['Salud: Infinita|Health: Infinite'], ['Fuerza: Qué molleja|Strength: Holy molleja'], ['Resistencia: Innecesaria|Stamina: Unnecessary'], ['Camisa: No disponible|Shirt: Not available'], ['Batatas: Patrimonio nacional|Calves: National heritage']].forEach(([s]) => line(tr(s), '#ffe080'));
+  if (G.sub === 'stats') { unlockAch('incognito'); ['Salud: ∞|Health: ∞', 'Pecho: Barril industrial|Chest: Industrial barrel', 'Batatas: Patrimonio nacional|Calves: National heritage', 'Lipa: Senda|Belly: Massive', 'Definición muscular: En veremos|Muscle definition: We\'ll see', 'Camisa: No existe de esa talla|Shirt: Not made in that size', 'Aerodinámica: Cuestionable|Aerodynamics: Questionable', 'Resistencia: Sobrenatural|Stamina: Supernatural', 'Fuerza: Qué molleja|Strength: Holy molleja', 'Volumen: Permanente|Bulk: Permanent', 'Abdominales: Clasificados|Abs: Classified'].forEach(s => line(tr(s), '#ffe080'));
     line(tr('Malandros desmayados|Thugs knocked out') + ': ' + G.stats.ko); line(tr('Golpes recibidos (sin efecto)|Hits taken (no effect)') + ': ' + G.stats.absorbed); line(tr('Objetos destruidos|Objects destroyed') + ': ' + G.stats.broken); line(tr('Civiles ofendidos|Civilians offended') + ': ' + G.stats.civ); line(tr('Mejor combo|Best combo') + ': ' + Math.max(G.bestCombo, G.sv.best)); }
   if (G.sub === 'controls') CONTROLS_TXT.forEach(l => line(tr(l)));
   drawText(g, T('back') + ' (K / ESC)', W / 2 + 40, 172, '#ffe040', { align: 'c' });
@@ -2304,7 +2539,7 @@ function renderIntro() {
   P(g, 0, 0, W, 18, '#000'); P(g, 0, H - 18, W, 18, '#000');
   if (G.it < 4) drawText(g, tr('ALTAMIRA, CARACAS · 1993|ALTAMIRA, CARACAS · 1993'), W / 2, 30, '#ffe8b0', { align: 'c', s: 2, ol: '#000' });
   drawText(g, T('skip'), W / 2, H - 12, '#888', { align: 'c' });
-  if (G.it > 20.5) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 18, W, H - 36); drawTitleLogo(48); drawText(g, T('tagline'), W / 2, 140, '#ffe8b0', { align: 'c', sh: '#000' }); }
+  if (G.it > 20.5) { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 18, W, H - 36); drawTitleLogo(48); drawText(g, T('tagline2'), W / 2, 140, '#ffe8b0', { align: 'c', sh: '#000' }); }
   if (G.flash > 0) { g.fillStyle = `rgba(255,255,255,${Math.min(1, G.flash)})`; g.fillRect(0, 0, W, H); }
 }
 function endIntro() {
@@ -2323,8 +2558,8 @@ function resetWorld() {
   const tc = s.props.find(p => p.kind === 'trash' && p.x === 1120); if (tc) tc.drop = 'c_salsa';
   if (!G.clouds.length) for (let i = 0; i < 8; i++) G.clouds.push({ x: rr(0, W + 80), y: rr(10, 60), w: ri(24, 50), s: rr(2, 6) });
 }
-function startGame() { resetWorld(); G.mode = 'play'; G.p.x = 3440; G.curDist = null; AU.cur = null; updateMusic(); announce(tr('¡DE VUELTA EN CARACAS!|BACK IN CARACAS!'), '#ffe040'); }
-function toTitle() { G.mode = 'title'; G.sub = null; G.sel = 0; AU.cur = null; AU.play('title'); }
+function startGame() { resetWorld(); G.mode = 'play'; G.p.x = 3440; G.curDist = null; loadWorld(); AU.cur = null; updateMusic(); announce(tr('¡DE VUELTA EN CARACAS!|BACK IN CARACAS!'), '#ffe040'); }
+function toTitle() { saveWorld(); G.mode = 'title'; G.sub = null; G.sel = 0; AU.cur = null; AU.play('title'); }
 
 // ---------- main loop ----------
 let last = performance.now();
@@ -2363,7 +2598,51 @@ function boot() {
   resetWorld(); G.mode = 'title';
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__B = { enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch }; requestAnimationFrame(frame);
+}
+
+// ===== V2 additions: boss rivalry lines, achievements, systems =====
+BOSSES.temu.lines.push('¡Tú tienes como cuarenta por ciento de grasa corporal!|You must be forty percent body fat!', '¡Mi coach dice que la barriga es debilidad!|My coach says a belly is weakness!', '¡Seis cuadritos, Ricardo! ¡SEIS!|Six-pack, Ricardo! SIX!');
+BOSSES.temu.intro.push(['b', '¡Y además tienes barriga! ¡Tú tienes como cuarenta por ciento de grasa corporal!|And you have a belly! You must be forty percent body fat!'], ['r', 'Y tú tienes dos por ciento de pierna.|And you\'re two percent leg.']);
+BOSSES.jefecito.lines.push('¡Con esa barriga no me vas a alcanzar!|You won\'t catch me with that belly!', '¡Ríndete, gordito!|Give up, chubby!');
+Object.assign(ACH, {
+  lipa: 'La Lipa También Pega|The Belly Hits Too', barriga: 'Barriga de Plomo|Lead Belly', trinidad: 'La Santísima Trinidad|The Holy Trinity', volumen: 'Volumen Permanente|Permanent Bulk',
+  blindaje: 'Blindaje Cervecero|Beer-Belly Armor', incognito: 'Abdominales en Modo Incógnito|Abs in Incognito Mode', polar: 'Una Polar Más|One More Polar', gimnasio: 'El Gimnasio No Estaba Preparado|The Gym Wasn\'t Ready',
+  gravedad: 'Gravedad Propia|Its Own Gravity', nutri: 'El Terror de los Nutricionistas|Terror of Nutritionists', definicion: 'Definición Pendiente|Cut Pending', sendalipa: 'Senda Lipa|What a Belly',
+  natural: '100% Natural, Presuntamente|100% Natural, Allegedly', cardio: 'Cero Cardio, Cero Daño|Zero Cardio, Zero Damage', metroviaje: 'Usuario Frecuente del Metro|Frequent Metro Rider',
+});
+function qi(prefix) { const i = QA.findIndex(q => q[0].startsWith(prefix)); return i < 0 ? 0 : i; }
+function portraitEx() { const p = G.p; if (!p) return 'smirk'; if (p.jigT > 0) return 'sad'; if (G.combo >= 5 || p.react === 'laugh' || p.react === 'pat') return 'laugh'; if (G.boss || p.st === 'atk') return 'serious'; if (G.foodBuff > 0) return 'hungry'; if (p.react === 'yawn') return 'yawn'; return 'smirk'; }
+function drawImpact(im) {
+  const x = Math.round(im.x - G.camX), y = Math.round(im.y), k = im.t / 0.18, r = 8 + k * 16;
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3, rr2 = i % 2 ? r * 0.55 : r; for (let d = 4; d < rr2; d += 1.5) P(g, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, 2, 2, d > rr2 * 0.6 ? '#ff9020' : '#fff4a0'); }
+  P(g, x - 4, y - 4, 9, 9, '#ffffff');
+}
+// ---- versioned save of the live world (v2) ----
+function saveWorld() {
+  if (!G.p || (G.mode !== 'play' && G.mode !== 'pause' && G.mode !== 'map') || !G.sc) return;
+  const m = G.mission && curStep() && curStep().k !== 'shirts' ? { id: G.mission.id, step: G.mission.step } : null;
+  G.sv.world = { v: 2, sc: G.sc.id, x: Math.round(G.p.x), y: Math.round(G.p.y), weapon: G.p.weapon, wdur: G.p.wdur, mission: m, coffee: G.carry ? Math.round(G.carry.coffee) : null, day: G.day, score: G.score, meter: Math.round(G.meter), best: G.bestCombo, stats: G.stats, cachito: G.cachitoFound || 0 };
+  saveGame();
+}
+function loadWorld() {
+  const w = G.sv.world; if (!w || w.v !== 2) return false;
+  try {
+    const sid = (w.sc === 'street' || INTERIORS[w.sc]) ? w.sc : 'street';
+    G.sc = scene(sid); G.p.x = clamp(w.x || 3440, 10, G.sc.w - 10); G.p.y = clamp(w.y || 160, G.sc.top, G.sc.bot);
+    G.camX = clamp(G.p.x - W / 2, 0, G.sc.w - W);
+    if (w.weapon && WEAPONS[w.weapon]) { G.p.weapon = w.weapon; G.p.wdur = w.wdur || WEAPONS[w.weapon].dur; }
+    G.day = w.day != null ? w.day : G.day; G.score = w.score || 0; G.meter = w.meter != null ? w.meter : 40; G.bestCombo = w.best || 0; G.cachitoFound = w.cachito || 0;
+    if (w.stats) Object.assign(G.stats, w.stats);
+    if (w.mission && MISSIONS[w.mission.id] && !G.sv.missions[w.mission.id] && MISSIONS[w.mission.id].steps[w.mission.step]) {
+      G.mission = { id: w.mission.id, step: w.mission.step, d: {} }; const st = curStep();
+      if (st.k === 'carry') G.carry = { coffee: w.coffee != null ? w.coffee : 100 };
+      else if (st.k === 'find') beginStep();
+      else if (st.k === 'collect') dropItem(st.item, G.p.x + 20, G.p.y);
+    }
+    if (sid !== 'street') { G.distName = G.sc.name; G.distT = 2.5; }
+    return true;
+  } catch (e) { console.warn('save restore failed', e); G.mission = null; G.carry = null; return false; }
 }
 
 // ===== TOUCH CONTROLS + RESPONSIVE LAYOUT =====
@@ -2373,10 +2652,11 @@ function initTouch() {
   const T = document.getElementById('touch');
   T.innerHTML = `<div id="stick"><div id="knob"></div></div>
   <div id="btns">
-    <button data-a="special" class="b sp">L<small>BATATAZO</small></button><button data-a="act" class="b">E<small>ACCIÓN</small></button><button data-a="drop" class="b">Q<small>LANZAR</small></button>
-    <button data-a="punch" class="b big">J<small>PUÑO</small></button><button data-a="kick" class="b big">K<small>PATADA</small></button><button data-a="jump" class="b big">⤒<small>SALTO</small></button>
+    <button data-a="special" class="b sp">L<small data-k="t_special"></small></button><button data-a="act" class="b">E<small data-k="t_act"></small></button><button data-a="drop" class="b">Q<small data-k="t_drop"></small></button>
+    <button data-a="punch" class="b big">J<small data-k="t_punch"></small></button><button data-a="kick" class="b big">K<small data-k="t_kick"></small></button><button data-a="jump" class="b big">⤒<small data-k="t_jump"></small></button>
   </div>
-  <div id="tops"><button data-a="map" class="b sm">MAPA</button><button data-a="pause" class="b sm">II</button></div>`;
+  <div id="tops"><button data-a="map" class="b sm" data-k="t_map"></button><button data-a="run" class="b sm">⇧</button><button data-a="pause" class="b sm">II</button></div>`;
+  relabelTouch();
   T.querySelectorAll('button').forEach(b => {
     const a = b.dataset.a;
     const dn = e => { e.preventDefault(); AU.init(); if (!IN.t[a]) inFire(a); IN.t[a] = true; b.classList.add('on'); try { b.setPointerCapture(e.pointerId); } catch (_) { } };
@@ -2398,6 +2678,7 @@ function initTouch() {
   document.addEventListener('gesturestart', e => e.preventDefault());
   applyTouch();
 }
+window.relabelTouch = function relabelTouch() { document.querySelectorAll('#touch [data-k]').forEach(el => { el.textContent = T(el.dataset.k); }); };
 function applyTouch() { document.body.classList.toggle('touch', touchOn()); resize(); }
 function resize() {
   const vw = window.innerWidth, vh = window.innerHeight, t = touchOn(), portrait = vh > vw * 1.1;

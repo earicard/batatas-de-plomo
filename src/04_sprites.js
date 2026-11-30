@@ -2,73 +2,6 @@
 let FLASH = false;
 function P(c, x, y, w, h, col) { c.fillStyle = FLASH ? '#ffffff' : col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-// ---------- RICARDO ----------
-const RSK = '#c68657', RSD = '#9c6239', RSL = '#e3a877', RJ = '#3a62b0', RJD = '#27457f', RJL = '#7aa2e0', RH = '#111114';
-const CW = [5, 6, 8, 10, 11, 12, 12, 12, 11, 9]; // calf row widths ankle->knee: LAS BATATAS
-const TWR = [13, 13, 14, 14, 15, 16, 17, 19, 20, 21, 22, 22, 23, 23, 22, 19];
-function rLeg(c, x, lift, back, cf) {
-  const col = back ? RJD : RJ, dk = back ? '#1c3260' : RJD, lt = back ? RJ : RJL;
-  P(c, x - 3, -20 - Math.min(lift, 2), 7, 8, col);
-  P(c, x - 3, -20, 1, 8, dk);
-  for (let i = 0; i < 10; i++) {
-    const w = CW[i] + cf, y = -3 - i - lift, left = x - Math.ceil(w * 0.62);
-    P(c, left, y, w, 1, col); P(c, left, y, 1, 1, dk); P(c, left + w - 1, y, 1, 1, lt);
-  }
-  if (!back) { P(c, x - 4 - cf, -9 - lift, 1, 3, RJL); P(c, x, -13 - lift, 3, 1, RJL); }
-  P(c, x - 3, -3 - lift, 8, 3, back ? '#cfcfcf' : '#f6f6f6'); P(c, x - 3, -1 - lift, 8, 1, '#9a9a9a'); P(c, x, -3 - lift, 2, 1, '#bbb');
-}
-function rKickLeg(c, x, hi, cf) {
-  const y = hi ? -30 : -21;
-  P(c, x - 3, -20, 7, 6, RJ);
-  P(c, x + 1, y, 9, 7, RJ); P(c, x + 1, y, 9, 1, RJL);
-  for (let i = 0; i < 10; i++) { const h = CW[9 - i] + cf, xx = x + 10 + i; P(c, xx, y, 1, h, RJ); P(c, xx, y + h - 1, 1, 1, RJD); P(c, xx, y, 1, 1, RJL); }
-  P(c, x + 20, y - 2, 3, 9, '#f6f6f6'); P(c, x + 23, y - 2, 1, 9, '#9a9a9a');
-}
-function rArm(c, st, x, back, t) {
-  const s = back ? RSD : RSK, d = back ? '#7a4a2a' : RSD, l = back ? RSK : RSL;
-  switch (st) {
-    case 'punch': P(c, x, -37, 7, 5, s); P(c, x + 7, -36, 7, 4, s); P(c, x + 1, -37, 5, 1, l); P(c, x + 13, -38, 5, 6, l); P(c, x + 13, -33, 5, 1, d); break;
-    case 'up': P(c, x, -46, 5, 10, s); P(c, x + 4, -44, 1, 6, l); P(c, x - 1, -51, 6, 5, l); break;
-    case 'guard': P(c, x, -37, 5, 7, s); P(c, x + 2, -32, 8, 4, s); P(c, x + 9, -34, 4, 5, l); P(c, x + 4, -36, 1, 3, l); break;
-    case 'flex': P(c, x, -37, 7, 5, s); P(c, x + 2, -40, 5, 3, l); P(c, x + 5, -47, 5, 10, s); P(c, x + 5, -50, 5, 3, l); P(c, x + 9, -46, 1, 8, d); break;
-    case 'watch': P(c, x, -37, 5, 6, s); P(c, x - 1, -35, 10, 4, s); P(c, x + 3, -35, 2, 4, '#d8d8d8'); P(c, x + 4, -34, 1, 1, '#333'); break;
-    case 'chest': { const w = Math.floor(t * 10) % 2; P(c, x, -37, 5, 7, s); P(c, x + 1 + w, -32, 6, 4, s); P(c, x + 5 + w, -33, 3, 4, l); break; }
-    case 'hold': P(c, x, -37, 5, 6, s); P(c, x + 2, -33, 8, 4, s); P(c, x + 9, -35, 4, 5, l); break;
-    case 'back': P(c, x - 9, -36, 10, 5, s); P(c, x - 12, -37, 4, 6, l); break;
-    case 'swing': P(c, x, -37, 6, 5, s); P(c, x + 5, -35, 8, 4, s); P(c, x + 12, -36, 4, 5, l); break;
-    case 'slap': P(c, x, -37, 7, 4, s); P(c, x + 7, -37, 8, 4, s); P(c, x + 14, -39, 3, 8, l); P(c, x + 17, -38, 1, 6, l); break;
-    default: P(c, x, -37, 5, 8, s); P(c, x + 4, -35, 1, 5, l); P(c, x, -29, 5, 6, s); P(c, x, -37, 1, 14, d); P(c, x, -23, 5, 3, l);
-  }
-}
-function drawRicardo(c, o) {
-  const ln = o.lean || 0, b = o.bob || 0, cf = o.cf || 0, t = o.t || 0;
-  rArm(c, o.armB || 'down', ln - 4, true, t);
-  if (o.kickB) rKickLeg(c, -2, false, cf); else rLeg(c, -2 + (o.lb || 0), o.lbl || 0, true, cf);
-  if (o.kick) rKickLeg(c, 1, o.kick === 2, cf); else rLeg(c, 2 + (o.lf || 0), o.lfl || 0, false, cf);
-  // belt + torso
-  P(c, ln - 6, -22 + b, 14, 2, '#4a2a14'); P(c, ln + 5, -22 + b, 2, 2, '#e0bc44');
-  for (let i = 0; i < 16; i++) {
-    const w = TWR[i] + (o.chest || 0) * (i > 6 ? 2 : 1), y = -23 - i + b, left = ln - 6 - Math.floor((w - 13) * 0.4);
-    P(c, left, y, w, 1, RSK); P(c, left, y, 1, 1, RSD); P(c, left + w - 1, y, 1, 1, RSL);
-    if (i === 9) { P(c, left + w - 11, y, 10, 1, RSD); P(c, left + w - 4, y - 2, 1, 1, '#7a3e22'); }
-    if (i === 14) P(c, left + 2, y, w - 6, 1, RSL);
-  }
-  P(c, ln + 1, -28 + b, 2, 1, RSD); P(c, ln + 4, -28 + b, 2, 1, RSD); P(c, ln + 1, -26 + b, 2, 1, RSD); P(c, ln + 4, -26 + b, 2, 1, RSD); P(c, ln + 3, -24 + b, 1, 1, RSD);
-  P(c, ln + 4, -34 + b, 1, 1, '#3a2416'); P(c, ln + 6, -35 + b, 1, 1, '#3a2416'); P(c, ln + 5, -33 + b, 1, 1, '#3a2416');
-  // neck + head
-  const hy = -49 + b + (o.headDown ? 1 : 0), hx = ln - 3 + (o.headDown ? 1 : 0);
-  P(c, ln - 1, -41 + b, 7, 3, RSD);
-  P(c, hx, hy, 9, 9, RSK); P(c, hx, hy, 1, 9, RSD); P(c, hx + 8, hy + 6, 2, 2, RSK);
-  P(c, hx + 4, hy + 6, 5, 3, '#a8734d');
-  P(c, hx - 1, hy - 2, 10, 3, RH); P(c, hx - 1, hy + 1, 3, 4, RH); P(c, hx + 6, hy, 3, 1, RH); P(c, hx + 2, hy - 2, 5, 1, '#3c3c4a');
-  P(c, hx + 2, hy + 3, 2, 3, RSD);
-  if (o.yawn) { P(c, hx + 6, hy + 6, 3, 2, '#4a1414'); P(c, hx + 6, hy + 3, 2, 1, RH); }
-  else if (o.shout) { P(c, hx + 6, hy + 6, 3, 2, '#4a1414'); P(c, hx + 6, hy + 3, 1, 1, '#111'); P(c, hx + 5, hy + 2, 3, 1, RH); }
-  else { P(c, hx + 6, hy + 4, 1, 1, '#111'); P(c, hx + 5, hy + 3, 3, 1, RH); P(c, hx + 6, hy + 7, 3, 1, RSD); }
-  if (o.glow) { P(c, hx + 6, hy + 4, 1, 1, '#ff4'); }
-  rArm(c, o.armF || 'down', ln + 3, false, t);
-}
-
 // ---------- GENERIC HUMAN RIG (NPCs, enemies, bosses) ----------
 function hArm(c, p, st, x, y, back, t) {
   const sk = back ? shade(p.skin, -0.2) : p.skin, s = p.sleeve ? (back ? shade(p.top, -0.25) : p.top) : sk, aw = p.aw, L = p.aL, h2 = Math.ceil(L / 2);
@@ -83,7 +16,7 @@ function hArm(c, p, st, x, y, back, t) {
     case 'shake': { const w = Math.floor(t * 20) % 2 * 2 - 1; P(c, x, y, aw, h2, s); P(c, x + w, y + h2, aw, h2, sk); P(c, x + w - 1, y + L - 1, aw + 2, 3, '#e8a0a0'); break; }
     case 'flex': P(c, x, y, h2 + 1, aw, s); P(c, x + h2, y - h2 + 1, aw, h2, sk); P(c, x + 1, y - 2, h2 - 1, 2, shade(sk, 0.15)); break;
     case 'grab': P(c, x, y + 2, h2, aw, s); P(c, x + h2, y + 2, h2, aw, sk); hx = x + L; hy = y + 2; break;
-    default: P(c, x, y, aw, h2, s); P(c, x, y + h2, aw, L - h2, sk); P(c, x, y + L, aw, 2, shade(sk, -0.1));
+    default: P(c, x, y, aw, h2, s); P(c, x, y + h2, aw, L - h2, sk); P(c, x, y + L, aw + 1, 2, shade(sk, 0.08)); P(c, x + aw, y + L + 1, 1, 1, shade(sk, -0.2));
   }
   return [hx, hy];
 }
@@ -101,7 +34,7 @@ function hTorso(c, p, ln, hipY, shY) {
   const tw = p.tw, x0 = -Math.floor(tw / 2) + ln, h = hipY - shY, top = p.top, dk = shade(top, -0.25), lt = shade(top, 0.18);
   if (p.botT === 'skirt') P(c, x0 - 1, hipY - 1, tw + 2, Math.round(p.lH * 0.5), p.bot);
   if (p.topT === 'dress') P(c, x0 - 1, hipY - 1, tw + 2, Math.round(p.lH * 0.55), top);
-  P(c, x0, shY, tw, h, top); P(c, x0, shY, 1, h, dk); P(c, x0 + tw - 1, shY + 1, 1, h - 2, lt);
+  P(c, x0, shY, tw, h, top); P(c, x0, shY, 1, h, dk); P(c, x0 + 1, shY + 1, 1, h - 1, shade(top, -0.12)); P(c, x0 + tw - 2, shY + 1, 1, h - 2, lt); P(c, x0, shY + h - 2, tw, 1, shade(top, -0.15)); P(c, x0 + 2, shY, tw - 4, 1, shade(top, 0.12));
   if (p.belly) { P(c, x0 + tw, shY + Math.floor(h * 0.45), p.belly, Math.ceil(h * 0.5), top); P(c, x0 + tw + p.belly - 1, shY + Math.floor(h * 0.45) + 1, 1, Math.ceil(h * 0.5) - 2, lt); }
   const fx = x0 + tw - 1;
   switch (p.topT) {
@@ -110,7 +43,7 @@ function hTorso(c, p, ln, hipY, shY) {
     case 'jacket': P(c, fx - 2, shY, 2, h, p.acc2 || '#ddd'); P(c, fx - 3, shY, 1, h, dk); break;
     case 'stripes': for (let i = 1; i < h; i += 3) P(c, x0, shY + i, tw, 1, p.acc2 || lt); break;
     case 'polo': P(c, fx - 3, shY, 4, 2, lt); break;
-    case 'bare': P(c, fx - 6, shY + Math.floor(h * 0.4), 6, 1, shade(p.skin, -0.25)); P(c, fx - 3, shY + h - 4, 1, 1, shade(p.skin, -0.25)); break;
+    case 'bare': { const sd = shade(p.skin, -0.28), sl = shade(p.skin, 0.22); P(c, fx - 9, shY + Math.floor(h * 0.38), 9, 1, sd); P(c, fx - 8, shY + 2, 7, 2, sl); for (let r = 0; r < 3; r++) { const ay = shY + Math.floor(h * 0.45) + r * 3; P(c, fx - 6, ay, 2, 2, sl); P(c, fx - 3, ay, 2, 2, sl); P(c, fx - 6, ay + 2, 5, 1, sd); P(c, fx - 4, ay, 1, 2, sd); } P(c, x0 + 1, shY + 1, 3, h - 3, shade(p.skin, -0.12)); break; }
     case 'vest': P(c, x0, shY, 3, h, p.acc2 || '#ff8a00'); P(c, fx - 2, shY, 3, h, p.acc2 || '#ff8a00'); P(c, x0, shY + 4, tw, 1, '#e8e8a0'); break;
   }
   if (p.chain) { P(c, fx - 6, shY + 3, 1, 1, '#ffd84a'); P(c, fx - 5, shY + 4, 3, 1, '#ffd84a'); P(c, fx - 2, shY + 3, 1, 1, '#ffd84a'); P(c, fx - 4, shY + 5, 2, 2, '#ffe680'); }
@@ -123,7 +56,7 @@ function hHead(c, p, ln, y, o) {
   P(c, hx, y, hw, hh, sk); P(c, hx, y, 1, hh, sd); P(c, hx + 2, y + 3, 1, 2, sd);
   const ey = y + 3;
   if (o.ko) { P(c, hx + 4, ey - 1, 1, 1, '#111'); P(c, hx + 6, ey - 1, 1, 1, '#111'); P(c, hx + 5, ey, 1, 1, '#111'); P(c, hx + 4, ey + 1, 1, 1, '#111'); P(c, hx + 6, ey + 1, 1, 1, '#111'); }
-  else { P(c, hx + 5, ey, 1, 1, '#140c0c'); if (o.scared) { P(c, hx + 4, ey - 1, 1, 1, '#fff'); P(c, hx + 6, ey - 1, 1, 1, '#fff'); } }
+  else { P(c, hx + 4, ey, 2, 1, '#f4f0ea'); P(c, hx + 5, ey, 1, 1, '#140c0c'); if (o.scared) { P(c, hx + 4, ey - 1, 3, 1, '#fff'); P(c, hx + 5, ey + 1, 1, 1, '#f4f0ea'); } }
   P(c, hx + 4, ey - 1, 3, 1, hr === '#e8e8e8' ? '#aaa' : hd);
   P(c, hx + 7, ey + 1, 1, 2, sk);
   const my = y + hh - 3;
@@ -133,9 +66,9 @@ function hHead(c, p, ln, y, o) {
   if (p.lips) P(c, hx + 5, my, 2, 1, '#b83a4a');
   const hs = p.hs, cc = p.capC || '#c03030';
   switch (hs) {
-    case 'short': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); break;
+    case 'short': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx + 2, y - 1, 3, 1, shade(hr, 0.3)); break;
     case 'bald': P(c, hx + 3, y, 2, 1, shade(sk, 0.3)); P(c, hx, y + 2, 2, 2, hr); break;
-    case 'long': P(c, hx - 1, y - 1, hw + 1, 2, hr); P(c, hx - 1, y, 3, hh + 3, hr); P(c, hx + 1, y, 1, 2, hr); break;
+    case 'long': P(c, hx - 1, y - 1, hw + 1, 2, hr); P(c, hx - 1, y, 3, hh + 3, hr); P(c, hx + 1, y, 1, 2, hr); P(c, hx + 1, y - 1, 4, 1, shade(hr, 0.35)); P(c, hx - 1, y + hh + 2, 3, 1, shade(hr, -0.3)); break;
     case 'bun': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx - 1, y - 3, 3, 3, hr); break;
     case 'afro': P(c, hx - 2, y - 4, hw + 3, 5, hr); P(c, hx - 2, y, 4, 5, hr); break;
     case 'pony': P(c, hx, y - 1, hw, 2, hr); P(c, hx, y, 2, 3, hr); P(c, hx - 2, y + 1, 2, 2, hr); P(c, hx - 3, y + 3, 2, 5, hr); break;
@@ -189,11 +122,11 @@ function mkPerson(kind, rnd = Math.random) {
   const pk = a => a[Math.floor(rnd() * a.length)];
   const fem = rnd() < 0.5;
   const p = {
-    h: 0, lH: 15 + Math.floor(rnd() * 4), tH: 11 + Math.floor(rnd() * 3), hH: 7, tw: 8 + Math.floor(rnd() * 4), lw: 3, aw: 2, aL: 11,
+    h: 0, lH: 14 + Math.floor(rnd() * 6), tH: 10 + Math.floor(rnd() * 5), hH: 7, tw: 7 + Math.floor(rnd() * 6), gait: 0.8 + rnd() * 0.5, lw: 3, aw: 2, aL: 11,
     skin: pk(SKINS), hair: pk(HAIRC), top: pk(TOPC), bot: pk(BOTC), shoe: pk(SHOEC), topT: pk(['plain', 'plain', 'stripes', 'polo', 'jacket', 'tank']),
     botT: 'pants', sleeve: rnd() < 0.6, fem, hs: fem ? pk(['long', 'bun', 'pony', 'curly', 'afro', 'long']) : pk(['short', 'short', 'bald', 'curly', 'cap', 'slick', 'afro', 'gray']),
     beard: !fem && rnd() < 0.2, must: !fem && rnd() < 0.18, glass: rnd() < 0.15 ? (rnd() < 0.5 ? 'sun' : 'yes') : null, capC: pk(TOPC), acc2: pk(TOPC), lips: fem && rnd() < 0.5,
-    belly: rnd() < 0.2 ? 2 : 0, bag: fem && rnd() < 0.35 ? pk(['#a04a20', '#202020', '#e8c8a0', '#c03070']) : null,
+    belly: rnd() < 0.28 ? (fem ? 1 : 2 + Math.floor(rnd() * 3)) : 0, bag: fem && rnd() < 0.35 ? pk(['#a04a20', '#202020', '#e8c8a0', '#c03070']) : null,
   };
   if (fem) { p.tw = Math.max(8, p.tw - 1); if (rnd() < 0.35) p.botT = 'skirt'; else if (rnd() < 0.2) { p.topT = 'dress'; } }
   else if (rnd() < 0.15) p.botT = 'shorts';
@@ -232,8 +165,8 @@ function mkEnemyLook(type) {
   return p;
 }
 function mkBossLook(id) {
-  if (id === 'jefecito') return { lH: 22, tH: 19, hH: 8, tw: 20, lw: 5, aw: 5, aL: 16, skin: '#b87a4a', hair: '#101010', hs: 'slick', glass: 'sun', top: '#efe9da', topT: 'jacket', acc2: '#e03838', chain: true, bot: '#efe9da', botT: 'pants', shoe: '#7a3a10', sleeve: true, belly: 4, must: true };
-  if (id === 'temu') return { lH: 21, tH: 21, hH: 8, tw: 26, lw: 2, aw: 7, aL: 17, skin: '#d87a38', hair: '#202020', hs: 'short', glass: null, top: '#d87a38', topT: 'bare', bot: '#e02040', botT: 'shorts', shoe: '#f0f0f0', sleeve: false, belly: 0, must: false, beard: true };
+  if (id === 'jefecito') return { lH: 24, tH: 22, hH: 9, tw: 24, lw: 6, aw: 6, aL: 18, skin: '#b87a4a', hair: '#101010', hs: 'slick', glass: 'sun', top: '#efe9da', topT: 'jacket', acc2: '#e03838', chain: true, bot: '#efe9da', botT: 'pants', shoe: '#7a3a10', sleeve: true, belly: 6, must: true };
+  if (id === 'temu') return { lH: 22, tH: 23, hH: 8, tw: 28, lw: 2, aw: 8, aL: 18, skin: '#d87a38', hair: '#202020', hs: 'short', glass: null, top: '#d87a38', topT: 'bare', bot: '#e02040', botT: 'shorts', shoe: '#f0f0f0', sleeve: false, belly: 0, must: false, beard: true };
 }
 
 // ---------- vehicles & animals ----------
