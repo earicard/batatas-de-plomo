@@ -20,7 +20,7 @@ function sheetForRaw(key) {
   return d;
 }
 // When an animation is missing, fall back along this chain, then to procedural art.
-const ANIM_FALLBACK = { cross: 'punch', slap: 'punch', uppercut: 'punch', mandarria: 'punch', weapon: 'punch', roundhouse: 'kick', jumpkick: 'kick', batatazo: 'roundhouse',
+const ANIM_FALLBACK = { look: 'relaxed', relaxed: 'idle', to_relaxed: 'relaxed', to_fight: 'idle', cross: 'punch', slap: 'punch', uppercut: 'punch', mandarria: 'punch', weapon: 'punch', roundhouse: 'kick', jumpkick: 'kick', batatazo: 'roundhouse',
   pechazo: 'run', barrigazo: 'lipazo', lipazo: 'belly', bellyslam: 'jump', terremoto: 'volumen', nacional: 'volumen', volumen: 'flex', run: 'walk', jump: 'idle', land: 'idle',
   belly: 'idle', pat: 'belly', scratchb: 'pat', scratch: 'idle', flex: 'idle', breath: 'idle', laugh: 'idle', watch: 'idle', yawn: 'idle', stretch: 'idle', salsa: 'idle', victory: 'salsa', bellyhit: 'idle',
   windup: 'idle', strike: 'punch', ouch: 'hurt', hurt: 'idle', getup: 'idle', dizzy: 'idle', surrender: 'idle', flee: 'walk', dance: 'idle', ride: 'idle', taunt: 'idle', charge: 'walk', slam: 'strike', nego: 'idle', fall: 'ko', down: 'ko', kod: 'ko' };
@@ -44,14 +44,17 @@ function drawSheetFrame(c, d, f, x, y, dir, white, sc = 1) {
 // weapon attachment point in game pixels relative to the feet (facing right)
 function sheetHand(d, name, f) { const h = f.hand || d.anims[name].hand || d.hand; if (!h) return null; return [(h[0] - d.anchor[0]) / d.density, (h[1] - d.anchor[1]) / d.density, h[2] != null ? h[2] : -1]; }
 const POSE2ANIM = { punch: 'punch', punch2: 'cross', slap: 'slap', kick: 'kick', kickhi: 'roundhouse', jkick: 'jumpkick', upper: 'uppercut', mandarria: 'mandarria', charge: 'pechazo', lipazo: 'lipazo', barrigazo: 'barrigazo', slam: 'bellyslam', spin: 'batatazo', quake: 'terremoto', nacional: 'nacional', volumen: 'volumen', weapon: 'weapon' };
-const REACT2ANIM = { flex: 'flex', pat: 'pat', scratchb: 'scratchb', scratch: 'scratch', salsa: 'salsa', belly: 'belly', breath: 'breath', laugh: 'laugh', watch: 'watch', yawn: 'yawn', calves: 'flex', lookbelly: 'belly', stretch: 'stretch', stare: 'idle' };
+const REACT2ANIM = { flex: 'flex', pat: 'pat', scratchb: 'scratchb', scratch: 'scratch', salsa: 'salsa', belly: 'belly', breath: 'breath', laugh: 'laugh', watch: 'watch', yawn: 'yawn', calves: 'flex', lookbelly: 'belly', stretch: 'stretch', stare: 'idle', look: 'look' };
 function ricardoAnim(p) {
   if (p.st === 'atk') return [POSE2ANIM[p.atk.A.pose] || 'punch', p.atk.t / p.atk.A.d];
   if (p.st === 'walk' || p.st === 'run' || p.st === 'jump') return [p.st, null];
   if (p.landT > 0) return ['land', null];
   if (p.jigT > 0 && !p.react) return ['bellyhit', null];
   if (p.react) return [G.victoryT > 0 ? 'victory' : (REACT2ANIM[p.react] || 'idle'), null];
-  return ['idle', null];
+  // fighting idle <-> relaxed idle, with optional one-shot transition animations from the sheet
+  const tr2 = p.relaxed ? 'to_relaxed' : 'to_fight', d = sheetFor('ricardo'), ta = d && d.anims[tr2];
+  if (ta && p.relaxFlipT != null) { const dur = ta.frames.length / (ta.fps || 10), k = (G.t - p.relaxFlipT) / dur; if (k >= 0 && k < 1) return [tr2, k]; }
+  return [p.relaxed ? 'relaxed' : 'idle', null];
 }
 function npcAnim(e) {
   const st = e.st;

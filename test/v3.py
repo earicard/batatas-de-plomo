@@ -2,13 +2,16 @@ import time, sys
 from playwright.sync_api import sync_playwright
 URL='file:///home/claude/batatas/dist/index.html'
 out='/home/claude/batatas/test/shots'; errs=[]
+def no_call(pg):   # dismiss a mayor phone call cutscene (v4) so scripted steps are not swallowed by it
+    if pg.evaluate("__G.mode==='cine'"): pg.evaluate("__B.endCinema(true)"); time.sleep(0.2)
 def skip(pg, n=16):
+    no_call(pg)
     for _ in range(n):
         if not pg.evaluate('!!__G.talk'): break
         pg.keyboard.press('e'); time.sleep(0.22)
 def talk(pg, npc):
-    pg.evaluate(f"(()=>{{const e=__G.sc.ents.find(e=>e.npcId==='{npc}'); __G.p.x=e.x+14; __G.p.y=e.y; __G.p.dir=-1}})()"); time.sleep(0.25); pg.keyboard.press('e'); time.sleep(0.3); skip(pg)
-def go(pg, sc, x=None): pg.evaluate(f"__B.enterScene('{sc}'{', '+str(x) if x is not None else ''})"); time.sleep(1.0)
+    no_call(pg); pg.evaluate(f"(()=>{{const e=__G.sc.ents.find(e=>e.npcId==='{npc}'); __G.p.x=e.x+14; __G.p.y=e.y; __G.p.dir=-1}})()"); time.sleep(0.25); pg.keyboard.press('e'); time.sleep(0.3); skip(pg)
+def go(pg, sc, x=None): no_call(pg); pg.evaluate(f"__B.enterScene('{sc}'{', '+str(x) if x is not None else ''})"); time.sleep(1.0)
 def brawl(pg, until, n=500, keys='jjjkkl', shot=None):
     for i in range(n):
         pg.evaluate("(()=>{const e=__G.boss||__G.sc.ents.find(e=>e.kind==='enemy'&&!e.counted&&e.st!=='flee'); if(e){__G.p.x=e.x-(e.x>__G.p.x?22:-22); __G.p.y=e.y; __G.p.dir=e.x>__G.p.x?1:-1}})()")

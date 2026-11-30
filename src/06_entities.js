@@ -30,7 +30,7 @@ function startAtk(p, name, A) {
   A = A || ATK[name];
   if (A.cost) { if (G.meter < A.cost) { say(p, null, { text: T('needMeter'), force: 1 }); AU.sfx('trombone', 0.6); return false; } G.meter -= A.cost; }
   p.atk = { A, name, t: 0, hit: new Set(), mt: 0, chained: false, t0: performance.now() / 1000 };
-  p.st = 'atk'; p.stT = 0; p.react = null;
+  p.st = 'atk'; p.stT = 0; p.react = null; p.calmT = 0;
   if (A.name) announce(tr(A.name), A.ult ? '#ffe040' : '#ffffff');
   if (A.ult) { G.ultT = A.d; AU.sfx('secret'); }
   if (A.quake) { AU.sfx('flex'); }
@@ -40,6 +40,10 @@ function startAtk(p, name, A) {
   return true;
 }
 function updPlayer(p, dt) {
+  // combat-calm timer (presentation only): fighting idle near hostiles / right after combat, relaxed after ~5 s of calm
+  const hostile = !!G.boss || G.sc.ents.some(e => e.kind === 'enemy' && !e.counted && !e.defeated && e.st !== 'flee' && Math.abs(e.x - p.x) < 170 && Math.abs(e.y - p.y) < 60);
+  p.calmT = hostile ? 0 : (p.calmT || 0) + dt;
+  const rel = p.calmT >= RELAX_AFTER; if (rel !== !!p.relaxed) { p.relaxed = rel; p.relaxFlipT = G.t; if (rel) p.idleT = 0; if (!rel && p.react && !p.reactForced) p.react = null; }
   p.t += dt; p.stT += dt; if (p.flash > 0) p.flash -= dt; if (p.sayCD > 0) p.sayCD -= dt; if (p.landT > 0) p.landT -= dt; if (p.jigT > 0) p.jigT -= dt;
   const sc = G.sc;
   if (G.talk || G.mode !== 'play') { p.vx = 0; p.vy = 0; if (p.st !== 'atk') p.st = 'idle'; physics(p, dt); return; }
@@ -103,11 +107,13 @@ function updPlayer(p, dt) {
   if (mx || my) { p.st = running ? 'run' : 'walk'; p.idleT = 0; p.react = null; if (G.carry && running) G.carry.coffee -= 18 * dt; }
   else {
     p.st = 'idle'; p.idleT += dt;
-    if (p.react) { p.reactT -= dt; if (p.reactT <= 0) p.react = null; }
-    else if (p.idleT > 3.5) { p.react = pick(['flex', 'watch', 'scratch', 'salsa', 'calves', 'belly', 'pat', 'breath', 'scratchb', 'stretch']); p.reactT = 2.2; if (p.react === 'pat') AU.sfx('pat'); p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
+    if (p.react) { p.reactT -= dt; if (p.reactT <= 0) { p.react = null; p.reactForced = 0; } }
+    else if (p.relaxed && p.idleT > 3.5) { p.react = pick(RELAX_REACTS); p.reactT = 2.2; if (p.react === 'pat') AU.sfx('pat'); p.idleT = 0.5; if (p.react === 'flex') { AU.sfx('flex', 0.7); calfAlarm(p); } if (chance(0.35)) say(p, G.rain ? 'rRain' : nightness(G.day) > 0.5 ? 'rNight' : 'rIdle'); if (chance(0.2)) birdLand(p); }
   }
   physics(p, dt);
 }
+const RELAX_AFTER = 5;   // seconds without combat before Ricardo relaxes
+const RELAX_REACTS = ['pat', 'scratchb', 'calves', 'stretch', 'look', 'yawn', 'laugh', 'salsa', 'belly', 'breath', 'watch', 'flex'];
 function calfAlarm(p) { if (G.sc.id !== 'street') return; if (chance(0.4)) setTimeout(() => AU.sfx('alarm', 0.5), 200); G.flexes = (G.flexes || 0) + 1; }
 function birdLand(p) { if (G.sc.id === 'street') G.shoulderBird = 4; }
 function physics(e, dt) {
@@ -218,7 +224,8 @@ function ricardoHit(att) {
   const p = G.p; AU.sfx('clang', 0.8); spark(p.x + att.dir * -4, p.y - 32, false, '#c8e8ff');
   G.stats.absorbed++; if (G.stats.absorbed >= 50) unlockAch('nodano');
   if (chance(0.25)) setTimeout(() => AU.sfx('trombone', 0.7), 150);
-  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratchb', 'stare', 'lookbelly', 'laugh', 'pat']); p.reactT = 1.2; p.idleT = 0; }
+  if (p.st === 'idle' || p.st === 'walk') { p.react = pick(['yawn', 'watch', 'scratchb', 'stare', 'lookbelly', 'laugh', 'pat']); p.reactT = 1.2; p.idleT = 0; p.reactForced = 1; }
+  p.calmT = 0;
   if (p.sayCD <= 0 && chance(0.55)) say(p, 'rHit', { cd: 2.5 });
   if (G.carry) { G.carry.coffee -= 12; }
   p.jigT = 0.6; G.stats.rebote = (G.stats.rebote || 0) + 1; if (G.stats.rebote >= 15) unlockAch('blindaje');

@@ -2,6 +2,12 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V6 approved as baseline (2026-11-30, repo only; live artifact unchanged)
+- Fighting/relaxed idle behaviour in the engine (presentation only): fighting idle near hostiles / in combat, relaxed after ~5 s calm with personality reactions, optional `to_relaxed` / `to_fight` transitions.
+- Canonical V6 palette (+ reserved ivory) and `palette_fix.py`: teeth fixed (frames 3–5; frame 2 was hair sheen), stitching streaks muted.
+- Lab: transition sequences (idle>walk>run>idle, idle>jab>cross>kick>idle, idle>lipazo>batatazo>victory, idle>relaxed>pat>idle), hit dummy at max hit distance, wrapping buttons.
+- Preview `v6_temp1`: temporarily approved frames, punch→cross, no animation mixes V4/V6. Remaining art: `art/ART_BATCHES_RICARDO.md`.
+
 ## V6 vertical slice 1 under review (repo only; live artifact unchanged)
 - Animation lab (`src/07d_lab.js`, `#lab` or automatic in preview builds) + `characters.ricardo_exp` experimental sheet with F2 V4/V6 switch (render only; gameplay untouched). Optional `syncWeights` per attack animation.
 - Pipeline: `import_anim.py` (batch transparent frames/strips, shared scale/offset/palette, loop GIF), `sheet.py` extended (experimental assembly, longer animations, overshoot + planted-foot checks), `inventory.py` (83-frame inventory md/csv/json).

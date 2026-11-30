@@ -11,6 +11,9 @@ Heavyweight strongman · enormous barrel chest · large naturally rounded beer b
 | A — classic 16-bit (Final Fight spirit) | in-game sprite rendering (outline, clusters, limited palette at 134 px) |
 | B — illustrated cel (SoR4 spirit) | anatomy reference, portraits, cinematics |
 
+## V6 approval and refinements (2026-11-30)
+V6 is the approved artistic baseline (hand-illustrated look, sophisticated arcade pixel art, cel shading, natural anatomy, strong silhouettes, dark outlines). Refinements for all new art (artistic guidance, not geometric scaling): **belly ≈ +20 % more prominent** (still integrated into the torso), **calves ≈ +25–35 %** (muscle under stretched denim, never inflated trousers), thighs normal; keep chest, shoulders, arms, face, hair, clothing, palette. He should read: **MUCHO PECHO. SENDA LIPA. BATATAS DE PLOMO.** Full batch plan: `RICARDO_ART_BATCHES.md`.
+
 ## Where things live (versioned)
 - Approved concepts: `art/ricardo/concepts/v6/approved/` (repo) — reference only, not game assets.
 - Raw deliveries → `art/ricardo/sources/<batch>/` · pipeline output under review → `art/ricardo/wip/<batch>/` · **approved** cells → `art/ricardo/production/v6/` → assembled into the live `assets/sprites/ricardo.png` only after approval.

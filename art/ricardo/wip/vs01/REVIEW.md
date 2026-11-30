@@ -1,6 +1,10 @@
 # Ricardo V6 — vertical slice 1 review (idle_v1 + combat_v1)
 
-**Status:** EXPERIMENTAL · nothing approved · live sheet `assets/sprites/ricardo.png` untouched · 83-frame contract preserved
+**Status (updated 2026-11-30):** V6 direction APPROVED as baseline. Temporary approvals: idle = #1+#6, stance = #3+#5, relaxed pose; punch contact → **cross**; frames #2/#4 rejected; 6-frame loop NOT approved. Current preview: `wip/v6_temp1` (palette-corrected cells from `wip/v6_pc1`).
+
+**Correction:** frame 2's "blue teeth" were the intended blue-black hair sheen; the real teeth errors were 1 px in each of frames 3, 4, 5 (fixed to ivory by `palette_fix.py`). Stitching streaks muted: relaxed 33 px, cross 66 px, kick 106 px.
+
+Previous status: EXPERIMENTAL · nothing approved · live sheet `assets/sprites/ricardo.png` untouched · 83-frame contract preserved
 **Preview:** `dist/preview_vs01.html` (opens in the animation lab; JUGAR = play at Plaza Altamira; F2 = V4/V6) · screens in `art/ricardo/wip/vs01/screens/`
 
 ## Storage

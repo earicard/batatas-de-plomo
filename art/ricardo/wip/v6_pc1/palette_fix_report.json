@@ -1,0 +1,30 @@
+{
+ "idle_relaxed.png": {
+  "stitch_px": 33
+ },
+ "idle_study_01.png": {
+  "stitch_px": 1
+ },
+ "idle_study_02.png": {
+  "changed": 0
+ },
+ "idle_study_03.png": {
+  "teeth_px": 1
+ },
+ "idle_study_04.png": {
+  "teeth_px": 1,
+  "stitch_px": 1
+ },
+ "idle_study_05.png": {
+  "teeth_px": 1
+ },
+ "idle_study_06.png": {
+  "changed": 0
+ },
+ "kick_contact.png": {
+  "stitch_px": 106
+ },
+ "punch_contact.png": {
+  "stitch_px": 66
+ }
+}

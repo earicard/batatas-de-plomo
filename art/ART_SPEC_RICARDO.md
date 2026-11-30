@@ -1,6 +1,7 @@
 # RICARDO — External Art Production Spec (V6)
 
-**Status:** ACTIVE · contract = the live V4 sheet (unchanged) · owner of this spec: dev/pipeline thread
+**Status:** ACTIVE · V6 artistic direction APPROVED as baseline (2026-11-30); final animation set not yet approved · owner of this spec: dev/pipeline thread
+**Batches and remaining artwork:** `art/ART_BATCHES_RICARDO.md` (anatomy refinements, idle behaviour, batches A–D).
 **Visual reference:** `art/ricardo/concepts/v6/approved/` — C (hybrid) preferred; A guides in-game sprite rendering; B guides anatomy, portraits, cinematics. Concepts are the quality benchmark, **not** production assets.
 
 This document is what the external art workflow must satisfy. Everything below was measured from the live game (`assets/manifest.json`, `src/04b_assets.js`, `src/06_entities.js`) and verified with the pipeline in `tools/pipeline/`.
@@ -30,7 +31,7 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 | Room around anchor | **80 px behind**, **95 px ahead**, **160 px above** the feet. Nothing may touch the cell edge |
 | Facing | **right** (`facing: 1`). The engine mirrors for left — no text or one-sided logos |
 | Sheet layout | 8 columns × 11 rows = 1408 × 1848, frames 0–82 left→right, top→bottom (the assembler builds this) |
-| Frames | **83**, 38 animations, order/timing per §5 (unchanged) |
+| Frames | **set by the manifest.** The live sheet has 83 frames / 38 animations (§5); new art may use more frames per animation where it improves quality, plus the optional `to_relaxed`, `to_fight`, `look` animations |
 | Format | PNG-32 RGBA, sRGB, no colour profile tricks |
 | Transparency | **binary alpha only** (0 or 255). No semi-transparent edges, no anti-aliasing to the background, no glow |
 | Scale | **idle/stance height 134 px ± 8** (head top ≈ y 27 → feet y 160) = 67 game px. Same scale in every frame |
@@ -51,7 +52,7 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 5. **Same camera, same lens, same lighting** in every frame: upper-left-front key light, 3/4 view facing right (except `profile`).
 6. **Identity locks** (from the approved concepts): slicked-back jet-black hair, short dark stubble, mischievous grin; enormous barrel chest and shoulders; huge arms/forearms; big round beer belly overhanging a **brown leather belt (gold/brass buckle)**; normal thighs; **absurd calves**; blue jeans; **brown lace-up leather boots**; shirtless.
 7. **Outline:** 1 sheet-px dark outline (warm near-black, e.g. #1a0e0a, not pure #000) after reduction. Option S: the pipeline re-asserts it.
-8. **Palette:** ≤ 64 colours per frame, one shared ramp set across the sheet (skin, hair, denim, leather, buckle). Option S: the pipeline quantises (default 48).
+8. **Palette:** ≤ 64 colours per frame, one shared palette across the sheet: `art/ricardo/palette/v6_palette_v1.json` (48 delivered colours + reserved ivory `#ECE2CE` / `#FAF4E8` for teeth and eye highlights). Never map facial whites to denim; denim stitching = subtle 1-px marks. `tools/pipeline/palette_fix.py` applies these corrections to delivered cells.
 9. **Consistency over beauty:** a frame that is gorgeous but a different size or face from its neighbours is rejected by validation.
 
 ## 4. Grounding, anchor and motion rules
@@ -108,7 +109,9 @@ Templates (guides only; **never** include guide lines in delivered art): `art/te
 | 38 | `relaxed` | 2 (81–82) | 2 fps | Casual idle, weight on one leg (2-frame loop) |  |
 
 
-Frame counts are the **contract for V6 delivery 1** (to keep timing and code identical). More frames per animation (e.g. a 4–6 frame idle) are technically supported later — manifest-only change — but must be agreed first.
+The table is the **live V4 layout**. V6 may add frames per animation (approved 2026-11-30: do not artificially restrict to 83); the manifest decides count and timing (`fps`, `durations`, or `syncWeights` for attacks).
+
+**Idle semantics (engine, implemented):** `idle` = fighting idle (combat, hostiles near, just after attacking); `relaxed` = calm idle after ~5 s without combat, with personality reactions every ~3.5 s; optional one-shot `to_relaxed` / `to_fight`; `stance` = menus only.
 
 ## 6. Naming and folders
 
