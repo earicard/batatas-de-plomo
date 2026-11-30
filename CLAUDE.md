@@ -4,7 +4,7 @@ Retro 2D beat 'em up set in Altamira/Chacao, Caracas. "Un hombre. Dos batatas. C
 
 ## Permanent rules (never break)
 - RICARDO NO RECIBE DAÑO. hp = Infinity; enemy hits only trigger `ricardoHit()` comedy (clang, attacker hurts hand, deadpan line). Never add damage/death/stun to Ricardo for balance.
-- Ricardo: always shirtless, jet-black slicked hair, barrel chest, blue jeans, white sneakers, ABSURD calves (`CW` row widths in src/04_sprites.js). Cosmetics must not change this.
+- Ricardo: always shirtless, jet-black slicked hair, barrel chest, blue jeans, white sneakers, a prominent beer belly ("senda lipa", never six-pack abs), ABSURD calves (`CW`/`BF`/`CF` in src/04a_ricardo.js). Cosmetics must not change this.
 - Title "BATATAS DE PLOMO" is never translated. Spanish (Caraqueño) first; every string is `"es|en"` and goes through `tr()` / `T()`.
 - Cartoon slapstick only: no blood/gore; characters go unconscious (stars/Z) and recover or flee. No score for hitting civilians.
 - Real businesses are scenery only; all villains/gangs are fictional.
@@ -16,11 +16,13 @@ Edit `src/*.js` → `python3 build.py` (concatenates src in name order into `she
 ## Modules
 1. 01_core — utils, bitmap font (`GL` glyphs + `ACC` accents), input (keyboard/gamepad/touch → `IN`, `inPress`, `inHeld`, `buffered`)
 2. 02_audio — synth (`INST`, `DRUM`, `SFX`) + 16-step pattern sequencer; `TRACKS` = data-driven songs
-3. 03_text — `UI` strings, `L` comedy pools by category, `QA` setup/punchline pairs, `SIGNS`, `SLOGANS`, `TIPS`, `ANNOUNCE`
-4. 04_sprites — `drawRicardo`, generic human rig (`drawHuman`, `mkPerson` presets, `mkEnemyLook`, `mkBossLook`), vehicles/animals, `WEAPONS`, `PROPS`
+3. 03_text (+ 03a_text_v2 for v2 lines) — `UI` strings, `L` comedy pools by category, `QA` setup/punchline pairs, `SIGNS`, `SLOGANS`, `TIPS`, `ANNOUNCE`
+4. 04_sprites — generic human rig (`drawHuman`, `mkPerson` presets, `mkEnemyLook`, `mkBossLook`), vehicles/animals, `WEAPONS`, `PROPS`
+4a. 04a_ricardo — Ricardo v2 sprite (`CW` calves, `BF` belly, `CF` chest arrays), `rHead` expressions, `drawPortrait`, outlined sprite cache (`sprite`, `blitSprite`)
 5. 05_world — Ávila/skyline/street prerender (`buildStreet`; Chacao 0–1280, Av. Miranda 1280–2560, Altamira 2560–3840), `buildInteriors`
 6. 06_entities — `ATK` attack table, player update/combat, enemy AI (`ETYPES`), civilians, bosses (`BOSSES`)
 7. 07_game — state `G`, scenes/doors, comedy engine (`say`, `runTalk`), interactions, `MISSIONS`, `ACH`, `EVENTS`, rendering, HUD, menus, intro, main loop
+7a. 07a_v2 — v2 data hooks (boss rivalry lines, new achievements), `saveWorld`/`loadWorld` (versioned save), `drawImpact`, `portraitEx`
 8. 08_touch — touch pad/buttons + responsive layout; `shell.html` holds CSS
 
 ## Conventions
