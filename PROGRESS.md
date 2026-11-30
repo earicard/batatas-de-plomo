@@ -2,6 +2,11 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Batch A1 integrated (experimental, 2026-11-30; live unchanged)
+- V7 fighting breathing idle (6 frames, 7 fps) in three variants (original colours, V6 palette, proposed V7 palette) vs V4 and V6 in the lab and in gameplay. Review: `art/ricardo/wip/v7_a1_REVIEW.md`.
+- Multi-sheet experimental support (`ricardo_exp*` + labels, `G.artKey`, F2 cycles, lab "all" view); preview idle-alias for undelivered standing/personality animations; validator ignores aliases and checks planted feet only for delivered animations.
+- Proposed V7 palette (64 colours, CIELAB k-means, ΔE 1.92 vs original, least flicker).
+
 ## V6 approved as baseline (2026-11-30, repo only; live artifact unchanged)
 - Fighting/relaxed idle behaviour in the engine (presentation only): fighting idle near hostiles / in combat, relaxed after ~5 s calm with personality reactions, optional `to_relaxed` / `to_fight` transitions.
 - Canonical V6 palette (+ reserved ivory) and `palette_fix.py`: teeth fixed (frames 3–5; frame 2 was hair sheen), stitching streaks muted.

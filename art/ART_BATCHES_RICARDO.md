@@ -1,7 +1,13 @@
 # Ricardo V6 — remaining artwork requirements (batches A–D)
 
-**Status (2026-11-30):** V6 artistic direction APPROVED as the baseline. Final production animation set NOT approved. Live Ricardo stays V4 until coverage avoids obvious regressions.
-**Canonical reference:** the current V6 art (`art/ricardo/wip/v6_pc1/`, concepts + sheets in `art/ricardo/concepts/v6/approved/`).
+**Status (2026-11-30):** **V7 is the new experimental character baseline** (from the artwork thread); V6 artistic direction remains the approved style. Final production set NOT approved. Live Ricardo stays V4 until coverage avoids obvious regressions.
+
+## Batch A1 results (V7 fighting breathing idle) — see `art/ricardo/wip/v7_a1_REVIEW.md`
+- **Integrated** as `idle` (6 frames, 7 fps) in three variants; compared with V4 and V6 in the lab and in real gameplay. All hard checks pass; feet locked (identical boot bounds), silhouette change 1.1–4.0 % incl. the 6→1 seam, guard stable, weapon grip measured.
+- **Fix in the next A1 revision:** face shimmer (22–49 % of face pixels re-rendered per frame — keep one face, shift only); texture flicker on lower legs (6–16 %) and boots (1–8 %) — make boots/lower legs pixel-identical; leg texture jump at the 6→1 seam.
+- **Palette:** V6 palette degrades V7 (ΔE 4.6, blinking ivory teeth). Proposed **V7 palette** `art/ricardo/palette/v7_palette_candidate_v1.json` (64 colours, ΔE 1.9, least flicker) — pending approval; quantize all future V7 batches to it.
+- Original-colour cells (~5 000 colours/frame) are reference only, not production pixel art.
+**Canonical reference:** V7 Batch A1 (`art/ricardo/sources/v7_a1/`); V6 art (`art/ricardo/wip/v6_pc1/`) and concepts/sheets in `art/ricardo/concepts/v6/approved/` for style.
 **Technical contract:** `art/ART_SPEC_RICARDO.md` (cell 176×168, density 2, anchor [80,160], binary alpha, right-facing, one shared palette). **Frame counts are set by the manifest** — more frames than the old 83 are welcome where they improve the animation.
 
 ## 0. Global art refinements (apply to every new batch)
@@ -10,10 +16,10 @@ Artistic guidance, not geometric scaling — redraw, never stretch parts of exis
 - **Calves ≈ +25–35 % bigger** — enormous calf *muscles* under stretched denim (a visible muscle shape, fabric tension lines), **not** inflated trousers; thighs stay comparatively normal.
 - Keep: chest, shoulders, arms/forearms, face, jet-black hair, jeans, brown belt, brown leather boots, cel shading, dark outlines, consistent lighting.
 - Avoid: spherical muscles, geometric parts, heavy dithering, primitive faces, balloon trousers, pre-rendered 3D look.
-- **Palette:** use `art/ricardo/palette/v6_palette_v1.json` (48 shared colours + reserved ivory `#ECE2CE` / `#FAF4E8` for teeth and eye highlights). Never map teeth to denim. Denim stitching = subtle 1-px marks, never bright skin-orange streaks.
+- **Palette:** V7 batches → proposed `art/ricardo/palette/v7_palette_candidate_v1.json` (64 colours incl. V7 teeth tone) once approved; V6 assets → `v6_palette_v1.json`. Never map teeth to denim or to a bright ivory that blinks. Denim stitching = subtle 1-px marks, never bright skin-orange streaks.
 - **Standing height** stays 134 ± 8 px (so the belly/calf increase is mass, not height). Width may grow; nothing may touch the cell edge.
 - Deliver each pose **rendered separately on one shared transparent canvas per animation** (same camera, same scale), not cropped from presentation sheets.
-- **Feet:** grounded frames keep the planted boot(s) on the same pixels as the fighting idle (rear boot centre ≈ x 40, front ≈ x 112 in the current idle; re-measure after the calf update). No sliding.
+- **Feet:** grounded frames keep the planted boot(s) on the same pixels as the fighting idle (V7 A1: rear boot x 35–54, front x 90–125). No sliding.
 
 ## Engine behaviour the art must serve (implemented)
 | State | Animation | When |
@@ -27,7 +33,7 @@ Artistic guidance, not geometric scaling — redraw, never stretch parts of exis
 ## Batch A — core locomotion (next)
 | Anim | Frames (suggested) | Timing | Requirements |
 |---|---|---|---|
-| `idle` (fighting, breathing) | 4–6 | 6–8 fps loop | **locked feet, constant stance width, same face, same guard/hands**; only chest + belly rise/fall 1–3 px; no flicker; frame-to-frame silhouette change ≤ 6 % |
+| `idle` (fighting, breathing) — **A1 delivered (V7), revision requested** | 4–6 | 6–8 fps loop | **locked feet, constant stance width, same face, same guard/hands**; only chest + belly rise/fall 1–3 px; no flicker; frame-to-frame silhouette change ≤ 6 % |
 | `relaxed` | 2–4 | 2–4 fps loop | weight on one leg, hands relaxed, same rules as above |
 | `to_relaxed` / `to_fight` | 2–3 each | ~10 fps one-shot | guard drops / rises; feet stay planted |
 | `walk` | 6–8 | 9–12 fps | centred on the anchor (no baked travel); heavy, belly bounce |

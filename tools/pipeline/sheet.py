@@ -37,7 +37,9 @@ def provided(cells_dir, anim):
 
 
 def cmd_assemble(a):
-    m, r = live(); liveim = Image.open(os.path.join(ROOT, 'assets', r['image'])).convert('RGBA')
+    m, r = live()
+    if a.base_manifest: m = json.load(open(a.base_manifest, encoding='utf-8'))   # add another experimental sheet to an existing preview manifest
+    liveim = Image.open(os.path.join(ROOT, 'assets', r['image'])).convert('RGBA')
     timing = json.load(open(a.timing)) if a.timing else {}
     hands = json.load(open(a.hands)) if a.hands else {}
     cells, anims, delivered, filled = [], {}, [], 0
@@ -60,6 +62,11 @@ def cmd_assemble(a):
             lf = live_fr[min(k, n_live - 1)]; hand = hands.get(f'{name}_{k + 1:02d}', lf.get('hand') if isinstance(lf, dict) else None)
             fr.append({'i': len(cells), **({'hand': hand} if hand else {})}); cells.append(c)
         new['frames'] = fr; anims[name] = new
+    # preview option: undelivered standing/personality animations reuse this batch's own delivered idle (whole animation, no V4/V7 mixing)
+    if a.idle_alias and 'idle' in delivered:
+        for name in IDLE_FAMILY:
+            if name in anims and name not in delivered:
+                anims[name] = {k: v for k, v in anims['idle'].items()}; anims[name]['aliasOf'] = 'idle'
     rows = (len(cells) + COLS - 1) // COLS
     sheet = Image.new('RGBA', (COLS * CELL_W, rows * CELL_H), (0, 0, 0, 0))
     for i, c in enumerate(cells): sheet.paste(c, ((i % COLS) * CELL_W, (i // COLS) * CELL_H))
@@ -67,7 +74,8 @@ def cmd_assemble(a):
     if a.manifest_out:
         mdir = os.path.dirname(os.path.abspath(a.manifest_out)); os.makedirs(mdir, exist_ok=True)
         m2 = json.loads(json.dumps(m))
-        def fix(o):   # every live image path re-pointed relative to the new manifest
+        def fix(o):
+            if a.base_manifest: return   # every live image path re-pointed relative to the new manifest
             if isinstance(o, dict):
                 for k2, v in o.items():
                     if k2 == 'image' and isinstance(v, str): o[k2] = os.path.relpath(os.path.join(ROOT, 'assets', v), mdir)
@@ -75,7 +83,8 @@ def cmd_assemble(a):
             elif isinstance(o, list): [fix(v) for v in o]
         fix(m2)
         entry = {k: v for k, v in r.items() if k != 'anims'}; entry.update(image=os.path.relpath(os.path.abspath(a.out), mdir), anims=anims, delivered=delivered)
-        if a.as_exp: m2['characters']['ricardo_exp'] = entry; m2['preview'] = True
+        if a.label: entry['label'] = a.label
+        if a.as_exp: m2['characters'][a.key] = entry; m2['preview'] = True
         else: m2['characters']['ricardo'] = entry
         json.dump(m2, open(a.manifest_out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f'assembled {len(cells)} frames ({len(cells) - filled} new, {filled} live) -> {a.out}; delivered: {delivered}')
@@ -84,6 +93,9 @@ def cmd_assemble(a):
 def bbox(c):
     ys, xs = np.where(c[..., 3] > 0)
     return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())) if len(xs) else None
+
+
+IDLE_FAMILY = ('relaxed', 'reference', 'stance', 'breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'victory', 'flex', 'bellyhit')
 
 
 def contact_frame(n): return n - 1 if n >= 3 else n   # 1-based: 3 frames -> 2, 4 frames -> 3
@@ -100,6 +112,7 @@ def cmd_validate(a):
     _, lr = live(); live_counts = {n: len(an['frames']) for n, an in lr['anims'].items()}
     for n, c in live_counts.items():
         got = len(r['anims'].get(n, {}).get('frames', []))
+        if r['anims'].get(n, {}).get('aliasOf'): continue   # preview alias of a delivered animation, not delivered art
         if got == 0: errs.append(f'animation {n} missing')
         elif got < c: errs.append(f'animation {n}: {got} frames < contract {c}')
         elif got > c and not a.allow_extend: errs.append(f'animation {n}: {got} frames > contract {c} (extension not allowed)')
@@ -153,7 +166,9 @@ def cmd_validate(a):
     idf = r['anims'].get('idle', {}).get('frames', [])
     if idf:
         ref = boot_centres(idf[0] if isinstance(idf[0], int) else idf[0]['i'])
+        dl = r.get('delivered')
         for name in ('stance', 'punch', 'cross', 'slap', 'kick', 'lipazo'):
+            if dl is not None and name not in dl: continue   # animation still uses live art in this sheet
             for k, f in enumerate(r['anims'].get(name, {}).get('frames', [])):
                 bc = boot_centres(f if isinstance(f, int) else f['i'])
                 if bc and ref and min(abs(b - q) for b in bc for q in ref) > 8:
@@ -167,6 +182,6 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True
 s = sp.add_parser('split'); s.add_argument('--sheet', default=os.path.join(ROOT, 'assets', 'sprites', 'ricardo.png')); s.add_argument('--out', required=True)
 s = sp.add_parser('assemble'); s.add_argument('--cells', required=True); s.add_argument('--out', required=True); s.add_argument('--manifest-out')
 s.add_argument('--fill-live', action='store_true'); s.add_argument('--as-exp', action='store_true'); s.add_argument('--allow-extend', action='store_true')
-s.add_argument('--timing'); s.add_argument('--hands')
+s.add_argument('--timing'); s.add_argument('--hands'); s.add_argument('--idle-alias', action='store_true'); s.add_argument('--key', default='ricardo_exp'); s.add_argument('--label'); s.add_argument('--base-manifest')
 s = sp.add_parser('validate'); s.add_argument('--manifest', default=LIVE_MANIFEST); s.add_argument('--key', default='ricardo'); s.add_argument('--allow-extend', action='store_true'); s.add_argument('--report')
 a = ap.parse_args(); {'split': cmd_split, 'assemble': cmd_assemble, 'validate': cmd_validate}[a.cmd](a)

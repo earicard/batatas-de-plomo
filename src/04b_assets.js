@@ -8,9 +8,12 @@ function loadAssets(cb) {
   keys.forEach(k => { const im = new Image(); im.onload = () => { ASSETS.img[k] = im; if (--n === 0) done(); }; im.onerror = () => { console.warn('asset failed to load:', k); if (--n === 0) done(); }; im.src = ASSET_DATA[k]; });
 }
 const AM = () => ASSET_MANIFEST || {};
-// V6 art pipeline: preview builds may ship characters.ricardo_exp; G.artExp switches Ricardo to it (render only)
+// Art pipeline: preview builds may ship experimental sheets characters.ricardo_exp* (each with a "label");
+// G.artKey selects which one draws Ricardo (render only; null = live art)
+const expKeys = () => Object.keys(AM().characters || {}).filter(k => k.startsWith('ricardo_exp') && sheetForRaw(k));
+const artLabel = k => !k || k === 'ricardo' ? 'V4 LIVE' : ((AM().characters[k] || {}).label || k.replace('ricardo_', '').toUpperCase());
 function sheetFor(key) {
-  if (key === 'ricardo' && G.artExp) { const x = sheetForRaw('ricardo_exp'); if (x) return x; }
+  if (key === 'ricardo' && G.artKey) { const x = sheetForRaw(G.artKey); if (x) return x; }
   return sheetForRaw(key);
 }
 function sheetForRaw(key) {

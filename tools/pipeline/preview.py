@@ -15,21 +15,24 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 from contract import *
 
-ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True); ap.add_argument('--name'); a = ap.parse_args()
-name = a.name or a.batch; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', a.batch)
+ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True, action='append', help='wip batch, optionally batch:LABEL; repeat to compare several sheets')
+ap.add_argument('--name'); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
+batches = [(b.split(':')[0], b.split(':')[1] if ':' in b else b.split(':')[0].upper()) for b in a.batch]
+name = a.name or batches[0][0]; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', batches[0][0])
 pdir = os.path.join(ROOT, 'assets', 'preview', name); os.makedirs(pdir, exist_ok=True)
-py = sys.executable; P = os.path.dirname(__file__)
-cmd = [py, os.path.join(P, 'sheet.py'), 'assemble', '--cells', cells_dir, '--out', os.path.join(pdir, 'ricardo_exp.png'),
-       '--manifest-out', os.path.join(pdir, 'manifest.json'), '--fill-live', '--as-exp', '--allow-extend']
-for opt, f in (('--timing', 'timing.json'), ('--hands', 'hands.json')):
-    if os.path.exists(os.path.join(cells_dir, f)): cmd += [opt, os.path.join(cells_dir, f)]
-subprocess.run(cmd, check=True)
-v = subprocess.run([py, os.path.join(P, 'sheet.py'), 'validate', '--manifest', os.path.join(pdir, 'manifest.json'), '--key', 'ricardo_exp',
-                    '--allow-extend', '--report', os.path.join(pdir, 'validation.json')], capture_output=True, text=True)
-print(v.stdout[-1500:])
+py = sys.executable; P = os.path.dirname(__file__); man = os.path.join(pdir, 'manifest.json')
+for n, (b, label) in enumerate(batches):
+    key = 'ricardo_exp' + ('' if n == 0 else str(n + 1)); cd = os.path.join(ROOT, 'art', 'ricardo', 'wip', b)
+    cmd = [py, os.path.join(P, 'sheet.py'), 'assemble', '--cells', cd, '--out', os.path.join(pdir, f'{key}.png'), '--manifest-out', man,
+           '--fill-live', '--as-exp', '--allow-extend', '--key', key, '--label', label, '--idle-alias'] + (['--base-manifest', man] if n else [])
+    for opt, f in (('--timing', 'timing.json'), ('--hands', 'hands.json')):
+        if os.path.exists(os.path.join(cd, f)): cmd += [opt, os.path.join(cd, f)]
+    subprocess.run(cmd, check=True)
+    v = subprocess.run([py, os.path.join(P, 'sheet.py'), 'validate', '--manifest', man, '--key', key, '--allow-extend', '--report', os.path.join(pdir, f'validation_{key}.json')], capture_output=True, text=True)
+    print(f'--- {label} ({key})'); print(v.stdout[-1200:])
 out_html = f'dist/preview_{name}.html'
 subprocess.run([py, os.path.join(ROOT, 'build.py'), '--manifest', os.path.relpath(os.path.join(pdir, 'manifest.json'), ROOT), '--out', out_html], check=True, cwd=ROOT)
-delivered = json.load(open(os.path.join(pdir, 'manifest.json')))['characters']['ricardo_exp']['delivered']
+delivered = json.load(open(man))['characters']['ricardo_exp']['delivered']
 
 from playwright.sync_api import sync_playwright
 shots, errs = [], []
@@ -38,21 +41,25 @@ with sync_playwright() as pw:
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto('file://' + os.path.join(ROOT, out_html)); time.sleep(2)
     if pg.evaluate("__G.mode") != 'lab': errs.append('preview did not open the lab')
-    first = delivered[0] if delivered else 'idle'
+    first = a.anim
     for _ in range(60):   # step the lab to the first delivered animation
         if pg.evaluate("(()=>{const L=__G.lab; return L ? L.i : -1})()") < 0: break
         if pg.evaluate("document.title") is None: break
         cur = pg.evaluate("(()=>{const r=Object.keys(__B.sheetForRaw('ricardo').anims), x=Object.keys((__B.sheetForRaw('ricardo_exp')||{anims:{}}).anims); const all=r.concat(x.filter(k=>!r.includes(k))); const f=['idle','stance','walk','run','punch','kick']; const A=f.filter(k=>all.includes(k)).concat(all.filter(k=>!f.includes(k))); return A[__G.lab.i % A.length]})()")
         if cur == first: break
         pg.evaluate("__B.labAct('next')")
-    for label, acts in (('lab_side_plaza', []), ('lab_v6_zoom2_plaza', ['view', 'view', 'zoom']), ('lab_v4_zoom2_plaza', ['view', 'view']), ('lab_side_chacao', ['view', 'zoom', 'zoom', 'bg']), ('lab_v6_flat_onion', ['view', 'view', 'bg', 'bg', 'onion'])):
-        for x in acts: pg.evaluate(f"__B.labAct('{x}')")
-        time.sleep(1.2); f = os.path.join(pdir, f'game_{label}.png'); pg.screenshot(path=f); shots.append((label, f))
-    pg.evaluate("__B.labAct('onion')"); pg.evaluate("__B.labAct('play')"); time.sleep(1.5)
+    nviews = pg.evaluate("['all','ricardo'].concat(__B.expKeys()).length")
+    keys = pg.evaluate("['all','ricardo'].concat(__B.expKeys())")
+    pg.evaluate("__G.lab.view=0; __G.lab.bg=0; __G.lab.zoom=1"); time.sleep(1.2)
+    f = os.path.join(pdir, 'game_lab_all_plaza.png'); pg.screenshot(path=f); shots.append(('lab: all sheets, Plaza Altamira', f))
+    for vi in range(1, nviews):
+        pg.evaluate(f"__G.lab.view={vi}; __G.lab.zoom=2"); time.sleep(1.0)
+        f = os.path.join(pdir, f'game_lab_{keys[vi]}_zoom2.png'); pg.screenshot(path=f); shots.append((f'lab: {keys[vi]} zoom 2', f))
+    pg.evaluate(f"__G.lab.view={nviews - 1}; __G.lab.zoom=1"); pg.evaluate("__B.labAct('play')"); time.sleep(1.5)
     pg.evaluate("__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __G.bubbles=[]; __G.ann=null; __G.distT=0"); time.sleep(1.5)
-    f = os.path.join(pdir, 'game_play_v6.png'); pg.screenshot(path=f); shots.append(('play_v6 (F2 toggles)', f))
-    pg.keyboard.press('F2'); time.sleep(0.4); pg.evaluate("__G.ann=null"); time.sleep(0.3)
-    f = os.path.join(pdir, 'game_play_v4.png'); pg.screenshot(path=f); shots.append(('play_v4', f))
+    f = os.path.join(pdir, 'game_play_exp.png'); pg.screenshot(path=f); shots.append(('play: ' + keys[nviews - 1] + ' (F2 cycles)', f))
+    pg.evaluate("__G.artKey=null; __G.ann=null"); time.sleep(0.5)
+    f = os.path.join(pdir, 'game_play_v4.png'); pg.screenshot(path=f); shots.append(('play: V4 live', f))
     b.close()
 if errs: print('PAGE ERRORS', errs)
 
