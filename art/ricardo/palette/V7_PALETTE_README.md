@@ -1,4 +1,4 @@
-# Ricardo V7 canonical palette — v7_palette_v1 (PROVISIONALLY APPROVED 2026-11-30)
+# Ricardo V7 canonical palette — v7_palette_v1 (APPROVED 2026-11-30)
 
 64 colours. Use for ALL V7 batches. Files:
 - v7_palette_v1.json — source of truth (colors as RGB + hex, reserved teeth tone, method, quality)

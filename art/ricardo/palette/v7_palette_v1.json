@@ -1,7 +1,7 @@
 {
  "name": "Ricardo V7 canonical palette",
  "version": "v7_palette_v1",
- "status": "PROVISIONALLY APPROVED 2026-11-30 \u2014 canonical for all V7 batches",
+ "status": "APPROVED 2026-11-30 \u2014 canonical for all Ricardo V7 batches",
  "n": 64,
  "method": "k-means (63) in CIELAB over all six V7 Batch A1 idle frames (original colours) + teeth tone sampled from V7",
  "reserved": {

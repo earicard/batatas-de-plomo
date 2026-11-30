@@ -2,8 +2,11 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 defaults approved (2026-11-30; live unchanged)
+- `v7_palette_v1` APPROVED for all V7 batches. Breathing defaults: fighting idle 2.4 s, relaxed 3.0 s (`art/ricardo/timing/v7_defaults.json`, `--timing-defaults`; aliased relaxed gets its own timing); 2.8 s holds variant kept in the lab. Preview `dist/preview_v7_current.html`. Waiting for A1 Revision 2.
+
 ## V7 palette + timing (2026-11-30; live unchanged)
-- V7 design approved; canonical V7 palette provisionally approved (`v7_palette_v1.json` + `.gpl`/`.hex`/swatches); `import_anim.py --palette`.
+- V7 design approved; canonical V7 palette approved (`v7_palette_v1.json` + `.gpl`/`.hex`/swatches); `import_anim.py --palette`.
 - Manifest: variable durations (`durations` / per-frame `d`), `sequence` with repeated cells stored once; engine returns the sequence position so lab, onion skin and grips stay correct; validator checks timing lengths.
 - A1 timing variants 0.86 s / 2.4 s / 3.0 s / 2.8 s-with-holds (`dist/preview_v7_a1_timing.html`); `test/v7_timing.py` verifies engine timing within 10 ms.
 

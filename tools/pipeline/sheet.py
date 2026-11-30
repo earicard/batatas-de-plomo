@@ -41,6 +41,12 @@ def cmd_assemble(a):
     if a.base_manifest: m = json.load(open(a.base_manifest, encoding='utf-8'))   # add another experimental sheet to an existing preview manifest
     liveim = Image.open(os.path.join(ROOT, 'assets', r['image'])).convert('RGBA')
     timing = json.load(open(a.timing)) if a.timing else {}
+    tdef = json.load(open(a.timing_defaults)) if a.timing_defaults else {}
+    def default_durations(name, n):   # cycle split over n steps; weighted when the preset matches the step count
+        pr = tdef.get(name)
+        if not pr or not n: return None
+        w = pr.get('weights%d' % n) or [1.0] * n; tot = sum(w)
+        return [round(pr['cycle'] * x / tot, 4) for x in w]
     hands = json.load(open(a.hands)) if a.hands else {}
     cells, anims, delivered, filled = [], {}, [], 0
     for name, an in r['anims'].items():
@@ -51,7 +57,10 @@ def cmd_assemble(a):
         if 0 < n_new < n: print(f'note: {name} has {n_new}/{n} new cells; the rest keep live art' + ('' if a.fill_live else ' -> ERROR (no --fill-live)'))
         new = {k: v for k, v in an.items() if k != 'frames'}
         if n != n_live: new.pop('durations', None); new.pop('syncWeights', None)
-        tm = dict(timing.get(name, {})); seq = tm.pop('sequence', None); new.update(tm); fr = []
+        tm = dict(timing.get(name, {})); seq = tm.pop('sequence', None)
+        if n_new and 'durations' not in tm and 'fps' not in tm and default_durations(name, len(seq) if seq else max(n_live, n_new) if a.allow_extend else n_live):
+            tm['durations'] = default_durations(name, len(seq) if seq else max(n_live, n_new) if a.allow_extend else n_live)
+        new.update(tm); fr = []
         if 'durations' in tm: new.pop('fps', None)
         if seq and n_new:
             # explicit playback order over the delivered cells (repeats / ping-pong / holds) — each cell stored once
@@ -81,6 +90,8 @@ def cmd_assemble(a):
         for name in IDLE_FAMILY:
             if name in anims and name not in delivered:
                 anims[name] = {k: v for k, v in anims['idle'].items()}; anims[name]['aliasOf'] = 'idle'
+                tdur = (timing.get(name) or {}).get('durations') or default_durations(name, len(anims[name]['frames']))
+                if tdur and len(tdur) == len(anims[name]['frames']): anims[name]['durations'] = tdur; anims[name].pop('fps', None)
     rows = (len(cells) + COLS - 1) // COLS
     sheet = Image.new('RGBA', (COLS * CELL_W, rows * CELL_H), (0, 0, 0, 0))
     for i, c in enumerate(cells): sheet.paste(c, ((i % COLS) * CELL_W, (i // COLS) * CELL_H))
@@ -201,6 +212,6 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True
 s = sp.add_parser('split'); s.add_argument('--sheet', default=os.path.join(ROOT, 'assets', 'sprites', 'ricardo.png')); s.add_argument('--out', required=True)
 s = sp.add_parser('assemble'); s.add_argument('--cells', required=True); s.add_argument('--out', required=True); s.add_argument('--manifest-out')
 s.add_argument('--fill-live', action='store_true'); s.add_argument('--as-exp', action='store_true'); s.add_argument('--allow-extend', action='store_true')
-s.add_argument('--timing'); s.add_argument('--hands'); s.add_argument('--idle-alias', action='store_true'); s.add_argument('--key', default='ricardo_exp'); s.add_argument('--label'); s.add_argument('--base-manifest')
+s.add_argument('--timing'); s.add_argument('--hands'); s.add_argument('--idle-alias', action='store_true'); s.add_argument('--timing-defaults'); s.add_argument('--key', default='ricardo_exp'); s.add_argument('--label'); s.add_argument('--base-manifest')
 s = sp.add_parser('validate'); s.add_argument('--manifest', default=LIVE_MANIFEST); s.add_argument('--key', default='ricardo'); s.add_argument('--allow-extend', action='store_true'); s.add_argument('--report')
 a = ap.parse_args(); {'split': cmd_split, 'assemble': cmd_assemble, 'validate': cmd_validate}[a.cmd](a)

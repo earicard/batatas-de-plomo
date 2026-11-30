@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from contract import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True, action='append', help='wip batch, optionally batch:LABEL; repeat to compare several sheets')
-ap.add_argument('--name'); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
+ap.add_argument('--name'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
 # batch spec: dir[:LABEL[:timing_override.json]] — the same cells can be previewed with different timing (no duplicate images)
 batches = [(b.split(':')[0], b.split(':')[1] if b.count(':') >= 1 else b.split(':')[0].upper(), b.split(':')[2] if b.count(':') >= 2 else None) for b in a.batch]
 name = a.name or batches[0][0]; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', batches[0][0])
@@ -25,7 +25,7 @@ py = sys.executable; P = os.path.dirname(__file__); man = os.path.join(pdir, 'ma
 for n, (b, label, tover) in enumerate(batches):
     key = 'ricardo_exp' + ('' if n == 0 else str(n + 1)); cd = os.path.join(ROOT, 'art', 'ricardo', 'wip', b)
     cmd = [py, os.path.join(P, 'sheet.py'), 'assemble', '--cells', cd, '--out', os.path.join(pdir, f'{key}.png'), '--manifest-out', man,
-           '--fill-live', '--as-exp', '--allow-extend', '--key', key, '--label', label, '--idle-alias'] + (['--base-manifest', man] if n else [])
+           '--fill-live', '--as-exp', '--allow-extend', '--key', key, '--label', label, '--idle-alias'] + (['--timing-defaults', a.timing_defaults] if a.timing_defaults and b.startswith('v7') else []) + (['--base-manifest', man] if n else [])
     for opt, f in (('--timing', tover or 'timing.json'), ('--hands', 'hands.json')):
         if os.path.exists(os.path.join(cd, f)): cmd += [opt, os.path.join(cd, f)]
     subprocess.run(cmd, check=True)
