@@ -16,7 +16,7 @@ function drawImpact(im) {
   P(g, x - 4, y - 4, 9, 9, '#ffffff');
 }
 // ---- versioned save of the live world (v3; reads v2) ----
-const MD_KEYS = ['remaining', 'bossHp', 'bossPhase', 'amb', 'got', 'wave', 'cakeHp', 'started'];
+const MD_KEYS = ['remaining', 'bossHp', 'bossPhase', 'amb', 'got', 'wave', 'cakeHp', 'started', 'timer'];
 function saveWorld() {
   if (!G.p || (G.mode !== 'play' && G.mode !== 'pause' && G.mode !== 'map') || !G.sc) return;
   let m = null;
@@ -39,6 +39,7 @@ function loadWorld() {
     if (w.mission && MISSIONS[w.mission.id] && !G.sv.missions[w.mission.id] && MISSIONS[w.mission.id].steps[w.mission.step]) {
       G.mission = { id: w.mission.id, step: w.mission.step, d: {} }; const st = curStep();
       beginStepV3(st, G.mission.d); Object.assign(G.mission.d, w.mission.d || {}); G.mission.d.started = 0;
+      if (G.mission.d.timer != null) G.mission.d.timer = Math.max(10, G.mission.d.timer); // resume timed steps (never restore an already-expired clock)
       if (st.k === 'carry') G.carry = { coffee: w.coffee != null ? w.coffee : 100 };
       else if (st.k === 'find') beginStep();
       else if (st.k === 'collect' && !Object.values(G.scenes).some(sc => sc.picks.some(pk => pk.id === st.item))) dropItem(st.item, G.p.x + 20, G.p.y);

@@ -317,7 +317,7 @@ function finishMission() {
     if (rw.track) setTimeout(() => unlockTrack(rw.track), 3000);
     (rw.ach || []).forEach(a => unlockAch(a));
     if (G.sv.missions.jefecito && G.sv.missions.legday) unlockAch('terror');
-    saveGame();
+    saveGame(); setTimeout(() => mayorCall(), 5200);
   });
 }
 function shirtSequence() {
@@ -383,6 +383,7 @@ function tickEvents(dt) {
 
 // ---------- update ----------
 function updPlay(dt) {
+  if (G.inputLock > 0) { G.inputLock -= dt; IN.p = {}; }
   const sc = G.sc, p = G.p;
   G.t += dt; G.day = (G.day + dt / 420) % 1; G.seeCD -= dt; G.argueCD -= dt;
   if (G.comboT > 0) { G.comboT -= dt; if (G.comboT <= 0) G.combo = 0; }
@@ -518,7 +519,7 @@ function hPose(e) {
   if (G.talk && G.talk.lines[G.talk.i] && G.talk.lines[G.talk.i][0] === e) { o.armF = Math.floor(e.t * 4) % 2 ? 'guard' : 'down'; o.shout = Math.floor(e.t * 8) % 2; }
   return o;
 }
-function headH(e) { if (e.kind === 'ricardo') return 58; const L = e.look; return L.lH + L.tH + L.hH + 4; }
+function headH(e) { if (e.kind === 'ricardo') return sheetFor('ricardo') ? 66 : 58; const L = e.look; return L.lH + L.tH + L.hH + 4; }
 function drawShadow(x, y, z, w) { const s = Math.max(0.4, 1 - z / 120); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(Math.round(x - w * s), Math.round(y - 1), Math.round(w * 2 * s), 3); g.fillRect(Math.round(x - w * s + 2), Math.round(y - 2), Math.round(w * 2 * s - 4), 1); }
 function drawEntity(e) {
   const x = Math.round(e.x - G.camX), y = Math.round(e.y - e.z);
@@ -675,7 +676,7 @@ function renderPlay() {
   for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
   drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
-  if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; blitSprite(g, ricardoSprite(rPose(p)), p.x - G.camX, p.y, p.dir, false); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
+  if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; if (!drawFromSheet(p, Math.round(p.x - G.camX), Math.round(p.y), false)) blitSprite(g, ricardoSprite(rPose(p)), p.x - G.camX, p.y, p.dir, false); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
   for (const f of G.floats) drawText(g, f.txt, Math.round(f.x - G.camX), Math.round(f.y - f.t * 24), f.col, { align: 'c', ol: '#000', s: f.big ? 2 : 1 });
   layoutBubbles(); for (const b of G.bubbles) drawBubble(b);
   if (G.mode !== 'intro') drawHUD();
@@ -720,21 +721,22 @@ function drawTitleLogo(y) {
 function renderTitle(dt) {
   renderTitleBG();
   // Ricardo flexing, scaled 2x
-  const k = Math.floor(G.t * 1.2) % 4; blitSprite(g, ricardoSprite(k < 2 ? { armF: 'flex', armB: 'flex', cf: k + 1, chest: 1, bel: 1, ex: 'smirk' } : { armF: 'pat', armB: 'belly', bel: k - 2, jig: 1, ex: 'laugh', t: (k - 2) * 0.1 }), 70, 210, 1, false, 2);
+  drawRicardoAnim(g, Math.floor(G.t / 2.5) % 2 ? 'pat' : 'flex', G.t, 66, 212, 1, 1.6);
   drawTitleLogo(14);
   const sl = tr(SLOGANS[G.slogan % SLOGANS.length]); drawText(g, sl, W / 2 + 30, 98, '#ffe8b0', { align: 'c', sh: '#000' });
   if (!G.started) { if (Math.floor(G.t * 2) % 2) drawText(g, T('press'), W / 2 + 30, 150, '#fff', { align: 'c', ol: '#000' }); drawText(g, '© 1993 PANADERÍA SOFT · ALTAMIRA', W / 2 + 30, 204, '#aaa', { align: 'c', sh: '#000' }); if (IN.anyKey || G.click) { G.started = 1; G.click = null; AU.init(); AU.play('title'); IN.p = {}; } return; }
   if (G.sub === 'controls') { hudBox(20, 104, W - 40, 106); CONTROLS_TXT.forEach((l, i) => drawText(g, tr(l), 28, 110 + i * 11, '#fff')); drawText(g, T('back') + ' (K / ESC)', W / 2, 199, '#ffe040', { align: 'c' }); const r = menuNav(1); if (r) G.sub = null; return; }
   if (G.sub === 'settings') return settingsMenu(130);
   if (G.sub === 'jukebox') return jukeboxMenu(108);
-  const has = G.sv.played > 0, items = [T('newgame'), { label: T('cont'), dim: !has }, T('controls'), T('settings'), T('jukebox'), { label: tr(UI.lang) }];
-  menuDraw(items, W / 2 + 30, 118, { w: 120 });
+  const has = G.sv.played > 0, items = [T('newgame'), { label: T('cont'), dim: !has }, tr('Ver intro|Watch intro'), T('controls'), T('settings'), T('jukebox'), { label: tr(UI.lang) }];
+  menuDraw(items, W / 2 + 30, 116, { w: 120, gap: 13 });
   const r = menuNav(items.length);
   if (r === 'ok') {
     AU.sfx('blip'); const s = G.sel;
-    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; G.sv.world = null; saveGame(); startIntro(); }
+    if (s === 0) { G.sv.played++; G.sv.missions = {}; G.sv.unlock = { terremoto: 0, nacional: 0 }; G.sv.world = null; G.sv.calls = 0; saveGame(); startCinema('operacion', () => startIntro()); }
     else if (s === 1 && has) startGame(false);
-    else if (s === 2) G.sub = 'controls'; else if (s === 3) { G.sub = 'settings'; G.sel = 0; } else if (s === 4) { G.sub = 'jukebox'; G.sel = 0; } else if (s === 5) toggleLang();
+    else if (s === 2) startCinema('operacion', () => { G.mode = 'title'; G.sel = 2; AU.cur = null; AU.play('title'); });
+    else if (s === 3) G.sub = 'controls'; else if (s === 4) { G.sub = 'settings'; G.sel = 0; } else if (s === 5) { G.sub = 'jukebox'; G.sel = 0; } else if (s === 6) toggleLang();
   }
   if (Math.floor(G.t / 4) !== Math.floor((G.t - dt) / 4)) G.slogan++;
 }
@@ -763,7 +765,7 @@ function renderPause() {
   renderPlay(); g.fillStyle = 'rgba(8,6,24,0.78)'; g.fillRect(0, 0, W, H);
   drawText(g, T('paused'), W / 2, 12, '#ffe040', { align: 'c', s: 2, ol: '#000' });
   // bouncing Ricardo dancing to the pause groove
-  const k = Math.floor(G.t * 4) % 4; blitSprite(g, ricardoSprite({ lf: [2, 0, -2, 0][k], lb: [-2, 0, 2, 0][k], armF: k < 2 ? 'flex' : 'guard', armB: k < 2 ? 'guard' : 'flex', bob: k % 2, cf: k % 2 + 1, bel: k % 2 * 2, jig: 1, ex: 'laugh' }), 46, 120, 1, false);
+  drawRicardoAnim(g, 'salsa', G.t, 46, 122, 1, 1);
   drawText(g, '♪ ' + TRACKS.pause.name, 46, 128, '#ff90ff', { align: 'c' });
   const tipLines = wrapText(tr(G.tip || TIPS[0]), 300); tipLines.forEach((l, i) => drawText(g, l, W / 2, H - 22 + i * 9, '#aab', { align: 'c' }));
   if (G.sub === 'settings') return settingsMenu(56);
@@ -868,6 +870,7 @@ function frame(now) {
   try {
     if (G.mode === 'title') { G.t += dt; renderTitle(dt); }
     else if (G.mode === 'intro') { updIntro(dt); renderIntro(); }
+    else if (G.mode === 'cine') { updCine(dt); renderCine(); }
     else if (G.mode === 'play') {
       let gdt = dt; if (G.freeze > 0) { G.freeze -= dt; gdt = 0; } if (G.slowT > 0) { G.slowT -= dt; gdt *= 0.3; }
       if (gdt > 0) updPlay(gdt); else { if (inPress('pause')) openPause(); }
@@ -895,7 +898,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

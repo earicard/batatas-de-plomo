@@ -210,7 +210,14 @@ Object.assign(TRACKS, {
     lead: ['G5:2 . E5 . G5 . C6:3 . . B5 . A5 . G5 .', 'E5:2 . D5 . C5 . D5:3 . . E5 . F5 . D5 .', 'A5:2 . F5 . A5 . C6:3 . . D6 . C6 . B5 .', 'C6:3 . . B5 . G5 . E5 . D5 . C5:4 . . .'],
     dr: ['k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.h.s.hkk.h.s.hs', 'k.s.s.ssk.s.ssss'], pc: ['x.......c.c.c.c.', '', '', ''] } },
 });
-const TRACK_ORDER = ['title', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym', 'lipa', 'gaita', 'noche', 'trinidad'];
+// Opening cinematic theme — original: D minor tension ostinato, brass hits, then a lift to F
+TRACKS.cine = { name: 'Operación Batata', bpm: 96, len: 4, ch: {
+  bass: ['D2 . D2 . D3^ . D2 . C2 . C2 . C3^ . A1 .', 'Bb1 . Bb1 . Bb2^ . Bb1 . A1 . A1 . A2^ . C2 .', 'D2 . D2 . D3^ . D2 . C2 . C2 . C3^ . A1 .', 'G1 . G1 . G2^ . G1 . A1 . A1 . A2^ C#2 E2 A2^'],
+  pno: ['Dm:4 . . . . . . . C:4 . . . . . . .', 'Bb:4 . . . . . . . A7:4 . . . . . . .', 'Dm:4 . . . . . . . C:4 . . . . . . .', 'Gm:4 . . . . . . . A7:4 . . . . . . .'],
+  lead: ['. . . . . . . . . . . . A4 . D5 .', 'F5:4 . . . E5:2 . D5:2 . C#5:6 . . . . . . .', '. . . . . . . . . . . . A4 . D5 . ', 'G5:3 . . F5 . E5 . D5 . E5:6 . . . . . .'],
+  brass: ['Dm:1 . . . . . . . . . . . . . . .', '', 'Dm:1 . . . . . . . . . . . . . . .', 'Gm:1 . . Gm:1 . . A7:2 . . . . . . . . .'],
+  dr: ['k.......k..k....', 'k.......k..k....', 'k.......k..k....', 'k...s...k.k.s.ss'], pc: ['....h.......h...'] }, vol: { lead: 0.9, pno: 1.1 } };
+const TRACK_ORDER = ['title', 'cine', 'salsa', 'chacao', 'pause', 'combat', 'jazz', 'boss', 'gym', 'lipa', 'gaita', 'noche', 'trinidad'];
 // salsa extras: merge cowbell & conga into percussion via extra channels
 TRACKS.salsa.ch.pc2 = [TRACKS.salsa.extra.cow]; TRACKS.salsa.ch.pc3 = [TRACKS.salsa.extra.conga];
 // patch compile for extra perc channels
@@ -244,6 +251,8 @@ const SFX = {
   boom(c, t, v, d) { const g = gainEnv(c, d, t, 0.002, 1.1 * v, 0.7, 0.01, t + 0.7); const o = osc(c, 'sine', 90, t, g); o.frequency.exponentialRampToValueAtTime(28, t + 0.6); o.start(t); o.stop(t + 0.8); noiseSrc(c, t, 0.7, filt(c, 'lowpass', 600, 1, gainEnv(c, d, t, 0.002, 0.6 * v, 0.6, 0.01, t + 0.6))); },
   voice(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.12 * v, 0.15, 0.4, t + 0.2); const f1 = filt(c, 'bandpass', 800, 5, g), f2 = filt(c, 'bandpass', 1200, 5, g); const base = 110 + Math.random() * 60; const o = osc(c, 'sawtooth', base, t, f1); o.connect(f2); o.frequency.linearRampToValueAtTime(base * 1.4, t + 0.06); o.frequency.linearRampToValueAtTime(base * 0.8, t + 0.25); o.start(t); o.stop(t + 0.3); },
   bark(c, t, v, d) { SFX.voice(c, t, 1.4 * v, d); },
+  ring(c, t, v, d) { for (let r = 0; r < 2; r++) for (let i = 0; i < 14; i++) { const e = t + r * 0.55 + i * 0.028; const g = gainEnv(c, d, e, 0.001, 0.07 * v, 0.02, 0.6, e + 0.024); [1046, 1318].forEach(f => { const o = osc(c, 'square', f + (i % 2) * 40, e, g); o.start(e); o.stop(e + 0.03); }); } },
+  phone(c, t, v, d) { const g = gainEnv(c, d, t, 0.001, 0.3 * v, 0.05, 0.01, t + 0.06); noiseSrc(c, t, 0.06, filt(c, 'bandpass', 1800, 3, g)); DRUM.k(c, t + 0.05, 0.3 * v, d); },
   splash(c, t, v, d) { const g = gainEnv(c, d, t, 0.01, 0.3 * v, 0.5, 0.01, t + 0.5); noiseSrc(c, t, 0.6, filt(c, 'bandpass', 1500, 0.6, g)); },
   boing(c, t, v, d) { const g = gainEnv(c, d, t, 0.002, 0.4 * v, 0.35, 0.01, t + 0.4); const o = osc(c, 'sine', 90, t, g); o.frequency.setValueAtTime(90, t); o.frequency.linearRampToValueAtTime(240, t + 0.06); o.frequency.exponentialRampToValueAtTime(70, t + 0.35); const l = c.createOscillator(); l.frequency.value = 22; const lg = c.createGain(); lg.gain.value = 30; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + 0.4); o.start(t); o.stop(t + 0.42); DRUM.k(c, t, 0.7 * v, d); },
   pat(c, t, v, d) { for (let i = 0; i < 2; i++) { const e = t + i * 0.16; const g = gainEnv(c, d, e, 0.001, 0.35 * v, 0.07, 0.01, e + 0.07); noiseSrc(c, e, 0.08, filt(c, 'lowpass', 900, 1, g)); const g2 = gainEnv(c, d, e, 0.001, 0.4 * v, 0.1, 0.01, e + 0.1); const o = osc(c, 'sine', 110, e, g2); o.frequency.exponentialRampToValueAtTime(70, e + 0.1); o.start(e); o.stop(e + 0.12); } },

@@ -101,3 +101,11 @@ function exportRicardoTemplate() {
   return { png: cv.toDataURL('image/png'), manifest: man };
 }
 function exportBackgroundTemplates() { const out = {}; for (const [k, cv] of Object.entries({ sky_avila_far: AVILA_FAR, avila: AVILA, skyline: SKYLINE, street: STREET, street_night_lights: STREET_N })) out[k] = cv.toDataURL('image/png'); for (const k in INTERIORS) out['room_' + k] = INTERIORS[k].toDataURL('image/png'); return out; }
+
+// draw Ricardo by animation name anywhere (title, pause, cinematics): sheet first, procedural fallback
+const ANIM2POSE = { flex: { armF: 'flex', armB: 'flex', cf: 2, chest: 1, bel: 1 }, pat: { armF: 'pat', armB: 'belly', bel: 1, jig: 1, ex: 'laugh' }, salsa: { armF: 'up', armB: 'guard', ex: 'laugh' }, victory: { armF: 'belly', armB: 'flex', ex: 'laugh', cf: 2 }, idle: {}, stance: { armF: 'guard', armB: 'guard', ex: 'serious' }, reference: {}, relaxed: {} };
+function drawRicardoAnim(c, name, t, x, y, dir = 1, sc = 1, white = false) {
+  const d = sheetFor('ricardo');
+  if (d) { const n = resolveAnim(d, name); if (n) { drawSheetFrame(c, d, animFrame(d, n, t, null), x, y, dir, white, sc); return; } }
+  blitSprite(c, ricardoSprite(ANIM2POSE[name] || {}), x, y, dir, white, sc);
+}
