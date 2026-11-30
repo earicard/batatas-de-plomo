@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ricardo: Batatas de Plomo</title>
+<style>
+/* VOICE: a loud, ridiculous lost Venezuelan arcade cabinet from 1993.
+   IDEA: the page behaves like an arcade cabinet screen glowing in a dark Altamira bakery.
+   PICTURE: the game itself fills the screen; nothing sits beside it.
+   COLOUR and TYPE: near-black cabinet, salsa-orange and Ávila-green accents; in-game 5x7 bitmap font.
+   LAYOUT: canvas centered and pixel-scaled; touch pad + buttons overlay in landscape, below in portrait. */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#07060f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:radial-gradient(ellipse at 50% 40%,#1a1230 0%,#07060f 70%)}
+#cv{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box-shadow:0 0 0 2px #2a1a40,0 0 40px rgba(255,140,40,.18);touch-action:none}
+#touch{display:none;position:fixed;inset:0;pointer-events:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+body.touch #touch{display:block}
+#stick{position:absolute;left:4vmin;bottom:5vmin;width:30vmin;height:30vmin;max-width:150px;max-height:150px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,200,80,.45);border:2px solid rgba(255,230,150,.7)}
+#btns{position:absolute;right:3vmin;bottom:4vmin;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vmin;width:44vmin;max-width:230px;pointer-events:auto}
+#tops{position:absolute;top:2vmin;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
+.b{appearance:none;border:2px solid rgba(255,255,255,.35);background:rgba(20,16,40,.55);color:#ffe8b0;font:700 18px/1 ui-monospace,Menlo,monospace;border-radius:50%;aspect-ratio:1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;padding:0}
+.b small{font-size:8px;letter-spacing:0;margin-top:2px;opacity:.85}
+.b.big{background:rgba(200,60,30,.5);border-color:rgba(255,180,120,.6);font-size:22px}
+.b.sp{background:rgba(160,40,160,.5)}
+.b.on{background:rgba(255,220,80,.75);color:#200}
+.b.sm{border-radius:8px;aspect-ratio:auto;padding:8px 12px;font-size:12px;min-width:44px}
+body.portrait.touch #stick{bottom:6vh;width:36vw;height:36vw;max-width:170px;max-height:170px}
+body.portrait.touch #btns{bottom:5vh;width:50vw;max-width:260px}
+body.portrait.touch #tops{top:auto;bottom:calc(min(260px,42vh) - 6px)}
+@media (prefers-reduced-motion: reduce){#cv{box-shadow:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" width="384" height="216"></canvas>
+<div id="touch"></div>
+<script>
+(()=>{
+/*__BUNDLE__*/
+})();
+</script>
+</body>
+</html>
