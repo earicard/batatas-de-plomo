@@ -1,0 +1,40 @@
+{
+  "stand": {
+    "frames": [
+      0,
+      1
+    ],
+    "durations": [
+      0.5,
+      0.5
+    ],
+    "loop": true
+  },
+  "walk": {
+    "frames": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "durations": [
+      0.14,
+      0.14,
+      0.14,
+      0.14
+    ],
+    "loop": true,
+    "speed": 28
+  },
+  "rest": {
+    "frames": [
+      6,
+      7
+    ],
+    "durations": [
+      1.0,
+      1.0
+    ],
+    "loop": true
+  }
+}

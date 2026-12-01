@@ -1,6 +1,6 @@
 # V7 street dogs ("perros callejeros"): preliminary engineering specification
 
-**Status:** 2026-11-30, preliminary. Ambient art only: no animal AI and no new gameplay mechanics.
+**Status:** 2026-11-30, preliminary; updated 2026-12-01 (Preview 10: distance-driven gait, `support_sheet.py` validates dog sheets, first candidates `dog_v7` / `dog_b_v7` evaluated in `art/dogs/DOG_BATCH_A_ENGINEERING_EVALUATION.md`). Ambient art only: no animal AI and no new gameplay mechanics.
 
 **Engine:** ready (`drawDogSheet` in `src/04b_assets.js`). Without a sheet, the old procedural dog is drawn.
 
@@ -37,7 +37,7 @@ Ordinary mixed-breed Caracas street dogs (cacri), medium build:
 | Key | Cells | Timing | Loop | Used when |
 |---|---|---|---|---|
 | `stand` | 2–3 | 0.4–0.6 s per cell | yes | the owner is stopped: breathing, tail wag, ear twitch |
-| `walk` | 4–6 | foot-matched at **28 px/s**; declare `"speed": 28` | yes | the owner is walking (the engine follows her speed, 22–34 px/s) |
+| `walk` | 4–6 | foot-matched at **28 px/s**; declare `"speed": 28` | yes | the owner is walking. Since Preview 10 a walk with `speed` is played by the distance the dog walked (`dogOdo / speed`), so it stays foot-matched at any owner speed (22–34 px/s) and never strides in place |
 | `rest` | 1–2 | 1.0 s per cell | yes | the owner has stood still for more than 4 s: lying down, head on paws |
 
 **Fallback:** `walk` and `rest` fall back to `stand`, then `idle`.

@@ -13,8 +13,8 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SCALE = json.load(open(os.path.join(ROOT, 'art', 'scale', 'v7_character_scale.json'), encoding='utf-8'))
 # animation names the engine asks for (npcAnim + raw states); missing ones fall back along ANIM_FALLBACK, then to procedural art
-REQUIRED = {'enemy': ['idle', 'walk', 'hurt', 'ko'], 'boss': ['idle', 'walk', 'hurt', 'ko'], 'civilian': ['idle', 'walk', 'flee', 'ko']}
-RECOMMENDED = {'enemy': ['windup', 'strike', 'getup', 'flee', 'dizzy', 'surrender', 'down'], 'boss': ['windup', 'strike', 'charge', 'getup', 'down', 'nego'],
+REQUIRED = {'dog': ['stand'], 'enemy': ['idle', 'walk', 'hurt', 'ko'], 'boss': ['idle', 'walk', 'hurt', 'ko'], 'civilian': ['idle', 'walk', 'flee', 'ko']}
+RECOMMENDED = {'dog': ['walk', 'rest'], 'enemy': ['windup', 'strike', 'getup', 'flee', 'dizzy', 'surrender', 'down'], 'boss': ['windup', 'strike', 'charge', 'getup', 'down', 'nego'],
                'civilian': ['hurt', 'scared', 'getup', 'down']}
 LYING = {'ko', 'down', 'kod', 'fall'}
 ETYPES = ['choro', 'malandro', 'motorizado', 'buscapleitos', 'pavosaurio', 'gymbro']
@@ -27,6 +27,7 @@ def klass(key):
     if key in BOSSES: return 'boss'
     if key in ETYPES: return 'enemy'
     if key.startswith('civ_'): return 'civilian'
+    if key == 'dog' or key.startswith('dog_'): return 'dog'   # art/ART_SPEC_DOGS_V7.md (stand / walk / rest, keys dog, dog_v7 + variants)
     return None
 
 
@@ -84,6 +85,19 @@ def main():
             if band and not (band[0] - 1 <= h <= band[1] + 1): Wn.append(f'{tag}: standing height {h} game px outside the {cname} target {band} (art/scale/v7_character_scale.json)')
             if d.get('height') and abs(d['height'] - h) > 2: Wn.append(f'{tag}: manifest height {d["height"]} != measured {h} (used for speech bubbles / effects)')
             if not d.get('height'): Wn.append(f'{tag}: add "height": {h} (game px) so bubbles and effects sit on the art')
+        if k == 'dog':   # ART_SPEC_DOGS_V7: head top 18-22, body length 26-32 game px, <= 24 colours, walk "speed" for gait sync
+            cols_used = len({tuple(px) for px in im[alpha > 0][:, :3].tolist()}); info['colors'] = cols_used
+            if cols_used > 24: Wn.append(f'{tag}: {cols_used} colours > 24 (dog spec)')
+            for an in ('stand', 'walk'):
+                for fr in (anims.get(an) or {}).get('frames', []):
+                    i = fr if isinstance(fr, int) else fr.get('i'); c = alpha[(i // cols) * fh:(i // cols + 1) * fh, (i % cols) * fw:(i % cols + 1) * fw] > 127
+                    ys, xs = np.nonzero(c); top, ln = (ay - ys.min()) / den, (xs.max() - xs.min() + 1) / den
+                    info.setdefault(an + '_head_top', []).append(round(top, 1)); info.setdefault(an + '_length', []).append(round(ln, 1))
+                    if not 17 <= top <= 23: Wn.append(f'{tag}.{an} cell {i}: head top {top:.1f} game px (spec 18-22)')
+            if 'walk' in anims and not anims['walk'].get('speed'): Wn.append(f'{tag}: walk without "speed" — gait would follow the clock, not the distance walked')
+            if d.get('variants'):
+                missing = [v for v in d['variants'] if v not in (m.get('characters') or {})]
+                if missing: E.append(f'{tag}: variants without a sheet {missing}')
         info['anims'] = sorted(anims); rep['characters'][key] = info
     # ---- portraits
     for key, d in (m.get('portraits') or {}).items():

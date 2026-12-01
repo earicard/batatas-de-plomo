@@ -1,0 +1,44 @@
+{
+  "batch": "DOG_BATCH_A_HANDOFF_V1",
+  "status": "two pose-complete provisional candidates; no production-approved dog",
+  "baseline": "Preview 9.1 / V5.1",
+  "board_recovery": "unverified; project root and subfolders enumerated, global named image lookup and generic image inspection attempted; checkpoint contains spec but not board",
+  "packages": [
+    {
+      "id": "DOG_01_CARAMEL",
+      "file": "DOG_01_CARAMEL_V7_v0_1_CANDIDATE.zip",
+      "sha256": "8f75a5710cfcc2150260ea733a5ba3e40d236f0952220a98f7a4de4f6e09f923",
+      "key": "dog_v7",
+      "status": "complete pose coverage; structural candidate; approval/runtime blocked",
+      "frames": {
+        "stand": 2,
+        "walk": 4,
+        "rest": 2
+      },
+      "palette": 24
+    },
+    {
+      "id": "DOG_02_BLACK_WHITE",
+      "file": "DOG_02_BLACK_WHITE_V7_v0_1_CANDIDATE.zip",
+      "sha256": "41ebbb9f7d974e6b56349f997d04b4da2a3540a3174e9fb8199e9dfff6ff6890",
+      "key": "dog_b_v7",
+      "status": "complete pose coverage; structural candidate; approval/runtime blocked",
+      "frames": {
+        "stand": 2,
+        "walk": 4,
+        "rest": 2
+      },
+      "palette": 24
+    }
+  ],
+  "deferred": [
+    "third and fourth coat variants pending board recovery"
+  ],
+  "approval_gates": [
+    "recover and compare approved concept board",
+    "review walk shoulder height and foot planting",
+    "confirm variant IDs and paths",
+    "official validator and runtime regression"
+  ],
+  "engineering_changes": []
+}

@@ -123,7 +123,8 @@ function drawDogSheet(e, x, y) {
   const vs = C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }
   const d = sheetFor(k); if (!d) return false;
   const want = e.moving ? 'walk' : (e.st === 'idle' && e.stT > 4 ? 'rest' : 'stand'), name = [want, 'stand', 'idle'].find(n => d.anims[n]); if (!name) return false;
-  drawSheetFrame(g, d, animFrame(d, name, G.t + (e.id || 0) * 0.37, null), x, y, e.dir, false); return true;
+  const sp = name === 'walk' && d.anims.walk.speed, tt = sp && e.dogOdo != null ? e.dogOdo / sp : G.t + (e.id || 0) * 0.37;   // walk declared with speed: frames follow the distance walked (foot-matched at any owner speed)
+  const f = animFrame(d, name, tt, null); e._dog = [k, name, f, tt]; drawSheetFrame(g, d, f, x, y, e.dir, false); return true;
 }
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
@@ -146,6 +147,35 @@ function drawPortraitAsset(c, x, y, ex, size, who = 'ricardo') {
   const im = ASSETS.img[d.image], fr = d.frames || {}, i = fr[ex] != null ? fr[ex] : fr.smirk || 0, cols = Math.max(1, Math.floor(im.width / d.frameW));
   c.drawImage(im, (i % cols) * d.frameW, Math.floor(i / cols) * d.frameH, d.frameW, d.frameH, x, y, size, size); return true;
 }
+// ---- vehicles (art/ART_SPEC_VEHICLES_V7.md) ----
+// manifest.vehicles.<kind> (car, jeep, bus = por puesto, moto, optional bike…): { image, frameW, frameH, density, anchor: [ax, ay],
+//   anims: { drive: {frames}, drive_left?: {frames} (unmirrored art for leftward travel, e.g. readable signage), lights?: {frames} },
+//   wheelPx: game px travelled per drive frame (wheel animation follows distance, stationary = frame 0), variants?: [kind keys],
+//   colors?: [procedural colours mapped to variants in order], beam?: [dx, y, len] (night headlight beam) }
+// Anchor = ground contact under the vehicle's centre (wheels' bottom). Missing sheet / image -> procedural drawCar / drawMoto.
+const VEH_COLORS = ['#e0e0d8', '#c02828', '#2850a0', '#e8c040', '#3a3a3a', '#2a8a4a', '#8a5a3a'];
+function vehicleSheet(kind, col) {
+  const V = AM().vehicles || {}; let d = V[kind]; if (!d) return null;
+  if (d.variants && d.variants.length && col) {   // procedural colour -> variant (stable per vehicle)
+    const pal = d.colors || VEH_COLORS, i = pal.indexOf(col), all = [kind].concat(d.variants), k = all[(i < 0 ? 0 : i) % all.length];
+    if (V[k]) d = V[k];
+  }
+  const im = d && ASSETS.img[d.image]; if (!im) return null;
+  if (!d._cols) d._cols = Math.max(1, Math.floor(im.width / d.frameW));
+  return d;
+}
+function drawVehicleSheet(c, kind, x, y, dir, col, odo, lightsOnly) {
+  const d = vehicleSheet(kind, col); if (!d) return false;
+  const left = dir < 0 && d.anims.drive_left, a = lightsOnly ? (left ? d.anims.lights_left : d.anims.lights) : left ? d.anims.drive_left : d.anims.drive; if (!a) return !lightsOnly;   // drive_left sheets need their own lights_left (no lamp glow otherwise)
+  const fr = a.frames, wp = d.wheelPx || 6, k = odo == null ? 0 : Math.floor(Math.abs(odo) / wp) % fr.length, f = fr[Math.min(k, fr.length - 1)], i = typeof f === 'number' ? f : f.i;
+  const den = d.density || 2, ax = d.anchor ? d.anchor[0] : d.frameW / 2, ay = d.anchor ? d.anchor[1] : d.frameH;
+  c.save(); c.translate(Math.round(x), Math.round(y)); c.scale((left ? 1 : dir) / den, 1 / den);
+  c.drawImage(ASSETS.img[d.image], (i % d._cols) * d.frameW, Math.floor(i / d._cols) * d.frameH, d.frameW, d.frameH, -ax, -ay, d.frameW, d.frameH); c.restore(); return true;
+}
+// night: vehicle lamp cells ("lights" anim) are added after the night composite so they glow untinted (and never light anything behind)
+function drawVehicleLights(c, kind, x, y, dir, col, odo, nt) { c.save(); c.globalAlpha = nt; c.globalCompositeOperation = 'lighter'; const r = drawVehicleSheet(c, kind, x, y, dir, col, odo, true); c.restore(); return r; }
+function vehicleBeam(kind, col) { const d = vehicleSheet(kind, col); return d && d.beam ? d.beam : null; }
+
 // ---- background layers ----
 // manifest.backgrounds[sceneId] = [{ id, image, parallax, x, y, density, repeat, front }]
 // ids that replace procedural layers: sky, clouds, avila, skyline, street (exteriors) / room (interiors). Other ids are extra layers.

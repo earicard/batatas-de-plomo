@@ -1,0 +1,109 @@
+{
+  "characters": {
+    "dog_v7": {
+      "image": "characters/dog_v7.png",
+      "frameW": 112,
+      "frameH": 72,
+      "density": 2,
+      "anchor": [
+        56,
+        64
+      ],
+      "facing": 1,
+      "anims": {
+        "stand": {
+          "frames": [
+            0,
+            1
+          ],
+          "durations": [
+            0.5,
+            0.5
+          ],
+          "loop": true
+        },
+        "walk": {
+          "frames": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "durations": [
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "loop": true,
+          "speed": 28
+        },
+        "rest": {
+          "frames": [
+            6,
+            7
+          ],
+          "durations": [
+            1.0,
+            1.0
+          ],
+          "loop": true
+        }
+      },
+      "variants": [
+        "dog_b_v7"
+      ]
+    },
+    "dog_b_v7": {
+      "image": "characters/dog_b_v7.png",
+      "frameW": 112,
+      "frameH": 72,
+      "density": 2,
+      "anchor": [
+        56,
+        64
+      ],
+      "facing": 1,
+      "anims": {
+        "stand": {
+          "frames": [
+            0,
+            1
+          ],
+          "durations": [
+            0.5,
+            0.5
+          ],
+          "loop": true
+        },
+        "walk": {
+          "frames": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "durations": [
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "loop": true,
+          "speed": 28
+        },
+        "rest": {
+          "frames": [
+            6,
+            7
+          ],
+          "durations": [
+            1.0,
+            1.0
+          ],
+          "loop": true
+        }
+      }
+    }
+  }
+}

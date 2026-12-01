@@ -1,0 +1,331 @@
+{
+  "status": "TECHNICAL_CANDIDATE_NOT_APPROVED",
+  "asset": "DOG_01_CARAMEL",
+  "key_proposed": "dog_v7",
+  "source": "new illustrated source; approved concept board not recovered",
+  "source_sha256": "a313bf4b86efd994ed3b848f4eb3782ecc2d321fa6d9cbcdc47afc9d7594e6bd",
+  "checks": {
+    "cell_dimensions": "PASS",
+    "density_anchor_facing_metadata": "PASS",
+    "binary_alpha": "PASS",
+    "transparent_edges": "PASS",
+    "ground_row_63": "PASS",
+    "palette_max_24": "PASS",
+    "eight_distinct_frames": "PASS",
+    "animation_counts": "PASS",
+    "atlas_roundtrip": "PASS",
+    "no_baked_leash_shadow_effects": "PASS_VISUAL_CONTACT_SHEET",
+    "anatomical_scale": "STAND_ESTIMATES_WITHIN_RANGE; WALK_SHOULDER_ESTIMATES_LOW_REVIEW",
+    "walk_foot_match_28": "DECLARED_SPEED_ONLY_RUNTIME_REVIEW_REQUIRED",
+    "approved_identity": "BLOCKED_BOARD_MISSING",
+    "official_validator": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "right_facing": "PASS_VISUAL_CONTACT_SHEET",
+    "stand_rest_walk_pose_coverage": "PASS_VISUAL_CONTACT_SHEET"
+  },
+  "opaque_colors": 24,
+  "geometry_estimates": [
+    {
+      "frame": 0,
+      "head_top_game_px_est": 20.4,
+      "shoulder_game_px_est": 14.1,
+      "nose_to_tail_base_game_px_est": 29.0
+    },
+    {
+      "frame": 1,
+      "head_top_game_px_est": 21.6,
+      "shoulder_game_px_est": 14.4,
+      "nose_to_tail_base_game_px_est": 28.9
+    },
+    {
+      "frame": 2,
+      "head_top_game_px_est": 19.6,
+      "shoulder_game_px_est": 13.3,
+      "nose_to_tail_base_game_px_est": 29.7
+    },
+    {
+      "frame": 3,
+      "head_top_game_px_est": 19.3,
+      "shoulder_game_px_est": 13.7,
+      "nose_to_tail_base_game_px_est": 30.7
+    },
+    {
+      "frame": 4,
+      "head_top_game_px_est": 18.7,
+      "shoulder_game_px_est": 13.4,
+      "nose_to_tail_base_game_px_est": 29.8
+    },
+    {
+      "frame": 5,
+      "head_top_game_px_est": 18.9,
+      "shoulder_game_px_est": 13.5,
+      "nose_to_tail_base_game_px_est": 29.7
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "source_grid": [
+        0,
+        0
+      ],
+      "source_bbox": [
+        48,
+        42,
+        313,
+        246
+      ],
+      "body_anchor_source_x": 155,
+      "bbox": [
+        28,
+        23,
+        98,
+        64
+      ],
+      "file": "stand_00.png",
+      "opaque_pixels": 1547,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "9af00afac5f05df1be69366fc36c26713d2d70240a18f07391d02b1b2163b2da"
+    },
+    {
+      "index": 1,
+      "source_grid": [
+        0,
+        1
+      ],
+      "source_bbox": [
+        52,
+        30,
+        315,
+        246
+      ],
+      "body_anchor_source_x": 157,
+      "bbox": [
+        28,
+        21,
+        98,
+        64
+      ],
+      "file": "stand_01.png",
+      "opaque_pixels": 1574,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "009ffb7c04f54af6fa28c69940b875903b3aa1321bdbba80b1c5a90ce3249d5e"
+    },
+    {
+      "index": 2,
+      "source_grid": [
+        0,
+        2
+      ],
+      "source_bbox": [
+        47,
+        50,
+        318,
+        246
+      ],
+      "body_anchor_source_x": 156,
+      "bbox": [
+        27,
+        25,
+        99,
+        64
+      ],
+      "file": "walk_00.png",
+      "opaque_pixels": 1500,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "551673c3e496c9ae17b1dde9813726474bf4a32696056969dfd2f716bc7dcf98"
+    },
+    {
+      "index": 3,
+      "source_grid": [
+        0,
+        3
+      ],
+      "source_bbox": [
+        39,
+        53,
+        329,
+        246
+      ],
+      "body_anchor_source_x": 158,
+      "bbox": [
+        24,
+        25,
+        101,
+        64
+      ],
+      "file": "walk_01.png",
+      "opaque_pixels": 1581,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "7ca5d735ce60422739ff0b5c07a262c4b77b1ff63d5311a2f46f786fe519ba44"
+    },
+    {
+      "index": 4,
+      "source_grid": [
+        1,
+        0
+      ],
+      "source_bbox": [
+        59,
+        48,
+        330,
+        245
+      ],
+      "body_anchor_source_x": 166,
+      "bbox": [
+        28,
+        25,
+        100,
+        64
+      ],
+      "file": "walk_02.png",
+      "opaque_pixels": 1408,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "b0e9618ab52d57eda3a62d338642cd1f99551f4ff44734ff4256b1fc3627ae09"
+    },
+    {
+      "index": 5,
+      "source_grid": [
+        1,
+        1
+      ],
+      "source_bbox": [
+        58,
+        45,
+        328,
+        245
+      ],
+      "body_anchor_source_x": 164,
+      "bbox": [
+        28,
+        24,
+        100,
+        64
+      ],
+      "file": "walk_03.png",
+      "opaque_pixels": 1407,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "eee9b9cb803b6ed81046ffa917cc015db6ab895e4979d6522824fd85ce238766"
+    },
+    {
+      "index": 6,
+      "source_grid": [
+        1,
+        2
+      ],
+      "source_bbox": [
+        31,
+        87,
+        315,
+        237
+      ],
+      "body_anchor_source_x": 159,
+      "bbox": [
+        22,
+        34,
+        97,
+        64
+      ],
+      "file": "rest_00.png",
+      "opaque_pixels": 1384,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "dab4f16c727b202b94d99e61dcf635afd9a0b43d613671993c08acc3d0aec72b"
+    },
+    {
+      "index": 7,
+      "source_grid": [
+        1,
+        3
+      ],
+      "source_bbox": [
+        32,
+        134,
+        323,
+        237
+      ],
+      "body_anchor_source_x": 160,
+      "bbox": [
+        22,
+        43,
+        99,
+        64
+      ],
+      "file": "rest_01.png",
+      "opaque_pixels": 1145,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "sha256": "b94c836cec7f0f9eb9cc0c53589e3d1575d8100dfff4c63d8a3a81ec953bb9e3"
+    }
+  ],
+  "normalization": {
+    "scale_x": 0.265,
+    "scale_y": 0.2,
+    "alpha_threshold_source": 180,
+    "alpha_threshold_output": 128,
+    "palette_method": "shared 24-color median cut, nearest RGB, no dithering"
+  },
+  "timing": {
+    "stand": {
+      "frames": [
+        0,
+        1
+      ],
+      "durations": [
+        0.5,
+        0.5
+      ],
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "durations": [
+        0.14,
+        0.14,
+        0.14,
+        0.14
+      ],
+      "loop": true,
+      "speed": 28
+    },
+    "rest": {
+      "frames": [
+        6,
+        7
+      ],
+      "durations": [
+        1.0,
+        1.0
+      ],
+      "loop": true
+    }
+  },
+  "visual_review": "Contact sheet inspected: distinct right-facing stand, four walking poses, alert recumbent and sleeping poses. No separate shadow/leash/effects visible. Walk poses are lower than standing; shoulder estimate 12.8\u201313.7 game px on some walk frames; standing anatomy within target. No motion certification."
+}

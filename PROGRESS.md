@@ -2,6 +2,11 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 10 "Caracas Viva" (experimental, 2026-12-01; production unchanged)
+- Data-driven vehicle sprites with procedural fallback (cars, jeeps, por puestos, motos, bikes; distance-driven wheels, colour variants, `drive_left`, lamp cells after the NIGHT-001 composite, `parked`, experimental `traffic.extra`) + contract `art/ART_SPEC_VEHICLES_V7.md` + validator `tools/pipeline/vehicle_sheet.py`; traffic unchanged without data.
+- NPC_01 El Panadero (named NPC via npcSheets, 7 states); DOG_BATCH_A `dog_v7` / `dog_b_v7` on the owner-follow path with distance-driven gait; resting placements proposed (not active); ¡Contra la pantalla! dog art contract only.
+- Tests: `test/v7_p10.py` 48/48, `test/v7_vehicles.py` 17/17 ×2, NIGHT-001 214/214, full regression on both P10 builds + production. Review `art/ricardo/wip/v7_p10_REVIEW.md`.
+
 ## Preview 9.1 — NIGHT-001 fix (2026-12-01; production artifact unchanged)
 - Night lights no longer bleed through characters / cars / props (were added after the sprites). Background tint + emissive lights before the foreground; foreground layer tinted separately; headlights / rain / bubbles as before. `test/v7_night.py` 214/214 on production, P9.1 compat and native (negative control with the old order: 19 failures). Full regression on P9.1 passes. Review `art/ricardo/wip/NIGHT-001_REVIEW.md`.
 

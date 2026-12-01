@@ -368,8 +368,8 @@ function tickEvents(dt) {
   // chasing NPCs (police / gym guy / photographer) start their QA when close
   for (const e of G.sc.ents) if (e.chase && Math.abs(e.x - G.p.x) < 26 && !G.talk) { e.chase = 0; e.st = 'idle'; e.fixed = true; talkTo(e); }
   // traffic
-  G.carT -= dt; if (G.carT <= 0) { G.carT = G.jam > 0 ? rr(0.6, 1) : rr(1.4, 4); const dir = chance(0.5) ? 1 : -1; G.cars.push({ x: dir > 0 ? G.camX - 60 : G.camX + W + 60, dir, spd: G.jam > 0 ? 18 : rr(80, 150), col: pick(['#e0e0d8', '#c02828', '#2850a0', '#e8c040', '#3a3a3a', '#2a8a4a', '#8a5a3a']), kind: pick(['car', 'car', 'jeep', 'bus', 'car']) }); }
-  for (const c of G.cars) { c.x += c.dir * c.spd * dt; if (chance(dt * 0.05)) AU.sfx('horn', 0.4); }
+  G.carT -= dt; if (G.carT <= 0) { G.carT = G.jam > 0 ? rr(0.6, 1) : rr(1.4, 4); const dir = chance(0.5) ? 1 : -1; G.cars.push({ x: dir > 0 ? G.camX - 60 : G.camX + W + 60, dir, spd: G.jam > 0 ? 18 : rr(80, 150), col: pick(['#e0e0d8', '#c02828', '#2850a0', '#e8c040', '#3a3a3a', '#2a8a4a', '#8a5a3a']), kind: pick(['car', 'car', 'jeep', 'bus', 'car']) }); trafficExtra(G.cars[G.cars.length - 1]); }
+  for (const c of G.cars) { c.x += c.dir * c.spd * dt; c.odo = (c.odo || 0) + c.spd * dt; if (!c.quiet && chance(dt * 0.05)) AU.sfx('horn', 0.4); }
   G.cars = G.cars.filter(c => c.x > G.camX - 120 && c.x < G.camX + W + 120);
   // runaway carts
   for (const ct of G.sc.carts) { ct.x += ct.vx * dt; ct.t += dt; for (const e of G.sc.ents) if (Math.abs(e.x - ct.x) < 10 && Math.abs(e.y - ct.y) < 10 && !['kod', 'fall', 'ko', 'down'].includes(e.st)) { if (e.kind === 'enemy') hitEnt(e, { dmg: 20, kb: 160, launch: 120, big: 1 }, { x: ct.x - 10, dir: 1 }); else { e.st = 'fall'; e.vz = 120; e.z = 1; e.vx = 120; say(e, 'civHit', { force: 1 }); } AU.sfx('brk', 0.6); } if (Math.abs(G.p.x - ct.x) < 10 && Math.abs(G.p.y - ct.y) < 10) { ct.vx = 0; ct.stop = 1; AU.sfx('clang'); say(G.p, null, { text: tr('Carrito detenido. Por las batatas.|Cart stopped. By the calves.'), force: 1 }); } }
@@ -416,7 +416,7 @@ function updPlay(dt) {
   // props
   for (const pr of sc.props) { if (pr.flash > 0) pr.flash -= dt; if (pr.shk > 0) pr.shk -= dt; if (pr.kind === 'mannequin' && !pr.fallen && Math.abs(pr.x - p.x) < 14 && Math.abs(pr.y - p.y) < 20) { pr.fallen = 1; AU.sfx('brk', 0.4); addFloat(pr.x, pr.y - 40, tr(L.mannequin[0]), '#ffd0e0'); } }
   sc.props = sc.props.filter(pr => !pr.dead);
-  for (const m of sc.ents) if (m.dog) { m.dogX = m.dogX == null ? m.x : lerp(m.dogX, m.x + m.dir * 14, Math.min(1, dt * 3)); }
+  for (const m of sc.ents) if (m.dog) { const ox = m.dogX; m.dogX = m.dogX == null ? m.x : lerp(m.dogX, m.x + m.dir * 14, Math.min(1, dt * 3)); m.dogOdo = (m.dogOdo || 0) + (ox == null ? 0 : Math.abs(m.dogX - ox)); }   // dogOdo: distance the dog walked (gait sync)
   tickEvents(dt); missionTick(dt);
   // particles / floats / bubbles
   juiceUpdate(dt);
@@ -531,7 +531,7 @@ function drawEntity(e) {
   const x = Math.round(e.x - G.camX) + juiceOffset(e), y = Math.round(e.y - e.z);
   if (x < -60 || x > W + 60) return;
   drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? (G.bigShadow ? 22 : 14) : e.boss ? 15 : 8);
-  if (e.mount && (e.st === 'ride' || e.st === 'rideaway' || e.boss)) drawMoto(g, x, e.y, e.dir, e.mount);
+  if (e.mount && (e.st === 'ride' || e.st === 'rideaway' || e.boss)) drawMoto(g, x, e.y, e.dir, e.mount, 0, e.x);
   const fl = e.flash > 0 && Math.floor(e.flash * 40) % 2 === 0, yy = y + (e.st === 'ride' || e.st === 'rideaway' ? -6 : 0);
   e._hand = null; e._an = null; const fromSheet = drawFromSheet(e, x, yy, fl);
   if (fromSheet) { if (e.kind === 'ricardo') e._o = rPose(e); }
@@ -598,8 +598,18 @@ function drawStreetRest(nt, top, hidden) {
 }
 function drawRoadFront(sc) {
   if (!sc.outdoor) return;
-  for (const c of G.cars) drawCar(g, c.x - G.camX, 216, c.dir, c.col, c.kind);
+  for (const c of G.cars) drawCar(g, c.x - G.camX, c.laneY || 216, c.dir, c.col, c.kind, c.odo || 0);
 }
+// EXPERIMENTAL ambient traffic additions (motorcycles, bicycles): manifest traffic = { enabled, extra: [{ kind, weight, speed: [min, max], laneY }] };
+// only kinds with an illustrated sheet ever spawn (there is no procedural bicycle); each replaces a regular spawn with probability weight.
+// Absent / disabled = traffic exactly as before.
+function trafficExtra(c) {
+  const T = AM().traffic; if (!T || !T.extra || !T.enabled) return;
+  for (const x of T.extra) if (vehicleSheet(x.kind) && Math.random() < (x.weight || 0)) { c.kind = x.kind; c.quiet = 1; if (x.speed) c.spd = G.jam > 0 ? Math.min(c.spd, x.speed[0]) : rr(x.speed[0], x.speed[1]); if (x.laneY) c.laneY = x.laneY; return; }
+}
+// parked vehicles from data (manifest parked = [{ scene, kind, x, y, dir, col }]), depth-sorted with the actors
+function parkedList(sc) { return ((AM().parked) || []).filter(v => v.scene === sc.id && vehicleSheet(v.kind, v.col)); }
+function drawParked(v) { const x = v.x - G.camX; if (x < -80 || x > W + 80) return; if (v.kind === 'moto') drawMoto(g, x, v.y, v.dir || 1, v.col || '#c02020', 0, 0); else drawCar(g, x, v.y, v.dir || 1, v.col, v.kind, 0); }
 function drawWeather(sc) {
   // at night the rain is drawn over the already-tinted frame, so its colours carry the same night tint (identical result to tinting after)
   const nt = sc.outdoor ? nightness(G.day) : 0, nc = c => { let r = nt > 0.02 ? mix(c, '#0e123c', 0.5 * nt) : c; if (nt > 0.02 && G.outage > 0) r = mix(r, '#00000a', 0.35 * nt); return r; };
@@ -636,8 +646,9 @@ function endNightForeground(nt) {
 }
 function drawHeadlights(sc, nt) {   // intentional foreground lighting
   if (G.outage > 0) return; g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
-  for (const c of G.cars) { const x = c.x - G.camX + c.dir * 22; g.fillStyle = 'rgba(255,240,180,0.25)'; g.fillRect(Math.round(x), 200, c.dir * 30, 10); }
+  for (const c of G.cars) { const bm = vehicleBeam(c.kind, c.col); if (bm && bm[2] === 0) continue; const [dx, by, len] = bm || [22, 200, 30], x = c.x - G.camX + c.dir * dx; g.fillStyle = 'rgba(255,240,180,0.25)'; g.fillRect(Math.round(x), by, c.dir * len, 10); }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  for (const c of G.cars) drawVehicleLights(g, c.kind, c.x - G.camX, c.laneY || 216, c.dir, c.col, c.odo, nt);   // illustrated lamp cells, untinted
 }
 function drawParts() {
   for (const q of G.parts) {
@@ -715,11 +726,11 @@ function renderPlay() {
   try {
   // birds on ground
   for (const b of sc.birds) if (b.st !== 'gone') { const x = b.x - G.camX; if (x > -10 && x < W + 10) { drawBird(g, x, b.y - b.z, G.t, 'paloma'); if (b.st === 'brave') { P(g, x - 4, b.y - 7, 9, 5, '#9a9aa8'); drawText(g, '¡RRRÚ!', x, b.y - 20, '#fff', { align: 'c', ol: '#000' }); } } }
-  for (const m of sc.motos) drawMoto(g, m.x - G.camX, m.y, m.dir, m.col);
-  for (const ct of sc.carts) { if (ct.car) { drawCar(g, ct.x - G.camX, ct.y + 2, 1, ct.car, 'car'); continue; } g.save(); g.translate(Math.round(ct.x - G.camX), Math.round(ct.y)); PROPS.cart.draw(g); g.restore(); }
-  const list = []; for (const e of sc.ents) list.push(['e', e.y, e]); list.push(['e', G.p.y + 0.1, G.p]); for (const pr of sc.props) list.push(['p', pr.y, pr]); for (const pk of sc.picks) list.push(['k', pk.y - 0.5, pk]);
+  for (const m of sc.motos) drawMoto(g, m.x - G.camX, m.y, m.dir, m.col, 0, 0);
+  for (const ct of sc.carts) { if (ct.car) { drawCar(g, ct.x - G.camX, ct.y + 2, 1, ct.car, 'car', ct.x); continue; } g.save(); g.translate(Math.round(ct.x - G.camX), Math.round(ct.y)); PROPS.cart.draw(g); g.restore(); }
+  const list = []; for (const e of sc.ents) list.push(['e', e.y, e]); list.push(['e', G.p.y + 0.1, G.p]); for (const pr of sc.props) list.push(['p', pr.y, pr]); for (const v of parkedList(sc)) list.push(['v', v.y, v]); for (const pk of sc.picks) list.push(['k', pk.y - 0.5, pk]);
   list.sort((a, b) => a[1] - b[1]);
-  for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : drawPick(o);
+  for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : k === 'v' ? drawParked(o) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
   drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc);
   } finally { if (layered) endNightForeground(nt); }
@@ -934,7 +945,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

@@ -171,14 +171,16 @@ function mkBossLook(id) {
 }
 
 // ---------- vehicles & animals ----------
-function drawMoto(c, x, y, dir, col, t) {
+function drawMoto(c, x, y, dir, col, t, odo) {
+  if (odo !== undefined && typeof drawVehicleSheet === 'function' && drawVehicleSheet(c, 'moto', x, y, dir, col, odo)) return;   // runtime calls pass odo: illustrated sheet (manifest vehicles.moto), else procedural; prerendered scenery stays procedural
   c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir, 1);
   const wy = -5; for (const wx of [-10, 10]) { P(c, wx - 4, wy - 1, 9, 7, '#151515'); P(c, wx - 2, wy + 1, 5, 3, '#888'); P(c, wx - 1, wy + 2, 3, 1, '#ccc'); }
   P(c, -9, -14, 18, 6, col); P(c, -6, -17, 10, 3, '#202020'); P(c, 6, -20, 2, 8, '#999'); P(c, 6, -21, 5, 2, '#222');
   P(c, -12, -9, 8, 2, '#aaa'); P(c, 8, -16, 3, 3, '#ffe080'); P(c, -4, -10, 10, 3, '#333');
   c.restore();
 }
-function drawCar(c, x, y, dir, col, kind) {
+function drawCar(c, x, y, dir, col, kind, odo) {
+  if (odo !== undefined && typeof drawVehicleSheet === 'function' && drawVehicleSheet(c, kind || 'car', x, y, dir, col, odo)) return;   // runtime calls pass odo: illustrated sheet (manifest vehicles.<kind>), else procedural
   c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir, 1);
   const L = kind === 'jeep' ? 40 : kind === 'bus' ? 64 : 46, Hh = kind === 'bus' ? 26 : 12;
   P(c, -L / 2, -Hh - 6, L, Hh, col); P(c, -L / 2, -Hh - 6, L, 1, shade(col, 0.3));
