@@ -1,0 +1,38 @@
+{
+  "slap": {
+    "sequence": [
+      1,
+      2,
+      3
+    ],
+    "durations": [
+      0.11,
+      0.1,
+      0.21
+    ],
+    "loop": false,
+    "sync": "attack",
+    "syncWeights": [
+      11,
+      10,
+      21
+    ],
+    "contact_frames": [
+      2
+    ]
+  },
+  "asset": {
+    "size": [
+      176,
+      168
+    ],
+    "density": 2,
+    "anchor": [
+      80,
+      160
+    ],
+    "facing": "right",
+    "palette": "v7_palette_v1",
+    "binary_alpha": true
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "palette_version": "v7_palette_v1",
+  "sequence": [
+    1,
+    2,
+    3,
+    4,
+    3,
+    2,
+    1
+  ],
+  "durations_seconds": [
+    0.25,
+    0.3,
+    0.35,
+    0.6,
+    0.35,
+    0.3,
+    0.25
+  ],
+  "cycle_seconds_total": 2.4,
+  "validation_masks": {
+    "face_mask_desc": "normalized opaque pixels in box x=86..132, y=0..32",
+    "lower_legs_mask_desc": "normalized opaque pixels with y>=105",
+    "boots_mask_desc": "normalized opaque pixels with y>=131"
+  },
+  "frame_reports": [
+    {
+      "frame": 1,
+      "opaque_color_count": 64,
+      "palette_compliant": true,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha_compliant": true,
+      "face_identical_to_frame1": true,
+      "lower_legs_identical_to_frame1": true,
+      "boots_identical_to_frame1": true,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "boot_centers": [
+        45.5,
+        115.0
+      ],
+      "boot_segments": [
+        [
+          36,
+          55
+        ],
+        [
+          98,
+          132
+        ]
+      ]
+    },
+    {
+      "frame": 2,
+      "opaque_color_count": 64,
+      "palette_compliant": true,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha_compliant": true,
+      "face_identical_to_frame1": true,
+      "lower_legs_identical_to_frame1": true,
+      "boots_identical_to_frame1": true,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "boot_centers": [
+        45.5,
+        115.0
+      ],
+      "boot_segments": [
+        [
+          36,
+          55
+        ],
+        [
+          98,
+          132
+        ]
+      ]
+    },
+    {
+      "frame": 3,
+      "opaque_color_count": 64,
+      "palette_compliant": true,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha_compliant": true,
+      "face_identical_to_frame1": true,
+      "lower_legs_identical_to_frame1": true,
+      "boots_identical_to_frame1": true,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "boot_centers": [
+        45.5,
+        115.0
+      ],
+      "boot_segments": [
+        [
+          36,
+          55
+        ],
+        [
+          98,
+          132
+        ]
+      ]
+    },
+    {
+      "frame": 4,
+      "opaque_color_count": 64,
+      "palette_compliant": true,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha_compliant": true,
+      "face_identical_to_frame1": true,
+      "lower_legs_identical_to_frame1": true,
+      "boots_identical_to_frame1": true,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "boot_centers": [
+        45.5,
+        115.0
+      ],
+      "boot_segments": [
+        [
+          36,
+          55
+        ],
+        [
+          98,
+          132
+        ]
+      ]
+    }
+  ],
+  "silhouette_delta_percent_vs_frame1": [
+    0.0,
+    0.099,
+    0.296,
+    0.409
+  ],
+  "accepted": true,
+  "notes": [
+    "Distinct frames were created from one canonical source pose using localized chest, shoulder, and belly transforms with compositing; no per-frame redesign was performed.",
+    "Face, lower-leg, and boot regions are static by construction and validated as identical in gameplay frames.",
+    "Frame 01 is both the canonical source pose and the neutral gameplay frame.",
+    "Playback uses 4 distinct frames and a ping-pong sequence for a 2.4-second heavyweight breathing cycle."
+  ]
+}

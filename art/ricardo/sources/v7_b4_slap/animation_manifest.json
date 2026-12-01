@@ -1,0 +1,26 @@
+{
+  "slap": {
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "sync": "attack",
+    "syncWeights": [
+      11,
+      10,
+      21
+    ],
+    "loop": false
+  },
+  "frameW": 176,
+  "frameH": 168,
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "facing": 1,
+  "image": "ricardo_v7_slap_sheet_176x168.png",
+  "note": "Batch-local indices; remap when merging into existing Ricardo atlas."
+}

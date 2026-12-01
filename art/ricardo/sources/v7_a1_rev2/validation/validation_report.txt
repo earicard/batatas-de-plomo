@@ -1,0 +1,21 @@
+RICARDO V7 — Batch A1 Revision 2 Validation Report
+====================================================
+
+Palette: v7_palette_v1
+Sequence: [1, 2, 3, 4, 3, 2, 1]
+Durations (s): [0.25, 0.3, 0.35, 0.6, 0.35, 0.3, 0.25]
+Cycle total: 2.40 s
+Accepted: True
+
+Frame 01: colors=64, palette_ok=True, alpha_ok=True, face_static=True, lower_legs_static=True, boots_static=True, bbox=[36, 26, 133, 160], boot_centers=[45.5, 115.0]
+Frame 02: colors=64, palette_ok=True, alpha_ok=True, face_static=True, lower_legs_static=True, boots_static=True, bbox=[36, 26, 133, 160], boot_centers=[45.5, 115.0]
+Frame 03: colors=64, palette_ok=True, alpha_ok=True, face_static=True, lower_legs_static=True, boots_static=True, bbox=[36, 26, 133, 160], boot_centers=[45.5, 115.0]
+Frame 04: colors=64, palette_ok=True, alpha_ok=True, face_static=True, lower_legs_static=True, boots_static=True, bbox=[36, 26, 133, 160], boot_centers=[45.5, 115.0]
+
+Silhouette delta % vs frame1: [0.0, 0.099, 0.296, 0.409]
+
+Notes:
+- Distinct frames were created from one canonical source pose using localized chest, shoulder, and belly transforms with compositing; no per-frame redesign was performed.
+- Face, lower-leg, and boot regions are static by construction and validated as identical in gameplay frames.
+- Frame 01 is both the canonical source pose and the neutral gameplay frame.
+- Playback uses 4 distinct frames and a ping-pong sequence for a 2.4-second heavyweight breathing cycle.

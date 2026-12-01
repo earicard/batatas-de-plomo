@@ -1,0 +1,89 @@
+{
+  "status": "experimental candidate; technical checks passed; artistic and engine validation pending",
+  "frame_reports": [
+    {
+      "frame": 1,
+      "size": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "height": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "lower_body_rows_92_to_167_identical": true,
+      "clipped": false,
+      "ground_last_row": 159
+    },
+    {
+      "frame": 2,
+      "size": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        36,
+        26,
+        150,
+        160
+      ],
+      "height": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "lower_body_rows_92_to_167_identical": true,
+      "clipped": false,
+      "ground_last_row": 159
+    },
+    {
+      "frame": 3,
+      "size": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "height": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "lower_body_rows_92_to_167_identical": true,
+      "clipped": false,
+      "ground_last_row": 159
+    }
+  ],
+  "contact_frame": 2,
+  "contact_tip_x": 149,
+  "reach_source_px": 69,
+  "reach_target_source_px": [
+    60,
+    74
+  ],
+  "contact_tip_y_mean": 43.5,
+  "contact_height_above_ground_logical_px": 58.25,
+  "attack_duration_seconds": 0.42,
+  "engine_active_window_seconds": [
+    0.12,
+    0.2
+  ],
+  "contact_display_window_seconds": [
+    0.11,
+    0.21
+  ],
+  "timing_source": "Preview 4 HTML line 1542, syncWeights selection line 1039; V6 RICARDO_ART_BATCHES.md slap reach band retained",
+  "gif_decode_pixel_accuracy_and_timing": true,
+  "canonical_guard_recovery_pixel_identical": true,
+  "limitations": [
+    "Contact reads as open-palm sweep rather than rigorously verified backhand; head-height based on original slap spec, not revised enemy height.",
+    "Localized torso compositing may show minor shading and shoulder seams; independently generated source hair and wrist cuff were not carried into normalized poses.",
+    "Source study 3 omitted from gameplay to avoid a visible shoulder seam; recovery uses exact canonical guard.",
+    "No runtime testing or official importer validation performed; reserved teeth placement inherited from A1 and not independently verified."
+  ]
+}

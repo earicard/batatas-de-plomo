@@ -49,8 +49,11 @@ def cmd_assemble(a):
         return [round(pr['cycle'] * x / tot, 4) for x in w]
     hands = json.load(open(a.hands)) if a.hands else {}
     cells, anims, delivered, filled, bases = [], {}, [], 0, {}
+    prov = {k: v for k, v in (json.load(open(a.provisional, encoding='utf-8')) if a.provisional else {}).items() if not k.startswith('_')}
     for name, an in r['anims'].items():
         live_fr = an['frames']; n_live = len(live_fr); n_new = provided(a.cells, name)
+        if name in prov and not n_new: continue   # built below from delivered V7 cells (no V4 cells in this sheet)
+        if a.idle_alias and name in IDLE_FAMILY and not n_new and provided(a.cells, 'idle'): continue   # aliased to the batch idle below
         if n_new > n_live and not a.allow_extend: sys.exit(f'ERROR {name}: {n_new} cells > contract {n_live} (use --allow-extend)')
         n = max(n_live, n_new) if a.allow_extend else n_live
         if n_new: delivered.append(name)
@@ -104,6 +107,26 @@ def cmd_assemble(a):
         for c in seq:
             hand = hands.get(f'{src}_{c:02d}'); fr.append({'i': bases[src] + c - 1, **({'hand': hand} if hand else {})})
         anims[name] = dict(tm, frames=fr, cells=n_new, **({'cellsFrom': src} if src != name else {})); delivered.append(name)
+    # PROVISIONAL V7 substitutes (--provisional): undelivered animations assembled from cells already in this sheet, so the
+    # experimental Ricardo never switches to V4 art mid-combat. Marked provisional + aliasOf; contact window handled by the engine.
+    def cell_of(src, c):
+        if src in bases: return bases[src] + c - 1
+        if src in anims and src in delivered and not anims[src].get('aliasOf'): return anims[src]['frames'][c - 1]['i']
+        sys.exit(f'ERROR provisional: {src}:{c} is not a delivered cell')
+    for name, pv in prov.items():
+        if name in delivered: print(f'note: {name} has delivered V7 art; provisional entry ignored'); continue
+        if name not in r['anims']: sys.exit(f'ERROR provisional: unknown animation {name}')
+        fr = []
+        for k, ref in enumerate(pv['cells']):
+            src, c = ref.split(':'); c = int(c); hand = hands.get(f'{src}_{c:02d}')
+            fr.append({'i': cell_of(src, c), **({'hand': hand} if hand else {}), **({'flip': 1} if k in pv.get('flip', []) else {})})
+        c0, c1 = pv['contact']; n = len(fr); d0, a0, a1 = pv['atk']; a0 = min(a0, d0); a1 = min(max(a1, a0), d0)
+        w = [a0 / max(c0, 1)] * c0 + [(a1 - a0) / (c1 - c0 + 1)] * (c1 - c0 + 1) + ([(d0 - a1) / (n - 1 - c1)] * (n - 1 - c1) if n - 1 > c1 else [])
+        if n - 1 == c1 and d0 > a1: w[-1] += d0 - a1
+        w = [round(max(x, 0.0), 4) for x in w]
+        anims[name] = {**{k: v for k, v in r['anims'][name].items() if k not in ('frames', 'fps', 'durations', 'syncWeights', 'hand')}, 'frames': fr, 'contact': [c0, c1],
+                       'syncWeights': w, 'provisional': True, 'aliasOf': pv['cells'][0].split(':')[0], 'note': pv.get('note', ''),
+                       **({'contactLoop': pv['contactLoop']} if pv.get('contactLoop') else {})}
     # preview option: undelivered run reuses this batch's own walk, sped up by the engine's speed ratio (135/72), so walk->run never swaps art
     if a.idle_alias and 'walk' in delivered and 'run' not in delivered and 'run' in anims:
         wk = anims['walk']; ru = {k: v for k, v in wk.items()}; ru['aliasOf'] = 'walk'; ratio = 72 / 135
@@ -113,7 +136,7 @@ def cmd_assemble(a):
     # preview option: undelivered standing/personality animations reuse this batch's own delivered idle (whole animation, no V4/V7 mixing)
     if a.idle_alias and 'idle' in delivered:
         for name in IDLE_FAMILY:
-            if name in anims and name not in delivered:
+            if name in r['anims'] and name not in delivered:
                 # personality reactions only happen while relaxed: once a relaxed animation is delivered they reuse it (no pop to the fighting idle)
                 src = 'relaxed' if name in RELAXED_FAMILY and 'relaxed' in delivered else 'idle'
                 anims[name] = {k: v for k, v in anims[src].items()}; anims[name]['aliasOf'] = src
@@ -149,7 +172,7 @@ def bbox(c):
 
 
 RELAXED_FAMILY = ('breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'flex')
-IDLE_FAMILY = ('relaxed', 'reference', 'stance', 'breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'victory', 'flex', 'bellyhit')
+IDLE_FAMILY = ('relaxed', 'reference', 'stance', 'profile', 'breath', 'pat', 'scratchb', 'belly', 'laugh', 'watch', 'yawn', 'stretch', 'salsa', 'victory', 'flex', 'bellyhit')
 
 
 def contact_frame(n, an=None, name=None):
@@ -199,7 +222,7 @@ def cmd_validate(a):
             edge = int((al[0] > 0).sum() + (al[:, 0] > 0).sum() + (al[:, -1] > 0).sum())
             if edge: errs.append(f'{tag}: touches the cell edge ({edge} px) — likely clipped')
             lift = ANCHOR[1] - 1 - b[3]
-            if name in FLIGHT_LIFT and 2 < lift <= FLIGHT_LIFT[name]: warns.append(f'{tag}: airborne frame, lowest pixel {lift} px above the ground (intentional flight, max {FLIGHT_LIFT[name]})')
+            if (name in FLIGHT_LIFT or (an.get('provisional') and an.get('aliasOf') in FLIGHT_LIFT)) and 2 < lift <= FLIGHT_LIFT.get(name, FLIGHT_LIFT.get(an.get('aliasOf'), 0)): warns.append(f'{tag}: airborne frame, lowest pixel {lift} px above the ground (intentional flight, max {FLIGHT_LIFT.get(name, 8)})')
             elif name not in AIRBORNE and abs(b[3] - ANCHOR[1]) > 2: errs.append(f'{tag}: feet at y={b[3]}, expected {ANCHOR[1]}±2 (anchor)')
             if b[3] > ANCHOR[1] + 2: errs.append(f'{tag}: pixels below the ground line (y={b[3]})')
             cols_ = {tuple(p) for p in c[al > 0][:, :3]}; palette |= cols_
@@ -251,6 +274,6 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True
 s = sp.add_parser('split'); s.add_argument('--sheet', default=os.path.join(ROOT, 'assets', 'sprites', 'ricardo.png')); s.add_argument('--out', required=True)
 s = sp.add_parser('assemble'); s.add_argument('--cells', required=True); s.add_argument('--out', required=True); s.add_argument('--manifest-out')
 s.add_argument('--fill-live', action='store_true'); s.add_argument('--as-exp', action='store_true'); s.add_argument('--allow-extend', action='store_true')
-s.add_argument('--timing'); s.add_argument('--hands'); s.add_argument('--idle-alias', action='store_true'); s.add_argument('--timing-defaults'); s.add_argument('--key', default='ricardo_exp'); s.add_argument('--label'); s.add_argument('--base-manifest')
+s.add_argument('--timing'); s.add_argument('--hands'); s.add_argument('--provisional'); s.add_argument('--idle-alias', action='store_true'); s.add_argument('--timing-defaults'); s.add_argument('--key', default='ricardo_exp'); s.add_argument('--label'); s.add_argument('--base-manifest')
 s = sp.add_parser('validate'); s.add_argument('--manifest', default=LIVE_MANIFEST); s.add_argument('--key', default='ricardo'); s.add_argument('--allow-extend', action='store_true'); s.add_argument('--report')
 a = ap.parse_args(); {'split': cmd_split, 'assemble': cmd_assemble, 'validate': cmd_validate}[a.cmd](a)

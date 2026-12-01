@@ -2,6 +2,12 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 5 "Caracas Viva" (experimental, 2026-12-01; production unchanged)
+- `dist/preview_v7_arcade_p5.html` (Preview 4 preserved byte-for-byte): no V4 Ricardo cells in V7 mode. Undelivered animations are PROVISIONAL V7 substitutes (`provisional_v7.json`); engine `contact` window keeps the contact pose over each attack's real damage window; per-frame `flip`.
+- Integrated B4 slap v1 (genuine V7) and A1 Revision 2 idle (A3 endpoints now pixel-continuous; breathing restarts on frame 1 after a transition).
+- Finding: jab/cross/kick were drawn on the A1 Rev 1 stance → visible stance jump against the Rev 2 idle (rebase in the deferred attack revision).
+- Coverage matrix + tests: `art/ricardo/wip/v7_p5_REVIEW.md`, `test/v7_p5.py` (114). No supporting-cast or ENV_01 packages delivered yet.
+
 ## Preview 4 acceptance + art-department specs (2026-12-01; production and P4 unchanged)
 - Preview 4 preserved in `releases/`. New specs for the artwork department: `art/ART_SPEC_CIVILIANS_V7.md` (cell 176×128 anchor [80,120], heights, engine states → anim names, minimum set idle/walk/talk/flee/hurt/ko, per-shop sheets, variants, fallback), `art/ART_SPEC_DOGS_V7.md` (stand/walk/rest only), `art/ART_SPEC_ENVIRONMENTS_V7.md` (Plaza Altamira reference, layer ids, parallax, door x positions, walkable band, authenticity requirement); `art/ART_SPEC_CHORO_V7.md` §9 (C1 kept; walk fix, C2/C3).
 - Engine prep only (render; no new mechanics): `sheetKey` honours `e.sheet`, `lookKind`, `"variants"`; civilians get `talk`/`phone`/`work` anims (fallback idle); locomotion anims with `"speed"` scale playback to the actual walk/flee speed; `drawDogSheet` (`dog`/`dog_v7`, stand/walk/rest) with procedural fallback. Regression: all V7 + core suites pass; hp stays Infinity.

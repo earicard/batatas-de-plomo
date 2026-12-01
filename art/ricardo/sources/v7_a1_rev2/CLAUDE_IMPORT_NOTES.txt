@@ -1,0 +1,25 @@
+RICARDO V7 — Batch A1 Revision 2 Final Technical Handoff
+==========================================================
+
+Primary files:
+- source_pose/ricardo_idle_01_canonical_source_pose.png  (canonical source pose; also frame 01)
+- frames_hr/ricardo_idle_01..04.png                      (4 distinct high-resolution frames)
+- frames_176x168/ricardo_idle_01..04.png                 (palette-normalized gameplay frames)
+- timing.json                                            (playback order and durations)
+- gifs/ricardo_idle_preview_176x168.gif                  (gameplay-size preview)
+- gifs/ricardo_idle_preview_704x672.gif                  (4x inspection preview)
+- validation/validation_report.json and .txt             (technical checks)
+
+Importer notes:
+- Animation name: idle
+- Distinct frame count: 4
+- Sequence: [1,2,3,4,3,2,1]
+- Durations: [0.25,0.30,0.35,0.60,0.35,0.30,0.25]
+- Total cycle: 2.40 seconds
+- Canvas size: 176x168
+- Facing: right
+- Anchor: [80,160]
+- Alpha: binary (0/255)
+- Palette: v7_palette_v1 only; nearest-color mapping in CIELAB; no dithering
+- Reserved teeth tone: [203, 177, 162]
+- Static acceptance-critical regions across gameplay frames: face, boots, lower legs

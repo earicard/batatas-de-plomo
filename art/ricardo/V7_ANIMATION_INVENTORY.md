@@ -35,7 +35,7 @@ No animation mixes generations: each is entirely V7, a V7 alias (another whole V
 | `roundhouse` | live V4 (whole animation, fallback) | 3 V4 frames | — |
 | `salsa` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
 | `scratchb` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
-| `slap` | live V4 (whole animation, fallback) | 3 V4 frames | — |
+| `slap` | **V7 B4 slap v1** (Preview 5) | 3 cells, syncWeights 0.11/0.10/0.21 | contact cell 2 over 0.12–0.20 s |
 | `stance` | V7 alias of `idle` (whole animation) | — | as `idle` |
 | `stretch` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
 | `terremoto` | live V4 (whole animation, fallback) | 2 V4 frames | — |
@@ -47,7 +47,9 @@ No animation mixes generations: each is entirely V7, a V7 alias (another whole V
 | `yawn` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
 
 Unused delivered cells kept in the sheet for the lab: `jump` cell 1 (pre-launch crouch — the engine has no anticipation phase, so it is skipped in play rather than delaying the jump).
-Still needed for a full V7 Ricardo: slap, roundhouse, uppercut, jump kick, belly-slam, specials (lipazo, pechazo, barrigazo, batatazo, terremoto, volumen, nacional, mandarria), weapon swing, personality reactions (now aliased to relaxed), victory, belly-hit reaction, stance/reference, transitions `to_relaxed` / `to_fight` (optional), portraits.
+**Preview 5:** idle replaced by A1 Revision 2 (4 cells, 1-2-3-4-3-2-1, 2.4 s); every other row marked "live V4" is now a PROVISIONAL V7 substitute (no V4 cells in V7 mode) — full matrix in `art/ricardo/wip/v7_p5_REVIEW.md`.
+
+Still needed for a full V7 Ricardo: roundhouse, uppercut, jump kick, belly-slam, specials (lipazo, pechazo, barrigazo, batatazo, terremoto, volumen, nacional, mandarria), weapon swing, personality reactions (now aliased to relaxed), victory, belly-hit reaction, stance/reference, transitions `to_relaxed` / `to_fight` (optional), portraits.
 
 ## Portraits and transitions (Preview 3, 2026-11-30)
 | Asset | Status |

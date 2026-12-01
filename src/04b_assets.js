@@ -28,9 +28,10 @@ const ANIM_FALLBACK = { look: 'relaxed', relaxed: 'idle', to_relaxed: 'relaxed',
   belly: 'idle', pat: 'belly', scratchb: 'pat', scratch: 'idle', flex: 'idle', breath: 'idle', laugh: 'idle', watch: 'idle', yawn: 'idle', stretch: 'idle', salsa: 'idle', victory: 'salsa', bellyhit: 'idle',
   windup: 'idle', strike: 'punch', ouch: 'hurt', hurt: 'idle', getup: 'idle', dizzy: 'idle', surrender: 'idle', flee: 'walk', dance: 'idle', ride: 'idle', taunt: 'idle', charge: 'walk', slam: 'strike', nego: 'idle', fall: 'ko', down: 'ko', kod: 'ko' };
 function resolveAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 8) n = ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
-function animFrame(d, name, t, sync) {
+function animFrame(d, name, t, sync, win) {
   const a = d.anims[name], fr = a.frames; let k;
-  if (sync != null) {
+  if (sync != null && win && a.contact) k = contactFrame(a, clamp(sync, 0, 0.999), win, t);
+  else if (sync != null) {
     if (a.syncWeights) { const tot = a.syncWeights.reduce((x, y) => x + y, 0); let acc = 0, s2 = clamp(sync, 0, 0.999) * tot; k = 0; while (k < fr.length - 1 && s2 >= acc + a.syncWeights[k]) { acc += a.syncWeights[k]; k++; } }
     else k = Math.min(fr.length - 1, Math.floor(clamp(sync, 0, 0.999) * fr.length));
   }
@@ -38,6 +39,16 @@ function animFrame(d, name, t, sync) {
   else { const step = Math.floor(t * (a.fps || 8)); k = a.loop === false ? Math.min(fr.length - 1, step) : step % fr.length; }
   // frames may repeat a cell (e.g. ping-pong / holds) — the returned k identifies the sequence position, i the cell
   const f = fr[k]; return typeof f === 'number' ? { i: f, k } : Object.assign({ k }, f);
+}
+// provisional attack art ("contact": [c0, c1] sequence positions, 0-based): pre-contact frames fill [0, start of the real damage
+// window], the contact frames cover the whole window (cycling every "contactLoop" s when given, e.g. a spin), the rest fill the
+// recovery — so the contact pose is on screen for the attack's actual hit frames whatever its ATK timing (weapons included)
+function contactFrame(a, s, win, t) {
+  const n = a.frames.length, c0 = a.contact[0], c1 = a.contact[1], w0 = Math.min(win[0], 1), w1 = Math.min(Math.max(win[1], w0), 1);
+  const seg = (lo, hi, i0, i1) => i1 < i0 ? i0 : Math.min(i1, i0 + Math.floor((s - lo) / Math.max(hi - lo, 1e-6) * (i1 - i0 + 1)));
+  if (s < w0) return c0 > 0 ? seg(0, w0, 0, c0 - 1) : c0;
+  if (s < w1 || c1 >= n - 1) { if (a.contactLoop) return c0 + Math.floor((s - w0) * (win[2] || 1) / a.contactLoop) % (c1 - c0 + 1); return seg(w0, w1, c0, c1); }
+  return seg(w1, 1, c1 + 1, n - 1);
 }
 // per-frame durations: anim.durations[] or frame objects with "d" (seconds); falls back to fps
 function animDurations(a) {
@@ -47,15 +58,15 @@ function animDurations(a) {
 function sheetWhite(d) { if (!ASSETS.white[d.image]) { const [cv, c] = mkCanvas(d._im.width, d._im.height); c.drawImage(d._im, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); ASSETS.white[d.image] = cv; } return ASSETS.white[d.image]; }
 function drawSheetFrame(c, d, f, x, y, dir, white, sc = 1) {
   const den = d.density, col = f.i % d._cols, row = Math.floor(f.i / d._cols), ax = f.ax != null ? f.ax : d.anchor[0], ay = f.ay != null ? f.ay : d.anchor[1];
-  c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir * (d.facing || 1) * sc / den, sc / den);
+  c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir * (d.facing || 1) * (f.flip ? -1 : 1) * sc / den, sc / den);
   c.drawImage(white ? sheetWhite(d) : d._im, col * d.frameW, row * d.frameH, d.frameW, d.frameH, -ax, -ay, d.frameW, d.frameH); c.restore();
 }
 // weapon attachment point in game pixels relative to the feet (facing right)
-function sheetHand(d, name, f) { const h = f.hand || d.anims[name].hand || d.hand; if (!h) return null; return [(h[0] - d.anchor[0]) / d.density, (h[1] - d.anchor[1]) / d.density, h[2] != null ? h[2] : -1]; }
+function sheetHand(d, name, f) { const h = f.hand || d.anims[name].hand || d.hand; if (!h) return null; return [(f.flip ? -1 : 1) * (h[0] - d.anchor[0]) / d.density, (h[1] - d.anchor[1]) / d.density, h[2] != null ? h[2] : -1]; }
 const POSE2ANIM = { punch: 'punch', punch2: 'cross', slap: 'slap', kick: 'kick', kickhi: 'roundhouse', jkick: 'jumpkick', upper: 'uppercut', mandarria: 'mandarria', charge: 'pechazo', lipazo: 'lipazo', barrigazo: 'barrigazo', slam: 'bellyslam', spin: 'batatazo', quake: 'terremoto', nacional: 'nacional', volumen: 'volumen', weapon: 'weapon' };
 const REACT2ANIM = { flex: 'flex', pat: 'pat', scratchb: 'scratchb', scratch: 'scratch', salsa: 'salsa', belly: 'belly', breath: 'breath', laugh: 'laugh', watch: 'watch', yawn: 'yawn', calves: 'flex', lookbelly: 'belly', stretch: 'stretch', stare: 'idle', look: 'look' };
 function ricardoAnim(p) {
-  if (p.st === 'atk') return [POSE2ANIM[p.atk.A.pose] || 'punch', p.atk.t / p.atk.A.d];
+  if (p.st === 'atk') { const A = p.atk.A; return [POSE2ANIM[A.pose] || 'punch', p.atk.t / A.d, null, [A.a[0] / A.d, A.a[1] / A.d, A.d]]; }
   // jump/land frames may be driven by the real physics (manifest sync "air" / "land"): the art follows the engine, never the reverse
   if (p.st === 'jump') { const d = sheetFor('ricardo'), a = d && d.anims[resolveAnim(d, 'jump')]; return ['jump', a && a.sync === 'air' ? clamp((JUMP_VZ - p.vz) / (2 * JUMP_VZ), 0, 0.999) : null]; }
   if (p.st === 'walk' || p.st === 'run') return [p.st, null];
@@ -64,7 +75,7 @@ function ricardoAnim(p) {
   if (p.react) return [G.victoryT > 0 ? 'victory' : (REACT2ANIM[p.react] || 'idle'), null];
   // fighting idle <-> relaxed idle, with optional one-shot transition animations from the sheet
   const tr2 = p.relaxed ? 'to_relaxed' : 'to_fight', d = sheetFor('ricardo'), ta = d && d.anims[tr2];
-  if (ta && p.relaxFlipT != null) { const dur = animDurations(ta) ? ta._durTot : ta.frames.length / (ta.fps || 10), k = (G.t - p.relaxFlipT) / dur; if (k >= 0 && k < 1) return [tr2, k]; }
+  if (ta && p.relaxFlipT != null) { const dur = animDurations(ta) ? ta._durTot : ta.frames.length / (ta.fps || 10), k = (G.t - p.relaxFlipT) / dur; if (k >= 0 && k < 1) return [tr2, k]; if (k >= 1) return [p.relaxed ? 'relaxed' : 'idle', null, G.t - p.relaxFlipT - dur]; }   // the breathing cycle starts on its frame 1 right where the transition ends
   return [p.relaxed ? 'relaxed' : 'idle', null];
 }
 function npcAnim(e) {
@@ -113,13 +124,13 @@ function drawDogSheet(e, x, y) {
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
   const d = sheetFor(sheetKey(e)); if (!d) return false;
-  const rk = e.kind === 'ricardo', [want, sync, tAt] = rk ? ricardoAnim(e) : npcAnim(e);
+  const rk = e.kind === 'ricardo', [want, sync, tAt, win] = rk ? ricardoAnim(e) : npcAnim(e);
   let name = rk ? resolveAnim(d, want) : resolveNPCAnim(d, want);
   if (!rk && tAt != null && name !== want) { name = resolveNPCAnim(d, e.st); }   // the held pose is missing: plain state art
   if (!name) return false;
   // looping locomotion with a manifest "speed" (game px/s the cycle was drawn for) plays faster/slower with the entity's real speed
   const a = d.anims[name], mv = rk || !a.speed ? 0 : e.st === 'flee' ? 120 : e.st === 'scared' ? 90 : (e.spd || 0), tl = mv ? e.t * mv / a.speed : e.t;
-  const f = animFrame(d, name, rk ? e.p_animT || e.t : tAt != null && name === want ? tAt : (a.loop === false ? e.stT || 0 : tl), sync);
+  const f = animFrame(d, name, rk ? (tAt != null ? tAt : e.p_animT || e.t) : tAt != null && name === want ? tAt : (a.loop === false ? e.stT || 0 : tl), sync, win);
   drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); e._an = name; e._fi = f.i; return true;
 }
 // portraits.<who> (any speaker: ricardo, alcalde, secretaria, enemy types, bosses). Ricardo follows the active art: an experimental

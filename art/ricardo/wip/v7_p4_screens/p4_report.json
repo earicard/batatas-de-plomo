@@ -27,6 +27,70 @@
   [
    "approach",
    "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
   ]
  ],
  "ko_sequence": [
@@ -93,12 +157,12 @@
   }
  },
  "marks": {
-  "attack": 7.92,
-  "hurt": 10.68,
-  "ko": 11.45,
-  "group": 17.66,
-  "relax": 21.18,
-  "showcase": 40.45,
-  "showcase_end": 49.22
+  "attack": 8.03,
+  "hurt": 10.76,
+  "ko": 11.57,
+  "group": 17.73,
+  "relax": 21.2,
+  "showcase": 40.58,
+  "showcase_end": 49.49
  }
 }
