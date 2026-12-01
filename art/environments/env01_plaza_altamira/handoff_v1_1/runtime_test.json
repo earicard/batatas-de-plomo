@@ -1,0 +1,99 @@
+{
+  "unchanged_uncovered_camera_x1000": true,
+  "engine_geometry": {
+    "viewport": [
+      384,
+      216
+    ],
+    "scene": "street",
+    "width": 3840,
+    "band": [
+      140,
+      197
+    ],
+    "doors": [
+      {
+        "x": 3466,
+        "to": "panaderia"
+      },
+      {
+        "x": 3341,
+        "to": "metro"
+      }
+    ],
+    "props": [
+      {
+        "x": 2700,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 3380,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 3620,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 3800,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 3600,
+        "y": 155.34231021250082,
+        "kind": "box"
+      },
+      {
+        "x": 2830,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 2950,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 3190,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 3310,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 3180,
+        "y": 176,
+        "kind": "domino"
+      },
+      {
+        "x": 2650,
+        "y": 152,
+        "kind": "barrel"
+      }
+    ]
+  },
+  "compat_loaded": [
+    "backgrounds/env01_flat_compat.png"
+  ],
+  "altamira_changed": true,
+  "runtime_capture_size": [
+    768,
+    432
+  ],
+  "boundary_left_320px_unchanged": true,
+  "separated_layers_loaded": [
+    "backgrounds/env01_sky.png",
+    "backgrounds/env01_clouds.png",
+    "backgrounds/env01_avila.png",
+    "backgrounds/env01_skyline.png",
+    "backgrounds/env01_street.png"
+  ],
+  "page_errors": []
+}

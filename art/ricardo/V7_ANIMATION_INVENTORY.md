@@ -47,7 +47,7 @@ No animation mixes generations: each is entirely V7, a V7 alias (another whole V
 | `yawn` | V7 alias of `relaxed` (whole animation) | — | as `relaxed` |
 
 Unused delivered cells kept in the sheet for the lab: `jump` cell 1 (pre-launch crouch — the engine has no anticipation phase, so it is skipped in play rather than delaying the jump).
-**Preview 5:** idle replaced by A1 Revision 2 (4 cells, 1-2-3-4-3-2-1, 2.4 s); every other row marked "live V4" is now a PROVISIONAL V7 substitute (no V4 cells in V7 mode) — full matrix in `art/ricardo/wip/v7_p5_REVIEW.md`.
+**Preview 6:** `uppercut` = **V7 B5 uppercut v1** (4 cells, 1-2-3-4-1, contact frame 3 over 0.10–0.20 s). **Preview 5:** idle replaced by A1 Revision 2 (4 cells, 1-2-3-4-3-2-1, 2.4 s); every other row marked "live V4" is now a PROVISIONAL V7 substitute (no V4 cells in V7 mode) — full matrix in `art/ricardo/wip/v7_p5_REVIEW.md`.
 
 Still needed for a full V7 Ricardo: roundhouse, uppercut, jump kick, belly-slam, specials (lipazo, pechazo, barrigazo, batatazo, terremoto, volumen, nacional, mandarria), weapon swing, personality reactions (now aliased to relaxed), victory, belly-hit reaction, stance/reference, transitions `to_relaxed` / `to_fight` (optional), portraits.
 

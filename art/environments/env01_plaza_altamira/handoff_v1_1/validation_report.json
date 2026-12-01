@@ -1,0 +1,233 @@
+{
+  "package": "ENV_01 Plaza Altamira Production V1.0",
+  "date": "2026-12-01",
+  "status": "PASS_STATIC_AND_PREVIEW4_BACKGROUND_SMOKE_TEST; PREVIEW5_RELEASE_TEST_PENDING",
+  "source_spec": "Engineering/ART_SPEC_ENVIRONMENTS_V7.md",
+  "engine_test_source": "Engineering/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_4.html",
+  "layers": [
+    {
+      "id": "sky",
+      "file": "backgrounds/env01_sky.png",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGB",
+      "bytes": 2183,
+      "parallax": 0,
+      "world_x": 0,
+      "sha256": "ce61f003642dd4143de575773cd7fef3d1b17effc5af62acd5af37e401c45a7c"
+    },
+    {
+      "id": "clouds",
+      "file": "backgrounds/env01_clouds.png",
+      "size": [
+        1280,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 49048,
+      "parallax": 0.04,
+      "world_x": 0,
+      "sha256": "1520df23b01e578322f66d0cf2e3136dc51cbbdccce080c021d4bc120a663587"
+    },
+    {
+      "id": "avila",
+      "file": "backgrounds/env01_avila.png",
+      "size": [
+        1536,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 700184,
+      "parallax": 0.08,
+      "world_x": 0,
+      "sha256": "a4ebc3ae101ea6f48c7c358106595ed1ce00d915c11624959fc2861d353a35f4"
+    },
+    {
+      "id": "skyline",
+      "file": "backgrounds/env01_skyline.png",
+      "size": [
+        2880,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 567674,
+      "parallax": 0.3,
+      "world_x": 0,
+      "sha256": "eafc8cd152fcb9354b8f0784fd8c9fcceab93363820f1d8e7812298710ed372f"
+    },
+    {
+      "id": "street",
+      "file": "backgrounds/env01_street.png",
+      "size": [
+        2560,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 2157215,
+      "parallax": 1,
+      "world_x": 2560,
+      "sha256": "aab5420fbe5926fc16abe990e5fa211a3c2e8f68bb3f1be4345c526be05bd8ad"
+    }
+  ],
+  "active_layer_bytes": 3476304,
+  "budget_bytes": 4000000,
+  "geometry": {
+    "segment_world": [
+      2560,
+      3840
+    ],
+    "density": 2,
+    "sheet": [
+      2560,
+      432
+    ],
+    "baseline_y": 132,
+    "walk_band_y": [
+      140,
+      197
+    ],
+    "road_start_y": 198,
+    "anchors_world_and_sheet": {
+      "fountain_left": [
+        2840,
+        560
+      ],
+      "obelisk_center": [
+        3070,
+        1020
+      ],
+      "fountain_right": [
+        3300,
+        1480
+      ],
+      "metro_art_origin": [
+        3318,
+        1516
+      ],
+      "metro_entrance": [
+        3341,
+        1562
+      ],
+      "bakery_entrance": [
+        3466,
+        1812
+      ],
+      "la_castellana_exit": [
+        3834,
+        2548
+      ]
+    }
+  },
+  "compatibility": {
+    "file": "backgrounds/env01_flat_compat.png",
+    "bytes": 2056278,
+    "use": "district-only drop-in for existing renderer; flat depth, no parallax; use instead of layered manifest, never both"
+  },
+  "runtime": {
+    "unchanged_uncovered_camera_x1000": true,
+    "engine_geometry": {
+      "viewport": [
+        384,
+        216
+      ],
+      "scene": "street",
+      "width": 3840,
+      "band": [
+        140,
+        197
+      ],
+      "doors": [
+        {
+          "x": 3466,
+          "to": "panaderia"
+        },
+        {
+          "x": 3341,
+          "to": "metro"
+        }
+      ],
+      "props": [
+        {
+          "x": 2700,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 3380,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 3620,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 3800,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 3600,
+          "y": 155.34231021250082,
+          "kind": "box"
+        },
+        {
+          "x": 2830,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 2950,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 3190,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 3310,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 3180,
+          "y": 176,
+          "kind": "domino"
+        },
+        {
+          "x": 2650,
+          "y": 152,
+          "kind": "barrel"
+        }
+      ]
+    },
+    "compat_loaded": [
+      "backgrounds/env01_flat_compat.png"
+    ],
+    "altamira_changed": true,
+    "runtime_capture_size": [
+      768,
+      432
+    ],
+    "boundary_left_320px_unchanged": true,
+    "separated_layers_loaded": [
+      "backgrounds/env01_sky.png",
+      "backgrounds/env01_clouds.png",
+      "backgrounds/env01_avila.png",
+      "backgrounds/env01_skyline.png",
+      "backgrounds/env01_street.png"
+    ],
+    "page_errors": []
+  },
+  "limits": [
+    "Preview 5 build not available in inspected Library; no Preview 5 runtime/release certification.",
+    "Preview 4 test harness exercises background rendering, not navigation, combat, night, rain, or full gameplay.",
+    "Layered manifest activates scene-wide street fallback suppression in Preview 4; requires Engineering region-aware fallback before using it in production.",
+    "Art uses illustrative landmark interpretations and procedural-art-derived alignment, not surveyed architectural reconstruction. Exact 1993 bakery facade not verified. Generic filler includes mirrored extensions; small compositing seams may be visible. No optional foreground occluders delivered."
+  ]
+}

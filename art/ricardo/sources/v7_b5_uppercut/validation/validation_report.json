@@ -1,0 +1,154 @@
+{
+  "batch": "B5_uppercut_v1",
+  "status": "experimental_candidate",
+  "technical_checks_pass": true,
+  "checks": {
+    "all_frame_checks": true,
+    "reach_pass": true,
+    "hit_window_covered": true,
+    "gif_checks_pass": true,
+    "canonical_guard_png_byte_identical": true,
+    "unique_images": true
+  },
+  "frame_reports": [
+    {
+      "frame": 1,
+      "dimensions": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "height": 134,
+      "opaque_colors": 64,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "bottom_y": 159,
+      "exact_a1_boot_region_rows_137_167": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 2,
+      "dimensions": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        35,
+        34,
+        133,
+        160
+      ],
+      "height": 126,
+      "opaque_colors": 64,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "bottom_y": 159,
+      "exact_a1_boot_region_rows_137_167": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 3,
+      "dimensions": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        35,
+        20,
+        138,
+        160
+      ],
+      "height": 140,
+      "opaque_colors": 64,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "bottom_y": 159,
+      "exact_a1_boot_region_rows_137_167": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 4,
+      "dimensions": [
+        176,
+        168
+      ],
+      "bbox_exclusive": [
+        36,
+        27,
+        133,
+        160
+      ],
+      "height": 133,
+      "opaque_colors": 64,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "bottom_y": 159,
+      "exact_a1_boot_region_rows_137_167": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    }
+  ],
+  "contact": {
+    "frame": 3,
+    "tip": [
+      137,
+      29.5
+    ],
+    "reach_sheet_px": 57,
+    "reach_game_px": 28.5,
+    "height_above_anchor_game_px": 65.25,
+    "target_reach_sheet_px": [
+      56,
+      70
+    ],
+    "contact_display_ms": [
+      100,
+      220
+    ],
+    "engine_hit_window_ms": [
+      100,
+      200
+    ],
+    "engine_duration_ms": 420
+  },
+  "gif_validation": {
+    "ricardo_v7_uppercut_preview_176x168.gif": {
+      "frames": 5,
+      "durations_ms": [
+        30,
+        70,
+        120,
+        150,
+        50
+      ],
+      "decoded_pixel_match": true,
+      "timing_match": true
+    },
+    "ricardo_v7_uppercut_preview_704x672.gif": {
+      "frames": 5,
+      "durations_ms": [
+        30,
+        70,
+        120,
+        150,
+        50
+      ],
+      "decoded_pixel_match": true,
+      "timing_match": true
+    }
+  },
+  "limitations": [
+    "Three major action poses are independently generated illustrations. Canonical head was locally composited; seams near neck and residual cuff shading may remain. Raw source has an unintended gold wristband and longer hair; gameplay edits reduce these, not a new approved design.",
+    "Boot region rows 137\u2013167 is copied exactly from A1. Local horizontal registration of legs was applied to match the boot placement; denim folds/calf silhouette can vary.",
+    "Contact tip height reflects the uppercut apex, not a separately approved enemy-contact-height target. Preview 4 code was inspected; Preview 5 runtime has not been tested.",
+    "Hand coordinates are approximate, intended as integration hints. No official engine validator was run."
+  ]
+}

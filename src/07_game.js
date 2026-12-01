@@ -605,7 +605,12 @@ function drawNight(sc) {
   g.fillStyle = `rgba(14,18,60,${0.5 * nt})`; g.fillRect(0, 0, W, H);
   if (G.outage > 0) { g.fillStyle = `rgba(0,0,10,${0.35 * nt})`; g.fillRect(0, 0, W, H); return; }
   g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
+  // procedural lit windows / street glow belong to the procedural art: keep them off screen spans covered by an opaque,
+  // full-height illustrated district layer (e.g. ENV_01 Plaza Altamira), which only gets the night tint + car lights
+  const cov = bgLayers(sc.id).filter(L => !L.front && !['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && ASSETS.img[L.image].height / (L.density || 1) >= H).map(L => { const x0 = -G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0); return [Math.round(x0), Math.round(x0 + ASSETS.img[L.image].width / (L.density || 1))]; }).filter(([a, b]) => a < W && b > 0);
+  if (cov.length) { g.save(); g.beginPath(); let x = 0; for (const [a, b] of cov.sort((u, v) => u[0] - v[0])) { if (a > x) g.rect(x, 0, a - x, H); x = Math.max(x, b); } if (x < W) g.rect(x, 0, W - x, H); g.clip(); }
   g.drawImage(AVILA_N, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(sc.cvN, Math.round(G.camX), 0, W, H, 0, 0, W, H);
+  if (cov.length) g.restore();
   for (const c of G.cars) { const x = c.x - G.camX + c.dir * 22; g.fillStyle = 'rgba(255,240,180,0.25)'; g.fillRect(Math.round(x), 200, c.dir * 30, 10); }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
 }

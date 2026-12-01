@@ -4,8 +4,8 @@ V4 cells; the contact pose covers the real damage window; ATK timing/damage/reac
 through real input; weapons; movement interruptions; HP stays Infinity. Writes the coverage matrix + screenshots."""
 import time, os, json
 from playwright.sync_api import sync_playwright
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p5_screens'; os.makedirs(OUT, exist_ok=True)
-URL = 'file://' + R + 'dist/preview_v7_arcade_p5.html'; PROD = 'file://' + R + 'dist/index.html'
+R = '/home/claude/batatas/'; OUT = R + os.environ.get('P_OUT', 'art/ricardo/wip/v7_p5_screens'); os.makedirs(OUT, exist_ok=True)
+URL = 'file://' + R + os.environ.get('P_BUILD', 'dist/preview_v7_arcade_p5.html'); NUM = os.environ.get('P_NUM', '5'); PROD = 'file://' + R + 'dist/index.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     ev = pg.evaluate; kb = pg.keyboard
     pg.goto(URL); time.sleep(1.8); ev("localStorage.removeItem('batatas_plomo_v1_v7preview')"); pg.reload(); time.sleep(1.8)
-    ok('ARCADE 5' in pg.title() or 'PREVIEW 5' in pg.title(), f'title {pg.title()}')
+    ok(f'ARCADE {NUM}' in pg.title() or f'PREVIEW {NUM}' in pg.title(), f'title {pg.title()}')
     pg.screenshot(path=OUT + '/title.png')
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.6); kb.press('Escape'); time.sleep(0.8)
     ok(ev("__G.mode") == 'play' and ev("__G.artKey") == 'ricardo_exp', 'gameplay boots with V7 Ricardo')

@@ -200,5 +200,23 @@
    0.21
   ],
   "loop": false
+ },
+ "uppercut": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   1
+  ],
+  "syncWeights": [
+   0.03,
+   0.07,
+   0.12,
+   0.15,
+   0.05
+  ],
+  "loop": false
  }
 }

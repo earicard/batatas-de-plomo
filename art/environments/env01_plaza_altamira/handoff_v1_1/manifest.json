@@ -1,0 +1,56 @@
+{
+  "backgrounds": {
+    "street": [
+      {
+        "id": "sky",
+        "image": "backgrounds/env01_sky.png",
+        "parallax": 0,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      },
+      {
+        "id": "clouds",
+        "image": "backgrounds/env01_clouds.png",
+        "parallax": 0.04,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": true,
+        "front": false
+      },
+      {
+        "id": "avila",
+        "image": "backgrounds/env01_avila.png",
+        "parallax": 0.08,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      },
+      {
+        "id": "skyline",
+        "image": "backgrounds/env01_skyline.png",
+        "parallax": 0.3,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      },
+      {
+        "id": "street",
+        "image": "backgrounds/env01_street.png",
+        "parallax": 1,
+        "x": 2560,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

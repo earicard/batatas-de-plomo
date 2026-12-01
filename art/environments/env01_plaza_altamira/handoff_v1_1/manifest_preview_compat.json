@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "street": [
+      {
+        "id": "env01_altamira",
+        "image": "backgrounds/env01_flat_compat.png",
+        "parallax": 1,
+        "x": 2560,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

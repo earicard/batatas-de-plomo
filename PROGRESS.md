@@ -2,6 +2,10 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 6 "Altamira Viva" (experimental, 2026-12-01; production unchanged)
+- First illustrated exterior: ENV_01 Plaza Altamira (V1.1 compatibility image, one street extra layer at x 2560; other districts procedural, verified at 11 camera positions); doors / exit / fountain / domino / pigeons / traffic engine-driven on top; night glow clipped off the painting.
+- B5 uppercut integrated (genuine V7; contact over 0.10–0.20 s; recovers into A1 Rev 2). Coverage: 13 V7, 12 provisional, no V4. Tests `test/v7_p6.py` (60) + `v7_p5` on P6 (114). Review `art/ricardo/wip/v7_p6_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 5 "Caracas Viva" (experimental, 2026-12-01; production unchanged)
 - `dist/preview_v7_arcade_p5.html` (Preview 4 preserved byte-for-byte): no V4 Ricardo cells in V7 mode. Undelivered animations are PROVISIONAL V7 substitutes (`provisional_v7.json`); engine `contact` window keeps the contact pose over each attack's real damage window; per-frame `flip`.
 - Integrated B4 slap v1 (genuine V7) and A1 Revision 2 idle (A3 endpoints now pixel-continuous; breathing restarts on frame 1 after a transition).
