@@ -35,5 +35,10 @@
   "dy": 0,
   "dx": 0,
   "note": "as delivered (A6): grounded soles y159, no baked trajectory"
+ },
+ "to_relaxed": {
+  "dy": 0,
+  "dx": 0,
+  "note": "A3 transition bank used as delivered (to_fight reuses it backwards via cells_from)"
  }
 }

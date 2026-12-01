@@ -2,6 +2,12 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 4: first fully illustrated fight (experimental, 2026-11-30; live unchanged)
+- `dist/preview_v7_arcade_p4.html` (Preview 3 kept in `releases/`): CHORO_01 C1 (23 cells) as `characters.choro_v7`, used for every choro while V7 art is active (F2 = live choros). All states drawn from the sheet; strike contact held 0.12 s into `ouch` (presentation only); 4-enemy fights at 61 fps.
+- A3 transitions integrated (`to_relaxed` 570 ms / `to_fight` 260 ms, shared bank via `cells_from`); interruptible, no input delay.
+- Contact vs the real choro: current jab/cross above the head, kick on the face. Definitive revision: jab 38–42, cross 34–39, kick 23–30 game px. Lab V7 view draws the real choro with measured body zones.
+- Environmental authenticity requirement recorded (documentation only). Review `art/ricardo/wip/v7_p4_REVIEW.md`; test `test/v7_p4.py` (21).
+
 ## V7 Arcade Transformation Preview 3 (experimental, 2026-11-30; live unchanged)
 - `dist/preview_v7_arcade_p3.html` (Preview 2 kept in `releases/`): V7 HUD + dialogue portraits (7 expressions, contextual; `shout` now used for big attacks), A3 transition timing recorded (570 / 260 ms; cells pending), CHORO_01 approved concept as lab contact references (`tools/pipeline/concept_ref.py`), full choro engineering spec `art/ART_SPEC_CHORO_V7.md`.
 - Engine for illustrated enemies: lying/airborne states by name, `NPC_FALLBACK` (required set never drops to procedural art), one-shot NPC animations timed by state, `kodHead`. Review `art/ricardo/wip/v7_p3_REVIEW.md`; test `test/v7_p3.py` (21).

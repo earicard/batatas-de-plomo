@@ -1,4 +1,4 @@
-"""Lab captures for A2 relaxed + A6 jump/land (dist/preview_v7_arcade_p3.html#lab): every cell, V4 vs V7, lab sequences."""
+"""Lab captures for A2 relaxed + A6 jump/land (dist/preview_v7_arcade_p4.html#lab): every cell, V4 vs V7, lab sequences."""
 import time, os
 from playwright.sync_api import sync_playwright
 OUT = '/home/claude/batatas/art/ricardo/wip/v7_a2a6_screens'; VID = '/tmp/v7a2a6_lab_vid'; os.makedirs(OUT, exist_ok=True); os.makedirs(VID, exist_ok=True)
@@ -7,7 +7,7 @@ M = {}
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     ctx = b.new_context(viewport={'width': 1152, 'height': 648}, record_video_dir=VID, record_video_size={'width': 1152, 'height': 648}); pg = ctx.new_page()
-    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html#lab'); pg.reload(); time.sleep(2); ev = pg.evaluate
+    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p4.html#lab'); pg.reload(); time.sleep(2); ev = pg.evaluate
     views = ev("['all','ricardo'].concat(__B.expKeys())")
     def anim(n): ev(f"__G.lab.i=__B.labAnims().indexOf('{n}'); __G.lab.t=0; __G.lab.k=0")
     ev(f"__G.lab.view={views.index('ricardo_exp')}; __G.lab.zoom=2; __G.lab.dummy=false; __G.lab.tread=false; __G.lab.guides=true")

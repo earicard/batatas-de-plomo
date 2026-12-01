@@ -53,5 +53,5 @@ Still needed for a full V7 Ricardo: slap, roundhouse, uppercut, jump kick, belly
 | Asset | Status |
 |---|---|
 | HUD / dialogue portraits (7: smirk, serious, laugh, sad, hungry, yawn, shout) | **V7 integrated** (`portraits.ricardo_v7`, `art/ricardo/sources/v7_hud_portraits/`) |
-| `to_relaxed` | timing set (570 ms), cells pending → instant swap |
-| `to_fight` | timing set (260 ms), cells pending → instant swap |
+| `to_relaxed` | **V7 integrated — A3** (6 cells, 570 ms; starts on A1 Rev 2 idle, pending) |
+| `to_fight` | **V7 integrated — A3** (same 6 cells reversed via `cells_from`, 260 ms) |

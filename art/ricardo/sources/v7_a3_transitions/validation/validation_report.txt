@@ -1,0 +1,213 @@
+{
+  "palette_version": "v7_palette_v1",
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "endpoints_byte_identical": [
+    true,
+    true
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "bbox_inclusive": [
+        36,
+        26,
+        132,
+        159
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          36,
+          55
+        ],
+        [
+          98,
+          132
+        ]
+      ],
+      "boot_centers_x": [
+        45.5,
+        115.0
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 3
+    },
+    {
+      "frame": 2,
+      "bbox_inclusive": [
+        35,
+        29,
+        128,
+        159
+      ],
+      "height": 131,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          35,
+          56
+        ],
+        [
+          92,
+          128
+        ]
+      ],
+      "boot_centers_x": [
+        45.5,
+        110.0
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 3
+    },
+    {
+      "frame": 3,
+      "bbox_inclusive": [
+        34,
+        28,
+        124,
+        159
+      ],
+      "height": 132,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          34,
+          56
+        ],
+        [
+          82,
+          118
+        ]
+      ],
+      "boot_centers_x": [
+        45.0,
+        100.0
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 5
+    },
+    {
+      "frame": 4,
+      "bbox_inclusive": [
+        41,
+        27,
+        125,
+        159
+      ],
+      "height": 133,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          43,
+          65
+        ],
+        [
+          83,
+          118
+        ]
+      ],
+      "boot_centers_x": [
+        54.0,
+        100.5
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 4
+    },
+    {
+      "frame": 5,
+      "bbox_inclusive": [
+        41,
+        26,
+        124,
+        159
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          52,
+          74
+        ],
+        [
+          84,
+          117
+        ]
+      ],
+      "boot_centers_x": [
+        63.0,
+        100.5
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 0
+    },
+    {
+      "frame": 6,
+      "bbox_inclusive": [
+        52,
+        26,
+        120,
+        159
+      ],
+      "height": 134,
+      "bottom_y": 159,
+      "boot_segments_lower_13_rows": [
+        [
+          56,
+          70
+        ],
+        [
+          83,
+          110
+        ]
+      ],
+      "boot_centers_x": [
+        63.0,
+        96.5
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clipping": false,
+      "reserved_color_pixels": 3
+    }
+  ],
+  "gif_checks": {
+    "ricardo_v7_to_relaxed_preview_176x168.gif": {
+      "decoded_pixels_match": true,
+      "duration_ms": 570,
+      "frame_count": 6
+    },
+    "ricardo_v7_to_relaxed_preview_704x672.gif": {
+      "decoded_pixels_match": true,
+      "duration_ms": 570,
+      "frame_count": 6
+    },
+    "ricardo_v7_to_fight_preview_176x168.gif": {
+      "decoded_pixels_match": true,
+      "duration_ms": 260,
+      "frame_count": 6
+    },
+    "ricardo_v7_to_fight_preview_704x672.gif": {
+      "decoded_pixels_match": true,
+      "duration_ms": 260,
+      "frame_count": 6
+    }
+  },
+  "technical_checks_pass": true,
+  "source_note": "All six generated poses retained in archive. Four intermediate poses used, exact A1 and A2 endpoints substituted. Common source scale 134/496. Local lower-leg translation used to stage stance narrowing and short lifted-foot phases. No generated head replacement performed. Source poses have minor texture/face variation; not pixel-identical across transition. Boot positions are intentionally changing because endpoints differ; foot slip and texture continuity must be reviewed in game. Reserved teeth color count is not a verification of tooth placement.",
+  "status": "experimental candidate; engine and artistic approval pending"
+}

@@ -1,0 +1,100 @@
+{
+  "idle": {
+    "sequence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "durations": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "loop": true
+  },
+  "walk": {
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "durations": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "loop": true
+  },
+  "windup": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.18,
+      0.2
+    ],
+    "loop": false
+  },
+  "strike": {
+    "sequence": [
+      1,
+      2,
+      3
+    ],
+    "durations": [
+      0.05,
+      0.12,
+      0.08
+    ],
+    "loop": false,
+    "contact_frames": [
+      2
+    ]
+  },
+  "recover": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.16,
+      0.24
+    ],
+    "loop": false
+  },
+  "hurt": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.08,
+      0.5
+    ],
+    "loop": false
+  },
+  "ko": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.12,
+      0.12
+    ],
+    "loop": true
+  }
+}

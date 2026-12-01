@@ -1,4 +1,4 @@
-"""V7 A2 relaxed breathing + A6 jump / land in real gameplay (dist/preview_v7_arcade_p3.html).
+"""V7 A2 relaxed breathing + A6 jump / land in real gameplay (dist/preview_v7_arcade_p4.html).
 Relaxed: automatic relax after ~5 s calm, 3.0 s breath, reactions stay on relaxed art, instant return to the fighting
 stance when enemies approach, no extra input delay from relaxed. Jump/land: frames driven by the real physics
 (vz / landing time), physics unchanged (height, air time, horizontal speed), landing only on ground contact,
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     ctx = b.new_context(viewport={'width': 1152, 'height': 648}, record_video_dir=VID, record_video_size={'width': 1152, 'height': 648}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
+    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
     ev("localStorage.removeItem('batatas_plomo_v1_v7preview')")
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.5); kb.press('Escape'); time.sleep(0.8)
     ok(ev("__G.mode") == 'play' and ev("__G.artKey") == 'ricardo_exp', 'gameplay with consolidated V7')
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     rec = record(lambda: time.sleep(13.0))
     rl = [r for r in rec if r['relaxed']]
     ok(rl and abs((rl[0]['t'] - rec[0]['t']) / 1000 - 5.0) < 0.4, f'relaxes after ~5 s of calm ({(rl[0]["t"] - rec[0]["t"]) / 1000:.2f} s)' if rl else 'relaxes after ~5 s')
-    ok(all(r['v7'] and (r['n'] == 'relaxed' or r['alias'] == 'relaxed') for r in rl), f'while relaxed: always V7 relaxed art (incl. reactions {sorted({r["n"] for r in rl if r["alias"]})})')
+    ok(all(r['v7'] and (r['n'] in ('relaxed', 'to_relaxed') or r['alias'] == 'relaxed') for r in rl), f'while relaxed: always V7 relaxed art (incl. reactions {sorted({r["n"] for r in rl if r["alias"]})})')
     seq = [r['cell'] for r in rl]; ch = [i for i in range(1, len(seq)) if seq[i] != seq[i - 1]]
     steps = [seq[i] for i in ch]
     # breath cycle length: time between two starts of cell 1
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     rec = record(lambda: (time.sleep(0.2), ev("(()=>{const e=__G.sc.ents.find(e=>e.kind==='enemy'); e.x=__G.p.x+150})()"), time.sleep(0.6)))
     i_near = next(i for i, r in enumerate(rec) if i > 0 and ev("true") and r['t'] - rec[0]['t'] > 200)
     flip = next((i for i, r in enumerate(rec) if not r['relaxed']), None)
-    ok(flip is not None and (rec[flip]['t'] - rec[0]['t']) / 1000 < 0.35 and rec[flip]['n'] == 'idle' and rec[flip]['v7'], f'enemy within range -> V7 fighting idle within {((rec[flip]["t"] - rec[0]["t"]) / 1000 - 0.2) * 1000 if flip else -1:.0f} ms of approach')
+    ok(flip is not None and (rec[flip]['t'] - rec[0]['t']) / 1000 < 0.35 and rec[flip]['n'] in ('idle', 'to_fight') and rec[flip]['v7'], f'enemy within range -> V7 fighting idle within {((rec[flip]["t"] - rec[0]["t"]) / 1000 - 0.2) * 1000 if flip else -1:.0f} ms of approach')
     # relaxed -> attack: no extra input delay (compare press->attack latency relaxed vs fighting)
     def latency(relaxed):
         calm(); ev(f"__G.p.calmT={'9' if relaxed else '0'}"); time.sleep(0.4)
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         calm(); ev("__G.p.calmT=9"); time.sleep(0.3)
         rec = record(lambda: (hold(keys, 0.5), time.sleep(0.4)))
         sq = [r['n'] for r in rec]; sq = [x for i, x in enumerate(sq) if i == 0 or x != sq[i - 1]]
-        ok(sq[0] == 'relaxed' and nm in sq and all(r['v7'] for r in rec), f'relaxed -> {nm} -> back, all V7 {sq}')
+        ok(sq[0] in ('relaxed', 'to_relaxed') and nm in sq and all(r['v7'] for r in rec), f'relaxed -> {nm} -> back, all V7 {sq}')
     calm(); ev("__G.p.calmT=9; __G.p.weapon='bate'; __G.p.wdur=9"); time.sleep(0.6)
     hs = {r['hand'] for r in record(lambda: time.sleep(1.2)) if r['n'] == 'relaxed'}
     ok(hs and 'null' not in hs, f'relaxed with the bat: grip from the relaxed cells {sorted(hs)[:2]}')

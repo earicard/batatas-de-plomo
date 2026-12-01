@@ -48,7 +48,7 @@ def cmd_assemble(a):
         w = pr.get('weights%d' % n) or [1.0] * n; tot = sum(w)
         return [round(pr['cycle'] * x / tot, 4) for x in w]
     hands = json.load(open(a.hands)) if a.hands else {}
-    cells, anims, delivered, filled = [], {}, [], 0
+    cells, anims, delivered, filled, bases = [], {}, [], 0, {}
     for name, an in r['anims'].items():
         live_fr = an['frames']; n_live = len(live_fr); n_new = provided(a.cells, name)
         if n_new > n_live and not a.allow_extend: sys.exit(f'ERROR {name}: {n_new} cells > contract {n_live} (use --allow-extend)')
@@ -65,7 +65,7 @@ def cmd_assemble(a):
         if seq and n_new:
             # explicit playback order over the delivered cells (repeats / ping-pong / holds) — each cell stored once
             if any(not (1 <= c <= n_new) for c in seq): sys.exit(f'ERROR {name}: sequence {seq} refers to cells outside 1..{n_new}')
-            base = len(cells)
+            base = len(cells); bases[name] = base
             for c in range(n_new):
                 im_ = Image.open(os.path.join(a.cells, cell_name(name, c + 1))).convert('RGBA')
                 if im_.size != (CELL_W, CELL_H): sys.exit(f'ERROR {name} cell {c + 1}: {im_.size}')
@@ -85,6 +85,25 @@ def cmd_assemble(a):
             lf = live_fr[min(k, n_live - 1)]; hand = hands.get(f'{name}_{k + 1:02d}', lf.get('hand') if isinstance(lf, dict) else None)
             fr.append({'i': len(cells), **({'hand': hand} if hand else {})}); cells.append(c)
         new['frames'] = fr; anims[name] = new
+    # animations outside the live contract (e.g. to_relaxed / to_fight): assembled from the batch's timing.json;
+    # "cells_from": another animation's cell bank is reused (no duplicated images), e.g. to_fight = to_relaxed played backwards
+    for name, tm0 in timing.items():
+        if name in r['anims'] or not isinstance(tm0, dict): continue
+        tm = dict(tm0); seq = tm.pop('sequence', None); src = tm.pop('cells_from', name); n_new = provided(a.cells, src)
+        if not n_new: continue
+        if src not in bases:
+            bases[src] = len(cells)
+            for c in range(n_new):
+                im_ = Image.open(os.path.join(a.cells, cell_name(src, c + 1))).convert('RGBA')
+                if im_.size != (CELL_W, CELL_H): sys.exit(f'ERROR {src} cell {c + 1}: {im_.size}')
+                cells.append(im_)
+        seq = seq or list(range(1, n_new + 1))
+        if any(not (1 <= c <= n_new) for c in seq): sys.exit(f'ERROR {name}: sequence {seq} outside 1..{n_new}')
+        if 'durations' in tm and len(tm['durations']) != len(seq): sys.exit(f'ERROR {name}: {len(tm["durations"])} durations for {len(seq)} steps')
+        fr = []
+        for c in seq:
+            hand = hands.get(f'{src}_{c:02d}'); fr.append({'i': bases[src] + c - 1, **({'hand': hand} if hand else {})})
+        anims[name] = dict(tm, frames=fr, cells=n_new, **({'cellsFrom': src} if src != name else {})); delivered.append(name)
     # preview option: undelivered run reuses this batch's own walk, sped up by the engine's speed ratio (135/72), so walk->run never swaps art
     if a.idle_alias and 'walk' in delivered and 'run' not in delivered and 'run' in anims:
         wk = anims['walk']; ru = {k: v for k, v in wk.items()}; ru['aliasOf'] = 'walk'; ratio = 72 / 135
@@ -159,7 +178,7 @@ def cmd_validate(a):
         if got == 0: errs.append(f'animation {n} missing')
         elif got < c: errs.append(f'animation {n}: {got} frames < contract {c}')
         elif got > c and not a.allow_extend: errs.append(f'animation {n}: {got} frames > contract {c} (extension not allowed)')
-    extra = set(r['anims']) - set(live_counts)
+    extra = set(r['anims']) - set(live_counts) - {'to_relaxed', 'to_fight'}   # one-shot transitions the engine plays when present
     if extra: warns.append(f'extra animations not used by the engine: {sorted(extra)}')
     for name, an in r['anims'].items():   # timing data must match the frame list
         if an.get('durations') is not None:

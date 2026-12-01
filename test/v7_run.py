@@ -1,6 +1,6 @@
 """V7 A5 run: (1) planted-foot slide measured in real gameplay at the engine's run speed (135 game px/s, unchanged) for
 matched durations, 70 ms, 13/14/15/16 fps (dist/preview_v7_run_fps.html); (2) run transitions in the consolidated
-milestone build (dist/preview_v7_arcade_p3.html). RICARDO NO RECIBE DAÑO."""
+milestone build (dist/preview_v7_arcade_p4.html). RICARDO NO RECIBE DAÑO."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 errs, fails = [], []
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         ok(abs(speed - 135) < 4, f'{lab}: world run speed unchanged ({speed:.1f} px/s)')
         ok(all(r['v7'] for r in rec if r['n'] in ('run', 'walk', 'idle')), f'{lab}: run drawn with V7 cells only')
     # ---------- (2) transitions in the consolidated milestone build
-    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html'); time.sleep(2)
+    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'); time.sleep(2)
     ok(ev("__G.artKey") == 'ricardo_exp', 'milestone build: V7 Ricardo')
     kb.press('Enter'); time.sleep(0.6); kb.press('Enter'); time.sleep(2.5)
     for _ in range(3):
@@ -88,7 +88,7 @@ with sync_playwright() as pw:
     rec = record(lambda: (hold(['d', 'Shift'], 1.0), time.sleep(0.3)))
     sq = [x[1] for x in runs(rec)]; ok(sq[0] in ('idle', 'relaxed') and 'run' in sq and sq[-1] in ('idle', 'relaxed'), f'idle -> run -> abrupt stop -> standing idle (relaxed once calm > 5 s, existing behaviour) {sq}')
     last_run = max(i for i, r in enumerate(rec) if r['n'] == 'run'); after = [r['n'] for r in rec[last_run + 1:last_run + 6]]
-    ok(all(n in ('idle', 'relaxed') for n in after) and all(r['v7'] for r in rec), f'abrupt stop: standing V7 idle immediately, all frames V7 {after}')
+    ok(all(n in ('idle', 'relaxed', 'to_relaxed', 'to_fight') for n in after) and all(r['v7'] for r in rec), f'abrupt stop: standing V7 idle immediately, all frames V7 {after}')
     # reversal + diagonals while running
     clear(); time.sleep(0.3)
     rec = record(lambda: (hold(['d', 'Shift'], 0.7), hold(['a', 'Shift'], 0.7), hold(['d', 'w', 'Shift'], 0.6), hold(['a', 's', 'Shift'], 0.6)))

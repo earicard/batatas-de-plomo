@@ -8,6 +8,26 @@
 - Consolidated V7: idle, relaxed, walk, run, jump, land, jab, cross, front kick — inventory `art/ricardo/V7_ANIMATION_INVENTORY.md`.
 - Optional next: `to_relaxed` / `to_fight` (2–3 cells, feet planted), landing cell 2 closer to the fighting idle stance.
 
+## Preview 4: DEFINITIVE combat contact revision, measured against the real CHORO_01 sprite (2026-11-30) — `art/ricardo/wip/v7_p4_REVIEW.md`
+| Attack | Contact centre (game px) | Cell y | Now | Lands on CHORO_01 |
+|---|---|---|---|---|
+| Jab | **38–42** | 76–84 | 50.6 (above head) | mouth / cheek (face 37–44) |
+| Cross | **34–39** (aim 36–38) | 82–92 | 52.2 (above head) | jaw / chin |
+| Front kick | **23–30** | 100–114 | 43.8 (face) | stomach / lower chest (21–34) |
+
+**Keep:**
+- **Reach:** unchanged (31.5 / 33.5 / 33.5 game px).
+- **Contact cell:** stays cell 4, with the same anticipation and recovery counts.
+- **Feet:** planted on the canonical guard.
+
+**Draw:**
+- Punches angled about 15–20° down.
+- Kick chambered to the stomach.
+- **Deliver A1 Rev 2** (the A3 transition bank starts on it; our integrated A1 idle differs by 7.8 %).
+
+**Integrated in this build:**
+- **A3 transitions:** `to_relaxed` 570 ms, `to_fight` 260 ms, one shared image bank.
+
 ## Preview 3 — HUD portraits, A3 timing, CHORO_01 (2026-11-30) — `art/ricardo/wip/v7_p3_REVIEW.md`
 - **V7 HUD portraits integrated** (7 expressions, `portraits.ricardo_v7`; game names smirk/serious/laugh/sad/hungry/yawn/shout → grin/serious/laughing/disappointed/hungry/yawning/shouting). Used for HUD + dialogue whenever V7 art is active.
 - **A3 authoritative timing:** `to_relaxed` 570 ms, `to_fight` 260 ms (`art/ricardo/timing/v7_defaults.json`); cells still to be delivered as separate transparent cells (board frames are not production cells). Visual only, interruptible, no input delay.

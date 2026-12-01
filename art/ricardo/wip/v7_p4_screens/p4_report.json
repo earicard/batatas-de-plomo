@@ -1,0 +1,104 @@
+{
+ "attack_cycle": [
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "windup",
+   "windup"
+  ],
+  [
+   "strike",
+   "strike"
+  ],
+  [
+   "ouch",
+   "strike"
+  ],
+  [
+   "ouch",
+   "hurt"
+  ],
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "approach",
+   "idle"
+  ]
+ ],
+ "ko_sequence": [
+  [
+   "approach",
+   "walk"
+  ],
+  [
+   "ko",
+   "ko"
+  ],
+  [
+   "kod",
+   "ko"
+  ],
+  [
+   "dizzy",
+   "ko"
+  ],
+  [
+   "flee",
+   "walk"
+  ]
+ ],
+ "contact": {
+  "jab": {
+   "ref": "choro_v7",
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 47,
+   "frac": 1.08,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  },
+  "cross": {
+   "ref": "choro_v7",
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 47,
+   "frac": 1.11,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  },
+  "kick": {
+   "ref": "choro_v7",
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 47,
+   "frac": 0.93,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  }
+ },
+ "marks": {
+  "attack": 7.92,
+  "hurt": 10.68,
+  "ko": 11.45,
+  "group": 17.66,
+  "relax": 21.18,
+  "showcase": 40.45,
+  "showcase_end": 49.22
+ }
+}

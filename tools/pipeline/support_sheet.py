@@ -23,6 +23,7 @@ SCENE_W = {'street': 3840, 'castellana': 1920}
 
 
 def klass(key):
+    key = key[:-3] if key.endswith('_v7') else key   # experimental V7 sheet of the same character
     if key in BOSSES: return 'boss'
     if key in ETYPES: return 'enemy'
     if key.startswith('civ_'): return 'civilian'
@@ -30,6 +31,7 @@ def klass(key):
 
 
 def band_for(key):
+    key = key[:-3] if key.endswith('_v7') else key
     for name, c in SCALE['classes'].items():
         if key in c['keys']: return name, c['band']
     return None, None

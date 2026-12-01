@@ -6,7 +6,7 @@ import time, os, json
 from playwright.sync_api import sync_playwright
 from PIL import Image
 OUT = '/home/claude/batatas/art/ricardo/wip/v7_p3_screens'; os.makedirs(OUT, exist_ok=True)
-URL = 'file:///home/claude/batatas/dist/preview_v7_arcade_p3.html'
+URL = 'file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -27,8 +27,8 @@ with sync_playwright() as pw:
     pg = b.new_page(viewport={'width': 1152, 'height': 648}); ev = pg.evaluate; kb = pg.keyboard
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto(URL); time.sleep(1.8)
-    ok(ev("__G.mode") == 'title' and ev("__G.artKey") == 'ricardo_exp', 'Preview 3 boots to the title with V7 Ricardo')
-    ok('PREVIEW 3' in pg.title() or 'ARCADE 3' in pg.title(), f'title: {pg.title()}')
+    ok(ev("__G.mode") == 'title' and ev("__G.artKey") == 'ricardo_exp', 'Preview boots to the title with V7 Ricardo')
+    ok('PREVIEW' in pg.title() or 'ARCADE' in pg.title(), f'title: {pg.title()}')
     ok(ev("__B.portraitKey('ricardo')") == 'ricardo_v7', 'V7 sheet active -> V7 portrait set')
     frames = ev("__B.AM().portraits.ricardo_v7.frames"); ok(all(k in frames for k in EX), f'all 7 game expressions mapped {sorted(frames)}')
     start(pg); ok(ev("__G.mode") == 'play', 'gameplay')

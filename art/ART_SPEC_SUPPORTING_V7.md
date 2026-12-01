@@ -51,6 +51,11 @@
 - Square cells, 80–96 px. Drawn at 34 px (HUD) and 44 px (dialogue), so keep faces bold and readable.
 
 ## Background layers — `backgrounds.<scene id>`
+**Environmental authenticity (approved requirement):**
+- Named, enterable and mission-relevant Caracas locations keep their recognisable real-world architectural identity: silhouette, signature features and materials.
+- Example: Centro San Ignacio's rounded twin structures, not a generic rectangle. The same applies to El Alazán, Miga's, Arturo's, Metro Altamira and the other featured establishments.
+- Everything is original illustration; real businesses are scenery only. This is not scheduled yet.
+
 ```json
 "street": [ { "id": "sky", "image": "bg/v7/sky.png", "parallax": 0, "density": 2 },
             { "id": "avila", "image": "bg/v7/avila.png", "parallax": 0.15, "density": 2, "repeat": true },

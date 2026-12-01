@@ -532,7 +532,7 @@ function drawEntity(e) {
   drawShadow(x, e.y, e.z, e.kind === 'ricardo' ? (G.bigShadow ? 22 : 14) : e.boss ? 15 : 8);
   if (e.mount && (e.st === 'ride' || e.st === 'rideaway' || e.boss)) drawMoto(g, x, e.y, e.dir, e.mount);
   const fl = e.flash > 0 && Math.floor(e.flash * 40) % 2 === 0, yy = y + (e.st === 'ride' || e.st === 'rideaway' ? -6 : 0);
-  e._hand = null; const fromSheet = drawFromSheet(e, x, yy, fl);
+  e._hand = null; e._an = null; const fromSheet = drawFromSheet(e, x, yy, fl);
   if (fromSheet) { if (e.kind === 'ricardo') e._o = rPose(e); }
   else if (e.kind === 'ricardo') { const o = rPose(e); blitSprite(g, ricardoSprite(o), x, yy, e.dir, false); e._o = o; }
   else { const L = e.look; if (!L.__id) L.__id = ++LID; const ly = ['kod', 'ko', 'fall', 'down'].includes(e.st); const o = ly ? null : hPose(e); blitSprite(g, sprite('H' + L.__id + (ly ? 'L' : JSON.stringify(o)), c => ly ? drawLying(c, L, {}) : drawHuman(c, L, o)), x, yy, e.dir, fl); }
@@ -890,7 +890,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

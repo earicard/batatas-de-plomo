@@ -1,7 +1,7 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
-- **Next milestone: V7 Ricardo vs V7 CHORO_01 in real gameplay** — waiting on choro batch C1 (`art/ART_SPEC_CHORO_V7.md`); then palette `choro_palette_v1`, C2/C3, windbreaker variant, `portraits.choro`; A3 transition cells for Ricardo
+- **Preview 4 = first illustrated fight (done, experimental).** Next art: (1) Ricardo jab/cross/kick contact revision per `art/ricardo/wip/v7_p4_REVIEW.md` + A1 Rev 2 idle package; (2) CHORO_01 C2 knockdowns + walk planted-foot fix; (3) C3 (ouch, surrender, flee), `portraits.choro`, windbreaker variant; approve `choro_palette_v1`
 - **Character scale decision** (Preview 2 proposal in `art/scale/v7_character_scale.json`) → then NPC/boss/civilian V7 sheets, V7 portraits (`ricardo_v7` + speakers), illustrated backgrounds per `art/ART_SPEC_SUPPORTING_V7.md`; decide whether combat feedback (07e_juice) goes to production
 - **V7 art corrections (ranked, art thread) — see `art/ricardo/wip/v7_b3_a5_REVIEW.md`:** 1 contact height (revised in `art/ricardo/wip/v7_arcade_p2_REVIEW.md`: jab 42–46, cross 40–45, kick 24–30 game px for a 50 px opponent), 2 one canonical guard/stance at attack start/end, 3 face/texture flicker, 4 run leg alternation + equal flight heights, 5 profile vs 3/4 locomotion, 6 cross heel pivot, 7 walk fixes; then relaxed pose, slap, roundhouse, uppercut, jump/land, reactions, specials, weapons, portrait
 - **Arcade Transformation Preview 2 feedback** (Preview 1 = stable milestone): play-test `dist/preview_v7_arcade_p1.html`; decide run timing (foot-matched default vs 70 ms) and production gate
@@ -22,6 +22,11 @@
 
 ## Optional / deferred
 - Christmas gaitas street event, celebrity cameo, tailor gag, cosmetic accessories (always shirtless)
+
+## Environmental authenticity (approved requirement — documentation only, not started)
+- Named, enterable and mission-relevant Caracas locations must keep their recognisable real-world architectural identity (silhouette, signature features, materials), drawn as original illustrations; real businesses remain scenery only.
+- Centro San Ignacio: its distinctive rounded twin structures, not a generic rectangular building. Same principle for El Alazán, Miga's, Arturo's, Metro Altamira and every other featured establishment.
+- Applies to the future V7 background overhaul (`art/ART_SPEC_SUPPORTING_V7.md` backgrounds); no environmental work in the current iteration.
 
 ## Long-term creative direction (documentation only — NOT implemented; current rule stays RICARDO NO RECIBE DAÑO)
 - Ricardo may eventually take damage but can never be permanently defeated: at zero health he falls unconscious / asleep, a short humorous illustrated cinematic plays, and he wakes with full health — normally at the same spot, keeping progress, equipment and money; special scripted missions may wake him somewhere else. Keep the original invincibility mode as a gameplay option.

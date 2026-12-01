@@ -1,5 +1,7 @@
 # CHORO_01 (V7) — engineering specification for the complete animation library
 
+**C1 first fight set: DELIVERED and integrated (experimental, Preview 4).** Technical acceptance passed (0 validator errors). Requested fixes: walk planted foot moving back about 7.4 sheet px per cell; C2/C3 next. Measured anatomy (game px): face 37–44, neck 34–37, chest 28–34, stomach 21–28 (`art/ricardo/wip/v7_p4_REVIEW.md`).
+
 **Status (2026-11-30):** CHORO_01 design B (cream tank top, backward red cap, gold chain, red bandana, loose jeans, worn sneakers) is APPROVED as the primary choro. Design A (purple/turquoise windbreaker) is reserved as a future clothing variant.
 
 This spec lists only what the **current engine** can use. Anything not listed here is not called by the game today, so please do not draw it yet.

@@ -70,25 +70,33 @@ function ricardoAnim(p) {
 function npcAnim(e) {
   const st = e.st;
   if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
+  // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
+  // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
+  if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
   // lying / airborne states pass through by name (fall, ko, down, kod); a sheet that only has "ko" still covers them via NPC_FALLBACK
   return [st, null];
 }
 // NPC sheets (enemies, bosses, civilians): state -> animation fallback chain, so a character with the required set
 // (idle, walk, hurt, ko) never drops to procedural art mid-fight. Checked before the general ANIM_FALLBACK.
+const STRIKE_HOLD = 0.12;
 const NPC_FALLBACK = { strike: 'windup', windup: 'idle', recover: 'idle', ouch: 'hurt', stagger: 'hurt', hurt: 'idle', fall: 'ko', down: 'ko', kod: 'ko',
   getup: 'idle', dizzy: 'kod', surrender: 'hurt', flee: 'walk', scared: 'flee', dismount: 'getup', ride: 'idle', rideaway: 'ride', flex: 'idle', charge: 'walk', slam: 'strike', nego: 'surrender', bidle: 'idle', taunt: 'idle' };
 // one-shot NPC animations (loop:false) play from the start of the state (e.stT) and hold their last frame (see drawFromSheet)
 function resolveNPCAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 10) n = NPC_FALLBACK[n] || ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
 // standing height in game px of an entity drawn from a sheet (manifest "height"), used for speech bubbles / effects; null = procedural
 function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height ? d.height : null; }
-function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; if (e.boss) return e.boss; if (e.kind === 'enemy') return e.etype; return 'civ_' + e.role; }
+// experimental V7 builds: while V7 art is active (G.artKey), a character with a "<key>_v7" sheet uses it (whole character, every state);
+// F2 back to live art shows the live/procedural character again, so generations never mix
+function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; const k = e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + e.role; if (G.artKey && (AM().characters || {})[k + '_v7']) return k + '_v7'; return k; }
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
   const d = sheetFor(sheetKey(e)); if (!d) return false;
-  const rk = e.kind === 'ricardo', [want, sync] = rk ? ricardoAnim(e) : npcAnim(e);
-  const name = rk ? resolveAnim(d, want) : resolveNPCAnim(d, want); if (!name) return false;
-  const a = d.anims[name], f = animFrame(d, name, rk ? e.p_animT || e.t : (a.loop === false ? e.stT || 0 : e.t), sync);
-  drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); return true;
+  const rk = e.kind === 'ricardo', [want, sync, tAt] = rk ? ricardoAnim(e) : npcAnim(e);
+  let name = rk ? resolveAnim(d, want) : resolveNPCAnim(d, want);
+  if (!rk && tAt != null && name !== want) { name = resolveNPCAnim(d, e.st); }   // the held pose is missing: plain state art
+  if (!name) return false;
+  const a = d.anims[name], f = animFrame(d, name, rk ? e.p_animT || e.t : tAt != null && name === want ? tAt : (a.loop === false ? e.stT || 0 : e.t), sync);
+  drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); e._an = name; e._fi = f.i; return true;
 }
 // portraits.<who> (any speaker: ricardo, alcalde, secretaria, enemy types, bosses). Ricardo follows the active art: an experimental
 // sheet may name its own portrait set (characters.ricardo_exp.portrait = "ricardo_v7"), so V7 art never shows a V4 face.

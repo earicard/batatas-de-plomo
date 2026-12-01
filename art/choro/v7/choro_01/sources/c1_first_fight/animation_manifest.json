@@ -1,0 +1,114 @@
+{
+  "choro": {
+    "image": "sprites/v7/choro_01.png",
+    "frameW": 176,
+    "frameH": 128,
+    "density": 2,
+    "anchor": [
+      80,
+      120
+    ],
+    "height": 50,
+    "kodHead": [
+      -18,
+      6
+    ],
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "durations": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "durations": [
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.08
+        ],
+        "loop": true
+      },
+      "windup": {
+        "frames": [
+          12,
+          13
+        ],
+        "durations": [
+          0.18,
+          0.2
+        ],
+        "loop": false
+      },
+      "strike": {
+        "frames": [
+          14,
+          15,
+          16
+        ],
+        "durations": [
+          0.05,
+          0.12,
+          0.08
+        ],
+        "loop": false
+      },
+      "recover": {
+        "frames": [
+          17,
+          18
+        ],
+        "durations": [
+          0.16,
+          0.24
+        ],
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          19,
+          20
+        ],
+        "durations": [
+          0.08,
+          0.5
+        ],
+        "loop": false
+      },
+      "ko": {
+        "frames": [
+          21,
+          22
+        ],
+        "durations": [
+          0.12,
+          0.12
+        ],
+        "loop": true
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"choro": {
+ "fightHeight": 47.4,
+ "bodyZones": {"head": [37, 47.5], "neck": [34, 37], "chest": [28, 34], "belly": [21, 28], "legs": [0, 21]},
+ "note": "Measured by engineering on the C1 idle cell (game px above ground): cap top 47.5, face 37-44 (eyes ~42, mouth ~39, chin 37), shoulders/neck 34-37, chest + guard fists 28-34, stomach 21-28, belt ~22. Lab contact zones only; not gameplay data."
+}}
