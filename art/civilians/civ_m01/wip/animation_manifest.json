@@ -109,7 +109,8 @@
   },
   "bind": {
    "fem": false,
-   "old": false
+   "old": false,
+   "named": false
   },
   "note": "CIV_M01 El Senor V7 v1 (experimental): ordinary adult men of role \"none\" only (bind: not female, not grey-haired); every other civilian keeps its procedural look"
  }

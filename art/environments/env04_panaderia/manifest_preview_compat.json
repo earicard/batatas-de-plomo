@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "panaderia": [
+      {
+        "id": "room",
+        "image": "backgrounds/env04_panaderia_room.png",
+        "parallax": 1,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

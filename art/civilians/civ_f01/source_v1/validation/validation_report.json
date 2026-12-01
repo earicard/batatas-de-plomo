@@ -1,0 +1,411 @@
+{
+  "status": "six-state experimental integration candidate",
+  "source_spec": "ART_SPEC_CIVILIANS_V7.md",
+  "engine_reference": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_6.html (static source inspection only)",
+  "approved_master_preserved": true,
+  "preserved_png_sha256": {
+    "civ_f01_idle_01.png": "c71c728293b8aa1a3ca9010b19635fe6e35c1f58dcc666f6297d43f0b77e2d06",
+    "civ_f01_idle_02.png": "177389f632cff0ca9bf8fe69933b508f94f2bcfc17ca838f9069dbfd20f55a17",
+    "civ_f01_idle_03.png": "51e433c558a21fe09bf35e4d7b6264b0936e56f8183f0743a120a6969a07ae6a",
+    "civ_f01_walk_02.png": "2e2df11cd2eff1e373fd86260174bf23c03f9a8741da8351eb51f33196a46495",
+    "civ_f01_walk_03.png": "ac497510bf2ccbcda700a8aad166bd20ad351adb26151bce151a89680a7c8272",
+    "civ_f01_walk_04.png": "8b629ec5d5f88ee6a4df64173d5570ed595326b873391ad6079065e2f30dce4e",
+    "civ_f01_walk_05.png": "1ac8842e40248479ef69e5209c1cc4dea108414f390f5f7b42302be082e19753",
+    "civ_f01_walk_06.png": "dcdb46c985b3b6a6b7dcdd84f7d8f70d30e7c4cde121ddd4826433675c4a9846",
+    "civ_f01_walk_07.png": "6c69825f5b79046f77ff7cc63b47374aa662f6dbcbc9526789251df4c7cb7087",
+    "civ_f01_walk_08.png": "2771088ebcf91eb720ff693414d247785940f3c2278e42388e41a2a18a93f07f"
+  },
+  "preserved_png_byte_identical": true,
+  "preserved_idle_walk_manifest": true,
+  "palette_preserved_byte_identical": true,
+  "palette_count": 48,
+  "frame_count": 18,
+  "standing_height_logical": 48,
+  "frames": [
+    {
+      "index": 0,
+      "file": "civ_f01_idle_01.png",
+      "bbox": [
+        61,
+        24,
+        104,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 1,
+      "file": "civ_f01_idle_02.png",
+      "bbox": [
+        61,
+        24,
+        104,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 2,
+      "file": "civ_f01_idle_03.png",
+      "bbox": [
+        61,
+        24,
+        104,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 3,
+      "file": "civ_f01_walk_02.png",
+      "bbox": [
+        61,
+        25,
+        111,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 4,
+      "file": "civ_f01_walk_03.png",
+      "bbox": [
+        62,
+        25,
+        112,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 5,
+      "file": "civ_f01_walk_04.png",
+      "bbox": [
+        54,
+        25,
+        115,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 6,
+      "file": "civ_f01_walk_05.png",
+      "bbox": [
+        55,
+        24,
+        110,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 7,
+      "file": "civ_f01_walk_06.png",
+      "bbox": [
+        62,
+        25,
+        105,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 8,
+      "file": "civ_f01_walk_07.png",
+      "bbox": [
+        62,
+        25,
+        101,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 9,
+      "file": "civ_f01_walk_08.png",
+      "bbox": [
+        61,
+        24,
+        103,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 10,
+      "file": "civ_f01_talk_02.png",
+      "bbox": [
+        60,
+        24,
+        120,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 11,
+      "file": "civ_f01_talk_03.png",
+      "bbox": [
+        59,
+        24,
+        118,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 12,
+      "file": "civ_f01_flee_01.png",
+      "bbox": [
+        44,
+        27,
+        110,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 13,
+      "file": "civ_f01_flee_02.png",
+      "bbox": [
+        48,
+        20,
+        115,
+        115
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 14,
+      "file": "civ_f01_flee_03.png",
+      "bbox": [
+        50,
+        27,
+        111,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 15,
+      "file": "civ_f01_flee_04.png",
+      "bbox": [
+        55,
+        19,
+        109,
+        115
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 16,
+      "file": "civ_f01_hurt_01.png",
+      "bbox": [
+        47,
+        28,
+        106,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    },
+    {
+      "index": 17,
+      "file": "civ_f01_ko_01.png",
+      "bbox": [
+        34,
+        83,
+        126,
+        120
+      ],
+      "dimensions_ok": true,
+      "palette_ok": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_equal": true
+    }
+  ],
+  "talk_lower_region_identical_y88_127": true,
+  "idle_lower_region_identical_y88_127": true,
+  "flee_ground_contact_measurements": [
+    {
+      "index": 12,
+      "lowest_opaque_y": 119,
+      "clearance_source_px": 0,
+      "bottom_band_x_range": [
+        72,
+        91
+      ]
+    },
+    {
+      "index": 13,
+      "lowest_opaque_y": 114,
+      "clearance_source_px": 5,
+      "bottom_band_x_range": [
+        51,
+        59
+      ]
+    },
+    {
+      "index": 14,
+      "lowest_opaque_y": 119,
+      "clearance_source_px": 0,
+      "bottom_band_x_range": [
+        92,
+        105
+      ]
+    },
+    {
+      "index": 15,
+      "lowest_opaque_y": 114,
+      "clearance_source_px": 5,
+      "bottom_band_x_range": [
+        60,
+        70
+      ]
+    }
+  ],
+  "walk_anatomical_foot_tracking": "not verified; original walk preserved as requested",
+  "flee_anatomical_foot_tracking": "not verified; two contact poses, two flight poses; alternating anatomical leg identity not fully established; 90 px/s nominal, 14.4 source px per 80ms target, no measured match claimed",
+  "new_reactions": "four dedicated flee poses, two dedicated talk gestures with canonical lower-leg composite, one dedicated hurt and one dedicated KO; source KO cell crosses nominal cell boundary, cropped with expanded left margin to retain entire figure; small disconnected components removed from hurt source",
+  "engine_static_checks": {
+    "scared_speed_logical": 90,
+    "hurt_state_seconds": 0.4,
+    "scared_fallback": "flee",
+    "one_shot_hold_last": true,
+    "sheet_key": "civ_<lookKind or role> + _v7 if present; confirm appropriate NPC mapping"
+  },
+  "official_validator": "not run (not available)",
+  "runtime": "not run",
+  "gif_checks": {
+    "civ_f01_idle_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 2000,
+      "expected_ms": 2000
+    },
+    "civ_f01_idle_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 2000,
+      "expected_ms": 2000
+    },
+    "civ_f01_walk_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 640,
+      "expected_ms": 640
+    },
+    "civ_f01_walk_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 640,
+      "expected_ms": 640
+    },
+    "civ_f01_talk_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 1280,
+      "expected_ms": 1280
+    },
+    "civ_f01_talk_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 1280,
+      "expected_ms": 1280
+    },
+    "civ_f01_flee_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 320,
+      "expected_ms": 320
+    },
+    "civ_f01_flee_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 320,
+      "expected_ms": 320
+    },
+    "civ_f01_hurt_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 80,
+      "expected_ms": 80
+    },
+    "civ_f01_hurt_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 80,
+      "expected_ms": 80
+    },
+    "civ_f01_ko_176x128.gif": {
+      "decoded_matches": true,
+      "duration_ms": 120,
+      "expected_ms": 120
+    },
+    "civ_f01_ko_704x512.gif": {
+      "decoded_matches": true,
+      "duration_ms": 120,
+      "expected_ms": 120
+    }
+  },
+  "all_measured_asset_checks_pass": true
+}

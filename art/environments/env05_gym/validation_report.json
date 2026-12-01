@@ -1,0 +1,362 @@
+{
+  "status": "PASS — isolated Preview 6 background and interaction-selection smoke test; full integration pending",
+  "scene": "gym",
+  "image_dimensions": [
+    960,
+    432
+  ],
+  "density": 2,
+  "active_png_bytes": 796596,
+  "budget_bytes": 1000000,
+  "camera_overlaps": [
+    {
+      "camera_a": 0,
+      "camera_b": 48,
+      "pass": true
+    },
+    {
+      "camera_a": 0,
+      "camera_b": 96,
+      "pass": true
+    },
+    {
+      "camera_a": 48,
+      "camera_b": 96,
+      "pass": true
+    }
+  ],
+  "room_manifest_matches_compat": true,
+  "runtime": {
+    "before": {
+      "id": "gym",
+      "width": 480,
+      "top": 152,
+      "bot": 206,
+      "exit": 460,
+      "spots": [
+        [
+          250,
+          152,
+          "Mirarse al espejo|Look in the mirror"
+        ]
+      ],
+      "props": [
+        [
+          "scale",
+          120,
+          160,
+          null
+        ],
+        [
+          "barrel",
+          420,
+          170,
+          "mandarria"
+        ]
+      ],
+      "npcs": [
+        [
+          "recepcion",
+          70,
+          152,
+          "legday",
+          "giver"
+        ],
+        [
+          null,
+          200,
+          174.3499486758389,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          300,
+          182.26746735764246,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          360,
+          187.27970818350508,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          420,
+          175.78105307362685,
+          null,
+          "qa"
+        ],
+        [
+          "entrenador",
+          150,
+          190,
+          "reto",
+          "giver"
+        ]
+      ],
+      "interactions": [
+        [
+          120,
+          160,
+          "Usar"
+        ],
+        [
+          70,
+          152,
+          "Hablar (!)"
+        ],
+        [
+          200,
+          174.3499486758389,
+          "Hablar"
+        ],
+        [
+          300,
+          182.26746735764246,
+          "Hablar"
+        ],
+        [
+          360,
+          187.27970818350508,
+          "Hablar"
+        ],
+        [
+          420,
+          175.78105307362685,
+          "Hablar"
+        ],
+        [
+          150,
+          190,
+          "Hablar (!)"
+        ],
+        [
+          250,
+          152,
+          "Mirarse al espejo"
+        ],
+        [
+          460,
+          152,
+          "Salir a la calle"
+        ]
+      ]
+    },
+    "after": {
+      "id": "gym",
+      "width": 480,
+      "top": 152,
+      "bot": 206,
+      "exit": 460,
+      "spots": [
+        [
+          250,
+          152,
+          "Mirarse al espejo|Look in the mirror"
+        ]
+      ],
+      "props": [
+        [
+          "scale",
+          120,
+          160,
+          null
+        ],
+        [
+          "barrel",
+          420,
+          170,
+          "mandarria"
+        ]
+      ],
+      "npcs": [
+        [
+          "recepcion",
+          70,
+          152,
+          "legday",
+          "giver"
+        ],
+        [
+          null,
+          200,
+          174.3499486758389,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          300,
+          182.26746735764246,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          360,
+          187.27970818350508,
+          null,
+          "qa"
+        ],
+        [
+          null,
+          420,
+          175.78105307362685,
+          null,
+          "qa"
+        ],
+        [
+          "entrenador",
+          150,
+          190,
+          "reto",
+          "giver"
+        ]
+      ],
+      "interactions": [
+        [
+          120,
+          160,
+          "Usar"
+        ],
+        [
+          70,
+          152,
+          "Hablar (!)"
+        ],
+        [
+          200,
+          174.3499486758389,
+          "Hablar"
+        ],
+        [
+          300,
+          182.26746735764246,
+          "Hablar"
+        ],
+        [
+          360,
+          187.27970818350508,
+          "Hablar"
+        ],
+        [
+          420,
+          175.78105307362685,
+          "Hablar"
+        ],
+        [
+          150,
+          190,
+          "Hablar (!)"
+        ],
+        [
+          250,
+          152,
+          "Mirarse al espejo"
+        ],
+        [
+          460,
+          152,
+          "Salir a la calle"
+        ]
+      ]
+    },
+    "checks": [
+      [
+        460,
+        152,
+        460,
+        152,
+        "Salir a la calle"
+      ],
+      [
+        250,
+        152,
+        250,
+        152,
+        "Mirarse al espejo"
+      ],
+      [
+        120,
+        160,
+        120,
+        160,
+        "Usar"
+      ],
+      [
+        70,
+        152,
+        70,
+        152,
+        "Hablar (!)"
+      ],
+      [
+        150,
+        190,
+        150,
+        190,
+        "Hablar (!)"
+      ]
+    ],
+    "streetDoor": {
+      "x": 1582,
+      "to": "gym"
+    },
+    "missions": [
+      [
+        "legday",
+        "recepcion",
+        [
+          [
+            "defeat",
+            {
+              "sc": "gym"
+            },
+            null
+          ],
+          [
+            "boss",
+            {
+              "sc": "gym"
+            },
+            "temu"
+          ]
+        ]
+      ],
+      [
+        "reto",
+        "entrenador",
+        [
+          [
+            "combo",
+            {
+              "sc": "gym"
+            },
+            null
+          ]
+        ]
+      ]
+    ],
+    "otherUnchanged": true,
+    "streetManifestUnchanged": true,
+    "exact_camera_matches": {
+      "0": true,
+      "48": true,
+      "96": true
+    },
+    "geometry_interaction_unchanged": true,
+    "page_errors": [],
+    "test_build": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_6.html"
+  },
+  "limitations": [
+    "Full mission progression, rewards, scale/mirror callbacks, entry/exit transitions, save/load and performance not exercised.",
+    "Fictional period-inspired interior, not a historical reconstruction.",
+    "Decorative exit is wider and taller than the procedural door; center and interaction anchor unchanged.",
+    "Procedural civilian and equipment sprites may contrast with the illustrated room.",
+    "Static mirrors and CRT are decorative, no reflection or animation logic added."
+  ]
+}

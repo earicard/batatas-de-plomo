@@ -2,6 +2,9 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 8 (experimental, 2026-12-01; production unchanged)
+- CIV_F01 La Señora (6 states, generic señoras only; Carmen / witnesses keep identity via bind `named`), illustrated bakery (ENV_04) and gym (ENV_05) rooms with every interaction intact, V7 mayor/secretary portraits, V1.1 calves/face reveals. Tests `test/v7_p8.py` (43) + v7_p7 (77) + v7_p5 (114) on P8. Review `art/ricardo/wip/v7_p8_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 7 "Caracas Poblada" (experimental, 2026-12-01; production unchanged)
 - All three street districts illustrated (compat strips, 6.19 MB); district-aware `region` renderer built + verified (native eval build, not released over budget). B6 roundhouse + B7 jump kick: every basic attack is genuine V7 (15 V7, 10 provisional, no V4). CIV_M01 El Señor (6 states, bound to adult men of role none). V7 intro (9 panels + telephone beats).
 - Fixed: preview builds never loaded the intro panels (asset key mismatch since Preview 1); NPC talk/phone/work mapping unreachable. Tests: `test/v7_p7.py` (77), `v7_p5` on P7 (114). Review `art/ricardo/wip/v7_p7_REVIEW.md`.

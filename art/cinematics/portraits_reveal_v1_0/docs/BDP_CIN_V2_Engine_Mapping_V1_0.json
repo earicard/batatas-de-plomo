@@ -1,0 +1,42 @@
+{
+  "baseline": "BDP_Cinematics_Intro_Handoff_V1_0.zip (unchanged)",
+  "engine_reference": "Preview 4 embedded manifest and PNGs, cineBox renderer; Preview 7 verification pending",
+  "assets": [
+    {
+      "engine_path": "cinema/p_alcalde.png",
+      "manifest_image": "../../cinema/p_alcalde.png",
+      "file_in_zip": "runtime/portraits/p_alcalde.png",
+      "library_source": "CIN_P01_Alcalde_V1_0_96x96.png",
+      "width": 96,
+      "height": 96,
+      "status": "portrait candidate for existing key; verify live renderer"
+    },
+    {
+      "engine_path": "cinema/p_secretaria.png",
+      "manifest_image": "../../cinema/p_secretaria.png",
+      "file_in_zip": "runtime/portraits/p_secretaria.png",
+      "library_source": "CIN_P02_Secretaria_V1_0_96x96.png",
+      "width": 96,
+      "height": 96,
+      "status": "portrait candidate for existing key; verify live renderer"
+    },
+    {
+      "engine_path": "cinema/c5_calves.png",
+      "manifest_image": "../../cinema/c5_calves.png",
+      "file_in_zip": "optional/reveals/c5_calves.png",
+      "library_source": "CIN_08_Batatas_Calves_V1_1_768x432.png",
+      "width": 768,
+      "height": 432,
+      "status": "optional V1.1; replace V1.0 only after HQ/overlay/zoom review"
+    },
+    {
+      "engine_path": "cinema/c5_face.png",
+      "manifest_image": "../../cinema/c5_face.png",
+      "file_in_zip": "optional/reveals/c5_face.png",
+      "library_source": "CIN_09_Ricardo_Face_V1_1_768x432.png",
+      "width": 768,
+      "height": 432,
+      "status": "optional V1.1; replace V1.0 only after HQ/overlay/zoom review"
+    }
+  ]
+}

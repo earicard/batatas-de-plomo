@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "gym": [
+      {
+        "id": "room",
+        "image": "backgrounds/env05_gym_room.png",
+        "parallax": 1,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

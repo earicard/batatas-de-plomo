@@ -1116,7 +1116,7 @@ function sheetKey(e) {
   const C = AM().characters || {}; let k = e.sheet || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));
   // "bind": a sheet drawn only for entities whose procedural look matches (e.g. {"fem": false} = men only), so one character's art
   // never replaces unrelated identities sharing the same role; others keep their own art / procedural look
-  const fits = key => { const c = C[key]; if (!c) return false; const b = c.bind; return !b || Object.keys(b).every(f => !!((e.look || {})[f]) === !!b[f]); };
+  const fits = key => { const c = C[key]; if (!c) return false; const b = c.bind; return !b || Object.keys(b).every(f => !!(f === 'named' ? e.npcId : (e.look || {})[f]) === !!b[f]); };   // "named": story NPCs with an npcId (Carmen, witnesses) keep their own identity
   if (G.artKey && fits(k + '_v7')) k += '_v7';
   else if (C[k] && !fits(k)) return '__unbound';
   const vs = C[k] && C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }

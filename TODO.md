@@ -1,6 +1,7 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
+- **Preview 8 delivered (experimental).** Next per HQ Dispatch V3: CIV_M02 El Pavito, NPC_01 El Panadero (bakery staff), ENV_06 Arepera interior; then jab/cross/front-kick A1 Rev 2 continuity + contact heights. Pending decision: native parallax budget.
 - **Preview 7 "Caracas Poblada" delivered (experimental).** Decisions pending: native parallax budget (9.1 MB vs 6.19 MB approved; manifest-only switch). Art next: CIV_F01 La Señora, El Pavito, El Panadero; bakery interior; mayor/secretary portraits; CIN_08/09 refinements; jab/cross/front-kick Rev 2 + contact heights; provisional specials/weapon swing.
 - **Preview 6 "Altamira Viva" delivered (experimental).** Engineering decision pending: district-aware background layers (needed for ENV_01 separated parallax and to remove the X2560 sky seam). Art: remaining provisional Ricardo attacks, jab/cross/kick rebase on A1 Rev 2, night variant of ENV_01 (optional), next districts, civilians/dog, CHORO C2/C3.
 - **Preview 5 "Caracas Viva" delivered (experimental).** Next art priorities: (1) V7 art to replace PROVISIONAL substitutes (see matrix in `art/ricardo/wip/v7_p5_REVIEW.md`: uppercut, roundhouse, jump kick, specials, weapon swing, victory/reactions); (2) rebase jab/cross/front kick on the A1 Rev 2 canonical pose when the deferred attack revision starts (stance jump measured 20–47 % silhouette); (3) civilians, dog, ENV_01 Plaza Altamira packages (engine ready); (4) CHORO_01 C2/C3.

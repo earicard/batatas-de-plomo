@@ -1,0 +1,218 @@
+{
+  "before": {
+    "id": "panaderia",
+    "width": 384,
+    "top": 152,
+    "bot": 206,
+    "exit": 30,
+    "spots": [
+      [
+        180,
+        152,
+        "Pedir un marroncito|Order a coffee"
+      ],
+      [
+        330,
+        152,
+        "Mirar la vitrina|Look at the display"
+      ]
+    ],
+    "props": [
+      [
+        "table",
+        80,
+        182
+      ],
+      [
+        "chair",
+        60,
+        180
+      ],
+      [
+        "chair",
+        100,
+        184
+      ],
+      [
+        "table",
+        330,
+        190
+      ],
+      [
+        "chair",
+        310,
+        188
+      ]
+    ],
+    "staff": [
+      [
+        250,
+        152,
+        "marroncito"
+      ]
+    ],
+    "interactions": [
+      [
+        60,
+        180,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        100,
+        184,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        310,
+        188,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        250,
+        152,
+        "Hablar (!)"
+      ],
+      [
+        150,
+        190,
+        "Hablar"
+      ],
+      [
+        180,
+        152,
+        "Pedir un marroncito"
+      ],
+      [
+        330,
+        152,
+        "Mirar la vitrina"
+      ],
+      [
+        30,
+        152,
+        "Salir a la calle"
+      ]
+    ]
+  },
+  "after": {
+    "id": "panaderia",
+    "width": 384,
+    "top": 152,
+    "bot": 206,
+    "exit": 30,
+    "spots": [
+      [
+        180,
+        152,
+        "Pedir un marroncito|Order a coffee"
+      ],
+      [
+        330,
+        152,
+        "Mirar la vitrina|Look at the display"
+      ]
+    ],
+    "props": [
+      [
+        "table",
+        80,
+        182
+      ],
+      [
+        "chair",
+        60,
+        180
+      ],
+      [
+        "chair",
+        100,
+        184
+      ],
+      [
+        "table",
+        330,
+        190
+      ],
+      [
+        "chair",
+        310,
+        188
+      ]
+    ],
+    "staff": [
+      [
+        250,
+        152,
+        "marroncito"
+      ]
+    ],
+    "interactions": [
+      [
+        60,
+        180,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        100,
+        184,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        310,
+        188,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        250,
+        152,
+        "Hablar (!)"
+      ],
+      [
+        150,
+        190,
+        "Hablar"
+      ],
+      [
+        180,
+        152,
+        "Pedir un marroncito"
+      ],
+      [
+        330,
+        152,
+        "Mirar la vitrina"
+      ],
+      [
+        30,
+        152,
+        "Salir a la calle"
+      ]
+    ]
+  },
+  "checks": [
+    [
+      30,
+      30,
+      "Salir a la calle"
+    ],
+    [
+      180,
+      180,
+      "Pedir un marroncito"
+    ],
+    [
+      330,
+      330,
+      "Mirar la vitrina"
+    ]
+  ],
+  "streetDoor": {
+    "x": 3466,
+    "to": "panaderia"
+  },
+  "otherUnchanged": true,
+  "exact_background_match": true,
+  "geometry_interaction_unchanged": true,
+  "page_errors": [],
+  "test_build": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_4.html"
+}

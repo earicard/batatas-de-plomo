@@ -1,0 +1,116 @@
+{
+  "portrait_source": {
+    "name": "CIN_02_Mayors_Emergency_Call_V1_0_Original.png",
+    "library_file_id": "libfile_0013bce102c881918c146846b9170fa9",
+    "sha256": "78fb3bb52f44a36c69757e16f95caafff85497ab41660fffcc6a65d891a50975"
+  },
+  "refinement_source": {
+    "name": "a_retro_pixel_art_comic_arcade_style_image_with_tw.png",
+    "file_id": "file_000000008bb0822f88544718a622076e",
+    "sha256": "60bfdc7294ec936f0eaa232821a69d24796e43291dd271a81eb85c36bbc25844",
+    "generation_id": "6a4cea91-c5b3-4b4a-b3ab-5843074e45f4"
+  },
+  "portraits": [
+    {
+      "name": "CIN_P01_Alcalde",
+      "engine_key": "p_alcalde.png",
+      "crop": [
+        500,
+        98,
+        840,
+        438
+      ],
+      "native": "CIN_P01_Alcalde_V1_0_96x96.png",
+      "preview": "CIN_P01_Alcalde_V1_0_192x192.png",
+      "colors": 64,
+      "dimensions": [
+        96,
+        96
+      ],
+      "opaque": true,
+      "exact_2x": true,
+      "sha256": "f316f70be5e84a41dad1b9e87d9a4c21d8d23c881cfd16100300e1b4c930968a",
+      "preview_sha256": "a4afb9c0991dc26bcdbdb1888ba1056caf7e927847d928ffab14aa0d484e1c4f"
+    },
+    {
+      "name": "CIN_P02_Secretaria",
+      "engine_key": "p_secretaria.png",
+      "crop": [
+        1205,
+        205,
+        1545,
+        545
+      ],
+      "native": "CIN_P02_Secretaria_V1_0_96x96.png",
+      "preview": "CIN_P02_Secretaria_V1_0_192x192.png",
+      "colors": 64,
+      "dimensions": [
+        96,
+        96
+      ],
+      "opaque": true,
+      "exact_2x": true,
+      "sha256": "5fc1256954a722c67b22423330de96412a40183e3ab332c6dcd32314a3db368e",
+      "preview_sha256": "4275195a3b7b9194a4fb94d66103f268226aa885b0ac7824f061f4f2793a0e06"
+    }
+  ],
+  "refinements": [
+    {
+      "name": "CIN_08_Batatas_Calves",
+      "engine_key": "c5_calves.png",
+      "crop": [
+        414,
+        2,
+        1246,
+        470
+      ],
+      "native": "CIN_08_Batatas_Calves_V1_1_384x216.png",
+      "preview": "CIN_08_Batatas_Calves_V1_1_768x432.png",
+      "colors": 128,
+      "dimensions": [
+        384,
+        216
+      ],
+      "exact_2x": true,
+      "sha256": "3061d9d47bb50477e3bbba470d90e45ecc5b7e8da3d79bff962ae7d8d0cb1f49",
+      "preview_sha256": "59addc39f4a8b200ed4877730546f3c897ee371484423def5e463e4f74e74629",
+      "dialogue_area_visual": "Dark unobstructed lower band, approximately y=174\u2013215 logical px; not equivalent to engine dialogue box at y=154\u2013203.",
+      "approval": "candidate only"
+    },
+    {
+      "name": "CIN_09_Ricardo_Face",
+      "engine_key": "c5_face.png",
+      "crop": [
+        414,
+        472,
+        1246,
+        940
+      ],
+      "native": "CIN_09_Ricardo_Face_V1_1_384x216.png",
+      "preview": "CIN_09_Ricardo_Face_V1_1_768x432.png",
+      "colors": 128,
+      "dimensions": [
+        384,
+        216
+      ],
+      "exact_2x": true,
+      "sha256": "9cf8d98857f708d11a660810810837bab0f0c52925ba75151204ac608fd20a7e",
+      "preview_sha256": "5e0fda9c0bd5b0a62d0fefeb7b56ea749b8b45f201525796df7d36f3869be5ed",
+      "dialogue_area_visual": "Dark unobstructed lower band, approximately y=174\u2013215 logical px; not equivalent to engine dialogue box at y=154\u2013203.",
+      "approval": "candidate only"
+    }
+  ],
+  "engine_reference": "Preview 4 HTML; P7 executable not available in Engineering folder",
+  "checks": {
+    "image_file_sizes_and_colors": "measured",
+    "runtime": "not tested",
+    "visual": "Actual-pixel review sheet visually inspected: portraits readable at 44 logical px; calves substantially enlarged; face hairline improved but remaining longer nape and upper-lip stubble; no baked text; bottom dark bands retained."
+  },
+  "limitations": [
+    "Preview 7 executable not located in Engineering; Preview 4 is the inspected engine contract.",
+    "Portrait source is a direct scene crop; background is opaque, consistent with existing portrait format.",
+    "CIN_08 V1.1 deliberately crops boot toes and places calves near side edges; existing 1.2x zoom may crop more.",
+    "CIN_09 V1.1 improves swept-back hairline but retains longer nape and stronger upper-lip stubble than canonical reference.",
+    "Caption, overlay, camera and portrait rendering are not runtime tested. V1.1 reveals are opt-in alternatives only."
+  ]
+}

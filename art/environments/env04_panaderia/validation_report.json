@@ -1,0 +1,31 @@
+{
+  "status": "candidate",
+  "scene": "panaderia",
+  "width": 768,
+  "height": 432,
+  "density": 2,
+  "active_png_bytes": 596215,
+  "budget_bytes": 1000000,
+  "geometry": {
+    "width_game": 384,
+    "height_game": 216,
+    "exit_x": 30,
+    "walk_y": [
+      152,
+      206
+    ],
+    "floor_y": 146,
+    "door_world_x": 3466,
+    "coffee_x": 180,
+    "display_x": 330,
+    "staff_x": 250
+  },
+  "native_compat_identical": true,
+  "camera_x": 0,
+  "render_exact_match": true,
+  "metadata_equal": true,
+  "interaction_targets_passed": 3,
+  "other_room_unchanged": true,
+  "page_errors": [],
+  "target_build_regression": "pending"
+}

@@ -1,0 +1,2 @@
+# ENV_04 Panadería — production candidate V1.0
+First illustrated interior; incremental package only. `backgrounds/` contains one density-2 runtime PNG; `manifest.json` and `manifest_preview_compat.json` are equivalent alternative mappings for scene `panaderia`. `previews/` contains actual-resolution static and P4 renderer evidence. `source/` preserves the unregistered illustration. Read validation and Claude instructions before integration. No exterior or character assets are replaced. HQ artistic approval and target-build regression pending.
