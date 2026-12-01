@@ -2,6 +2,10 @@
 
 Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 3 (experimental, 2026-11-30; live unchanged)
+- `dist/preview_v7_arcade_p3.html` (Preview 2 kept in `releases/`): V7 HUD + dialogue portraits (7 expressions, contextual; `shout` now used for big attacks), A3 transition timing recorded (570 / 260 ms; cells pending), CHORO_01 approved concept as lab contact references (`tools/pipeline/concept_ref.py`), full choro engineering spec `art/ART_SPEC_CHORO_V7.md`.
+- Engine for illustrated enemies: lying/airborne states by name, `NPC_FALLBACK` (required set never drops to procedural art), one-shot NPC animations timed by state, `kodHead`. Review `art/ricardo/wip/v7_p3_REVIEW.md`; test `test/v7_p3.py` (21).
+
 ## V7 Arcade Transformation Preview 2 (experimental, 2026-11-30; live unchanged)
 - **A2 relaxed + A6 jump/land integrated** (`art/ricardo/wip/v7_a2a6_REVIEW.md`): relaxed 3.0 s breathing (reactions alias to it); jump cells driven by real vz (`sync: "air"`), land synced to touchdown (`sync: "land"`, `LAND_T` 0.18) — physics unchanged (`JUMP_VZ` 230 named, not changed); `test/v7_a2a6.py` (26). Consolidated V7: idle, relaxed, walk, run, jump, land, jab, cross, front kick (`art/ricardo/V7_ANIMATION_INVENTORY.md`).
 - `dist/preview_v7_arcade_p2.html`: same V7 art/timing/mechanics as Preview 1 (preserved: tag `v7-arcade-preview-1`, `releases/`).

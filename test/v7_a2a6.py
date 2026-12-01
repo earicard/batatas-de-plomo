@@ -1,4 +1,4 @@
-"""V7 A2 relaxed breathing + A6 jump / land in real gameplay (dist/preview_v7_arcade_p2.html).
+"""V7 A2 relaxed breathing + A6 jump / land in real gameplay (dist/preview_v7_arcade_p3.html).
 Relaxed: automatic relax after ~5 s calm, 3.0 s breath, reactions stay on relaxed art, instant return to the fighting
 stance when enemies approach, no extra input delay from relaxed. Jump/land: frames driven by the real physics
 (vz / landing time), physics unchanged (height, air time, horizontal speed), landing only on ground contact,
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     ctx = b.new_context(viewport={'width': 1152, 'height': 648}, record_video_dir=VID, record_video_size={'width': 1152, 'height': 648}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p2.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
+    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html'); time.sleep(2); ev = pg.evaluate; kb = pg.keyboard
     ev("localStorage.removeItem('batatas_plomo_v1_v7preview')")
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.5); kb.press('Escape'); time.sleep(0.8)
     ok(ev("__G.mode") == 'play' and ev("__G.artKey") == 'ricardo_exp', 'gameplay with consolidated V7')

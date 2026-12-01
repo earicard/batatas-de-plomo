@@ -1,0 +1,191 @@
+{
+  "status": "technical checks passed; art and importer approval pending",
+  "source_sheet_size": [
+    1774,
+    887
+  ],
+  "common_scale": {
+    "crop_per_cell": [
+      15,
+      30,
+      430,
+      423
+    ],
+    "scaled_size": [
+      76,
+      72
+    ],
+    "placement": [
+      2,
+      7
+    ]
+  },
+  "palette": "v7_palette_v1",
+  "color_mapping": "CIELAB D65 nearest Delta E 76; no dithering; reserved teeth override in manually located visible tooth bands",
+  "frame_reports": [
+    {
+      "expression": "grin",
+      "filename": "ricardo_portrait_grin.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        2,
+        8,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 11,
+      "reserved_color_pixels": 29,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "04d5ac145004d1f0907740807139b3279d961b2de32952f762dd24427ec5db95"
+    },
+    {
+      "expression": "serious",
+      "filename": "ricardo_portrait_serious.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        2,
+        8,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 0,
+      "reserved_color_pixels": 16,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "b183536c3e1f904cb200733cb4fb94003861715f1ff4430ece6aac8628ee43b2"
+    },
+    {
+      "expression": "laughing",
+      "filename": "ricardo_portrait_laughing.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        3,
+        8,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 21,
+      "reserved_color_pixels": 25,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "bb86ca910615a5819ea212c5897510e1e0a85289cda1680ee62cc38d2861fb75"
+    },
+    {
+      "expression": "disappointed",
+      "filename": "ricardo_portrait_disappointed.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        3,
+        9,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 0,
+      "reserved_color_pixels": 18,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "9300e31de70387c4b248b21a05e7feba9ed08ac86d3ea8ee857a92189188c0e9"
+    },
+    {
+      "expression": "hungry",
+      "filename": "ricardo_portrait_hungry.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        3,
+        8,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 47,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 1,
+      "reserved_color_pixels": 17,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "88420bb8c6218e6bf28541b3587ad46bfb5836d4c0bd0578796b750acd30230a"
+    },
+    {
+      "expression": "yawning",
+      "filename": "ricardo_portrait_yawning.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        2,
+        7,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 0,
+      "reserved_color_pixels": 5,
+      "detached_artifact_pixels_removed": 0,
+      "sha256": "3f647428aa63382133bc18a428158f3b17c38b4b5e651ad65fdbb6fd3864dc03"
+    },
+    {
+      "expression": "shouting",
+      "filename": "ricardo_portrait_shouting.png",
+      "size": [
+        80,
+        80
+      ],
+      "bbox_exclusive": [
+        3,
+        8,
+        77,
+        78
+      ],
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "opaque_colors": 46,
+      "edge_clear": true,
+      "explicit_teeth_pixels": 27,
+      "reserved_color_pixels": 45,
+      "detached_artifact_pixels_removed": 1,
+      "sha256": "1c6f21881a04dfe55d687d22bc5058ea2cb18e16ce08adaf448f652101db8126"
+    }
+  ],
+  "sheet_roundtrip": true,
+  "empty_eighth_cell": true,
+  "unique_portrait_count": 7,
+  "notes": [
+    "Native 80x80 HUD cells; no world-space anchor is assigned to portrait art.",
+    "Seven distinct expressions, not animation frames. Source poses illustrated separately; hair, stubble and shoulder highlights may vary.",
+    "Upper-chest crop is intentional; full hair is visible. No gameplay sprites modified.",
+    "HUD importer keys and any portrait-specific crop rules beyond 80x80 have not been provided; names/indexes are proposed.",
+    "Portrait palette maps warm mouth/tongue tones to existing colors; no new colors introduced."
+  ]
+}

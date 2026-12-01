@@ -70,18 +70,24 @@ function ricardoAnim(p) {
 function npcAnim(e) {
   const st = e.st;
   if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
-  if (['fall', 'ko', 'down', 'kod'].includes(st)) return ['ko', null];
+  // lying / airborne states pass through by name (fall, ko, down, kod); a sheet that only has "ko" still covers them via NPC_FALLBACK
   return [st, null];
 }
+// NPC sheets (enemies, bosses, civilians): state -> animation fallback chain, so a character with the required set
+// (idle, walk, hurt, ko) never drops to procedural art mid-fight. Checked before the general ANIM_FALLBACK.
+const NPC_FALLBACK = { strike: 'windup', windup: 'idle', recover: 'idle', ouch: 'hurt', stagger: 'hurt', hurt: 'idle', fall: 'ko', down: 'ko', kod: 'ko',
+  getup: 'idle', dizzy: 'kod', surrender: 'hurt', flee: 'walk', scared: 'flee', dismount: 'getup', ride: 'idle', rideaway: 'ride', flex: 'idle', charge: 'walk', slam: 'strike', nego: 'surrender', bidle: 'idle', taunt: 'idle' };
+// one-shot NPC animations (loop:false) play from the start of the state (e.stT) and hold their last frame (see drawFromSheet)
+function resolveNPCAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 10) n = NPC_FALLBACK[n] || ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
 // standing height in game px of an entity drawn from a sheet (manifest "height"), used for speech bubbles / effects; null = procedural
 function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height ? d.height : null; }
 function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; if (e.boss) return e.boss; if (e.kind === 'enemy') return e.etype; return 'civ_' + e.role; }
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
   const d = sheetFor(sheetKey(e)); if (!d) return false;
-  const [want, sync] = e.kind === 'ricardo' ? ricardoAnim(e) : npcAnim(e);
-  const name = resolveAnim(d, want); if (!name) return false;
-  const f = animFrame(d, name, e.kind === 'ricardo' ? e.p_animT || e.t : e.t, sync);
+  const rk = e.kind === 'ricardo', [want, sync] = rk ? ricardoAnim(e) : npcAnim(e);
+  const name = rk ? resolveAnim(d, want) : resolveNPCAnim(d, want); if (!name) return false;
+  const a = d.anims[name], f = animFrame(d, name, rk ? e.p_animT || e.t : (a.loop === false ? e.stT || 0 : e.t), sync);
   drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); return true;
 }
 // portraits.<who> (any speaker: ricardo, alcalde, secretaria, enemy types, bosses). Ricardo follows the active art: an experimental

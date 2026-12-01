@@ -1,0 +1,110 @@
+{
+ "jab": {
+  "choro_01_fight": {
+   "ref": "choro_01_fight",
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 45,
+   "frac": 1.13,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  },
+  "choro_01_stand": {
+   "ref": "choro_01_stand",
+   "anim": "punch",
+   "k": 2,
+   "tipAhead": 31.5,
+   "tipH": 50.6,
+   "tipTop": 53.5,
+   "tipBot": 48,
+   "dummyH": 50,
+   "frac": 1.01,
+   "zone": "ENCIMA",
+   "dmgEdge": 29.5
+  }
+ },
+ "cross": {
+  "choro_01_fight": {
+   "ref": "choro_01_fight",
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 45,
+   "frac": 1.16,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  },
+  "choro_01_stand": {
+   "ref": "choro_01_stand",
+   "anim": "cross",
+   "k": 2,
+   "tipAhead": 33.5,
+   "tipH": 52.2,
+   "tipTop": 55.5,
+   "tipBot": 48.5,
+   "dummyH": 50,
+   "frac": 1.04,
+   "zone": "ENCIMA",
+   "dmgEdge": 31.5
+  }
+ },
+ "kick": {
+  "choro_01_fight": {
+   "ref": "choro_01_fight",
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 45,
+   "frac": 0.97,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  },
+  "choro_01_stand": {
+   "ref": "choro_01_stand",
+   "anim": "kick",
+   "k": 3,
+   "tipAhead": 33.5,
+   "tipH": 43.8,
+   "tipTop": 51.5,
+   "tipBot": 35,
+   "dummyH": 50,
+   "frac": 0.88,
+   "zone": "CABEZA",
+   "dmgEdge": 37.5
+  }
+ },
+ "npc_fallback": {
+  "approach": "walk",
+  "windup": "idle",
+  "strike": "idle",
+  "recover": "idle",
+  "hurt": "hurt",
+  "ouch": "hurt",
+  "fall": "ko",
+  "down": "ko",
+  "getup": "idle",
+  "ko": "ko",
+  "kod": "ko",
+  "dizzy": "ko",
+  "surrender": "hurt",
+  "flee": "walk",
+  "stagger": "hurt",
+  "flex": "idle",
+  "dismount": "idle",
+  "ride": "idle",
+  "rideaway": "idle",
+  "nego": "hurt",
+  "slam": "idle",
+  "charge": "walk"
+ }
+}

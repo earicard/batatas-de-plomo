@@ -48,3 +48,10 @@ No animation mixes generations: each is entirely V7, a V7 alias (another whole V
 
 Unused delivered cells kept in the sheet for the lab: `jump` cell 1 (pre-launch crouch — the engine has no anticipation phase, so it is skipped in play rather than delaying the jump).
 Still needed for a full V7 Ricardo: slap, roundhouse, uppercut, jump kick, belly-slam, specials (lipazo, pechazo, barrigazo, batatazo, terremoto, volumen, nacional, mandarria), weapon swing, personality reactions (now aliased to relaxed), victory, belly-hit reaction, stance/reference, transitions `to_relaxed` / `to_fight` (optional), portraits.
+
+## Portraits and transitions (Preview 3, 2026-11-30)
+| Asset | Status |
+|---|---|
+| HUD / dialogue portraits (7: smirk, serious, laugh, sad, hungry, yawn, shout) | **V7 integrated** (`portraits.ricardo_v7`, `art/ricardo/sources/v7_hud_portraits/`) |
+| `to_relaxed` | timing set (570 ms), cells pending → instant swap |
+| `to_fight` | timing set (260 ms), cells pending → instant swap |

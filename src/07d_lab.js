@@ -13,6 +13,8 @@ const LAB_BG = ['plaza', 'chacao', 'panaderia', 'flat'], LAB_VIEW = ['live', 'ex
 const LAB_SCALES = [37, 44, 48, 52, 56, 60];
 // body zones as fractions of the target's height (feet = 0): where a blow lands
 const LAB_ZONES = [[0.84, 1.01, 'CABEZA|HEAD'], [0.74, 0.84, 'CUELLO|NECK'], [0.55, 0.74, 'PECHO|CHEST'], [0.36, 0.55, 'BARRIGA|BELLY'], [0.0, 0.36, 'PIERNAS|LEGS']];
+// approved concept references (manifest labRefs, cut from concept boards by tools/pipeline/concept_ref.py): lab contact tests only
+function labRefs() { return Object.entries(AM().labRefs || {}).filter(([k, r]) => ASSETS.img[r.image]); }
 function labZone(f) { if (f > 1.01) return 'ENCIMA|ABOVE'; const z = LAB_ZONES.find(([a, b]) => f >= a && f < b); return z ? z[2] : 'PIERNAS|LEGS'; }
 // leading tip of a cell (rightmost opaque column above the boots' rows) -> [game px ahead of the anchor, game px above the ground]
 function labTip(d, f) {
@@ -74,7 +76,7 @@ function labAct(c) {
   else if (c === 'KeyB' || c === 'bg') L.bg = (L.bg + 1) % LAB_BG.length;
   else if (c === 'KeyS' || c === 'seq') { L.seq = (L.seq + 1) % (LAB_SEQ.length + 1); L.t = 0; L.pause = false; }
   else if (c === 'KeyD' || c === 'dummy') L.dummy = !L.dummy;
-  else if (c === 'KeyH' || c === 'scale') { L.scaleI = (L.scaleI + 1) % (LAB_SCALES.length + 1); L.dummy = true; }
+  else if (c === 'KeyH' || c === 'scale') { L.scaleI = (L.scaleI + 1) % (LAB_SCALES.length + 1 + labRefs().length); L.dummy = true; }
   else if (c === 'KeyT' || c === 'tread') L.tread = !L.tread;
   else if (c === 'KeyP' || c === 'play') { const vk = labViews()[L.view], ex = vk === 'all' ? expKeys().slice(-1)[0] || null : vk === 'ricardo' ? null : vk; resetWorld(); G.lab = null; G.mode = 'play'; G.artKey = ex; G.p.x = 3010; G.p.y = 176; G.camX = 2830; G.zoom = 1; AU.init(); AU.cur = null; updateMusic(); announce(ex ? artLabel(ex) + ' · F2' : 'PLAZA ALTAMIRA', '#80ffff'); }
   else if (c === 'Escape' || c === 'exit') { G.lab = null; G.zoom = 1; G.artKey = (AM().milestone || {}).artKey || null; toTitle(); }
@@ -112,11 +114,13 @@ function labDraw(key, name, x, y, label) {
     const hit = LAB_HIT[nm]; if (hit) { g.fillStyle = 'rgba(255,150,30,0.35)'; g.fillRect(x + hit[0], y - 50, hit[1] - hit[0], 30); }
     if (hit && L.dummy && (labViews()[L.view] !== 'all' || expKeys().length < 2)) {   // a real enemy whose centre sits at the furthest distance the engine still counts as a hit
       const e = L._dummy || (L._dummy = mkEnemy('choro', 0, 0, null)); e.x = x + hit[1] + (e.w || 6) * 0.5 + G.camX; e.y = y; e.dir = -1; e.st = 'idle'; e.flash = 0; e.t = 0;
-      const tH = L.scaleI ? LAB_SCALES[L.scaleI - 1] : 0, base = e.look.lH + e.look.tH + e.look.hH, sc = tH ? tH / base : 1, ex = Math.round(e.x - G.camX);
-      g.save(); g.translate(ex, y); g.scale(sc, sc); g.translate(-ex, -y); drawEntity(e); g.restore();
+      const ref = L.scaleI > LAB_SCALES.length ? labRefs()[L.scaleI - LAB_SCALES.length - 1] : null;
+      const tH = ref ? ref[1].poseHeight : L.scaleI ? LAB_SCALES[L.scaleI - 1] : 0, base = e.look.lH + e.look.tH + e.look.hH, sc = ref ? 1 : tH ? tH / base : 1, ex = Math.round(e.x - G.camX);
+      if (ref) { const R = ref[1], im = ASSETS.img[R.image], den = R.density || 2; drawShadow(ex, y, 0, 8); g.drawImage(im, Math.round(ex - R.anchor[0] / den), Math.round(y - R.anchor[1] / den), im.width / den, im.height / den); drawText(g, R.label + ' (' + tr('CONCEPTO|CONCEPT') + ')', ex, y + 15, '#ffb0ff', { align: 'c', ol: '#000' }); }
+      else { g.save(); g.translate(ex, y); g.scale(sc, sc); g.translate(-ex, -y); drawEntity(e); g.restore(); }
       drawText(g, 'MAX', x + hit[1] + 3, y + 6, '#ffb060', { align: 'c', ol: '#000' });
       if (tH) {   // scale test overlays: target height, body zones, dummy ground anchor, damage-registration edge, actual contact point
-        const dh = Math.round(base * sc), right = ex + 10;
+        const dh = ref ? Math.round(tH) : Math.round(base * sc), right = ex + 10;
         P(g, ex - 12, y - dh, 24, 1, '#ffffff'); drawText(g, dh + 'px', right + 2, y - dh - 3, '#fff', { ol: '#000' });
         LAB_ZONES.forEach(([a, b], zi) => P(g, right, Math.round(y - dh * b), 2, Math.max(1, Math.round(dh * (b - a))), ['#ff6060', '#ffa040', '#60d0ff', '#ffe040', '#80ff80'][zi]));
         P(g, ex - 3, y, 7, 1, '#40a0ff'); P(g, ex, y - 2, 1, 5, '#40a0ff');
@@ -126,7 +130,7 @@ function labDraw(key, name, x, y, label) {
           const tx = Math.round(x + tip[0]), ty = Math.round(y - air - tip[1]);
           P(g, tx - 4, ty, 9, 1, '#ff2020'); P(g, tx, ty - 4, 1, 9, '#ff2020'); P(g, tx - 1, ty - 1, 3, 3, '#ffff60');
           const frac = tip[1] / dh, zone = labZone(frac);
-          L._contact = { anim: nm, k: fi.k, tipAhead: tip[0], tipH: +tip[1].toFixed(1), tipTop: +tip[2].toFixed(1), tipBot: +tip[3].toFixed(1), dummyH: dh, frac: +frac.toFixed(2), zone: tr(zone), dmgEdge: hit[1] + 3.5 };
+          L._contact = { ref: ref ? ref[0] : null, anim: nm, k: fi.k, tipAhead: tip[0], tipH: +tip[1].toFixed(1), tipTop: +tip[2].toFixed(1), tipBot: +tip[3].toFixed(1), dummyH: dh, frac: +frac.toFixed(2), zone: tr(zone), dmgEdge: hit[1] + 3.5 };
           drawText(g, `${tr('CONTACTO|CONTACT')} ${tip[1].toFixed(0)}px = ${Math.round(frac * 100)}% ${tr(zone)}`, W / 2, 40, frac > 1.01 ? '#ff6060' : '#80ff80', { align: 'c', ol: '#000' });
         }
       }

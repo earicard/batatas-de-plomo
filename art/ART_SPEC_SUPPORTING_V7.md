@@ -6,6 +6,8 @@
 
 **Scale targets:** `art/scale/v7_character_scale.json`
 
+**CHORO_01 (approved, first illustrated enemy):** complete engineering spec in `art/ART_SPEC_CHORO_V7.md` (cell 176×128, anchor [80,120], density 2, height 50, fighting stance 46–48). Enemy sheets may set `kodHead` and use `loop: false` one-shots timed by state.
+
 ## Common rules (all character sheets)
 - PNG sheet, cells in rows, **density 2** (sheet px = 2 × game px), **binary alpha**, characters **facing right** (the engine mirrors them), nothing touching the cell edge.
 - `anchor` = `[x, y]` in sheet px: the point between the feet on the ground. Standing frames have their feet on `anchor.y` (±2 px); lying frames (`ko`, `down`, `kod`, `fall`) are exempt.

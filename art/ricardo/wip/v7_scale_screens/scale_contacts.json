@@ -1,6 +1,7 @@
 {
  "jab": {
   "37": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -13,6 +14,7 @@
    "dmgEdge": 29.5
   },
   "44": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -25,6 +27,7 @@
    "dmgEdge": 29.5
   },
   "48": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -37,6 +40,7 @@
    "dmgEdge": 29.5
   },
   "52": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -49,6 +53,7 @@
    "dmgEdge": 29.5
   },
   "56": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -61,6 +66,7 @@
    "dmgEdge": 29.5
   },
   "60": {
+   "ref": null,
    "anim": "punch",
    "k": 2,
    "tipAhead": 31.5,
@@ -75,6 +81,7 @@
  },
  "cross": {
   "37": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -87,6 +94,7 @@
    "dmgEdge": 31.5
   },
   "44": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -99,6 +107,7 @@
    "dmgEdge": 31.5
   },
   "48": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -111,6 +120,7 @@
    "dmgEdge": 31.5
   },
   "52": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -123,6 +133,7 @@
    "dmgEdge": 31.5
   },
   "56": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -135,6 +146,7 @@
    "dmgEdge": 31.5
   },
   "60": {
+   "ref": null,
    "anim": "cross",
    "k": 2,
    "tipAhead": 33.5,
@@ -149,6 +161,7 @@
  },
  "kick": {
   "37": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,
@@ -161,6 +174,7 @@
    "dmgEdge": 37.5
   },
   "44": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,
@@ -173,6 +187,7 @@
    "dmgEdge": 37.5
   },
   "48": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,
@@ -185,6 +200,7 @@
    "dmgEdge": 37.5
   },
   "52": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,
@@ -197,6 +213,7 @@
    "dmgEdge": 37.5
   },
   "56": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,
@@ -209,6 +226,7 @@
    "dmgEdge": 37.5
   },
   "60": {
+   "ref": null,
    "anim": "kick",
    "k": 3,
    "tipAhead": 33.5,

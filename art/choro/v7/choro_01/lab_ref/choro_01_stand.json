@@ -1,0 +1,12 @@
+{
+ "image": "choro_01_stand.png",
+ "density": 2,
+ "anchor": [
+  27,
+  100
+ ],
+ "standHeight": 50.0,
+ "poseHeight": 50.0,
+ "scale": 0.3788,
+ "note": "concept reference cut from an approved presentation board, for lab contact tests only; not a game sprite"
+}

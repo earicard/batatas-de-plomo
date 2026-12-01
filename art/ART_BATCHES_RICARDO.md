@@ -8,6 +8,11 @@
 - Consolidated V7: idle, relaxed, walk, run, jump, land, jab, cross, front kick — inventory `art/ricardo/V7_ANIMATION_INVENTORY.md`.
 - Optional next: `to_relaxed` / `to_fight` (2–3 cells, feet planted), landing cell 2 closer to the fighting idle stance.
 
+## Preview 3 — HUD portraits, A3 timing, CHORO_01 (2026-11-30) — `art/ricardo/wip/v7_p3_REVIEW.md`
+- **V7 HUD portraits integrated** (7 expressions, `portraits.ricardo_v7`; game names smirk/serious/laugh/sad/hungry/yawn/shout → grin/serious/laughing/disappointed/hungry/yawning/shouting). Used for HUD + dialogue whenever V7 art is active.
+- **A3 authoritative timing:** `to_relaxed` 570 ms, `to_fight` 260 ms (`art/ricardo/timing/v7_defaults.json`); cells still to be delivered as separate transparent cells (board frames are not production cells). Visual only, interruptible, no input delay.
+- **CHORO_01 approved** (design B tank top; design A windbreaker = future variant), concept references in the lab; full engineering spec `art/ART_SPEC_CHORO_V7.md`. Ricardo's attack revision waits until the choro is in game at final scale.
+
 ## Preview 2 — character scale + revised contact heights (2026-11-30) — `art/ricardo/wip/v7_arcade_p2_REVIEW.md`
 - **Future scale (experimental targets, `art/scale/v7_character_scale.json`):** Ricardo 67 · civilians 46–50 · choros 48–52 (50–52 preferred) · malandros 50–54 · gym bros 54–60 · jefecitos 62–76 · major bosses 70–88 game px. NPCs are not resized yet; hitboxes unchanged.
 - **Revised contact heights (standard target = 50 px opponent; supersedes the interim 30–36 px request):** jab 42–46 (cell y 68–76), cross 40–45 (70–80), front kick 24–30 (100–112), slap 42–46, roundhouse 40–46, uppercut 38–46 rising, jumpkick 30–40. Reach unchanged (jab ≈ 31.5, cross ≈ 33.5, kick ≈ 33.5 game px). Lab scale test: current jab/cross land on or above the head of 44–52 px targets, kick on the head of 44–52 px.

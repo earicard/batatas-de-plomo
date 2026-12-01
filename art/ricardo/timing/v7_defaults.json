@@ -45,5 +45,13 @@
     0.3
    ]
   }
+ },
+ "to_relaxed": {
+  "cycle": 0.57,
+  "note": "A3 authoritative (art dept 2026-11-30): fighting -> relaxed one-shot total 570 ms; split evenly over the delivered cells unless the batch gives durations"
+ },
+ "to_fight": {
+  "cycle": 0.26,
+  "note": "A3 authoritative: relaxed -> fighting one-shot total 260 ms"
  }
 }

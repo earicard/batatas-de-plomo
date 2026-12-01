@@ -13,7 +13,7 @@ def ok(c, m):
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1152, 'height': 648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p2.html#lab'); pg.reload(); time.sleep(2); ev = pg.evaluate
+    pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html#lab'); pg.reload(); time.sleep(2); ev = pg.evaluate
     ok(ev("__G.mode") == 'lab', 'lab opens (#lab)')
     views = ev("['all','ricardo'].concat(__B.expKeys())")
     ev(f"__G.lab.view={views.index('ricardo_exp')}; __G.lab.pause=true; __G.lab.dummy=true; __G.lab.guides=true; __G.lab.zoom=2; __G.lab.bg=0")

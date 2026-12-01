@@ -7,7 +7,7 @@ M = {}
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
     ctx = b.new_context(viewport={'width': 1152, 'height': 648}, record_video_dir=VID, record_video_size={'width': 1152, 'height': 648}); pg = ctx.new_page()
-    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p2.html'); time.sleep(1.8); ev = pg.evaluate; kb = pg.keyboard
+    T0 = time.time(); pg.goto('file:///home/claude/batatas/dist/preview_v7_arcade_p3.html'); time.sleep(1.8); ev = pg.evaluate; kb = pg.keyboard
     ev("localStorage.removeItem('batatas_plomo_v1_v7preview')"); pg.reload(); time.sleep(1.8)
     pg.screenshot(path=f'{OUT}/title_preview2.png')
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.5); kb.press('Escape'); time.sleep(1.0)

@@ -1,0 +1,75 @@
+{
+  "cell_size": [
+    80,
+    80
+  ],
+  "palette": "v7_palette_v1",
+  "alpha": "binary",
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "order": [
+      "grin",
+      "serious",
+      "laughing",
+      "disappointed",
+      "hungry",
+      "yawning",
+      "shouting",
+      null
+    ]
+  },
+  "strip_order": [
+    "grin",
+    "serious",
+    "laughing",
+    "disappointed",
+    "hungry",
+    "yawning",
+    "shouting"
+  ],
+  "portraits": {
+    "grin": {
+      "file": "portraits_80x80/ricardo_portrait_grin.png",
+      "index": 0,
+      "column": 0,
+      "row": 0
+    },
+    "serious": {
+      "file": "portraits_80x80/ricardo_portrait_serious.png",
+      "index": 1,
+      "column": 1,
+      "row": 0
+    },
+    "laughing": {
+      "file": "portraits_80x80/ricardo_portrait_laughing.png",
+      "index": 2,
+      "column": 2,
+      "row": 0
+    },
+    "disappointed": {
+      "file": "portraits_80x80/ricardo_portrait_disappointed.png",
+      "index": 3,
+      "column": 3,
+      "row": 0
+    },
+    "hungry": {
+      "file": "portraits_80x80/ricardo_portrait_hungry.png",
+      "index": 4,
+      "column": 0,
+      "row": 1
+    },
+    "yawning": {
+      "file": "portraits_80x80/ricardo_portrait_yawning.png",
+      "index": 5,
+      "column": 1,
+      "row": 1
+    },
+    "shouting": {
+      "file": "portraits_80x80/ricardo_portrait_shouting.png",
+      "index": 6,
+      "column": 2,
+      "row": 1
+    }
+  }
+}

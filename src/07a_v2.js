@@ -9,7 +9,7 @@ Object.assign(ACH, {
   natural: '100% Natural, Presuntamente|100% Natural, Allegedly', cardio: 'Cero Cardio, Cero Daño|Zero Cardio, Zero Damage', metroviaje: 'Usuario Frecuente del Metro|Frequent Metro Rider',
 });
 function qi(prefix) { const i = QA.findIndex(q => q[0].startsWith(prefix)); return i < 0 ? 0 : i; }
-function portraitEx() { const p = G.p; if (!p) return 'smirk'; if (p.jigT > 0) return 'sad'; if (G.combo >= 5 || p.react === 'laugh' || p.react === 'pat') return 'laugh'; if (G.boss || p.st === 'atk') return 'serious'; if (G.foodBuff > 0) return 'hungry'; if (p.react === 'yawn') return 'yawn'; return 'smirk'; }
+function portraitEx() { const p = G.p; if (!p) return 'smirk'; if (p.jigT > 0) return 'sad'; if (G.combo >= 5 || p.react === 'laugh' || p.react === 'pat') return 'laugh'; if (p.st === 'atk' && p.atk && p.atk.A && (p.atk.A.big || p.atk.A.ult)) return 'shout'; if (G.boss || p.st === 'atk') return 'serious'; if (G.foodBuff > 0) return 'hungry'; if (p.react === 'yawn') return 'yawn'; return 'smirk'; }
 function drawImpact(im) {
   const x = Math.round(im.x - G.camX), y = Math.round(im.y), k = im.t / 0.18, r = 8 + k * 16;
   for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3, rr2 = i % 2 ? r * 0.55 : r; for (let d = 4; d < rr2; d += 1.5) P(g, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, 2, 2, d > rr2 * 0.6 ? '#ff9020' : '#fff4a0'); }
