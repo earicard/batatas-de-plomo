@@ -73,13 +73,19 @@ function npcAnim(e) {
   // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
   // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
   if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
+  // friendly NPCs standing still: conversation (in a talk or speaking a bubble), phone, shop work — each falls back to idle
+  if (e.kind === 'npc' && (st === 'idle' || st === 'walk') && !e.moving) {
+    if ((G.talk && G.talk.who && G.talk.who.includes(e)) || G.bubbles.some(b => b.e === e)) return ['talk', null];
+    if (e.phoneIdle) return ['phone', null];
+    if (e.role === 'staff' && e.fixed) return ['work', null];
+  }
   // lying / airborne states pass through by name (fall, ko, down, kod); a sheet that only has "ko" still covers them via NPC_FALLBACK
   return [st, null];
 }
 // NPC sheets (enemies, bosses, civilians): state -> animation fallback chain, so a character with the required set
 // (idle, walk, hurt, ko) never drops to procedural art mid-fight. Checked before the general ANIM_FALLBACK.
 const STRIKE_HOLD = 0.12;
-const NPC_FALLBACK = { strike: 'windup', windup: 'idle', recover: 'idle', ouch: 'hurt', stagger: 'hurt', hurt: 'idle', fall: 'ko', down: 'ko', kod: 'ko',
+const NPC_FALLBACK = { talk: 'idle', phone: 'idle', work: 'idle', dance: 'idle', strike: 'windup', windup: 'idle', recover: 'idle', ouch: 'hurt', stagger: 'hurt', hurt: 'idle', fall: 'ko', down: 'ko', kod: 'ko',
   getup: 'idle', dizzy: 'kod', surrender: 'hurt', flee: 'walk', scared: 'flee', dismount: 'getup', ride: 'idle', rideaway: 'ride', flex: 'idle', charge: 'walk', slam: 'strike', nego: 'surrender', bidle: 'idle', taunt: 'idle' };
 // one-shot NPC animations (loop:false) play from the start of the state (e.stT) and hold their last frame (see drawFromSheet)
 function resolveNPCAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] && g++ < 10) n = NPC_FALLBACK[n] || ANIM_FALLBACK[n]; return n && d.anims[n] ? n : null; }
@@ -87,7 +93,23 @@ function resolveNPCAnim(d, name) { let n = name, g = 0; while (n && !d.anims[n] 
 function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height ? d.height : null; }
 // experimental V7 builds: while V7 art is active (G.artKey), a character with a "<key>_v7" sheet uses it (whole character, every state);
 // F2 back to live art shows the live/procedural character again, so generations never mix
-function sheetKey(e) { if (e.kind === 'ricardo') return 'ricardo'; const k = e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + e.role; if (G.artKey && (AM().characters || {})[k + '_v7']) return k + '_v7'; return k; }
+// e.sheet overrides the key (e.g. a shop's own baker); civilians default to civ_<look kind> (shop staff) or civ_<role>;
+// a sheet may list "variants" (other sheet keys): each NPC picks one by id, so a crowd of the same role is not identical
+function sheetKey(e) {
+  if (e.kind === 'ricardo') return 'ricardo';
+  const C = AM().characters || {}; let k = e.sheet || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));
+  if (G.artKey && C[k + '_v7']) k += '_v7';
+  const vs = C[k] && C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }
+  return k;
+}
+// street dogs (ambient companions; sheet "dog", V7 "dog_v7", optional variants): stand / walk / rest from the owner's movement only — no animal AI
+function drawDogSheet(e, x, y) {
+  const C = AM().characters || {}; let k = G.artKey && C.dog_v7 ? 'dog_v7' : C.dog ? 'dog' : null; if (!k) return false;
+  const vs = C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }
+  const d = sheetFor(k); if (!d) return false;
+  const want = e.moving ? 'walk' : (e.st === 'idle' && e.stT > 4 ? 'rest' : 'stand'), name = [want, 'stand', 'idle'].find(n => d.anims[n]); if (!name) return false;
+  drawSheetFrame(g, d, animFrame(d, name, G.t + (e.id || 0) * 0.37, null), x, y, e.dir, false); return true;
+}
 // returns true if the entity was drawn from a sheet
 function drawFromSheet(e, x, y, white) {
   const d = sheetFor(sheetKey(e)); if (!d) return false;
@@ -95,7 +117,9 @@ function drawFromSheet(e, x, y, white) {
   let name = rk ? resolveAnim(d, want) : resolveNPCAnim(d, want);
   if (!rk && tAt != null && name !== want) { name = resolveNPCAnim(d, e.st); }   // the held pose is missing: plain state art
   if (!name) return false;
-  const a = d.anims[name], f = animFrame(d, name, rk ? e.p_animT || e.t : tAt != null && name === want ? tAt : (a.loop === false ? e.stT || 0 : e.t), sync);
+  // looping locomotion with a manifest "speed" (game px/s the cycle was drawn for) plays faster/slower with the entity's real speed
+  const a = d.anims[name], mv = rk || !a.speed ? 0 : e.st === 'flee' ? 120 : e.st === 'scared' ? 90 : (e.spd || 0), tl = mv ? e.t * mv / a.speed : e.t;
+  const f = animFrame(d, name, rk ? e.p_animT || e.t : tAt != null && name === want ? tAt : (a.loop === false ? e.stT || 0 : tl), sync);
   drawSheetFrame(g, d, f, x, y, e.dir, white); e._hand = sheetHand(d, name, f); e._an = name; e._fi = f.i; return true;
 }
 // portraits.<who> (any speaker: ricardo, alcalde, secretaria, enemy types, bosses). Ricardo follows the active art: an experimental

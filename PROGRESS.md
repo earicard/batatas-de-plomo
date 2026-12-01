@@ -1,6 +1,10 @@
 # PROGRESS — Batatas de Plomo
 
-Last update: 2026-11-30 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
+Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
+
+## Preview 4 acceptance + art-department specs (2026-12-01; production and P4 unchanged)
+- Preview 4 preserved in `releases/`. New specs for the artwork department: `art/ART_SPEC_CIVILIANS_V7.md` (cell 176×128 anchor [80,120], heights, engine states → anim names, minimum set idle/walk/talk/flee/hurt/ko, per-shop sheets, variants, fallback), `art/ART_SPEC_DOGS_V7.md` (stand/walk/rest only), `art/ART_SPEC_ENVIRONMENTS_V7.md` (Plaza Altamira reference, layer ids, parallax, door x positions, walkable band, authenticity requirement); `art/ART_SPEC_CHORO_V7.md` §9 (C1 kept; walk fix, C2/C3).
+- Engine prep only (render; no new mechanics): `sheetKey` honours `e.sheet`, `lookKind`, `"variants"`; civilians get `talk`/`phone`/`work` anims (fallback idle); locomotion anims with `"speed"` scale playback to the actual walk/flee speed; `drawDogSheet` (`dog`/`dog_v7`, stand/walk/rest) with procedural fallback. Regression: all V7 + core suites pass; hp stays Infinity.
 
 ## V7 Arcade Transformation Preview 4: first fully illustrated fight (experimental, 2026-11-30; live unchanged)
 - `dist/preview_v7_arcade_p4.html` (Preview 3 kept in `releases/`): CHORO_01 C1 (23 cells) as `characters.choro_v7`, used for every choro while V7 art is active (F2 = live choros). All states drawn from the sheet; strike contact held 0.12 s into `ouch` (presentation only); 4-enemy fights at 61 fps.

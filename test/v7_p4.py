@@ -35,9 +35,12 @@ with sync_playwright() as pw:
     k = ev("(()=>{const e=__G.sc.ents.find(e=>e.kind==='enemy'); return [__B.sheetKey(e), e._an]})()")
     ok(k[0] == 'choro_v7' and k[1] in ('idle', 'walk'), f'choro drawn from the V7 sheet in V7 mode {k}')
     # ---------- 2. enemy attack cycle against Ricardo (AI unchanged): windup 0.38, strike 0.25 (hit test at 0.06), recover 0.4 / ouch / bounce
-    clear(); spawn(1, 40); mark('attack')
-    ev("(()=>{const e=__G.sc.ents.find(e=>e.kind==='enemy'); e.cd=0})()")
-    rec = record(lambda: time.sleep(2.2))
+    mark('attack')
+    for attempt in range(5):   # 35 % of landed punches bounce off the belly into a fall instead of "ouch": retry until an ouch is seen
+        clear(); spawn(1, 40)
+        ev("(()=>{const e=__G.sc.ents.find(e=>e.kind==='enemy'); e.cd=0})()")
+        rec = record(lambda: time.sleep(2.2))
+        if any(x['es'] and x['es'][0]['st'] == 'ouch' for x in rec): break
     st = [(x['es'][0]['st'], x['es'][0]['an']) for x in rec if x['es']]; seq = [s for i, s in enumerate(st) if i == 0 or s != st[i - 1]]
     print('  attack cycle', seq)
     ok(any(s == ('windup', 'windup') for s in seq) and any(s == ('strike', 'strike') for s in seq), 'windup and strike play their own V7 animations')

@@ -45,7 +45,7 @@ function newScene(id) {
   }
   if (id === 'castellana') return newCastellana();
   const bg = INTERIORS[id], s = { id, w: bg.width, top: 152, bot: 206, bg, ents: [], props: [], picks: [], proj: [], motos: [], birds: [], carts: [], spots: [], exitX: IEXIT[id], music: IMUSIC[id], name: INAMES[id], parent: IPARENT[id] || 'street' };
-  const staff = (x, role, o) => { const e = mkCiv(x, 152, role, Object.assign({ fixed: true, st: 'idle', role: 'staff', faceDir: 1 }, o)); e.look = mkPerson(o && o.look || 'staff'); s.ents.push(e); return e; };
+  const staff = (x, role, o) => { const e = mkCiv(x, 152, role, Object.assign({ fixed: true, st: 'idle', role: 'staff', faceDir: 1 }, o)); e.lookKind = o && o.look || 'staff'; e.look = mkPerson(e.lookKind); s.ents.push(e); return e; };
   const cust = n => { for (let i = 0; i < n; i++) s.ents.push(mkCiv(rr(40, s.w - 40), rr(s.top, s.bot), pick(ROLES), { home: s.w / 2 })); };
   if (V3_INTERIORS[id]) { V3_INTERIORS[id](s, staff, cust); return s; }
   if (id === 'panaderia') {
@@ -545,7 +545,7 @@ function drawEntity(e) {
   }
   g.restore();
   if (e.st === 'kod' || e.st === 'dizzy') { const sd = e.kind !== 'ricardo' && sheetFor(sheetKey(e)), kh = sd && sd.kodHead; let hx = e.st === 'dizzy' ? x : x - e.dir * (e.look.tH + 4), hy = e.st === 'dizzy' ? y - headH(e) - 2 : y - 12; if (kh && e.st === 'kod') { hx = x + e.dir * kh[0]; hy = y - kh[1]; } /* sheet art: manifest kodHead [ahead, up] game px */ for (let i = 0; i < 3; i++) { const a = G.t * 5 + i * 2.1; P(g, hx + Math.cos(a) * 7, hy + Math.sin(a) * 2, 2, 2, '#ffe040'); } if (e.st === 'kod' && Math.floor(G.t * 2) % 2) drawText(g, 'Z', hx + 6, hy - 10, '#fff', { ol: '#222' }); }
-  if (e.dog) { const dx = Math.round((e.dogX || e.x) - G.camX); drawDog(g, dx, e.y + 4, e.dir, G.t, e.dog); }
+  if (e.dog) { const dx = Math.round((e.dogX || e.x) - G.camX); if (!drawDogSheet(e, dx, e.y + 4)) drawDog(g, dx, e.y + 4, e.dir, G.t, e.dog); }
   if (e.giver && missionAvail(e.giver) && Math.floor(G.t * 3) % 2) drawText(g, '!', x, y - headH(e) - 10, '#ffe040', { ol: '#000' });
   if (e.kind === 'enemy' && !e.boss && e.hp < e.maxhp && !e.counted && e.st !== 'flee') { P(g, x - 8, y - headH(e) - 5, 16, 2, '#400'); P(g, x - 8, y - headH(e) - 5, Math.max(0, Math.round(16 * e.hp / e.maxhp)), 2, '#f44'); }
 }

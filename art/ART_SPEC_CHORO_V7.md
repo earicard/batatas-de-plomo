@@ -124,3 +124,17 @@ Fallback chain: `strike` → `windup` → `idle`, `recover` → `idle`, `ouch` �
 2. **C2 — knockdowns:** `fall`, `down`, `getup`, `kod`, `dizzy`.
 3. **C3 — comedy and exits:** `ouch`, `surrender`, `flee`.
 4. **Then:** the windbreaker variant, portraits (`portraits.choro`: neutral, cocky, hurt, scared) for dialogue lines.
+
+## 9. CHORO_01 maintenance: required corrections and next batches (recorded 2026-11-30)
+The C1 implementation is preserved as it is: Preview 4, `characters.choro_v7`. The items below are for the following art batches. None is an engine change.
+
+| # | Item | Current (C1) | Required |
+|---|---|---|---|
+| 1 | **Walk correction** | the planted foot stays still in the cell, so it slides forward about 3.7 game px per 80 ms cell at the engine's 46 px/s | the planted foot moves **back about 7.4 sheet px per 0.08 s cell** through each contact phase (46 px/s × 2 × 0.08). Keep 8 cells, 0.64 s, the guard up and the walking height (48–50); optionally crouch 1–2 px to blend with the 47 px stance. Declare `"speed": 46` in the manifest so the engine also scales the cycle when the walk is reused at other speeds |
+| 2 | **Knockdown poses** (C2) | `fall`, `down` and `kod` reuse the KO lying cells | `fall` (1–2, airborne, flung back), `down` (1–2, lying dazed but conscious, 0.8 s), `kod` (1–2, unconscious, eyes X; `kodHead` for the engine stars), `getup` (2–3, 0.35 s, no loop) |
+| 3 | **Dizzy** (C2) | `dizzy` reuses the lying KO: he stays down 1 s, then pops up to flee | standing woozy sway, 2–4 cells, 1.0 s loop; engine stars above the head |
+| 4 | **Hurt-hand reaction** (C3) | `ouch` = 0.12 s held strike contact, then `hurt` | `ouch`, 2–4 cells, 1.0 s loop: shaking the punching hand, hopping in pain after hitting Ricardo's belly |
+| 5 | **Surrender** (C3) | reuses `hurt` | hands up, pleading; 2 cells, 2.6 s state |
+| 6 | **Fleeing** (C3) | reuses `walk`; at 120 px/s it slides heavily | scared sprint, 6 cells, foot-matched at **120 px/s** (`"speed": 120`), arms flailing, drawn facing the travel direction |
+| 7 | Palette | `choro_palette_v1_candidate` passes | approve as `choro_palette_v1` once C2 confirms it in lying poses |
+| 8 | Windbreaker variant (design A) and `portraits.choro` | — | after C3: same cells as a variant sheet (`"variants"`), plus portraits (neutral, cocky, hurt, scared) |
