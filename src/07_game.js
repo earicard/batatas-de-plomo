@@ -571,21 +571,23 @@ function drawPick(pk) {
 function drawSkyAndBack(sc) {
   if (!sc.outdoor) { if (!drawLayersById(sc.id, 'room')) g.drawImage(sc.bg, Math.round(G.camX), 0, W, H, 0, 0, W, H); if (sc.live) sc.live(); drawExtraLayers(sc.id, false); return; }
   const [top, bot] = skyCols(G.day), nt = nightness(G.day);
+  // fully illustrated screen (district art covers every column): skip the hidden procedural sky / Ávila / skyline / street draws
+  const covered = coversScreen(illustratedSpans(sc.id)); if (covered) return drawStreetRest(nt, top, true);
   if (drawLayersById(sc.id, 'sky')) return drawStreetRest(nt, top);
   const gr = g.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, G.rain > 0 ? mix(top, '#606878', 0.6) : top); gr.addColorStop(1, G.rain > 0 ? mix(bot, '#8890a0', 0.6) : bot); g.fillStyle = gr; g.fillRect(0, 0, W, 132);
   if (nt > 0.3) { const r = srand(9); g.fillStyle = `rgba(255,255,255,${nt * 0.8})`; for (let i = 0; i < 50; i++) { const sx = (r() * W * 2 - G.camX * 0.02) % W; g.fillRect(Math.round((sx + W) % W), Math.round(r() * 80), 1, 1); } }
   drawStreetRest(nt, top);
 }
-function drawStreetRest(nt, top) {
+function drawStreetRest(nt, top, hidden) {
   const sc = G.sc, sid = sc.id, pc = G.camX + (sc.pOff || 0);
-  const k = ((G.day - 0.22) / 0.62); if (!bgLayers(sid).some(L => L.id === 'sky') && k > 0 && k < 1) { const sx = 30 + k * (W - 60), sy = 100 - Math.sin(k * Math.PI) * 80; g.fillStyle = '#fff4c0'; g.fillRect(sx - 5, sy - 5, 10, 10); g.fillRect(sx - 7, sy - 3, 14, 6); g.fillRect(sx - 3, sy - 7, 6, 14); }
+  const k = ((G.day - 0.22) / 0.62); if (hidden) { /* sun / moon behind the art */ } else if (!bgLayers(sid).some(L => L.id === 'sky') && k > 0 && k < 1) { const sx = 30 + k * (W - 60), sy = 100 - Math.sin(k * Math.PI) * 80; g.fillStyle = '#fff4c0'; g.fillRect(sx - 5, sy - 5, 10, 10); g.fillRect(sx - 7, sy - 3, 14, 6); g.fillRect(sx - 3, sy - 7, 6, 14); }
   else { const k2 = ((G.day + 0.16) % 1) / 0.38; const mx = 40 + k2 * (W - 80), my = 90 - Math.sin(k2 * Math.PI) * 60; g.fillStyle = '#f0f0e0'; g.fillRect(mx - 4, my - 4, 8, 8); g.fillStyle = top; g.fillRect(mx - 1, my - 5, 6, 7); }
-  if (!drawLayersById(sid, 'clouds')) for (const c of G.clouds) { const cx = Math.round(((c.x - G.camX * 0.04 + G.t * c.s) % (W + 80) + W + 80) % (W + 80) - 40); g.fillStyle = G.rain > 0 ? '#8a90a0' : nt > 0.5 ? '#3a4060' : '#ffffff'; g.fillRect(cx, c.y, c.w, 5); g.fillRect(cx + 4, c.y - 3, c.w - 10, 3); g.fillRect(cx + c.w * 0.3, c.y - 6, c.w * 0.35, 3); }
-  if (G.flock) { G.flock.t += 1 / 60; G.flock.x += 1.2; for (let i = 0; i < 6; i++) drawBird(g, G.flock.x - G.camX + i * 14 - (i % 2) * 6, 40 + (i % 3) * 8 + Math.sin(G.flock.t * 3 + i) * 3, G.t + i * 0.3, 'guaca'); if (G.flock.x - G.camX > W + 100) G.flock = null; }
-  if (!drawLayersById(sid, 'avila')) { g.drawImage(AVILA_FAR, Math.round(pc * 0.04), 0, W, 130, 0, -4, W, 130); g.drawImage(AVILA, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); }
-  g.fillStyle = nt > 0.5 ? 'rgba(120,130,170,0.18)' : 'rgba(255,255,255,0.35)'; for (let i = 0; i < 7; i++) { const cx = Math.round(((i * 97 + G.t * 4 - G.camX * 0.06) % (W + 120) + W + 120) % (W + 120) - 60); g.fillRect(cx, 58 + (i % 3) * 6, 46 + (i % 2) * 20, 4); g.fillRect(cx + 8, 55 + (i % 3) * 6, 28, 3); }
-  if (!drawLayersById(sid, 'skyline')) g.drawImage(SKYLINE, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE);
-  if (!drawLayersById(sid, 'street')) g.drawImage(sc.cv, Math.round(G.camX), 0, W, H, 0, 0, W, H);
+  if (!hidden && !drawLayersById(sid, 'clouds')) for (const c of G.clouds) { const cx = Math.round(((c.x - G.camX * 0.04 + G.t * c.s) % (W + 80) + W + 80) % (W + 80) - 40); g.fillStyle = G.rain > 0 ? '#8a90a0' : nt > 0.5 ? '#3a4060' : '#ffffff'; g.fillRect(cx, c.y, c.w, 5); g.fillRect(cx + 4, c.y - 3, c.w - 10, 3); g.fillRect(cx + c.w * 0.3, c.y - 6, c.w * 0.35, 3); }
+  if (G.flock) { G.flock.t += 1 / 60; G.flock.x += 1.2; if (!hidden) for (let i = 0; i < 6; i++) drawBird(g, G.flock.x - G.camX + i * 14 - (i % 2) * 6, 40 + (i % 3) * 8 + Math.sin(G.flock.t * 3 + i) * 3, G.t + i * 0.3, 'guaca'); if (G.flock.x - G.camX > W + 100) G.flock = null; }
+  if (!hidden && !drawLayersById(sid, 'avila')) { g.drawImage(AVILA_FAR, Math.round(pc * 0.04), 0, W, 130, 0, -4, W, 130); g.drawImage(AVILA, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); }
+  if (!hidden) {   g.fillStyle = nt > 0.5 ? 'rgba(120,130,170,0.18)' : 'rgba(255,255,255,0.35)'; for (let i = 0; i < 7; i++) { const cx = Math.round(((i * 97 + G.t * 4 - G.camX * 0.06) % (W + 120) + W + 120) % (W + 120) - 60); g.fillRect(cx, 58 + (i % 3) * 6, 46 + (i % 2) * 20, 4); g.fillRect(cx + 8, 55 + (i % 3) * 6, 28, 3); } }
+  if (!hidden && !drawLayersById(sid, 'skyline')) g.drawImage(SKYLINE, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE);
+  if (!hidden && !drawLayersById(sid, 'street')) g.drawImage(sc.cv, Math.round(G.camX), 0, W, H, 0, 0, W, H);
   if (sid !== 'street') { drawExtraLayers(sid, false); return; }
   drawExtraLayers(sid, false);
   // animated fountain in Plaza Francia
@@ -669,7 +671,12 @@ function drawHUD() {
   // objective arrow
   const tg = stepTarget(); if (tg && !G.talk) { const tx = routeX(sc, tg); if (tx != null) { const sx = tx - G.camX; const bob = Math.round(Math.sin(G.t * 6) * 2); if (sx < 4) drawText(g, '<', 4, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else if (sx > W - 4) drawText(g, '>', W - 14, 100 + bob, '#40ffff', { s: 2, ol: '#000' }); else drawText(g, 'V', sx - 2, 104 + bob, '#40ffff', { ol: '#000' }); } }
   // district banner
-  if (G.distT > 0 && G.distName && !G.ann) { const a = Math.min(1, G.distT), dw = textW(G.distName, 2) + 20; g.globalAlpha = a; hudBox(W / 2 - dw / 2, 140, dw, 20); P(g, W / 2 - dw / 2, 140, dw, 1, '#ffe8b0'); drawText(g, G.distName, W / 2, 143, '#ffe8b0', { align: 'c', s: 2, sh: '#000' }); g.globalAlpha = 1; }
+  // location banner; an illustrated room whose art already shows the shop sign ("signage" on its room layer) gets a compact tag
+  // instead of the large banner (the HUD keeps the location name either way)
+  if (G.distT > 0 && G.distName && !G.ann) {
+    const signed = !G.sc.outdoor && bgLayers(G.sc.id).some(L => L.id === 'room' && L.signage), sz = signed ? 1 : 2, bh = signed ? 11 : 20, by = signed ? 34 : 140;
+    const a = Math.min(1, G.distT * (signed ? 1.6 : 1)), dw = textW(G.distName, sz) + (signed ? 12 : 20); g.globalAlpha = a; hudBox(W / 2 - dw / 2, by, dw, bh); P(g, W / 2 - dw / 2, by, dw, 1, '#ffe8b0'); drawText(g, G.distName, W / 2, by + 3, '#ffe8b0', { align: 'c', s: sz, sh: '#000' }); g.globalAlpha = 1;
+  }
   // announcement
   if (G.ann) { const t = G.ann.t, s = t < 0.08 ? 3 : 2; const lines = wrapText(G.ann.txt, W - 20, s); lines.forEach((l, i) => drawText(g, l, W / 2 + (t < 0.15 ? ri(-2, 2) : 0), 88 + i * 18, G.ann.col, { align: 'c', s, ol: '#000' })); }
   // achievements
@@ -895,7 +902,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k] }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }) }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

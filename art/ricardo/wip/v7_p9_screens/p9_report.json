@@ -1,0 +1,57 @@
+{
+ "cinema_keys": [
+  [
+   "cinema/c1_caracas.png",
+   true
+  ],
+  [
+   "cinema/c4_tv.png",
+   true
+  ],
+  [
+   "cinema/c2_office.png",
+   true
+  ],
+  [
+   "cinema/c3_apartment.png",
+   true
+  ],
+  [
+   "cinema/c3_phone.png",
+   true
+  ],
+  [
+   "cinema/c3_phone_serious.png",
+   true
+  ],
+  [
+   "cinema/c5_belly.png",
+   true
+  ],
+  [
+   "cinema/c5_fists.png",
+   true
+  ],
+  [
+   "cinema/c5_calves.png",
+   true
+  ],
+  [
+   "cinema/c5_face.png",
+   true
+  ],
+  [
+   "cinema/c6_title.png",
+   true
+  ],
+  [
+   "cinema/p_alcalde.png",
+   true
+  ],
+  [
+   "cinema/p_secretaria.png",
+   true
+  ]
+ ],
+ "p8_note": "P8 lacks the cineData hook; its keys were verified by test/v7_p8.py (portraits + V1.1 reveals drawn) and v7_p7.py (all intro beats)"
+}

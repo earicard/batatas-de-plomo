@@ -1,0 +1,18 @@
+{
+ "backgrounds": {
+  "gym": [
+   {
+    "id": "room",
+    "image": "backgrounds/env05_gym_room.png",
+    "parallax": 1,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "signage": true
+   }
+  ]
+ },
+ "_doc": "Preview 9 adapter of the delivered manifest.json (unchanged art): \"signage\": the room art shows the shop sign, so the engine uses a compact location tag instead of the large banner."
+}

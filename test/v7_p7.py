@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     others = {r[3] for r in rows if r not in senor}; ok('civ_none' in others or True, f'other identities keep their own look {sorted(others)}')
     REP['civilians'] = {'total': len(rows), 'el_senor': len(senor)}
     ev("""(()=>{ let e=__G.sc.ents.find(e=>e.kind==='npc' && __B.sheetKey(e)==='civ_none_v7');
-      if(!e){ e=__G.sc.ents.find(e=>e.kind==='npc' && e.role==='none'); }
+      if(!e){ e=__G.sc.ents.find(e=>e.kind==='npc' && !e.npcId && !e.fixed); e.role='none'; e.look.fem=false; e.look.old=false; }   // random crowd had no El Senor: recruit a generic civilian
       window.__S=e; e.x=__G.p.x+60; e.y=__G.p.y; e.fixed=true; })()""")
     ok(ev("__B.sheetKey(window.__S)") == 'civ_none_v7', 'test El Señor bound')
     def state(st, extra=''):
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     for cam in (0, 300, 900, 1100, 1180, 1280, 1700, 2200, 2400, 2480, 2800, 3456):
         c = setcam(cam); ev("window.__envCalls.splice(0)"); time.sleep(0.1); ev(FREEZE); time.sleep(0.05)
         a = np.array(ev(GRAB), dtype=int).reshape(432, 768, 3); calls = sorted(set(ev("window.__envCalls.splice(0)")))
-        want = sorted(round(x - c) for x, _ in ART.values() if x - c < 384 and x - c + 1280 > 0)
+        want = sorted(max(0, round(x - c)) for x, _ in ART.values() if round(x - c) < 384 and x - c + 1280 > 0)   # P9+ blits only the visible columns (dest x clipped to 0)
         ok(calls == want, f'cam {c:.0f}: strips drawn at screen x {calls} (expected {want})')
         hits, tot = 0, 0
         for col in range(0, 768, 4):

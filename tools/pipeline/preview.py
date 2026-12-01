@@ -52,6 +52,7 @@ if True:
         eng = os.path.join(os.path.dirname(mpath), 'engine.json')
         if os.path.exists(eng): ent.update({k: v for k, v in json.load(open(eng, encoding='utf-8')).get(key, {}).items() if k != 'note'})
         mm.setdefault('characters', {})[key + '_v7'] = ent
+        for nid in ent.pop('npcIds', []): mm.setdefault('npcSheets', {})[nid] = key   # named NPCs drawn from this sheet (e.g. panadero -> civ_panadero)
     for bgm in a.bg:   # illustrated background layers: merged per scene, unrelated entries kept, no duplicate ids
         bm = json.load(open(bgm, encoding='utf-8'))
         for sid, layers in bm.get('backgrounds', {}).items():

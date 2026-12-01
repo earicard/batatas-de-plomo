@@ -1,0 +1,64 @@
+{
+ "native": {
+  "html_bytes": 21132070,
+  "all_png_bytes": 15502210,
+  "all_decoded_bytes": 112572440,
+  "street_bg_png_bytes": 9147909,
+  "street_bg_decoded_bytes": 42799104,
+  "street_bg_images": 13,
+  "load_event_s": 0.824,
+  "title_ready_s": 0.912,
+  "js_heap_mb": 42.2,
+  "fps_desktop": {
+   "300": 61,
+   "1180": 61,
+   "1700": 61,
+   "2480": 61,
+   "3200": 61,
+   "run_sweep_fps": 60.3,
+   "run_sweep_worst_frame_ms": 22.5
+  },
+  "mobile_4x_title_ready_s": 4.19,
+  "fps_mobile_4x_throttle": {
+   "300": 48,
+   "1180": 40.5,
+   "1700": 47.5,
+   "2480": 38,
+   "3200": 53,
+   "run_sweep_fps": 47.8,
+   "run_sweep_worst_frame_ms": 38.4
+  },
+  "errors": []
+ },
+ "compat": {
+  "html_bytes": 17184566,
+  "all_png_bytes": 12543580,
+  "all_decoded_bytes": 83044376,
+  "street_bg_png_bytes": 6189279,
+  "street_bg_decoded_bytes": 13271040,
+  "street_bg_images": 3,
+  "load_event_s": 0.886,
+  "title_ready_s": 0.967,
+  "js_heap_mb": 48.3,
+  "fps_desktop": {
+   "300": 61,
+   "1180": 61,
+   "1700": 61,
+   "2480": 61,
+   "3200": 60,
+   "run_sweep_fps": 60.3,
+   "run_sweep_worst_frame_ms": 21.9
+  },
+  "mobile_4x_title_ready_s": 3.86,
+  "fps_mobile_4x_throttle": {
+   "300": 57.5,
+   "1180": 58.5,
+   "1700": 58.5,
+   "2480": 52,
+   "3200": 58.5,
+   "run_sweep_fps": 58.2,
+   "run_sweep_worst_frame_ms": 42
+  },
+  "errors": []
+ }
+}

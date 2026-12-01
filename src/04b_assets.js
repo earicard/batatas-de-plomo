@@ -108,7 +108,7 @@ function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height 
 // a sheet may list "variants" (other sheet keys): each NPC picks one by id, so a crowd of the same role is not identical
 function sheetKey(e) {
   if (e.kind === 'ricardo') return 'ricardo';
-  const C = AM().characters || {}; let k = e.sheet || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));
+  const C = AM().characters || {}; let k = e.sheet || (e.npcId && (AM().npcSheets || {})[e.npcId]) || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));   // manifest npcSheets: { npcId: sheetKey } gives a named NPC (e.g. the panadero) its own art as data
   // "bind": a sheet drawn only for entities whose procedural look matches (e.g. {"fem": false} = men only), so one character's art
   // never replaces unrelated identities sharing the same role; others keep their own art / procedural look
   const fits = key => { const c = C[key]; if (!c) return false; const b = c.bind; return !b || Object.keys(b).every(f => !!(f === 'named' ? e.npcId : (e.look || {})[f]) === !!b[f]); };   // "named": story NPCs with an npcId (Carmen, witnesses) keep their own identity
@@ -150,12 +150,20 @@ function drawPortraitAsset(c, x, y, ex, size, who = 'ricardo') {
 // manifest.backgrounds[sceneId] = [{ id, image, parallax, x, y, density, repeat, front }]
 // ids that replace procedural layers: sky, clouds, avila, skyline, street (exteriors) / room (interiors). Other ids are extra layers.
 function bgLayers(sid) { return ((AM().backgrounds || {})[sid] || []).filter(L => ASSETS.img[L.image]); }
-function drawLayer(L) {
+function drawLayer(L, a = 0, b = W) {
   const im = ASSETS.img[L.image], den = L.density || 1, w = im.width / den, h = im.height / den;
   let px = -G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0); const py = L.y || 0;
-  if (L.repeat) { px = ((px % w) + w) % w - w; for (let x = px; x < W; x += w) g.drawImage(im, 0, 0, im.width, im.height, Math.round(x), py, w, h); }
-  else if (px < W && px + w > 0) g.drawImage(im, 0, 0, im.width, im.height, Math.round(px), py, w, h);
+  if (L.repeat) {   // tiles, each clipped to the visible span [a, b)
+    px = ((px % w) + w) % w - w;
+    for (let x = px; x < Math.min(b, W); x += w) { const x0 = Math.round(x), lo = Math.max(a, x0, 0), hi = Math.min(b, x0 + w, W); if (hi > lo) g.drawImage(im, (lo - x0) * den, 0, (hi - lo) * den, im.height, lo, py, hi - lo, h); }
+    return;
+  }
+  // non-repeating: blit only the visible columns (screen span [a, b), whole game px) instead of the whole wide strip
+  const x0 = Math.round(px), lo = Math.max(a, x0, 0), hi = Math.min(b, x0 + w, W); if (hi <= lo) return;
+  g.drawImage(im, (lo - x0) * den, 0, (hi - lo) * den, im.height, lo, py, hi - lo, h);
 }
+// does the union of screen spans cover every column?
+function coversScreen(spans) { let x = 0; for (const [a, b] of spans.slice().sort((u, v) => u[0] - v[0])) { if (a > x) return false; x = Math.max(x, b); if (x >= W) return true; } return x >= W; }
 // district-aware layers: a layer with "region": [x0, x1] (street-plane world x) is clipped to that span of the screen and never
 // replaces procedural art elsewhere — any id, any parallax (a district's own sky / Ávila / skyline / street stack, drawn in
 // manifest order over the procedural scene). Layers without a region keep the old meaning (reserved ids replace scene-wide).
@@ -164,7 +172,7 @@ function regionSpan(L) { return [Math.round(L.region[0] - G.camX), Math.round(L.
 function drawExtraLayers(sid, front) {
   for (const L of bgLayers(sid)) {
     if (!!L.front !== !!front) continue;
-    if (L.region) { const [a, b] = regionSpan(L); if (a >= W || b <= 0) continue; g.save(); g.beginPath(); g.rect(Math.max(0, a), 0, Math.min(W, b) - Math.max(0, a), H); g.clip(); drawLayer(L); g.restore(); }
+    if (L.region) { const [a, b] = regionSpan(L); if (a >= W || b <= 0) continue; drawLayer(L, a, b); }   // blit only its district span
     else if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id)) drawLayer(L);
   }
 }

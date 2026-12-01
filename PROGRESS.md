@@ -2,6 +2,10 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 9 "Arcade Polish" (experimental, 2026-12-01; production unchanged)
+- Native parallax evaluated (separate build): desktop 61 fps, mobile 4x-throttle 38–53 fps vs compat 52–58; 9.1 MB vs 6.2 MB street art, 42.8 vs 13.3 MB decoded → compat stays default. Renderer: visible-column blits, hidden procedural layers skipped.
+- Cinema asset keys verified (13/13 + mayor-call portraits); compact location tag for illustrated rooms with painted signs; `npcSheets` for named NPC art; intake guide for jab/cross/kick Rev 2, El Pavito, El Panadero, Arepera; NPC scale investigation (procedural 31–38 px vs V7 48–50; bakery door art undersized). Tests `test/v7_p9.py` (31) + p8/p7/p5 suites on P9. Review `art/ricardo/wip/v7_p9_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 8 (experimental, 2026-12-01; production unchanged)
 - CIV_F01 La Señora (6 states, generic señoras only; Carmen / witnesses keep identity via bind `named`), illustrated bakery (ENV_04) and gym (ENV_05) rooms with every interaction intact, V7 mayor/secretary portraits, V1.1 calves/face reveals. Tests `test/v7_p8.py` (43) + v7_p7 (77) + v7_p5 (114) on P8. Review `art/ricardo/wip/v7_p8_REVIEW.md`.
 

@@ -1,0 +1,78 @@
+{
+ "background_bytes": 6189279,
+ "intro_beats": {
+  "0.0": [
+   "cinema/c1_caracas.png"
+  ],
+  "0.1": [
+   "cinema/c1_caracas.png"
+  ],
+  "1.0": [
+   "cinema/c4_tv.png"
+  ],
+  "1.1": [
+   "cinema/c4_tv.png"
+  ],
+  "2.0": [
+   "cinema/c2_office.png"
+  ],
+  "2.1": [
+   "cinema/c2_office.png"
+  ],
+  "2.2": [
+   "cinema/c2_office.png"
+  ],
+  "3.0": [
+   "cinema/c3_apartment.png"
+  ],
+  "3.1": [
+   "cinema/c3_phone.png"
+  ],
+  "3.2": [
+   "cinema/c3_phone.png"
+  ],
+  "3.3": [
+   "cinema/c3_phone.png"
+  ],
+  "3.4": [
+   "cinema/c3_phone.png"
+  ],
+  "3.5": [
+   "cinema/c3_phone_serious.png"
+  ],
+  "3.6": [
+   "cinema/c3_phone_serious.png"
+  ],
+  "3.7": [
+   "cinema/c3_phone_serious.png"
+  ],
+  "4.0": [
+   "cinema/c3_apartment.png"
+  ],
+  "4.1": [
+   "cinema/c3_apartment.png"
+  ],
+  "5.0": [
+   "cinema/c5_belly.png"
+  ],
+  "6.0": [
+   "cinema/c5_fists.png"
+  ],
+  "7.0": [
+   "cinema/c5_calves.png"
+  ],
+  "8.0": [
+   "cinema/c5_face.png"
+  ],
+  "9.0": [
+   "cinema/c6_title.png"
+  ]
+ },
+ "civilians": {
+  "total": 36,
+  "el_senor": 1
+ },
+ "fps_chacao": 60.8,
+ "fps_miranda": 60.4,
+ "fps_altamira": 60.8
+}
