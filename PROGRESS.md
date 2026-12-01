@@ -2,6 +2,9 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## Preview 9.1 — NIGHT-001 fix (2026-12-01; production artifact unchanged)
+- Night lights no longer bleed through characters / cars / props (were added after the sprites). Background tint + emissive lights before the foreground; foreground layer tinted separately; headlights / rain / bubbles as before. `test/v7_night.py` 214/214 on production, P9.1 compat and native (negative control with the old order: 19 failures). Full regression on P9.1 passes. Review `art/ricardo/wip/NIGHT-001_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 9 "Arcade Polish" (experimental, 2026-12-01; production unchanged)
 - Native parallax evaluated (separate build): desktop 61 fps, mobile 4x-throttle 38–53 fps vs compat 52–58; 9.1 MB vs 6.2 MB street art, 42.8 vs 13.3 MB decoded → compat stays default. Renderer: visible-column blits, hidden procedural layers skipped.
 - Cinema asset keys verified (13/13 + mayor-call portraits); compact location tag for illustrated rooms with painted signs; `npcSheets` for named NPC art; intake guide for jab/cross/kick Rev 2, El Pavito, El Panadero, Arepera; NPC scale investigation (procedural 31–38 px vs V7 48–50; bakery door art undersized). Tests `test/v7_p9.py` (31) + p8/p7/p5 suites on P9. Review `art/ricardo/wip/v7_p9_REVIEW.md`.

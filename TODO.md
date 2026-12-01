@@ -1,6 +1,7 @@
 # TODO — Batatas de Plomo (prioritized)
 
 ## High
+- **NIGHT-001 fixed in Preview 9.1.** Optional: cheaper night foreground compositing for weak mobiles (−7 fps under 4x throttle where procedural lights are on screen). The production artifact still has the bug until the next production publish.
 - **Preview 9 "Arcade Polish" delivered (experimental).** Decide: native parallax default (needs mobile optimisation: pre-flattened sky+clouds or density-1 distant layers) vs compat. Art intake ready (`art/INTAKE_NEXT_ART_P9.md`). Environments: bakery door art undersized vs character scale. Optional later: render-only scale for procedural NPCs in illustrated rooms (not authorised yet).
 - **Preview 8 delivered (experimental).** Next per HQ Dispatch V3: CIV_M02 El Pavito, NPC_01 El Panadero (bakery staff), ENV_06 Arepera interior; then jab/cross/front-kick A1 Rev 2 continuity + contact heights. Pending decision: native parallax budget.
 - **Preview 7 "Caracas Poblada" delivered (experimental).** Decisions pending: native parallax budget (9.1 MB vs 6.19 MB approved; manifest-only switch). Art next: CIV_F01 La Señora, El Pavito, El Panadero; bakery interior; mayor/secretary portraits; CIN_08/09 refinements; jab/cross/front-kick Rev 2 + contact heights; provisional specials/weapon swing.

@@ -2492,7 +2492,8 @@ function updPlay(dt) {
 
 // ---------- rendering ----------
 const SS = 2; // backbuffer supersampling: logic stays 384x216, art can be drawn at 2x detail
-const [GC, g] = mkCanvas(W * SS, H * SS);
+const [GC, G0] = mkCanvas(W * SS, H * SS); let g = G0;   // g = current draw target (the backbuffer, or the night foreground layer)
+const [FGC, FGX] = mkCanvas(W * SS, H * SS);   // NIGHT-001: night foreground layer (sprites, props, cars), tinted on its own
 let LID = 0;
 let D, CV;
 function rPose(p) {
@@ -2647,19 +2648,41 @@ function drawRoadFront(sc) {
   for (const c of G.cars) drawCar(g, c.x - G.camX, 216, c.dir, c.col, c.kind);
 }
 function drawWeather(sc) {
-  if (sc.outdoor && G.rain > 0) { g.fillStyle = 'rgba(40,50,80,0.18)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(200,220,255,0.6)'; for (let i = 0; i < 90; i++) { const x = (i * 37 + G.t * 300 * (1 + (i % 3) * 0.2)) % (W + 40) - 20, y = (i * 61 + G.t * 520) % H; g.fillRect(Math.round(x), Math.round(y), 1, 5); } }
+  // at night the rain is drawn over the already-tinted frame, so its colours carry the same night tint (identical result to tinting after)
+  const nt = sc.outdoor ? nightness(G.day) : 0, nc = c => { let r = nt > 0.02 ? mix(c, '#0e123c', 0.5 * nt) : c; if (nt > 0.02 && G.outage > 0) r = mix(r, '#00000a', 0.35 * nt); return r; };
+  if (sc.outdoor && G.rain > 0) { g.globalAlpha = 0.18; g.fillStyle = nc('#283250'); g.fillRect(0, 0, W, H); g.globalAlpha = 0.6; g.fillStyle = nc('#c8dcff'); for (let i = 0; i < 90; i++) { const x = (i * 37 + G.t * 300 * (1 + (i % 3) * 0.2)) % (W + 40) - 20, y = (i * 61 + G.t * 520) % H; g.fillRect(Math.round(x), Math.round(y), 1, 5); } g.globalAlpha = 1; }
 }
-function drawNight(sc) {
-  if (!sc.outdoor) return; const nt = nightness(G.day); if (nt <= 0.02) return; const pc = G.camX + (sc.pOff || 0);
-  g.fillStyle = `rgba(14,18,60,${0.5 * nt})`; g.fillRect(0, 0, W, H);
-  if (G.outage > 0) { g.fillStyle = `rgba(0,0,10,${0.35 * nt})`; g.fillRect(0, 0, W, H); return; }
-  g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
-  // procedural lit windows / street glow belong to the procedural art: keep them off screen spans covered by an opaque,
-  // full-height illustrated district layer (e.g. ENV_01 Plaza Altamira), which only gets the night tint + car lights
-  const cov = illustratedSpans(sc.id);
-  if (cov.length) { g.save(); g.beginPath(); let x = 0; for (const [a, b] of cov.sort((u, v) => u[0] - v[0])) { if (a > x) g.rect(x, 0, a - x, H); x = Math.max(x, b); } if (x < W) g.rect(x, 0, W - x, H); g.clip(); }
+// Night rendering (NIGHT-001). Three separate parts, composited in this order:
+//  1. ambient night tint (and power-outage darkness) over the BACKGROUND only (nightTint on the backbuffer);
+//  2. background emissive light (lit windows, Avila / skyline lights, street glow) added on top of the tinted background,
+//     untinted, registered with the same world offsets as the layers it lights (Avila 0.08, skyline 0.3, street 1:1, + the
+//     scene's pOff) and clipped off illustrated district spans (their art has no light map);
+//  3. the foreground (birds, motos, carts, props, characters, pickups, projectiles, particles, front layers, cars) is drawn
+//     into its own layer, given the same ambient tint where it is opaque (source-atop), then composited over the lit
+//     background — background lights can never shine through a sprite. Intentional foreground lighting (car headlight
+//     beams) is added afterwards; rain is drawn with night-tinted colours; bubbles / HUD stay untinted, as before.
+function nightTint(c, nt) {   // one fill = the ambient tint, then (outage) the extra darkness, composed exactly
+  const a1 = 0.5 * nt, a2 = G.outage > 0 ? 0.35 * nt : 0, a = 1 - (1 - a1) * (1 - a2), k = v => Math.round((v[0] * a1 * (1 - a2) + v[1] * a2) / a);
+  c.fillStyle = `rgba(${k([14, 0])},${k([18, 0])},${k([60, 10])},${a})`; c.fillRect(0, 0, W, H);
+}
+// background emissive lights are on screen (procedural spans, night, power on): only then is the separate foreground layer needed
+function nightLightsVisible(sc, nt) { return sc.outdoor && nt > 0.02 && !G.outage && !coversScreen(illustratedSpans(sc.id)); }
+function drawNightEmissive(sc) {
+  if (!sc.outdoor || G.noEmissive) return; const nt = nightness(G.day); if (nt <= 0.02 || G.outage > 0) return;
+  const cov = illustratedSpans(sc.id); if (coversScreen(cov)) return;   // whole screen is illustrated art: nothing to light
+  const pc = G.camX + (sc.pOff || 0);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = nt;
+  if (cov.length) { g.beginPath(); let x = 0; for (const [a, b] of cov.sort((u, v) => u[0] - v[0])) { if (a > x) g.rect(x, 0, a - x, H); x = Math.max(x, b); } if (x < W) g.rect(x, 0, W - x, H); g.clip(); }
   g.drawImage(AVILA_N, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(sc.cvN, Math.round(G.camX), 0, W, H, 0, 0, W, H);
-  if (cov.length) g.restore();
+  g.restore();
+}
+function beginNightForeground() { g = FGX; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W * SS, H * SS); g.setTransform(SS, 0, 0, SS, 0, 0); g.imageSmoothingEnabled = false; }
+function endNightForeground(nt) {
+  g = G0; FGX.save(); FGX.globalCompositeOperation = 'source-atop'; nightTint(FGX, nt); FGX.restore();
+  G0.drawImage(FGC, 0, 0, W * SS, H * SS, 0, 0, W, H);
+}
+function drawHeadlights(sc, nt) {   // intentional foreground lighting
+  if (G.outage > 0) return; g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
   for (const c of G.cars) { const x = c.x - G.camX + c.dir * 22; g.fillStyle = 'rgba(255,240,180,0.25)'; g.fillRect(Math.round(x), 200, c.dir * 30, 10); }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
 }
@@ -2732,6 +2755,11 @@ function drawHUD() {
 function renderPlay() {
   const sc = G.sc;
   drawSkyAndBack(sc);
+  const nt = sc.outdoor ? nightness(G.day) : 0, night = nt > 0.02;
+  // with no background lights on screen the old single tint over everything is exact and cheaper (no foreground layer)
+  const layered = night && nightLightsVisible(sc, nt);
+  if (layered) { nightTint(g, nt); drawNightEmissive(sc); beginNightForeground(); }
+  try {
   // birds on ground
   for (const b of sc.birds) if (b.st !== 'gone') { const x = b.x - G.camX; if (x > -10 && x < W + 10) { drawBird(g, x, b.y - b.z, G.t, 'paloma'); if (b.st === 'brave') { P(g, x - 4, b.y - 7, 9, 5, '#9a9aa8'); drawText(g, '¡RRRÚ!', x, b.y - 20, '#fff', { align: 'c', ol: '#000' }); } } }
   for (const m of sc.motos) drawMoto(g, m.x - G.camX, m.y, m.dir, m.col);
@@ -2740,7 +2768,11 @@ function renderPlay() {
   list.sort((a, b) => a[1] - b[1]);
   for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
-  drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc); drawWeather(sc); drawNight(sc);
+  drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc);
+  } finally { if (layered) endNightForeground(nt); }
+  if (night && !layered) nightTint(g, nt);
+  if (night) drawHeadlights(sc, nt);
+  drawWeather(sc);
   if (G.ultT > 0 && G.ultT > 0.6) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H); const p = G.p; if (!drawFromSheet(p, Math.round(p.x - G.camX), Math.round(p.y), false)) blitSprite(g, ricardoSprite(rPose(p)), p.x - G.camX, p.y, p.dir, false); for (const e of sc.ents) if (e.kind === 'enemy' && Math.abs(e.x - p.x) < 240 && Math.floor(G.t * 4) % 2) drawText(g, '!?', e.x - G.camX, e.y - 50, '#fff', { ol: '#000' }); if (G.ultT > 1.2) drawText(g, tr('¡ESO NO ES NATURAL!|THAT\'S NOT NATURAL!'), W / 2, 40, '#ff4040', { align: 'c', s: 2, ol: '#000' }); }
   for (const f of G.floats) drawText(g, f.txt, Math.round(f.x - G.camX), Math.round(f.y - f.t * 24), f.col, { align: 'c', ol: '#000', s: f.big ? 2 : 1 });
   layoutBubbles(); for (const b of G.bubbles) drawBubble(b);
@@ -2949,7 +2981,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }) }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

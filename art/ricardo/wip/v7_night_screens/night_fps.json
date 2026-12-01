@@ -1,0 +1,22 @@
+{
+ "P9 (before) desktop": {
+  "castellana@330": 60.8,
+  "castellana@1230": 60.8,
+  "street@3150": 60.8
+ },
+ "P9 (before) mobile4x": {
+  "castellana@330": 41.2,
+  "castellana@1230": 44.8,
+  "street@3150": 36
+ },
+ "P9.1 desktop": {
+  "castellana@330": 60.8,
+  "castellana@1230": 60.8,
+  "street@3150": 60.8
+ },
+ "P9.1 mobile4x": {
+  "castellana@330": 38.4,
+  "castellana@1230": 38,
+  "street@3150": 55.2
+ }
+}
