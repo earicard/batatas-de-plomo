@@ -1,0 +1,48 @@
+{
+  "roundhouse": {
+    "distinct_frames": 4,
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      2,
+      1
+    ],
+    "durations": [
+      0.03,
+      0.06,
+      0.03,
+      0.13,
+      0.09,
+      0.08
+    ],
+    "loop": false,
+    "sync": "attack",
+    "syncWeights": [
+      0.03,
+      0.06,
+      0.03,
+      0.13,
+      0.09,
+      0.08
+    ],
+    "contact_frames": [
+      4
+    ]
+  },
+  "asset": {
+    "size": [
+      176,
+      168
+    ],
+    "density": 2,
+    "anchor": [
+      80,
+      160
+    ],
+    "facing": "right",
+    "palette": "v7_palette_v1",
+    "binary_alpha": true
+  }
+}

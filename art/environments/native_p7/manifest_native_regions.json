@@ -1,0 +1,217 @@
+{
+ "_doc": "EVALUATION ONLY: district-aware native parallax (region-clipped stacks). Identical images are embedded once.",
+ "backgrounds": {
+  "street": [
+   {
+    "id": "env02_sky",
+    "image": "backgrounds/env02_sky.png",
+    "parallax": 0,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     0,
+     1280
+    ]
+   },
+   {
+    "id": "env02_clouds",
+    "image": "backgrounds/env02_clouds.png",
+    "parallax": 0.04,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": true,
+    "front": false,
+    "region": [
+     0,
+     1280
+    ]
+   },
+   {
+    "id": "env02_avila",
+    "image": "backgrounds/env02_avila.png",
+    "parallax": 0.08,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     0,
+     1280
+    ]
+   },
+   {
+    "id": "env02_skyline",
+    "image": "backgrounds/env02_skyline.png",
+    "parallax": 0.3,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     0,
+     1280
+    ]
+   },
+   {
+    "id": "env02_street",
+    "image": "backgrounds/env02_street.png",
+    "parallax": 1,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     0,
+     1280
+    ]
+   },
+   {
+    "id": "env03_sky",
+    "image": "backgrounds/env03_sky.png",
+    "parallax": 0,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     1280,
+     2560
+    ]
+   },
+   {
+    "id": "env03_clouds",
+    "image": "backgrounds/env03_clouds.png",
+    "parallax": 0.04,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": true,
+    "front": false,
+    "region": [
+     1280,
+     2560
+    ]
+   },
+   {
+    "id": "env03_avila",
+    "image": "backgrounds/env03_avila.png",
+    "parallax": 0.08,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     1280,
+     2560
+    ]
+   },
+   {
+    "id": "env03_skyline",
+    "image": "backgrounds/env03_skyline.png",
+    "parallax": 0.3,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     1280,
+     2560
+    ]
+   },
+   {
+    "id": "env03_street",
+    "image": "backgrounds/env03_street.png",
+    "parallax": 1,
+    "x": 1280,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     1280,
+     2560
+    ]
+   },
+   {
+    "id": "env01_sky",
+    "image": "backgrounds/env03_sky.png",
+    "parallax": 0,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     2560,
+     3840
+    ]
+   },
+   {
+    "id": "env01_clouds",
+    "image": "backgrounds/env01_clouds.png",
+    "parallax": 0.04,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": true,
+    "front": false,
+    "region": [
+     2560,
+     3840
+    ]
+   },
+   {
+    "id": "env01_avila",
+    "image": "backgrounds/env03_avila.png",
+    "parallax": 0.08,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     2560,
+     3840
+    ]
+   },
+   {
+    "id": "env01_skyline",
+    "image": "backgrounds/env01_skyline.png",
+    "parallax": 0.3,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     2560,
+     3840
+    ]
+   },
+   {
+    "id": "env01_street",
+    "image": "backgrounds/env01_street.png",
+    "parallax": 1,
+    "x": 2560,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "region": [
+     2560,
+     3840
+    ]
+   }
+  ]
+ }
+}

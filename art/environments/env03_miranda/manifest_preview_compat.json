@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "street": [
+      {
+        "id": "env03_miranda",
+        "image": "backgrounds/env03_flat_compat.png",
+        "parallax": 1,
+        "x": 1280,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

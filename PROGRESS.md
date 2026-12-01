@@ -2,6 +2,10 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## V7 Arcade Transformation Preview 7 "Caracas Poblada" (experimental, 2026-12-01; production unchanged)
+- All three street districts illustrated (compat strips, 6.19 MB); district-aware `region` renderer built + verified (native eval build, not released over budget). B6 roundhouse + B7 jump kick: every basic attack is genuine V7 (15 V7, 10 provisional, no V4). CIV_M01 El Señor (6 states, bound to adult men of role none). V7 intro (9 panels + telephone beats).
+- Fixed: preview builds never loaded the intro panels (asset key mismatch since Preview 1); NPC talk/phone/work mapping unreachable. Tests: `test/v7_p7.py` (77), `v7_p5` on P7 (114). Review `art/ricardo/wip/v7_p7_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 6 "Altamira Viva" (experimental, 2026-12-01; production unchanged)
 - First illustrated exterior: ENV_01 Plaza Altamira (V1.1 compatibility image, one street extra layer at x 2560; other districts procedural, verified at 11 camera positions); doors / exit / fountain / domino / pigeons / traffic engine-driven on top; night glow clipped off the painting.
 - B5 uppercut integrated (genuine V7; contact over 0.10–0.20 s; recovers into A1 Rev 2). Coverage: 13 V7, 12 provisional, no V4. Tests `test/v7_p6.py` (60) + `v7_p5` on P6 (114). Review `art/ricardo/wip/v7_p6_REVIEW.md`.

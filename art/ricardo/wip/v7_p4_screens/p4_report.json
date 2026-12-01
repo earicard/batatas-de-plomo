@@ -2,6 +2,10 @@
  "attack_cycle": [
   [
    "approach",
+   null
+  ],
+  [
+   "approach",
    "walk"
   ],
   [
@@ -19,54 +23,6 @@
   [
    "ouch",
    "hurt"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
-  ],
-  [
-   "approach",
-   "walk"
-  ],
-  [
-   "approach",
-   "idle"
   ],
   [
    "approach",
@@ -157,12 +113,12 @@
   }
  },
  "marks": {
-  "attack": 8.03,
-  "hurt": 10.76,
-  "ko": 11.57,
-  "group": 17.73,
-  "relax": 21.2,
-  "showcase": 40.58,
-  "showcase_end": 49.49
+  "attack": 9.34,
+  "hurt": 12.29,
+  "ko": 13.24,
+  "group": 19.56,
+  "relax": 23.89,
+  "showcase": 43.62,
+  "showcase_end": 53.54
  }
 }

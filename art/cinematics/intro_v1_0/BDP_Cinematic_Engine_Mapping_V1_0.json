@@ -1,0 +1,146 @@
+{
+  "version": "1.0",
+  "engine_reference": "Preview 4 HTML only; Preview 6 executable not inspected",
+  "logical_size": [
+    384,
+    216
+  ],
+  "backbuffer_size": [
+    768,
+    432
+  ],
+  "direct_replacements": [
+    {
+      "engine_path": "cinema/c1_caracas.png",
+      "source_stem": "CIN_03_Caracas_1993_V1_0",
+      "shot": "panorama",
+      "existing_camera_and_overlay": "1.00–1.12; upper caption and dialogue",
+      "backbuffer_zip_path": "runtime/cinema/c1_caracas.png"
+    },
+    {
+      "engine_path": "cinema/c4_tv.png",
+      "source_stem": "CIN_04_Ultima_Hora_V1_0",
+      "shot": "tv",
+      "existing_camera_and_overlay": "1.05–1.00; dialogue",
+      "backbuffer_zip_path": "runtime/cinema/c4_tv.png"
+    },
+    {
+      "engine_path": "cinema/c2_office.png",
+      "source_stem": "CIN_02_Mayors_Emergency_Call_V1_0",
+      "shot": "office",
+      "existing_camera_and_overlay": "1.00–1.06; dialogue and punch zoom",
+      "backbuffer_zip_path": "runtime/cinema/c2_office.png"
+    },
+    {
+      "engine_path": "cinema/c3_apartment.png",
+      "source_stem": "CIN_01_Ricardos_Sunday_V1_0",
+      "shot": "apartment, prudente",
+      "existing_camera_and_overlay": "1.00 and 1.50; dialogue and punch zoom",
+      "backbuffer_zip_path": "runtime/cinema/c3_apartment.png"
+    },
+    {
+      "engine_path": "cinema/c5_belly.png",
+      "source_stem": "CIN_06_Senda_Lipa_Belly_V1_0",
+      "shot": "belly",
+      "existing_camera_and_overlay": "1.15–1.00; central caption",
+      "backbuffer_zip_path": "runtime/cinema/c5_belly.png"
+    },
+    {
+      "engine_path": "cinema/c5_fists.png",
+      "source_stem": "CIN_07_Punos_de_Plomo_Fists_V1_0",
+      "shot": "fists",
+      "existing_camera_and_overlay": "1.15–1.00; central caption",
+      "backbuffer_zip_path": "runtime/cinema/c5_fists.png"
+    },
+    {
+      "engine_path": "cinema/c5_calves.png",
+      "source_stem": "CIN_08_Batatas_Calves_V1_0",
+      "shot": "calves",
+      "existing_camera_and_overlay": "1.20–1.00; central caption",
+      "backbuffer_zip_path": "runtime/cinema/c5_calves.png"
+    },
+    {
+      "engine_path": "cinema/c5_face.png",
+      "source_stem": "CIN_09_Ricardo_Face_V1_0",
+      "shot": "face",
+      "existing_camera_and_overlay": "1.25–1.00; no caption",
+      "backbuffer_zip_path": "runtime/cinema/c5_face.png"
+    },
+    {
+      "engine_path": "cinema/c6_title.png",
+      "source_stem": "CIN_10_Title_Background_V1_0",
+      "shot": "title",
+      "existing_camera_and_overlay": "1.10–1.00; logo and slogans",
+      "backbuffer_zip_path": "runtime/cinema/c6_title.png"
+    }
+  ],
+  "optional_unmapped": [
+    {
+      "source_stem": "CIN_05_Ricardo_Telephone_V1_0",
+      "reason": "No separate background key in inspected Preview 4"
+    },
+    {
+      "source_stem": "CIN_05_Ricardo_Telephone_Serious_V1_0",
+      "reason": "Existing expression changes use portraits, not a new background key"
+    }
+  ],
+  "portrait_needs": {
+    "ricardo": "retain current V7 manifest portrait strip; existing intro requests yawn, smirk, serious; verify alias resolution and existing procedural fallback",
+    "alcalde_secretaria": {
+      "p_alcalde.png": {
+        "size": [
+          96,
+          96
+        ],
+        "sha256": "5c6d85b7d662a856d7366208b27b39ff08d819c63908f1fddba4b4488d3a2097",
+        "status": "retain existing engine fallback; no new portrait replacement authorized"
+      },
+      "p_secretaria.png": {
+        "size": [
+          96,
+          96
+        ],
+        "sha256": "d45a08a15b02b592700388341b8681b34ed2988092a36a120192f0447acee118",
+        "status": "retain existing engine fallback; no new portrait replacement authorized"
+      }
+    },
+    "tv_narr": "no portrait drawn by cineBox"
+  },
+  "safe_areas_logical": {
+    "dialogue_box": [
+      8,
+      154,
+      368,
+      50
+    ],
+    "portrait": [
+      12,
+      157,
+      44,
+      44
+    ],
+    "letterbox_top_bottom": 10,
+    "skip_rect": [
+      310,
+      3,
+      71,
+      13
+    ],
+    "panorama_caption_y": 20,
+    "reveal_caption_y": 94,
+    "title_logo_y_final": 12,
+    "title_slogan_y": [
+      148,
+      164,
+      180
+    ]
+  },
+  "limits": [
+    "No new script/timing/locale/skip changes; actual Preview 6/7 runtime not inspected.",
+    "CIN_01 has no blank bottom band. CIN_02–05 dark bands start below dialogue top; opaque engine box covers incidental foreground. Zoom/punch can shift band. CIN_06–10 have extended bottom dark band; reveal captions actually centered on art.",
+    "CIN_09 hair silhouette and facial hair are not pixel-identical to canonical V7; phone shots retain gold wrist accessory and longer hair.",
+    "CIN_08 calves mostly trouser-covered; zoom may clip boot edges. CIN_10 darkened 30% in RGB for logo contrast.",
+    "New source is 3x2 sheet with five used cells, sixth unused. Cells are 2:1; horizontally trimmed to exact 2:1, resized 384x192, bottom 24px extended, quantized 128 colors, exact 2x nearest neighbor.",
+    "Caracas panoramas stylized, historic architecture unverified. All artistic approval and actual engine overlay tests pending."
+  ]
+}

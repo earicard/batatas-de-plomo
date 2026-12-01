@@ -1,0 +1,63 @@
+{
+  "image": "ricardo_v7_jumpkick_sheet_176x168.png",
+  "frameW": 176,
+  "frameH": 168,
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "height": 67,
+  "anims": {
+    "jumpkick": {
+      "sync": "attack",
+      "syncWeights": [
+        0.1,
+        0.16,
+        0.22,
+        0.12
+      ],
+      "durations": [
+        0.1,
+        0.16,
+        0.22,
+        0.12
+      ],
+      "loop": false,
+      "frames": [
+        {
+          "i": 0,
+          "hand": [
+            88,
+            51,
+            -1.0
+          ]
+        },
+        {
+          "i": 1,
+          "hand": [
+            88,
+            51,
+            -1.0
+          ]
+        },
+        {
+          "i": 2,
+          "hand": [
+            88,
+            51,
+            -1.0
+          ]
+        },
+        {
+          "i": 1,
+          "hand": [
+            88,
+            51,
+            -1.0
+          ]
+        }
+      ]
+    }
+  }
+}

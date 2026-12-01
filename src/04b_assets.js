@@ -80,16 +80,16 @@ function ricardoAnim(p) {
 }
 function npcAnim(e) {
   const st = e.st;
-  if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
-  // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
-  // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
-  if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
-  // friendly NPCs standing still: conversation (in a talk or speaking a bubble), phone, shop work — each falls back to idle
+  // (checked first: idle / walk would otherwise return below) friendly NPCs standing still: conversation (in a talk or speaking a bubble), phone, shop work — each falls back to idle
   if (e.kind === 'npc' && (st === 'idle' || st === 'walk') && !e.moving) {
     if ((G.talk && G.talk.who && G.talk.who.includes(e)) || G.bubbles.some(b => b.e === e)) return ['talk', null];
     if (e.phoneIdle) return ['phone', null];
     if (e.role === 'staff' && e.fixed) return ['work', null];
   }
+  if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
+  // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
+  // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
+  if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
   // lying / airborne states pass through by name (fall, ko, down, kod); a sheet that only has "ko" still covers them via NPC_FALLBACK
   return [st, null];
 }
@@ -109,7 +109,11 @@ function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height 
 function sheetKey(e) {
   if (e.kind === 'ricardo') return 'ricardo';
   const C = AM().characters || {}; let k = e.sheet || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));
-  if (G.artKey && C[k + '_v7']) k += '_v7';
+  // "bind": a sheet drawn only for entities whose procedural look matches (e.g. {"fem": false} = men only), so one character's art
+  // never replaces unrelated identities sharing the same role; others keep their own art / procedural look
+  const fits = key => { const c = C[key]; if (!c) return false; const b = c.bind; return !b || Object.keys(b).every(f => !!((e.look || {})[f]) === !!b[f]); };
+  if (G.artKey && fits(k + '_v7')) k += '_v7';
+  else if (C[k] && !fits(k)) return '__unbound';
   const vs = C[k] && C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }
   return k;
 }
@@ -152,8 +156,23 @@ function drawLayer(L) {
   if (L.repeat) { px = ((px % w) + w) % w - w; for (let x = px; x < W; x += w) g.drawImage(im, 0, 0, im.width, im.height, Math.round(x), py, w, h); }
   else if (px < W && px + w > 0) g.drawImage(im, 0, 0, im.width, im.height, Math.round(px), py, w, h);
 }
-function drawLayersById(sid, id) { let any = false; for (const L of bgLayers(sid)) if (L.id === id) { drawLayer(L); any = true; } return any; }
-function drawExtraLayers(sid, front) { for (const L of bgLayers(sid)) if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && !!L.front === !!front) drawLayer(L); }
+// district-aware layers: a layer with "region": [x0, x1] (street-plane world x) is clipped to that span of the screen and never
+// replaces procedural art elsewhere — any id, any parallax (a district's own sky / Ávila / skyline / street stack, drawn in
+// manifest order over the procedural scene). Layers without a region keep the old meaning (reserved ids replace scene-wide).
+function drawLayersById(sid, id) { let any = false; for (const L of bgLayers(sid)) if (L.id === id && !L.region) { drawLayer(L); any = true; } return any; }
+function regionSpan(L) { return [Math.round(L.region[0] - G.camX), Math.round(L.region[1] - G.camX)]; }
+function drawExtraLayers(sid, front) {
+  for (const L of bgLayers(sid)) {
+    if (!!L.front !== !!front) continue;
+    if (L.region) { const [a, b] = regionSpan(L); if (a >= W || b <= 0) continue; g.save(); g.beginPath(); g.rect(Math.max(0, a), 0, Math.min(W, b) - Math.max(0, a), H); g.clip(); drawLayer(L); g.restore(); }
+    else if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id)) drawLayer(L);
+  }
+}
+// screen spans covered by opaque illustrated districts (night glow of the procedural art is kept off them)
+function illustratedSpans(sid) {
+  return bgLayers(sid).filter(L => !L.front && (L.region || (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && ASSETS.img[L.image].height / (L.density || 1) >= H)))
+    .map(L => L.region ? regionSpan(L) : (x0 => [Math.round(x0), Math.round(x0 + ASSETS.img[L.image].width / (L.density || 1))])(-G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0))).filter(([a, b]) => a < W && b > 0);
+}
 
 // ---- template exporter: renders the procedural Ricardo into a sheet + manifest to paint over ----
 const TEMPLATE_ANIMS = [

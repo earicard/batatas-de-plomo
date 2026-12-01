@@ -26,11 +26,11 @@ const CINEMAS = {
               { who: 'alcalde', t: '¡COÑO, POR ESO!|EXACTLY! THAT\'S WHY!', shake: 6, punch: 1, sfx: 'slap' }] },
     { id: 'apartment', bg: 'cinema/c3_apartment.png', trans: 'cut', sfx: 'ring', zoom: [1.0, 1.0], at: [[0.45, 0.55], [0.45, 0.55]], music: 'noche',
       lines: [{ who: 'narr', t: '*RIIING* *RIIING*|*RIIING* *RIIING*', sfx: 'ring', auto: 1.4 },
-              { who: 'ricardo', t: 'Aló.|Hello.', ex: 'yawn', sfx: 'phone' },
+              { who: 'ricardo', t: 'Aló.|Hello.', ex: 'yawn', sfx: 'phone', bg: 'cinema/c3_phone.png' },
               { who: 'alcalde', t: 'Ricardo, es el alcalde. Tenemos una emergencia.|Ricardo, it\'s the mayor. We have an emergency.' },
               { who: 'ricardo', t: '¿Se fue la luz?|Did the power go out?', ex: 'smirk' },
               { who: 'alcalde', t: 'Peor. Se robaron el camión de los tequeños.|Worse. They hijacked the tequeño truck.' },
-              { who: 'ricardo', t: '...', ex: 'serious', auto: 1.2 },
+              { who: 'ricardo', t: '...', ex: 'serious', auto: 1.2, bg: 'cinema/c3_phone_serious.png' },
               { who: 'alcalde', t: 'Y se acabó la Polar en todo Altamira.|And there\'s no Polar left in all of Altamira.' },
               { who: 'ricardo', t: 'Se prendió el peo.|Now it\'s on.', ex: 'serious', stop: 1, punch: 1, flash: 1, sfx: 'thunder' }] },
     { id: 'prudente', bg: 'cinema/c3_apartment.png', trans: 'cut', zoom: [1.5, 1.5], at: [[0.45, 0.45], [0.45, 0.45]],
@@ -120,7 +120,9 @@ function cineBG(S, C) {
   if (C.punch) { C.punch = Math.max(0, C.punch - 0.02); } const pz = C.punch ? 0.12 * Math.min(1, C.punch * 1.4) : 0; z += pz;
   const a0 = S.at ? S.at[0] : [0.5, 0.5], a1 = S.at ? S.at[1] : a0, cx = a0[0] + (a1[0] - a0[0]) * k, cy = a0[1] + (a1[1] - a0[1]) * k;
   if (S.bg === '@snap' && C.snap) { g.drawImage(C.snap, 0, 0, W, H); return; }
-  const im = cineImg(S.bg);
+  // a line may switch the shot's illustration from that beat on ("bg"), only when that image is embedded (else the shot bg stays)
+  let bgk = S.bg; if (S.lines) for (let i = 0; i <= C.li && i < S.lines.length; i++) if (S.lines[i].bg && cineImg(S.lines[i].bg)) bgk = S.lines[i].bg;
+  const im = cineImg(bgk);
   if (im) {
     const iw = im.width, ih = im.height, sw = iw / z, sh = ih / z, sx = clamp(cx * iw - sw / 2, 0, iw - sw), sy = clamp(cy * ih - sh / 2, 0, ih - sh);
     g.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);

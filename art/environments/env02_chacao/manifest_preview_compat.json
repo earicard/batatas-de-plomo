@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "street": [
+      {
+        "id": "env02_chacao",
+        "image": "backgrounds/env02_flat_compat.png",
+        "parallax": 1,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

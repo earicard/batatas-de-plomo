@@ -1,0 +1,481 @@
+{
+  "status": "experimental candidate; technical image checks passed; gait and artistic continuity not certified",
+  "source_master_sha256": "080f58b66592311923216d0483d6188561f6b38715c85283ced20ee338771986",
+  "cell": [
+    176,
+    128
+  ],
+  "anchor": [
+    80,
+    120
+  ],
+  "density": 2,
+  "palette_colors": 48,
+  "binary_alpha": true,
+  "cell_edges_clear": true,
+  "atlas_pixel_match": true,
+  "idle_static_outside_motion_mask": true,
+  "talk_lower_body_rows_84_to_127_identical": true,
+  "walk_registration": [
+    {
+      "source": "walk3",
+      "scale": 0.23501199040767387,
+      "root_x": 80.5,
+      "bottom_band_center": 94.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk0",
+      "scale": 0.23501199040767387,
+      "root_x": 90.5,
+      "bottom_band_center": 89.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk1",
+      "scale": 0.23501199040767387,
+      "root_x": 87.0,
+      "bottom_band_center": 85.0,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk2",
+      "scale": 0.23501199040767387,
+      "root_x": 87.5,
+      "bottom_band_center": 81.0,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk4",
+      "scale": 0.23501199040767387,
+      "root_x": 83.5,
+      "bottom_band_center": 94.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk5",
+      "scale": 0.23501199040767387,
+      "root_x": 92.5,
+      "bottom_band_center": 90.0,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk7",
+      "scale": 0.23501199040767387,
+      "root_x": 88.5,
+      "bottom_band_center": 85.0,
+      "bottom_row": 119
+    },
+    {
+      "source": "walk6",
+      "scale": 0.23501199040767387,
+      "root_x": 87.0,
+      "bottom_band_center": 80.5,
+      "bottom_row": 119
+    }
+  ],
+  "walk_bottom_band_center_delta_by_contact_phase": [
+    [
+      -5.0,
+      -4.5,
+      -4.0
+    ],
+    [
+      -4.5,
+      -5.0,
+      -4.5
+    ]
+  ],
+  "walk_target_delta": -4.48,
+  "walk_anatomical_foot_tracking": "not independently established; bottom band is a registration proxy only",
+  "flee_registration": [
+    {
+      "source": "flee0",
+      "scale": 0.8235294117647058,
+      "root_x": 79.5,
+      "bottom_band_center": 55.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "flee1",
+      "scale": 0.8235294117647058,
+      "root_x": 80.0,
+      "bottom_band_center": 75.5,
+      "bottom_row": 116
+    },
+    {
+      "source": "flee2",
+      "scale": 0.8235294117647058,
+      "root_x": 80.0,
+      "bottom_band_center": 73.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "flee3",
+      "scale": 0.8235294117647058,
+      "root_x": 80.5,
+      "bottom_band_center": 53.5,
+      "bottom_row": 119
+    },
+    {
+      "source": "flee4",
+      "scale": 0.8235294117647058,
+      "root_x": 80.0,
+      "bottom_band_center": 37.0,
+      "bottom_row": 114
+    },
+    {
+      "source": "flee5",
+      "scale": 0.8235294117647058,
+      "root_x": 80.0,
+      "bottom_band_center": 56.0,
+      "bottom_row": 119
+    }
+  ],
+  "flee_speed_match": "not validated",
+  "animations": {
+    "idle": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            60,
+            22,
+            101,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            60,
+            22,
+            101,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            60,
+            22,
+            101,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        }
+      ],
+      "cycle_seconds": 2.0,
+      "gif_decode_verified": true
+    },
+    "walk": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            46,
+            22,
+            113,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            65,
+            22,
+            120,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 45
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            56,
+            22,
+            116,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            57,
+            22,
+            117,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            50,
+            22,
+            115,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 45
+        },
+        {
+          "frame": 6,
+          "bbox": [
+            61,
+            22,
+            122,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 7,
+          "bbox": [
+            65,
+            22,
+            116,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 46
+        },
+        {
+          "frame": 8,
+          "bbox": [
+            60,
+            22,
+            115,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 46
+        }
+      ],
+      "cycle_seconds": 0.64,
+      "gif_decode_verified": true
+    },
+    "talk": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            60,
+            22,
+            101,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 44
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            54,
+            22,
+            119,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 47
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            56,
+            22,
+            114,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            44,
+            22,
+            121,
+            120
+          ],
+          "height": 98,
+          "bottom_exclusive": 120,
+          "opaque_colors": 47
+        }
+      ],
+      "cycle_seconds": 1.28,
+      "gif_decode_verified": true
+    },
+    "flee": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            30,
+            33,
+            111,
+            120
+          ],
+          "height": 87,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            40,
+            30,
+            110,
+            117
+          ],
+          "height": 87,
+          "bottom_exclusive": 117,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            46,
+            32,
+            110,
+            120
+          ],
+          "height": 88,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            44,
+            35,
+            111,
+            120
+          ],
+          "height": 85,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            26,
+            26,
+            115,
+            115
+          ],
+          "height": 89,
+          "bottom_exclusive": 115,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 6,
+          "bbox": [
+            23,
+            31,
+            114,
+            120
+          ],
+          "height": 89,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        }
+      ],
+      "cycle_seconds": 0.48,
+      "gif_decode_verified": true
+    },
+    "hurt": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            50,
+            38,
+            118,
+            120
+          ],
+          "height": 82,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            48,
+            43,
+            113,
+            120
+          ],
+          "height": 77,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        }
+      ],
+      "cycle_seconds": 0.4,
+      "gif_decode_verified": true
+    },
+    "ko": {
+      "frames": [
+        {
+          "frame": 1,
+          "bbox": [
+            28,
+            84,
+            134,
+            120
+          ],
+          "height": 36,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            23,
+            86,
+            137,
+            120
+          ],
+          "height": 34,
+          "bottom_exclusive": 120,
+          "opaque_colors": 48
+        }
+      ],
+      "cycle_seconds": 0.24,
+      "gif_decode_verified": true
+    }
+  },
+  "source_limitations": [
+    "Talk, flee, hurt and KO were segmented from a lower-resolution presentation pose study; printed claims are not authoritative.",
+    "Talk upper-body compositing and outfit/face variations may be visible.",
+    "Walk and flee poses have imperfect alternation and texture consistency.",
+    "Official support_sheet.py and runtime testing not performed."
+  ],
+  "manifest_mapping": "civ_none_v7 proposed for ordinary adult man per spec, confirm assignment in current engine"
+}

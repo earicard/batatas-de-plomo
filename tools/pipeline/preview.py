@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from contract import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('--batch', required=True, action='append', help='wip batch, optionally batch:LABEL; repeat to compare several sheets')
-ap.add_argument('--name'); ap.add_argument('--bg', action='append', default=[], help='background package manifest (e.g. ENV_01 manifest_preview_compat.json): its backgrounds entries are merged (images copied next to the preview manifest); one alternative per package'); ap.add_argument('--provisional', help='provisional V7 substitutes json (file name inside the first batch dir)'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--milestone', help='playable milestone build: "es title|en title" — boots to the title screen with the first experimental sheet as Ricardo (lab via #lab, F2 still cycles)'); ap.add_argument('--juice', action='store_true', help='milestone builds: optional combat feedback on (F3 toggles in game)'); ap.add_argument('--portraits', help='V7 Ricardo portrait sheet + portraits.json (art package layout) -> portraits.ricardo_v7, used by every experimental sheet'); ap.add_argument('--lab-ref', action='append', default=[], help='concept reference JSON from concept_ref.py (lab contact tests only)'); ap.add_argument('--npc', action='append', default=[], help='KEY=path/to/animation_manifest.json (art package): experimental V7 sheet characters.<KEY>_v7, used only while V7 art is active'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
+ap.add_argument('--name'); ap.add_argument('--cinema', help='directory of cinema/*.png replacements (768x432); every cinema image is embedded under the engine key cinema/<file>'); ap.add_argument('--bg', action='append', default=[], help='background package manifest (e.g. ENV_01 manifest_preview_compat.json): its backgrounds entries are merged (images copied next to the preview manifest); one alternative per package'); ap.add_argument('--provisional', help='provisional V7 substitutes json (file name inside the first batch dir)'); ap.add_argument('--timing-defaults', default=os.path.join(ROOT, 'art', 'ricardo', 'timing', 'v7_defaults.json')); ap.add_argument('--anim', default='idle', help='animation the lab opens on'); ap.add_argument('--milestone', help='playable milestone build: "es title|en title" — boots to the title screen with the first experimental sheet as Ricardo (lab via #lab, F2 still cycles)'); ap.add_argument('--juice', action='store_true', help='milestone builds: optional combat feedback on (F3 toggles in game)'); ap.add_argument('--portraits', help='V7 Ricardo portrait sheet + portraits.json (art package layout) -> portraits.ricardo_v7, used by every experimental sheet'); ap.add_argument('--lab-ref', action='append', default=[], help='concept reference JSON from concept_ref.py (lab contact tests only)'); ap.add_argument('--npc', action='append', default=[], help='KEY=path/to/animation_manifest.json (art package): experimental V7 sheet characters.<KEY>_v7, used only while V7 art is active'); ap.add_argument('--no-fill', action='store_true', help='frames not delivered fall back to the live art in other animations (never inside one animation)'); a = ap.parse_args()
 # batch spec: dir[:LABEL[:timing_override.json]] — the same cells can be previewed with different timing (no duplicate images)
 batches = [(b.split(':')[0], b.split(':')[1] if b.count(':') >= 1 else b.split(':')[0].upper(), b.split(':')[2] if b.count(':') >= 2 else None) for b in a.batch]
 name = a.name or batches[0][0]; cells_dir = os.path.join(ROOT, 'art', 'ricardo', 'wip', batches[0][0])
@@ -36,7 +36,7 @@ out_html = f'dist/preview_{name}.html'
 # V7 HUD / dialogue portraits: game expression names (portraitEx / cinema lines) mapped onto the package's names
 GAME_EX = {'smirk': 'grin', 'grin': 'grin', 'serious': 'serious', 'laugh': 'laughing', 'laughing': 'laughing', 'sad': 'disappointed', 'disappointed': 'disappointed',
            'hungry': 'hungry', 'yawn': 'yawning', 'yawning': 'yawning', 'shout': 'shouting', 'shouting': 'shouting', 'neutral': 'serious'}
-if a.portraits or a.lab_ref or a.npc or a.bg:
+if True:
     import shutil
     mm = json.load(open(man, encoding='utf-8'))
     if a.portraits:
@@ -60,6 +60,15 @@ if a.portraits or a.lab_ref or a.npc or a.bg:
                 if any(x.get('id') == L['id'] for x in cur): sys.exit(f'ERROR background {sid}/{L["id"]} already present')
                 os.makedirs(os.path.join(pdir, os.path.dirname(L['image'])), exist_ok=True); shutil.copy(os.path.join(os.path.dirname(bgm), L['image']), os.path.join(pdir, L['image']))
                 cur.append(dict(L))
+    # cinema: the engine looks images up as "cinema/<file>" — keep that key in preview builds (copy next to the preview manifest);
+    # --cinema replaces / adds files (e.g. the V7 intro panels), the rest stay the production panels
+    cin = mm.setdefault('cinema', {}); os.makedirs(os.path.join(pdir, 'cinema'), exist_ok=True)
+    for k, v in list(cin.items()):
+        src = os.path.normpath(os.path.join(pdir, v['image'])); fn = os.path.basename(src)
+        if os.path.exists(src): shutil.copy(src, os.path.join(pdir, 'cinema', fn)); cin[k] = dict(v, image='cinema/' + fn)
+    if a.cinema:
+        for fn in sorted(os.listdir(a.cinema)):
+            if fn.endswith('.png'): shutil.copy(os.path.join(a.cinema, fn), os.path.join(pdir, 'cinema', fn)); cin[fn[:-4]] = {'image': 'cinema/' + fn}
     for ref in a.lab_ref:
         meta = json.load(open(ref, encoding='utf-8')); rname = os.path.splitext(os.path.basename(ref))[0]
         shutil.copy(os.path.join(os.path.dirname(ref), meta['image']), os.path.join(pdir, meta['image']))

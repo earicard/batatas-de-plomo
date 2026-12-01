@@ -1,0 +1,377 @@
+{
+  "package": "ENV_03 Miranda Production V1.0",
+  "status": "PASS_STATIC_AND_PREVIEW4_COMPAT_BACKGROUND_SMOKE_TEST; TARGET_BUILD_REGRESSION_PENDING; NATIVE_PARALLAX_CONDITIONAL",
+  "source_spec": "Engineering/ART_SPEC_ENVIRONMENTS_V7.md",
+  "source_dispatch": "Engineering/BDP_HQ_Department_Dispatch_2026-12-01_V1.md",
+  "engine": "Engineering/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_4.html",
+  "source_art": "Original generated illustrated streetscape; transformed with measured piecewise coordinate registration. Shared sky and mountain source from ENV01 (copies only).",
+  "geometry": {
+    "world_x": [
+      1280,
+      2560
+    ],
+    "sheet": [
+      2560,
+      432
+    ],
+    "density": 2,
+    "facade_baseline_y": 132,
+    "walkable_feet_y": [
+      140,
+      197
+    ],
+    "curb_y": 198,
+    "road_y": [
+      202,
+      216
+    ],
+    "anchors_world_sheet": {
+      "west_boundary": [
+        1280,
+        0
+      ],
+      "street_sign": [
+        1300,
+        40
+      ],
+      "gym_sign_origin": [
+        1512,
+        464
+      ],
+      "gym_flex_spot": [
+        1520,
+        480
+      ],
+      "gym_entrance": [
+        1582,
+        604
+      ],
+      "bus_stop_center": [
+        1689,
+        818
+      ],
+      "boutique_entrance": [
+        1813,
+        1066
+      ],
+      "san_ignacio_entrance": [
+        2002,
+        1444
+      ],
+      "traffic_boss_and_trash_mission": [
+        1950,
+        1340
+      ],
+      "arturos_entrance": [
+        2181,
+        1802
+      ],
+      "billboard_interaction": [
+        2324,
+        2088
+      ],
+      "east_boundary": [
+        2560,
+        2560
+      ]
+    },
+    "door_registration": "Manual visual anchors registered to measured openings; not automatic image recognition."
+  },
+  "layers": [
+    {
+      "id": "sky",
+      "image": "backgrounds/env03_sky.png",
+      "parallax": 0,
+      "x": 0,
+      "y": 0,
+      "density": 2,
+      "repeat": false,
+      "front": false,
+      "size": [
+        768,
+        432
+      ],
+      "bytes": 2183,
+      "sha256": "ce61f003642dd4143de575773cd7fef3d1b17effc5af62acd5af37e401c45a7c"
+    },
+    {
+      "id": "clouds",
+      "image": "backgrounds/env03_clouds.png",
+      "parallax": 0.04,
+      "x": 0,
+      "y": 0,
+      "density": 2,
+      "repeat": true,
+      "front": false,
+      "size": [
+        1280,
+        432
+      ],
+      "bytes": 16661,
+      "sha256": "168a1f5ff46ba6d87d19461ec07f9aad67f5d92793965de558fd783428959752"
+    },
+    {
+      "id": "avila",
+      "image": "backgrounds/env03_avila.png",
+      "parallax": 0.08,
+      "x": 0,
+      "y": 0,
+      "density": 2,
+      "repeat": false,
+      "front": false,
+      "size": [
+        1536,
+        432
+      ],
+      "bytes": 700184,
+      "sha256": "a4ebc3ae101ea6f48c7c358106595ed1ce00d915c11624959fc2861d353a35f4"
+    },
+    {
+      "id": "skyline",
+      "image": "backgrounds/env03_skyline.png",
+      "parallax": 0.3,
+      "x": 0,
+      "y": 0,
+      "density": 2,
+      "repeat": false,
+      "front": false,
+      "size": [
+        2880,
+        432
+      ],
+      "bytes": 560989,
+      "sha256": "377e47908c5f2bdf379623e39d9c42dbc2a17fc9196e2a2ecd32cb423f37141d"
+    },
+    {
+      "id": "street",
+      "image": "backgrounds/env03_street.png",
+      "parallax": 1,
+      "x": 1280,
+      "y": 0,
+      "density": 2,
+      "repeat": false,
+      "front": false,
+      "size": [
+        2560,
+        432
+      ],
+      "bytes": 2129424,
+      "sha256": "583b07a4276b2702e1ba69f20d8083f74624df227a2d27bcfc3bde35ec14fe10"
+    },
+    {
+      "id": "env03_miranda",
+      "image": "backgrounds/env03_flat_compat.png",
+      "parallax": 1,
+      "x": 1280,
+      "y": 0,
+      "density": 2,
+      "repeat": false,
+      "front": false,
+      "size": [
+        2560,
+        432
+      ],
+      "bytes": 2056629,
+      "sha256": "9d032d08499b561d9d951c9c309a76bc84728671f0266a542e66b3bc71989270"
+    }
+  ],
+  "tests": {
+    "raw_crops_exact": 10,
+    "overlapping_crop_pairs_exact": 20,
+    "west_and_east_ground_edge_columns_exact": true,
+    "prior_compat_assets_match_original_zips": true,
+    "runtime": {
+      "geometry": {
+        "viewport": [
+          384,
+          216
+        ],
+        "scene": "street",
+        "width": 3840,
+        "band": [
+          140,
+          197
+        ],
+        "doors": [
+          {
+            "x": 1582,
+            "to": "gym"
+          },
+          {
+            "x": 1813,
+            "to": "ropa"
+          },
+          {
+            "x": 2181,
+            "to": "arturos"
+          },
+          {
+            "x": 2002,
+            "to": "sanignacio"
+          }
+        ],
+        "spots": [
+          {
+            "x": 2324,
+            "label": "Leer valla|Read billboard"
+          },
+          {
+            "x": 1520,
+            "label": "Flexionar frente al gym|Flex at the gym"
+          }
+        ],
+        "props": [
+          {
+            "x": 1330,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 1460,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 1700,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 1950,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 2050,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 2240,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 2470,
+            "y": 146,
+            "kind": "trash"
+          },
+          {
+            "x": 1640,
+            "y": 168.0914466798959,
+            "kind": "box"
+          },
+          {
+            "x": 2000,
+            "y": 153.7455454365989,
+            "kind": "box"
+          },
+          {
+            "x": 2420,
+            "y": 164.47946025528017,
+            "kind": "box"
+          },
+          {
+            "x": 1290,
+            "y": 185.4374435752058,
+            "kind": "cone"
+          },
+          {
+            "x": 1300,
+            "y": 186.33752190110772,
+            "kind": "cone"
+          },
+          {
+            "x": 2410,
+            "y": 191.51604794071912,
+            "kind": "cone"
+          },
+          {
+            "x": 2520,
+            "y": 192.9679028078149,
+            "kind": "cone"
+          },
+          {
+            "x": 2300,
+            "y": 150,
+            "kind": "kiosk"
+          },
+          {
+            "x": 1690,
+            "y": 146,
+            "kind": "vending"
+          },
+          {
+            "x": 1520,
+            "y": 150,
+            "kind": "barrel"
+          }
+        ]
+      },
+      "compat_loaded": [
+        "backgrounds/env02_flat_compat.png",
+        "backgrounds/env01_flat_compat.png",
+        "backgrounds/env03_flat_compat.png"
+      ],
+      "camera_matches_three_district_master": {
+        "west_edge": true,
+        "gym": true,
+        "bus_stop": true,
+        "boutique": true,
+        "san_ignacio": true,
+        "arturos": true,
+        "billboard": true,
+        "east_edge": true,
+        "west_cross_boundary": true,
+        "east_cross_boundary": true
+      },
+      "chacao_unchanged": true,
+      "altamira_unchanged": true,
+      "gym_dynamic_overlay_changed_bbox": [
+        224,
+        182,
+        544,
+        206
+      ],
+      "gym_dynamic_overlay_expected_bbox": [
+        244,
+        184,
+        524,
+        206
+      ],
+      "gym_dynamic_overlay_inside_nominal": false,
+      "gym_dynamic_overlay_reserved_bbox": [
+        224,
+        182,
+        544,
+        206
+      ],
+      "gym_dynamic_overlay_inside_reserved": true,
+      "native_loaded": [
+        "backgrounds/env03_sky.png",
+        "backgrounds/env03_clouds.png",
+        "backgrounds/env03_avila.png",
+        "backgrounds/env03_skyline.png",
+        "backgrounds/env03_street.png"
+      ],
+      "page_errors": []
+    }
+  },
+  "budget_bytes": {
+    "native": 3409441,
+    "compat": 2056629,
+    "old_compat": 4132650,
+    "all_three_compat": 6189279,
+    "original_target": 4000000
+  },
+  "limitations": [
+    "Actual Preview 6/7 build and report unavailable. No complete gameplay regression.",
+    "Centro San Ignacio completed after 1993; fictional chronology exception, recognizable elliptical twin towers; compressed relative real-world geography.",
+    "Arturo’s historical branch façade not verified; illustrated original approximation, not exact reconstruction.",
+    "Native layers loaded in P4 but shared depth registration, sky cutout artifacts, and scene-wide fallback require engineering review; compatibility recommended.",
+    "Gym text nominal sign rectangle exceeded by engine; larger visual reserve provided.",
+    "Night procedural glow may not line up; weather and night testing required.",
+    "Street texture and building transitions remain visible at boundaries despite exact ground edge columns.",
+    "All-three compatibility budget exceeds original target; new HQ/Engineering approval required."
+  ]
+}

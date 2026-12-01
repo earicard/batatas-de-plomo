@@ -162,5 +162,41 @@
    0.05
   ],
   "loop": false
+ },
+ "roundhouse": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   2,
+   1
+  ],
+  "syncWeights": [
+   0.03,
+   0.06,
+   0.03,
+   0.13,
+   0.09,
+   0.08
+  ],
+  "loop": false
+ },
+ "jumpkick": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "syncWeights": [
+   0.1,
+   0.16,
+   0.22,
+   0.12
+  ],
+  "loop": false
  }
 }

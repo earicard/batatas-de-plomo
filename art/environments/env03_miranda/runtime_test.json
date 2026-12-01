@@ -1,0 +1,176 @@
+{
+  "geometry": {
+    "viewport": [
+      384,
+      216
+    ],
+    "scene": "street",
+    "width": 3840,
+    "band": [
+      140,
+      197
+    ],
+    "doors": [
+      {
+        "x": 1582,
+        "to": "gym"
+      },
+      {
+        "x": 1813,
+        "to": "ropa"
+      },
+      {
+        "x": 2181,
+        "to": "arturos"
+      },
+      {
+        "x": 2002,
+        "to": "sanignacio"
+      }
+    ],
+    "spots": [
+      {
+        "x": 2324,
+        "label": "Leer valla|Read billboard"
+      },
+      {
+        "x": 1520,
+        "label": "Flexionar frente al gym|Flex at the gym"
+      }
+    ],
+    "props": [
+      {
+        "x": 1330,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 1460,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 1700,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 1950,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 2050,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 2240,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 2470,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 1640,
+        "y": 168.0914466798959,
+        "kind": "box"
+      },
+      {
+        "x": 2000,
+        "y": 153.7455454365989,
+        "kind": "box"
+      },
+      {
+        "x": 2420,
+        "y": 164.47946025528017,
+        "kind": "box"
+      },
+      {
+        "x": 1290,
+        "y": 185.4374435752058,
+        "kind": "cone"
+      },
+      {
+        "x": 1300,
+        "y": 186.33752190110772,
+        "kind": "cone"
+      },
+      {
+        "x": 2410,
+        "y": 191.51604794071912,
+        "kind": "cone"
+      },
+      {
+        "x": 2520,
+        "y": 192.9679028078149,
+        "kind": "cone"
+      },
+      {
+        "x": 2300,
+        "y": 150,
+        "kind": "kiosk"
+      },
+      {
+        "x": 1690,
+        "y": 146,
+        "kind": "vending"
+      },
+      {
+        "x": 1520,
+        "y": 150,
+        "kind": "barrel"
+      }
+    ]
+  },
+  "compat_loaded": [
+    "backgrounds/env02_flat_compat.png",
+    "backgrounds/env01_flat_compat.png",
+    "backgrounds/env03_flat_compat.png"
+  ],
+  "camera_matches_three_district_master": {
+    "west_edge": true,
+    "gym": true,
+    "bus_stop": true,
+    "boutique": true,
+    "san_ignacio": true,
+    "arturos": true,
+    "billboard": true,
+    "east_edge": true,
+    "west_cross_boundary": true,
+    "east_cross_boundary": true
+  },
+  "chacao_unchanged": true,
+  "altamira_unchanged": true,
+  "gym_dynamic_overlay_changed_bbox": [
+    224,
+    182,
+    544,
+    206
+  ],
+  "gym_dynamic_overlay_expected_bbox": [
+    244,
+    184,
+    524,
+    206
+  ],
+  "gym_dynamic_overlay_inside_nominal": false,
+  "gym_dynamic_overlay_reserved_bbox": [
+    224,
+    182,
+    544,
+    206
+  ],
+  "gym_dynamic_overlay_inside_reserved": true,
+  "native_loaded": [
+    "backgrounds/env03_sky.png",
+    "backgrounds/env03_clouds.png",
+    "backgrounds/env03_avila.png",
+    "backgrounds/env03_skyline.png",
+    "backgrounds/env03_street.png"
+  ],
+  "page_errors": []
+}

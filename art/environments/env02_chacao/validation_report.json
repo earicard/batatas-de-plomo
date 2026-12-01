@@ -1,0 +1,336 @@
+{
+  "package": "ENV_02 Chacao Production V1.0",
+  "status": "PASS_STATIC_AND_PREVIEW4_COMPAT_BACKGROUND_SMOKE_TEST; TARGET_BUILD_REGRESSION_PENDING; NATIVE_PARALLAX_CONDITIONAL",
+  "source_spec": "Engineering/ART_SPEC_ENVIRONMENTS_V7.md (read in full)",
+  "source_engine": "Engineering/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_4.html",
+  "source_art": "chacao_streetscape_market_to_metro.png (HQ-approved general direction)",
+  "geometry": {
+    "world_x": [
+      0,
+      1280
+    ],
+    "sheet": [
+      2560,
+      432
+    ],
+    "density": 2,
+    "viewport_game": [
+      384,
+      216
+    ],
+    "facade_baseline_y": 132,
+    "walkable_feet_y": [
+      140,
+      197
+    ],
+    "curb_y": 198,
+    "road_y": [
+      202,
+      216
+    ],
+    "anchors_world_sheet": {
+      "mercado": [
+        151,
+        302
+      ],
+      "plaza_bolivar": [
+        450,
+        900
+      ],
+      "mission_perez": [
+        470,
+        940
+      ],
+      "iglesia_center": [
+        636,
+        1272
+      ],
+      "arepera": [
+        779,
+        1558
+      ],
+      "metro_origin": [
+        970,
+        1940
+      ],
+      "metro_center": [
+        993,
+        1986
+      ],
+      "tasca": [
+        1084,
+        2168
+      ],
+      "east_boundary": [
+        1280,
+        2560
+      ]
+    },
+    "door_anchor_method": "Visual registration; no trigger changes; no automated image recognition of doorway centers."
+  },
+  "layers": [
+    {
+      "id": "sky",
+      "file": "backgrounds/env02_sky.png",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGB",
+      "bytes": 2038,
+      "sha256": "a1a9380937deade39b1cf0863fd3a7a574b970bbd1908e72ddf0520812da3183",
+      "parallax": 0,
+      "x": 0
+    },
+    {
+      "id": "clouds",
+      "file": "backgrounds/env02_clouds.png",
+      "size": [
+        1280,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 17781,
+      "sha256": "dc765588f12865377a7c4e0dc83338bdfaf302634ab005b55a95d7584fa24757",
+      "parallax": 0.04,
+      "x": 0
+    },
+    {
+      "id": "avila",
+      "file": "backgrounds/env02_avila.png",
+      "size": [
+        1536,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 304693,
+      "sha256": "0f04bf3d9516655ba9f2e455bf539afd4dd4c4cc6023500a560947f491e9d50e",
+      "parallax": 0.08,
+      "x": 0
+    },
+    {
+      "id": "skyline",
+      "file": "backgrounds/env02_skyline.png",
+      "size": [
+        2880,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 550444,
+      "sha256": "b9fd943133c38c05d45209c442ffbe7194fd63766eaa20d4f332393d9c01c557",
+      "parallax": 0.3,
+      "x": 0
+    },
+    {
+      "id": "street",
+      "file": "backgrounds/env02_street.png",
+      "size": [
+        2560,
+        432
+      ],
+      "mode": "RGBA",
+      "bytes": 2089575,
+      "sha256": "6d4ef4db852b495202e108b7aeca4c4d36b49bb783474068d69bb09624ba9587",
+      "parallax": 1,
+      "x": 0
+    },
+    {
+      "id": "env02_chacao",
+      "file": "backgrounds/env02_flat_compat.png",
+      "size": [
+        2560,
+        432
+      ],
+      "mode": "RGB",
+      "bytes": 2076372,
+      "sha256": "9096af21e2c2a64f9fcdf657ada2fd8d37ce96758a32b4948ff48cbcf55ba74b",
+      "parallax": 1,
+      "x": 0
+    }
+  ],
+  "active_native_bytes": 2964531,
+  "active_compat_bytes": 2076372,
+  "budget_bytes": 4000000,
+  "raw_camera_pixel_checks": {
+    "mercado": true,
+    "plaza_bolivar": true,
+    "arepera": true,
+    "metro": true,
+    "tasca": true,
+    "west_edge": true,
+    "east_edge": true
+  },
+  "overlap_pixel_checks": {
+    "mercado__plaza_bolivar": true,
+    "mercado__west_edge": true,
+    "plaza_bolivar__arepera": true,
+    "plaza_bolivar__west_edge": true,
+    "arepera__metro": true,
+    "arepera__tasca": true,
+    "arepera__east_edge": true,
+    "metro__tasca": true,
+    "metro__east_edge": true,
+    "tasca__east_edge": true
+  },
+  "runtime": {
+    "geometry": {
+      "viewport": [
+        384,
+        216
+      ],
+      "scene": "street",
+      "width": 3840,
+      "band": [
+        140,
+        197
+      ],
+      "doors": [
+        {
+          "x": 151,
+          "to": "mercado"
+        },
+        {
+          "x": 779,
+          "to": "arepera"
+        },
+        {
+          "x": 1084,
+          "to": "tasca"
+        }
+      ],
+      "spots": [
+        {
+          "x": 993,
+          "label": "Metro: torniquete / viajar|Metro: turnstile / travel"
+        }
+      ],
+      "props": [
+        {
+          "x": 90,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 300,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 640,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 900,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 1120,
+          "y": 146,
+          "kind": "trash"
+        },
+        {
+          "x": 60,
+          "y": 159.14050185114093,
+          "kind": "crate"
+        },
+        {
+          "x": 70,
+          "y": 151.82114678905702,
+          "kind": "crate"
+        },
+        {
+          "x": 230,
+          "y": 156.36230242160633,
+          "kind": "crate"
+        },
+        {
+          "x": 245,
+          "y": 156.88003396888948,
+          "kind": "crate"
+        },
+        {
+          "x": 1200,
+          "y": 171.1038194376424,
+          "kind": "box"
+        },
+        {
+          "x": 360,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 540,
+          "y": 145,
+          "kind": "pot"
+        },
+        {
+          "x": 740,
+          "y": 154.38969708159067,
+          "kind": "chair"
+        },
+        {
+          "x": 760,
+          "y": 154.4901111704143,
+          "kind": "chair"
+        },
+        {
+          "x": 820,
+          "y": 152.73002700592312,
+          "kind": "chair"
+        },
+        {
+          "x": 790,
+          "y": 155,
+          "kind": "table"
+        },
+        {
+          "x": 410,
+          "y": 168,
+          "kind": "domino"
+        },
+        {
+          "x": 1050,
+          "y": 170,
+          "kind": "cart"
+        }
+      ]
+    },
+    "compat_loaded": [
+      "backgrounds/env01_flat_compat.png",
+      "backgrounds/env02_flat_compat.png"
+    ],
+    "interior_camera_matches_master": {
+      "mercado": true,
+      "plaza": true,
+      "arepera": true,
+      "metro": true,
+      "tasca": true
+    },
+    "east_boundary_uncovered_pixels_unchanged": true,
+    "east_boundary_chacao_pixels_match_master": true,
+    "miranda_unchanged_with_env01_active": true,
+    "altamira_unchanged_with_env01_active": true,
+    "native_loaded": [
+      "backgrounds/env02_sky.png",
+      "backgrounds/env02_clouds.png",
+      "backgrounds/env02_avila.png",
+      "backgrounds/env02_skyline.png",
+      "backgrounds/env02_street.png"
+    ],
+    "page_errors": []
+  },
+  "env01_compat_sha256": "4724135d409488b9a8dccc114a3d0abf0c0a96ba75f03d93d3df4b732df90834",
+  "env01_matches_preserved_handoff_zip": true,
+  "limitations": [
+    "Preview 5/6 executable not available; actual release regression pending",
+    "Native background IDs suppress fallback scene-wide in Preview 4; do not import native fragment into current renderer without district-aware compositing",
+    "Native cutout/skyline approximate and minor seams; use compatibility variant",
+    "Actual 1993 market facade not verified; church silhouette differs from reference; approved period-inspired stylization, not architectural certification",
+    "Boundary has visible visual transition to procedural Av. Miranda; no uncovered pixels changed",
+    "No automated physical entrance detection or full gameplay/mission testing; manual visual anchor alignment and background smoke tests only",
+    "Old procedural night-light maps remain engine controlled; test night/weather in target build",
+    "No front occluders shipped"
+  ]
+}

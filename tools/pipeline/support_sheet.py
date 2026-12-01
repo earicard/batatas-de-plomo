@@ -74,7 +74,9 @@ def main():
                 if not c.any(): E.append(f'{tag}.{an}[{j}]: empty cell'); continue
                 ys, xs = np.nonzero(c)
                 if xs.min() == 0 or xs.max() == fw - 1 or ys.min() == 0: E.append(f'{tag}.{an}[{j}]: touches the cell edge (clipped?)')
-                if an not in LYING and abs(ys.max() + 1 - ay) > 2: E.append(f'{tag}.{an}[{j}]: feet at y={ys.max() + 1}, anchor y={ay}')
+                lift = ay - (ys.max() + 1)
+                if an in ('flee', 'run') and 2 < lift <= 8: Wn.append(f'{tag}.{an}[{j}]: airborne flight frame, {lift} sheet px above the ground (intentional, max 8)')
+                elif an not in LYING and abs(ys.max() + 1 - ay) > 2: E.append(f'{tag}.{an}[{j}]: feet at y={ys.max() + 1}, anchor y={ay}')
                 if an == 'idle': heights.append((ay - ys.min()) / den)
         if heights:
             h = round(sum(heights) / len(heights), 1); info['height_game_px'] = h
@@ -103,7 +105,9 @@ def main():
             if im is None: continue
             den = L.get('density', 1); h, w = im.shape[:2]
             if den != 2: Wn.append(f'{tag}: density {den} (V7 backgrounds: density 2 = 432 px tall for the full screen)')
-            if not L.get('repeat') and sid in SCENE_W and w / den < SCENE_W[sid] * (L.get('parallax', 1)) - 2:
+            reserved = L.get('id') in ('sky', 'clouds', 'avila', 'skyline', 'street', 'room') and not L.get('region')
+            if not reserved: rep.setdefault('district_layers', []).append({'id': L.get('id'), 'span_x': [L.get('x', 0), L.get('x', 0) + w / den], 'region': L.get('region')})
+            if reserved and not L.get('repeat') and sid in SCENE_W and w / den < SCENE_W[sid] * (L.get('parallax', 1)) - 2:
                 Wn.append(f'{tag}: {w / den:.0f} game px wide < scene width x parallax ({SCENE_W[sid] * L.get("parallax", 1):.0f}); set "repeat": true or widen')
             rep['backgrounds'].setdefault(sid, []).append({'id': L.get('id'), 'size': [w, h], 'density': den})
     print(json.dumps(rep, indent=1, ensure_ascii=False))

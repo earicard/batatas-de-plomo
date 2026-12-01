@@ -607,7 +607,7 @@ function drawNight(sc) {
   g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
   // procedural lit windows / street glow belong to the procedural art: keep them off screen spans covered by an opaque,
   // full-height illustrated district layer (e.g. ENV_01 Plaza Altamira), which only gets the night tint + car lights
-  const cov = bgLayers(sc.id).filter(L => !L.front && !['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && ASSETS.img[L.image].height / (L.density || 1) >= H).map(L => { const x0 = -G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0); return [Math.round(x0), Math.round(x0 + ASSETS.img[L.image].width / (L.density || 1))]; }).filter(([a, b]) => a < W && b > 0);
+  const cov = illustratedSpans(sc.id);
   if (cov.length) { g.save(); g.beginPath(); let x = 0; for (const [a, b] of cov.sort((u, v) => u[0] - v[0])) { if (a > x) g.rect(x, 0, a - x, H); x = Math.max(x, b); } if (x < W) g.rect(x, 0, W - x, H); g.clip(); }
   g.drawImage(AVILA_N, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(sc.cvN, Math.round(G.camX), 0, W, H, 0, 0, W, H);
   if (cov.length) g.restore();
@@ -895,7 +895,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k] }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

@@ -1085,16 +1085,16 @@ function ricardoAnim(p) {
 }
 function npcAnim(e) {
   const st = e.st;
-  if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
-  // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
-  // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
-  if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
-  // friendly NPCs standing still: conversation (in a talk or speaking a bubble), phone, shop work — each falls back to idle
+  // (checked first: idle / walk would otherwise return below) friendly NPCs standing still: conversation (in a talk or speaking a bubble), phone, shop work — each falls back to idle
   if (e.kind === 'npc' && (st === 'idle' || st === 'walk') && !e.moving) {
     if ((G.talk && G.talk.who && G.talk.who.includes(e)) || G.bubbles.some(b => b.e === e)) return ['talk', null];
     if (e.phoneIdle) return ['phone', null];
     if (e.role === 'staff' && e.fixed) return ['work', null];
   }
+  if (['approach', 'circle', 'walk', 'bidle', 'idle', 'scared', 'flee'].includes(st)) return [(st === 'flee' || st === 'scared') ? 'flee' : e.moving ? 'walk' : 'idle', null];
+  // an enemy whose punch lands on Ricardo switches to "ouch" at the hit test (0.06 s into the strike): keep showing the strike's
+  // contact cell for STRIKE_HOLD s so the blow reads (presentation only; the state change and timing are untouched)
+  if (st === 'ouch' && e.stT < STRIKE_HOLD) return ['strike', null, 0.1];
   // lying / airborne states pass through by name (fall, ko, down, kod); a sheet that only has "ko" still covers them via NPC_FALLBACK
   return [st, null];
 }
@@ -1114,7 +1114,11 @@ function sheetHeight(e) { const d = sheetFor(sheetKey(e)); return d && d.height 
 function sheetKey(e) {
   if (e.kind === 'ricardo') return 'ricardo';
   const C = AM().characters || {}; let k = e.sheet || (e.boss ? e.boss : e.kind === 'enemy' ? e.etype : 'civ_' + (e.lookKind || e.role));
-  if (G.artKey && C[k + '_v7']) k += '_v7';
+  // "bind": a sheet drawn only for entities whose procedural look matches (e.g. {"fem": false} = men only), so one character's art
+  // never replaces unrelated identities sharing the same role; others keep their own art / procedural look
+  const fits = key => { const c = C[key]; if (!c) return false; const b = c.bind; return !b || Object.keys(b).every(f => !!((e.look || {})[f]) === !!b[f]); };
+  if (G.artKey && fits(k + '_v7')) k += '_v7';
+  else if (C[k] && !fits(k)) return '__unbound';
   const vs = C[k] && C[k].variants; if (vs && vs.length) { const all = [k].concat(vs).filter(v => C[v]); k = all[(e.id || 0) % all.length]; }
   return k;
 }
@@ -1157,8 +1161,23 @@ function drawLayer(L) {
   if (L.repeat) { px = ((px % w) + w) % w - w; for (let x = px; x < W; x += w) g.drawImage(im, 0, 0, im.width, im.height, Math.round(x), py, w, h); }
   else if (px < W && px + w > 0) g.drawImage(im, 0, 0, im.width, im.height, Math.round(px), py, w, h);
 }
-function drawLayersById(sid, id) { let any = false; for (const L of bgLayers(sid)) if (L.id === id) { drawLayer(L); any = true; } return any; }
-function drawExtraLayers(sid, front) { for (const L of bgLayers(sid)) if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && !!L.front === !!front) drawLayer(L); }
+// district-aware layers: a layer with "region": [x0, x1] (street-plane world x) is clipped to that span of the screen and never
+// replaces procedural art elsewhere — any id, any parallax (a district's own sky / Ávila / skyline / street stack, drawn in
+// manifest order over the procedural scene). Layers without a region keep the old meaning (reserved ids replace scene-wide).
+function drawLayersById(sid, id) { let any = false; for (const L of bgLayers(sid)) if (L.id === id && !L.region) { drawLayer(L); any = true; } return any; }
+function regionSpan(L) { return [Math.round(L.region[0] - G.camX), Math.round(L.region[1] - G.camX)]; }
+function drawExtraLayers(sid, front) {
+  for (const L of bgLayers(sid)) {
+    if (!!L.front !== !!front) continue;
+    if (L.region) { const [a, b] = regionSpan(L); if (a >= W || b <= 0) continue; g.save(); g.beginPath(); g.rect(Math.max(0, a), 0, Math.min(W, b) - Math.max(0, a), H); g.clip(); drawLayer(L); g.restore(); }
+    else if (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id)) drawLayer(L);
+  }
+}
+// screen spans covered by opaque illustrated districts (night glow of the procedural art is kept off them)
+function illustratedSpans(sid) {
+  return bgLayers(sid).filter(L => !L.front && (L.region || (!['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && ASSETS.img[L.image].height / (L.density || 1) >= H)))
+    .map(L => L.region ? regionSpan(L) : (x0 => [Math.round(x0), Math.round(x0 + ASSETS.img[L.image].width / (L.density || 1))])(-G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0))).filter(([a, b]) => a < W && b > 0);
+}
 
 // ---- template exporter: renders the procedural Ricardo into a sheet + manifest to paint over ----
 const TEMPLATE_ANIMS = [
@@ -2627,7 +2646,7 @@ function drawNight(sc) {
   g.globalAlpha = nt; g.globalCompositeOperation = 'lighter';
   // procedural lit windows / street glow belong to the procedural art: keep them off screen spans covered by an opaque,
   // full-height illustrated district layer (e.g. ENV_01 Plaza Altamira), which only gets the night tint + car lights
-  const cov = bgLayers(sc.id).filter(L => !L.front && !['sky', 'clouds', 'avila', 'skyline', 'street', 'room'].includes(L.id) && ASSETS.img[L.image].height / (L.density || 1) >= H).map(L => { const x0 = -G.camX * (L.parallax != null ? L.parallax : 1) + (L.x || 0); return [Math.round(x0), Math.round(x0 + ASSETS.img[L.image].width / (L.density || 1))]; }).filter(([a, b]) => a < W && b > 0);
+  const cov = illustratedSpans(sc.id);
   if (cov.length) { g.save(); g.beginPath(); let x = 0; for (const [a, b] of cov.sort((u, v) => u[0] - v[0])) { if (a > x) g.rect(x, 0, a - x, H); x = Math.max(x, b); } if (x < W) g.rect(x, 0, W - x, H); g.clip(); }
   g.drawImage(AVILA_N, Math.round(pc * 0.08), 0, W, 130, 0, 6, W, 130); g.drawImage(SKYLINE_N, Math.round(pc * 0.3), 0, W, BASE, 0, 0, W, BASE); g.drawImage(sc.cvN, Math.round(G.camX), 0, W, H, 0, 0, W, H);
   if (cov.length) g.restore();
@@ -2915,7 +2934,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k] }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD
@@ -3187,11 +3206,11 @@ const CINEMAS = {
               { who: 'alcalde', t: '¡COÑO, POR ESO!|EXACTLY! THAT\'S WHY!', shake: 6, punch: 1, sfx: 'slap' }] },
     { id: 'apartment', bg: 'cinema/c3_apartment.png', trans: 'cut', sfx: 'ring', zoom: [1.0, 1.0], at: [[0.45, 0.55], [0.45, 0.55]], music: 'noche',
       lines: [{ who: 'narr', t: '*RIIING* *RIIING*|*RIIING* *RIIING*', sfx: 'ring', auto: 1.4 },
-              { who: 'ricardo', t: 'Aló.|Hello.', ex: 'yawn', sfx: 'phone' },
+              { who: 'ricardo', t: 'Aló.|Hello.', ex: 'yawn', sfx: 'phone', bg: 'cinema/c3_phone.png' },
               { who: 'alcalde', t: 'Ricardo, es el alcalde. Tenemos una emergencia.|Ricardo, it\'s the mayor. We have an emergency.' },
               { who: 'ricardo', t: '¿Se fue la luz?|Did the power go out?', ex: 'smirk' },
               { who: 'alcalde', t: 'Peor. Se robaron el camión de los tequeños.|Worse. They hijacked the tequeño truck.' },
-              { who: 'ricardo', t: '...', ex: 'serious', auto: 1.2 },
+              { who: 'ricardo', t: '...', ex: 'serious', auto: 1.2, bg: 'cinema/c3_phone_serious.png' },
               { who: 'alcalde', t: 'Y se acabó la Polar en todo Altamira.|And there\'s no Polar left in all of Altamira.' },
               { who: 'ricardo', t: 'Se prendió el peo.|Now it\'s on.', ex: 'serious', stop: 1, punch: 1, flash: 1, sfx: 'thunder' }] },
     { id: 'prudente', bg: 'cinema/c3_apartment.png', trans: 'cut', zoom: [1.5, 1.5], at: [[0.45, 0.45], [0.45, 0.45]],
@@ -3281,7 +3300,9 @@ function cineBG(S, C) {
   if (C.punch) { C.punch = Math.max(0, C.punch - 0.02); } const pz = C.punch ? 0.12 * Math.min(1, C.punch * 1.4) : 0; z += pz;
   const a0 = S.at ? S.at[0] : [0.5, 0.5], a1 = S.at ? S.at[1] : a0, cx = a0[0] + (a1[0] - a0[0]) * k, cy = a0[1] + (a1[1] - a0[1]) * k;
   if (S.bg === '@snap' && C.snap) { g.drawImage(C.snap, 0, 0, W, H); return; }
-  const im = cineImg(S.bg);
+  // a line may switch the shot's illustration from that beat on ("bg"), only when that image is embedded (else the shot bg stays)
+  let bgk = S.bg; if (S.lines) for (let i = 0; i <= C.li && i < S.lines.length; i++) if (S.lines[i].bg && cineImg(S.lines[i].bg)) bgk = S.lines[i].bg;
+  const im = cineImg(bgk);
   if (im) {
     const iw = im.width, ih = im.height, sw = iw / z, sh = ih / z, sx = clamp(cx * iw - sw / 2, 0, iw - sw), sy = clamp(cy * ih - sh / 2, 0, ih - sh);
     g.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);

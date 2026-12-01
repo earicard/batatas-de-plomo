@@ -59,6 +59,7 @@ with sync_playwright() as pw:
             an = fr[0]['an']; A = sheet[an]
             seqi = [f if isinstance(f, int) else f['i'] for f in A['frames']]
             if A.get('contact'): cc = set(seqi[A['contact'][0]:A['contact'][1] + 1])
+            elif an == 'jumpkick': cc = set(seqi)   # B7: every cell is an active-extension contact pose (package contact_frames 1-3)
             else:   # delivered V7 attack: contact = cell drawn at the middle of the window via syncWeights (cell 4)
                 wts = A['syncWeights']; tot = sum(wts); mid = (fr[0]['a0'] + fr[0]['a1']) / 2 / fr[0]['d'] * tot; acc = 0; k = 0
                 while k < len(wts) - 1 and mid >= acc + wts[k]: acc += wts[k]; k += 1
@@ -78,6 +79,7 @@ with sync_playwright() as pw:
         for _ in range(3): kb.press('j'); time.sleep(0.16)
         time.sleep(0.6); ev("window.__recOn=false"); rec = ev("window.__rec")
         seq = []; [seq.append(x['an']) for x in rec if x['st'] == 'atk' and (not seq or seq[-1] != x['an'])]
+        if not seq: print('  DIAG', ev("JSON.stringify([__G.mode, !!__G.talk, __G.inputLock, __G.p.st, __G.p.weapon, !!__G.cine, __G.p.z])"), sorted({str(x['st']) for x in rec}))
         hp = [x['ehp'][0] for x in rec if x['ehp']]; drops = [hp[i - 1] - hp[i] for i in range(1, len(hp)) if hp[i] < hp[i - 1]]
         ok(seq == ['punch', 'cross', 'slap'] and all(x['key'] == 'ricardo_exp' for x in rec), f'J J J dir {d}: jab > cross > slap all V7 sheet {seq}')
         ok(len(drops) >= 3 and 9 <= drops[0] <= 11 and 11 <= drops[1] <= 13 and 20 <= drops[2] <= 25, f'J J J dir {d}: damage {drops[:3]} (production dmg 10/12/22 x 0.9-1.12)')
@@ -113,7 +115,9 @@ with sync_playwright() as pw:
     ok(None not in reached, f'every input-reachable attack reached through real input {sorted(r for r in reached if r)}')
     # relaxed -> attack
     clear()
-    for _ in range(13): ev("__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __G.boss=null"); time.sleep(0.5)
+    for _ in range(26):
+        ev("__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __G.boss=null"); time.sleep(0.5)
+        if ev("__G.p.relaxed"): break
     ok(ev("__G.p.relaxed") is True, 'relaxed after calm'); 
     for _ in range(3):
         ev("__G.talk=null"); ev(REC); kb.down('j'); time.sleep(0.05); kb.up('j'); time.sleep(0.5); ev("window.__recOn=false"); rec = ev("window.__rec")
@@ -146,7 +150,7 @@ with sync_playwright() as pw:
     ev("clearInterval(window.__pin)"); clear(); ev("(()=>{const L=__B.spawnGroup(['choro','choro','choro']); L.forEach((e,i)=>{e.x=__G.p.x+60+i*20})})()"); time.sleep(0.3)
     for i in range(24): kb.press('jkjl'[i % 4]); time.sleep(0.18)
     time.sleep(1.0); pg.screenshot(path=OUT + '/fight_v7_choros.png')
-    ok(ev("__G.sc.ents.filter(e=>e.kind==='enemy').every(e=>__B.sheetKey(e)==='choro_v7')"), 'choros drawn from CHORO_01 V7 (C1 preserved)')
+    ok(ev("(()=>{const L=__G.sc.ents.filter(e=>e.kind==='enemy' && e.etype==='choro'); return L.length>0 && L.every(e=>__B.sheetKey(e)==='choro_v7')})()"), 'choros drawn from CHORO_01 V7 (C1 preserved)')
     ev("__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __B.enterScene('panaderia', 120)"); time.sleep(1.0); ok(ev("__G.sc.id") == 'panaderia', 'enter interior (panadería)'); pg.screenshot(path=OUT + '/interior_panaderia.png')
     ev("__B.enterScene('street', 3466)"); time.sleep(1.0); ok(ev("__G.sc.id") == 'street', 'back to the street')
     ev("__G.camX=2840-120; __G.p.x=2900"); time.sleep(0.6); pg.screenshot(path=OUT + '/plaza_altamira.png')

@@ -1,0 +1,44 @@
+{
+  "jumpkick": {
+    "distinct_frames": 3,
+    "sequence": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "durations": [
+      0.1,
+      0.16,
+      0.22,
+      0.12
+    ],
+    "loop": false,
+    "sync": "attack",
+    "syncWeights": [
+      0.1,
+      0.16,
+      0.22,
+      0.12
+    ],
+    "contact_frames": [
+      1,
+      2,
+      3
+    ]
+  },
+  "asset": {
+    "size": [
+      176,
+      168
+    ],
+    "density": 2,
+    "anchor": [
+      80,
+      160
+    ],
+    "facing": "right",
+    "palette": "v7_palette_v1",
+    "binary_alpha": true
+  }
+}

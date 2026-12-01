@@ -1,0 +1,111 @@
+{
+  "asset": {
+    "size": [
+      176,
+      128
+    ],
+    "density": 2,
+    "anchor": [
+      80,
+      120
+    ],
+    "facing": "right",
+    "palette": "civ_m01_palette_v1_candidate"
+  },
+  "idle": {
+    "sequence": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "durations": [
+      0.55,
+      0.45,
+      0.55,
+      0.45
+    ],
+    "loop": true
+  },
+  "walk": {
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "durations": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "loop": true,
+    "speed": 28
+  },
+  "talk": {
+    "sequence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "durations": [
+      0.32,
+      0.32,
+      0.32,
+      0.32
+    ],
+    "loop": true
+  },
+  "flee": {
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "durations": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "loop": true,
+    "speed": 90
+  },
+  "hurt": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.08,
+      0.32
+    ],
+    "loop": false
+  },
+  "ko": {
+    "sequence": [
+      1,
+      2
+    ],
+    "durations": [
+      0.12,
+      0.12
+    ],
+    "loop": true
+  }
+}

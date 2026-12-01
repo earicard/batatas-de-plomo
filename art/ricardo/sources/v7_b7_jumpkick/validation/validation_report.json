@@ -1,0 +1,153 @@
+{
+  "batch": "B7_jumpkick_v1",
+  "status": "experimental_candidate",
+  "technical_checks_pass": true,
+  "engine_source": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_4.html (Preview 6 handoff ZIP lacks updated engine source)",
+  "engine_action": "jkick",
+  "attack": {
+    "d": 0.6,
+    "a": [
+      0,
+      0.6
+    ],
+    "r": [
+      2,
+      32
+    ],
+    "dmg": 22,
+    "kb": 190,
+    "launch": 60,
+    "air": 1
+  },
+  "engine_can_end_early_on_landing": true,
+  "root_motion_baked": false,
+  "canonical_A1_png_sha256": "849c2a0482c580bca17c7b1a6e74716714e0d5a7ac3d1c04f9cdfed6d8a011e0",
+  "source_bbox": [
+    75,
+    9,
+    1469,
+    974
+  ],
+  "common_resampling_size": [
+    139,
+    96
+  ],
+  "placement": [
+    6,
+    27
+  ],
+  "distinct_frames": 3,
+  "sequence": [
+    1,
+    2,
+    3,
+    2
+  ],
+  "durations_ms": [
+    100,
+    160,
+    220,
+    120
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "bbox": [
+        6,
+        27,
+        145,
+        123
+      ],
+      "height_source_px": 96,
+      "lowest_boot_clearance_source_px": 37,
+      "kicking_boot_tip_x": 144,
+      "forward_reach_source_px": 64,
+      "forward_reach_logical_px": 32.0,
+      "contact_band_center_y": 67.48,
+      "contact_height_above_root_logical_px": 46.26,
+      "palette_compliant": true,
+      "alpha_binary": true,
+      "edge_clear": true,
+      "static_region_exact": true,
+      "changed_pixels_vs_first": 0,
+      "atlas_exact": true,
+      "teeth_color_count": 8
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        6,
+        27,
+        145,
+        121
+      ],
+      "height_source_px": 94,
+      "lowest_boot_clearance_source_px": 39,
+      "kicking_boot_tip_x": 144,
+      "forward_reach_source_px": 64,
+      "forward_reach_logical_px": 32.0,
+      "contact_band_center_y": 67.48,
+      "contact_height_above_root_logical_px": 46.26,
+      "palette_compliant": true,
+      "alpha_binary": true,
+      "edge_clear": true,
+      "static_region_exact": true,
+      "changed_pixels_vs_first": 465,
+      "atlas_exact": true,
+      "teeth_color_count": 8
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        6,
+        27,
+        145,
+        120
+      ],
+      "height_source_px": 93,
+      "lowest_boot_clearance_source_px": 40,
+      "kicking_boot_tip_x": 144,
+      "forward_reach_source_px": 64,
+      "forward_reach_logical_px": 32.0,
+      "contact_band_center_y": 67.48,
+      "contact_height_above_root_logical_px": 46.26,
+      "palette_compliant": true,
+      "alpha_binary": true,
+      "edge_clear": true,
+      "static_region_exact": true,
+      "changed_pixels_vs_first": 487,
+      "atlas_exact": true,
+      "teeth_color_count": 8
+    }
+  ],
+  "gif_checks": [
+    {
+      "file": "ricardo_v7_jumpkick_preview_176x168.gif",
+      "durations_ms": [
+        100,
+        160,
+        220,
+        120
+      ],
+      "pixels_exact": true,
+      "duration_exact": true
+    },
+    {
+      "file": "ricardo_v7_jumpkick_preview_704x672.gif",
+      "durations_ms": [
+        100,
+        160,
+        220,
+        120
+      ],
+      "pixels_exact": true,
+      "duration_exact": true
+    }
+  ],
+  "limitations": [
+    "One newly illustrated airborne contact pose, localized rear-leg deformation only; not a full takeoff/landing animation.",
+    "New pose has longer swept-back hair and pose-specific jeans/boot textures versus canonical A1; no redesign authorized.",
+    "Contact height is root-relative, not a target NPC world height; depends on engine z.",
+    "Approximate hand attachment, no official validator or Preview 6 runtime test."
+  ]
+}

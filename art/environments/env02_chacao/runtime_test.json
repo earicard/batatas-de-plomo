@@ -1,0 +1,149 @@
+{
+  "geometry": {
+    "viewport": [
+      384,
+      216
+    ],
+    "scene": "street",
+    "width": 3840,
+    "band": [
+      140,
+      197
+    ],
+    "doors": [
+      {
+        "x": 151,
+        "to": "mercado"
+      },
+      {
+        "x": 779,
+        "to": "arepera"
+      },
+      {
+        "x": 1084,
+        "to": "tasca"
+      }
+    ],
+    "spots": [
+      {
+        "x": 993,
+        "label": "Metro: torniquete / viajar|Metro: turnstile / travel"
+      }
+    ],
+    "props": [
+      {
+        "x": 90,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 300,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 640,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 900,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 1120,
+        "y": 146,
+        "kind": "trash"
+      },
+      {
+        "x": 60,
+        "y": 159.14050185114093,
+        "kind": "crate"
+      },
+      {
+        "x": 70,
+        "y": 151.82114678905702,
+        "kind": "crate"
+      },
+      {
+        "x": 230,
+        "y": 156.36230242160633,
+        "kind": "crate"
+      },
+      {
+        "x": 245,
+        "y": 156.88003396888948,
+        "kind": "crate"
+      },
+      {
+        "x": 1200,
+        "y": 171.1038194376424,
+        "kind": "box"
+      },
+      {
+        "x": 360,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 540,
+        "y": 145,
+        "kind": "pot"
+      },
+      {
+        "x": 740,
+        "y": 154.38969708159067,
+        "kind": "chair"
+      },
+      {
+        "x": 760,
+        "y": 154.4901111704143,
+        "kind": "chair"
+      },
+      {
+        "x": 820,
+        "y": 152.73002700592312,
+        "kind": "chair"
+      },
+      {
+        "x": 790,
+        "y": 155,
+        "kind": "table"
+      },
+      {
+        "x": 410,
+        "y": 168,
+        "kind": "domino"
+      },
+      {
+        "x": 1050,
+        "y": 170,
+        "kind": "cart"
+      }
+    ]
+  },
+  "compat_loaded": [
+    "backgrounds/env01_flat_compat.png",
+    "backgrounds/env02_flat_compat.png"
+  ],
+  "interior_camera_matches_master": {
+    "mercado": true,
+    "plaza": true,
+    "arepera": true,
+    "metro": true,
+    "tasca": true
+  },
+  "east_boundary_uncovered_pixels_unchanged": true,
+  "east_boundary_chacao_pixels_match_master": true,
+  "miranda_unchanged_with_env01_active": true,
+  "altamira_unchanged_with_env01_active": true,
+  "native_loaded": [
+    "backgrounds/env02_sky.png",
+    "backgrounds/env02_clouds.png",
+    "backgrounds/env02_avila.png",
+    "backgrounds/env02_skyline.png",
+    "backgrounds/env02_street.png"
+  ],
+  "page_errors": []
+}

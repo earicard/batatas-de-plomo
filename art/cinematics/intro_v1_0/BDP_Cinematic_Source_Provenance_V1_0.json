@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "file": "CIN_01_Ricardos_Sunday_V1_0_Original.png",
+      "sha256": "cb61c7b4bd1544d4f92f53999872fc405c37ca104f66c182c2f170ed0d6d8572",
+      "covers": "CIN_01",
+      "source": "persistent Library original"
+    },
+    {
+      "file": "CIN_02_Mayors_Emergency_Call_V1_0_Original.png",
+      "sha256": "78fb3bb52f44a36c69757e16f95caafff85497ab41660fffcc6a65d891a50975",
+      "covers": "CIN_02",
+      "source": "persistent Library original"
+    },
+    {
+      "file": "CIN_03-05_Cinematic_Source_V1_0.png",
+      "sha256": "5205d6608c03d4d612f10748bcc4ee4a147c66337e7be6e1f23fa5581222a171",
+      "covers": "CIN_03–05 including serious variant",
+      "source": "persistent Library original"
+    },
+    {
+      "file": "CIN_06-10_Rapid_Reveal_Source_V1_0.png",
+      "sha256": "7b4dbe9694f1dc7de63a8b37f7d8ed254ebc63ac15dae231e70ca4f04336d865",
+      "covers": "CIN_06–10",
+      "source": "new generated production sheet"
+    }
+  ],
+  "preservation": "Originals unchanged; earlier panel exports copied byte-for-byte."
+}

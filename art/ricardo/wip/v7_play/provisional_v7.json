@@ -57,7 +57,8 @@
    3,
    3
   ],
-  "note": "kick chain finisher: reuses the V7 front kick (straight, not a turning roundhouse)"
+  "note": "kick chain finisher: reuses the V7 front kick (straight, not a turning roundhouse)",
+  "_superseded": "B6 delivered 2026-12-01: real V7 art replaces this entry"
  },
  "jumpkick": {
   "atk": [
@@ -73,7 +74,8 @@
    1,
    1
   ],
-  "note": "flying kick: front-kick contact pose held in the air (the engine lifts Ricardo); support leg hangs straight"
+  "note": "flying kick: front-kick contact pose held in the air (the engine lifts Ricardo); support leg hangs straight",
+  "_superseded": "B7 delivered 2026-12-01: real V7 art replaces this entry"
  },
  "mandarria": {
   "atk": [

@@ -1,0 +1,168 @@
+{
+  "batch": "B6_roundhouse_v1",
+  "status": "provisional_experimental_candidate_artistic_review_required",
+  "technical_checks_pass": true,
+  "checks": {
+    "dimensions_palette_alpha_atlas_edges_ground": true,
+    "guard_byte_identical": true,
+    "four_unique_frames": true,
+    "engine_duration_match": true,
+    "contact_window_covered": true,
+    "nominal_forward_reach_match": true,
+    "gif_checks_pass": true
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "dimensions": [
+        176,
+        168
+      ],
+      "height_px": 134,
+      "bottom_y": 159,
+      "sole_x_range": [
+        37,
+        55
+      ],
+      "sole_center_x": 46.0,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        5,
+        28,
+        104,
+        160
+      ],
+      "dimensions": [
+        176,
+        168
+      ],
+      "height_px": 132,
+      "bottom_y": 159,
+      "sole_x_range": [
+        26,
+        67
+      ],
+      "sole_center_x": 46.5,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        1,
+        26,
+        145,
+        160
+      ],
+      "dimensions": [
+        176,
+        168
+      ],
+      "height_px": 134,
+      "bottom_y": 159,
+      "sole_x_range": [
+        32,
+        58
+      ],
+      "sole_center_x": 45.0,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    },
+    {
+      "frame": 4,
+      "bbox": [
+        11,
+        33,
+        153,
+        160
+      ],
+      "dimensions": [
+        176,
+        168
+      ],
+      "height_px": 127,
+      "bottom_y": 159,
+      "sole_x_range": [
+        32,
+        59
+      ],
+      "sole_center_x": 45.5,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_cell_exact": true
+    }
+  ],
+  "contact": {
+    "frame": 4,
+    "tip": [
+      152,
+      110.0
+    ],
+    "reach_source_px": 72,
+    "reach_game_px": 36.0,
+    "height_above_ground_game_px": 25.0,
+    "display_ms": [
+      120,
+      250
+    ],
+    "engine_active_ms": [
+      120,
+      240
+    ],
+    "engine_range_game_px": [
+      -6,
+      36
+    ],
+    "engine_duration_ms": 420
+  },
+  "gif_validation": {
+    "ricardo_v7_roundhouse_preview_176x168.gif": {
+      "durations_ms": [
+        30,
+        60,
+        30,
+        130,
+        90,
+        80
+      ],
+      "decoded_pixel_match": true,
+      "timing_match": true
+    },
+    "ricardo_v7_roundhouse_preview_704x672.gif": {
+      "durations_ms": [
+        30,
+        60,
+        30,
+        130,
+        90,
+        80
+      ],
+      "decoded_pixel_match": true,
+      "timing_match": true
+    }
+  },
+  "limitations": [
+    "Both generation attempts produced presentation boards instead of isolated high-resolution cells. Three action poses were extracted from the second board, segmented, shadow-trimmed, and mapped to the canonical palette; board claims and its B7 art are not authoritative or delivered as B7 assets.",
+    "The source has longer hair and incidental wrist jewelry. Local tinting reduces jewelry; residual bands, hair variation, pose-dependent calf/torso shape and texture differences remain. The poses are not approved standalone masters.",
+    "Common 0.60 scaling with localized upper-body registration (up to 17 sheet px) on chamber and high extension; no full-cell translation during the attack beyond source registration. The pivot sole center stays within 1 px of A1, but sole shape changes substantially and exact boot-pixel locking is not achieved.",
+    "Full high extension is brief (90\u2013120 ms); the lower sweep is the measured contact pose (120\u2013250 ms). Retraction reuses the chamber, which may cause an abrupt rotation reversal.",
+    "Reach measured on the visually identified farthest kicking boot; contact height is measured, not a separate approved target. Hand points are approximate. Preview 4 engine source was checked; Preview 6 actual runtime, contact behavior, and official validator not tested."
+  ]
+}
