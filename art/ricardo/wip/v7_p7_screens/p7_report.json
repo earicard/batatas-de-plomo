@@ -70,9 +70,9 @@
  },
  "civilians": {
   "total": 36,
-  "el_senor": 2
+  "el_senor": 1
  },
- "fps_chacao": 60.4,
- "fps_miranda": 60.8,
- "fps_altamira": 60.8
+ "fps_chacao": 59.6,
+ "fps_miranda": 55.6,
+ "fps_altamira": 59.2
 }

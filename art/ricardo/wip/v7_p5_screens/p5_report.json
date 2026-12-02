@@ -91,6 +91,7 @@
    "frames_seen": [
     39,
     40,
+    41,
     42
    ],
    "note": ""
@@ -122,8 +123,7 @@
    "status": "V7",
    "frames_seen": [
     43,
-    44,
-    45
+    44
    ],
    "note": ""
   },
@@ -216,8 +216,7 @@
     1,
     3,
     18,
-    19,
-    22
+    19
    ],
    "note": "El Batatazo Nacional (ultimate): charge in stance, crouch + rise, crash down at the hit; no unique ultimate pose"
   },
