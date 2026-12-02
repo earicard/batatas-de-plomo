@@ -1,0 +1,65 @@
+{
+ "vehicles": {
+  "bus": {
+   "kind": "bus",
+   "size": [
+    1440,
+    80
+   ],
+   "colors": 48,
+   "drive": {
+    "frames": 4,
+    "length": 64.0,
+    "height": 32.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -32.0,
+     32.0
+    ]
+   },
+   "drive_left": {
+    "frames": 4,
+    "length": 64.0,
+    "height": 32.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -32.0,
+     32.0
+    ]
+   },
+   "wheelPx": 6
+  },
+  "bus_green": {
+   "kind": "bus",
+   "size": [
+    1440,
+    80
+   ],
+   "colors": 46,
+   "drive": {
+    "frames": 4,
+    "length": 64.0,
+    "height": 32.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -32.0,
+     32.0
+    ]
+   },
+   "drive_left": {
+    "frames": 4,
+    "length": 64.0,
+    "height": 32.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -32.0,
+     32.0
+    ]
+   },
+   "wheelPx": 6
+  }
+ },
+ "errors": [],
+ "warnings": []
+}
+RESULT PASS 0 errors, 0 warnings

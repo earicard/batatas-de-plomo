@@ -1,0 +1,24 @@
+{
+  "jeep": {
+    "wheelPx": 5,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  },
+  "jeep_blue": {
+    "wheelPx": 5,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  }
+}

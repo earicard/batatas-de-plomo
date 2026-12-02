@@ -47,4 +47,12 @@ Make one set per approved coat. Keep the coat, markings and collar identical to 
   "dog": "dog_v7", "anims": { "splat": { "frames": [0, 1] }, "slide": { "frames": [2, 3] }, "dizzy": { "frames": [4, 5] } } } } }
 ```
 
-Engineering will validate it with `support_sheet.py` (cell grid, alpha, colours, edge clearance) once a package arrives. It will not wire it into gameplay until the feature is authorised.
+**Validation (since Preview 12):** `python3 tools/pipeline/support_sheet.py --manifest <manifest_fragment.json>` understands `screenGag`. It checks:
+- the cell grid (256×224 default, density 2) and the anchor at the cell centre;
+- the `gag_<dog key>` naming and the required `dog` link;
+- binary alpha and ≤ 32 colours;
+- that `splat` is present (`slide` / `dizzy` optional), frame indices and edge clearance.
+
+It always notes that the art is validated as artwork only. The V2 review set (5 splats: caramel, black-white, Perrita, Peludo, Manchado) passes with 0 errors (Preview 12 report).
+
+Engineering will not wire any of this into gameplay until the feature is authorised.

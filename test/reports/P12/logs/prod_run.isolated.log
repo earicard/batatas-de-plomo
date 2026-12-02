@@ -1,0 +1,10 @@
+PASS new game reaches gameplay after the intro (play)
+STATE {'hp': inf, 'mode': 'play', 'score': 338, 'absorbed': 2, 'ents': ['approach', 'kod']}
+PASS fight round in play mode
+PASS door X3466 -> panaderia (panaderia)
+PASS door X779 -> arepera (arepera)
+PASS door X1582 -> gym (gym)
+FINAL {'hp': inf, 'mode': 'map'}
+PASS map opens, hp Infinity ({'hp': inf, 'mode': 'map'})
+ERRORS []
+FAILS []

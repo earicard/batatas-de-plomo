@@ -6,8 +6,9 @@ night: test/v7_night.py (both mandatory)."""
 import time, os, sys, json
 import numpy as np
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p10_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = sys.argv[1:] or ['dist/preview_v7_arcade_p10.html', 'dist/preview_v7_arcade_p10_native.html']
+BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p10.html', 'dist/preview_v7_arcade_p10_native.html']
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
         ev = pg.evaluate; kb = pg.keyboard
         pg.goto('file://' + R + path, timeout=120000); pg.wait_for_function("window.__G && __G.mode==='title'", timeout=120000)
         ev("localStorage.removeItem('batatas_plomo_v1_v7preview')")
-        ok('ARCADE 10' in pg.title(), f'{tag}: title {pg.title()}')
+        ok(title_matches(pg.title(), path), f'{tag}: title names the build under test ({pg.title()})')
         C = ev("Object.keys(__B.AM().characters)"); NS = ev("__B.AM().npcSheets")
         ok('civ_panadero_v7' in C and NS.get('panadero') == 'civ_panadero', f'{tag}: civ_panadero_v7 sheet + npcSheets panadero ({NS})')
         ok('dog_v7' in C and 'dog_b_v7' in C and ev("__B.AM().characters.dog_v7.variants") == ['dog_b_v7'], f'{tag}: dog_v7 + variant dog_b_v7 present')
@@ -123,3 +124,4 @@ with sync_playwright() as pw:
     b.close()
 print('ERRORS', errs); print('FAILS', fails)
 json.dump({'report': REP, 'errors': errs, 'fails': fails}, open(OUT + '/report.json', 'w'), indent=1)
+finish(fails, errs)

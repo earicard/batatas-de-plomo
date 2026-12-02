@@ -2,6 +2,7 @@
 continue (no cinematic), replay from title, language change, sound off, touch tap/skip, mayor call."""
 import time, os
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 out = '/home/claude/batatas/test/shots/cine'; os.makedirs(out, exist_ok=True); errs = []; fails = []
 def ok(c, msg):
     print(('PASS ' if c else 'FAIL ') + msg)
@@ -9,7 +10,7 @@ def ok(c, msg):
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1152, 'height': 648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto('file:///home/claude/batatas/dist/index.html'); time.sleep(1.5)
+    pg.goto(h_url('dist/index.html')); time.sleep(1.5)
     ev = pg.evaluate; key = pg.keyboard.press
     def title():
         ev("localStorage.clear()"); pg.reload(); time.sleep(1.2); key('Enter'); time.sleep(0.4)
@@ -69,4 +70,4 @@ with sync_playwright() as pw:
         key('j'); time.sleep(0.2); key('j'); time.sleep(0.2)
     ok(mode() == 'play', 'mayor call returns to play'); ok(ev("__G.p.hp") is None or ev("__G.p.hp === Infinity"), 'hp still Infinity')
     b.close()
-print('ERRORS', errs); print('FAILS', fails)
+finish(fails, errs)

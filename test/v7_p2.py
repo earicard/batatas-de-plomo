@@ -6,11 +6,12 @@
 RICARDO NO RECIBE DAÑO."""
 import time, os, json, sys
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 errs, fails = [], []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-PREV = 'file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'; PROD = 'file:///home/claude/batatas/dist/index.html'
+PREV = h_url('dist/preview_v7_arcade_p4.html'); PROD = 'file:///home/claude/batatas/dist/index.html'
 VID = '/tmp/v7p2_vid'; os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 with sync_playwright() as pw:
@@ -86,14 +87,26 @@ with sync_playwright() as pw:
         kb.press('Enter'); time.sleep(1.5)
         if ev("__G.mode") != 'play': kb.press('Escape'); time.sleep(0.6)
         ok(ev("!!__G.juice") == want, f'{nm}: combat feedback {"on" if want else "off"} by default')
+        # the bakery tutorial talk and the post-cinematic input lock (0.35 s) both swallow the first J by design: wait them out so the
+        # combo below measures combat, not dialogue (this was the long-standing "J J J first-burst miss")
+        for _ in range(12):
+            if not ev("!!__G.talk") and ev("__G.mode") == 'play': break
+            kb.press('Escape' if ev("__G.mode") == 'cine' else 'j'); time.sleep(0.4)
+        # "Continuar" restores the saved scene (an interior in this save); x=2900 only exists on the street, so put Ricardo there first
+        # (without this the first J of the combo was thrown while the engine clamped him back into the room: the old first-burst "miss")
+        ev("__B.enterScene('street', 2900)"); time.sleep(0.8)
         ev("__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __G.p.x=2900; __G.p.y=176; __G.p.dir=1; __G.camX=2720; __G.bubbles=[]"); time.sleep(0.8)
+        ok(ev("__G.sc.id") == 'street', f'{nm}: combo test runs on the street')
+        ok(not ev("!!__G.talk") and ev("(__G.inputLock||0) <= 0"), f'{nm}: no dialogue / input lock active before the combo test')
         res = []
         for key in 'jjk':
-            ev("(()=>{__B.spawnGroup(['choro']); const e=__G.sc.ents.filter(e=>e.kind==='enemy').pop(); e.x=__G.p.x+20; e.y=__G.p.y; e.vx=0; e.hp=200; window.__E=e})()")
-            hp0 = ev("__E.hp"); parts0 = ev("__G.parts.length")
+            # target held at 20 px (inside every attack's range): the approach AI otherwise drifts to 25–27 px, right at the jab's 26-px
+            # edge, which made this check hit or miss at random (the old "first-burst miss"); range itself is verified in v7_p11 / v7_p12
+            ev("(()=>{__G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __B.spawnGroup(['choro']); const e=__G.sc.ents.filter(e=>e.kind==='enemy').pop(); e.x=__G.p.x+20; e.y=__G.p.y; e.vx=0; e.hp=200; e.cd=99; window.__E=e; const X=e.x, Y=e.y; clearInterval(window.__pin); window.__pin=setInterval(()=>{ if(e.st==='approach'||e.st==='idle'){ e.x=X; e.y=Y; e.cd=99 } }, 16)})()")
+            hp0 = ev("__E.hp"); parts0 = ev("__G.parts.length"); pre = ev("[__G.sc.id, Math.round(__G.p.x), Math.round(__E.x), __G.p.st, __G.p._an, +(__G.inputLock||0).toFixed(2), +(__G.freeze||0).toFixed(2), __G.mode, !!__G.talk, __E.st]")
             ev("window.__mx={f:0,vx:0,rec:0,types:{}}; (function f(){ const e=window.__E; __mx.f=Math.max(__mx.f,__G.freeze||0); __mx.vx=Math.max(__mx.vx,Math.abs(e.vx)); __mx.rec=Math.max(__mx.rec,e.recoilT||0); __G.parts.forEach(q=>{ if(q.type) __mx.types[q.type]=1 }); if(window.__E===e && performance.now()-(window.__t0||(window.__t0=performance.now()))<600) requestAnimationFrame(f); else window.__t0=0 })()")
             kb.press(key); time.sleep(0.65)
-            res.append(dict(key=key, dmg=hp0 - ev("__E.hp"), **ev("__mx")))
+            res.append(dict(key=key, dmg=hp0 - ev("__E.hp"), pre=pre, **ev("__mx")))
         print(f'  {nm}:', res)
         dm = [r['dmg'] for r in res]
         ok(all(r['dmg'] > 0 for r in res), f'{nm}: jab / jab / kick connect (dmg {dm})')
@@ -113,4 +126,4 @@ with sync_playwright() as pw:
             const A=__B.ATK.kick; const r=Math.random; Math.random=()=>0.5; __B.hitEnt(e, A, __G.p); Math.random=r; return [500-e.hp, e.vx, e.st]}})()""")
     ok(out[True] == out[False], f'kick hit with feedback on/off: same damage, knockback velocity and state {out}')
     ctx.close(); b.close()
-print('ERRORS', errs); print('FAILS', fails)
+finish(fails, errs)

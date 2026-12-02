@@ -1,0 +1,38 @@
+PASS trash broken by punches
+lipazo atk ok, enemy states down,approach
+barrigazo atk ok, enemy states approach,kod,approach,kod
+volumen atk ok, enemy states kod,dizzy,approach,kod,down,down
+trinidad ach False lipa True barriga True volumen True
+absorbed 10 hp inf
+susy step find
+susy step after find deliver
+PASS susy mission completed
+mayor call after susy: True
+PASS door X151 enters (mercado; near None; mode play, talk False)
+PASS door X151: exit returns to the street
+door 151 -> mercado -> back street
+PASS door X779 enters (arepera; near None; mode play, talk False)
+PASS door X779: exit returns to the street
+door 779 -> arepera -> back street
+PASS door X1084 enters (tasca; near None; mode play, talk False)
+PASS door X1084: exit returns to the street
+door 1084 -> tasca -> back street
+PASS door X1582 enters (gym; near None; mode play, talk False)
+PASS door X1582: exit returns to the street
+door 1582 -> gym -> back street
+PASS door X1813 enters (ropa; near None; mode play, talk False)
+PASS door X1813: exit returns to the street
+door 1813 -> ropa -> back street
+PASS door X2181 enters (arturos; near None; mode play, talk False)
+PASS door X2181: exit returns to the street
+door 2181 -> arturos -> back street
+PASS door X3466 enters (panaderia; near None; mode play, talk False)
+PASS door X3466: exit returns to the street
+door 3466 -> panaderia -> back street
+metro to 3341
+PASS quit to title
+continue -> ['panaderia', 200, 'bate', 7, 'legday']
+PASS continue restores scene, weapon and active mission (['panaderia', 200, 'bate', 7, 'legday'])
+PASS language switch persists
+ERRORS []
+FAILS []

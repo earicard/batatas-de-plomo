@@ -1,0 +1,401 @@
+{
+  "status": "COMPLETE_SIX_STATE_ART_CANDIDATE_PENDING_OFFICIAL_VALIDATOR_AND_RUNTIME",
+  "source_contracts": "P10.1 official contracts, HQ V5.5",
+  "cells": [
+    {
+      "index": 0,
+      "bbox": [
+        61,
+        22,
+        101,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 1,
+      "bbox": [
+        61,
+        22,
+        101,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 2,
+      "bbox": [
+        62,
+        22,
+        106,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 3,
+      "bbox": [
+        59,
+        22,
+        105,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 4,
+      "bbox": [
+        68,
+        22,
+        100,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 5,
+      "bbox": [
+        57,
+        23,
+        115,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 6,
+      "bbox": [
+        52,
+        22,
+        111,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 7,
+      "bbox": [
+        64,
+        22,
+        107,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 8,
+      "bbox": [
+        65,
+        22,
+        107,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 9,
+      "bbox": [
+        52,
+        22,
+        118,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 10,
+      "bbox": [
+        43,
+        28,
+        107,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 11,
+      "bbox": [
+        52,
+        25,
+        108,
+        116
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 4
+    },
+    {
+      "index": 12,
+      "bbox": [
+        47,
+        35,
+        116,
+        114
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 6
+    },
+    {
+      "index": 13,
+      "bbox": [
+        58,
+        28,
+        104,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 14,
+      "bbox": [
+        58,
+        23,
+        111,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 15,
+      "bbox": [
+        56,
+        21,
+        110,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 16,
+      "bbox": [
+        50,
+        24,
+        98,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    },
+    {
+      "index": 17,
+      "bbox": [
+        35,
+        86,
+        122,
+        120
+      ],
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "atlas_match": true,
+      "ground_lift": 0
+    }
+  ],
+  "unique_cells": 18,
+  "palette_colors": 48,
+  "preserved_idle_pngs": 2,
+  "preserved_existing_source_art_and_palette": true,
+  "new_illustrations": 8,
+  "common_reaction_scale": 0.2014388489208633,
+  "walk_registration_offsets_source_px": [
+    2,
+    -3,
+    3,
+    0,
+    -3,
+    3,
+    2,
+    0
+  ],
+  "walk_tracking": "Bounded registration corrections only. Approximate lowest-foot proxy centers; leg identity cannot be established reliably in generated poses. No verified anatomical foot matching.",
+  "flee_tracking": "Dedicated four illustrated poses; 90 declared, precise stride synchronization unverified.",
+  "gif_checks": {
+    "civ_m02_idle_176x128.gif": {
+      "decoded_frames": 2,
+      "duration_ms": 2000,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_idle_704x512.gif": {
+      "decoded_frames": 2,
+      "duration_ms": 2000,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_walk_176x128.gif": {
+      "decoded_frames": 8,
+      "duration_ms": 640,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_walk_704x512.gif": {
+      "decoded_frames": 8,
+      "duration_ms": 640,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_talk_176x128.gif": {
+      "decoded_frames": 4,
+      "duration_ms": 1280,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_talk_704x512.gif": {
+      "decoded_frames": 4,
+      "duration_ms": 1280,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_flee_176x128.gif": {
+      "decoded_frames": 4,
+      "duration_ms": 320,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_flee_704x512.gif": {
+      "decoded_frames": 4,
+      "duration_ms": 320,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_hurt_176x128.gif": {
+      "decoded_frames": 1,
+      "duration_ms": 80,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_hurt_704x512.gif": {
+      "decoded_frames": 1,
+      "duration_ms": 80,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_ko_176x128.gif": {
+      "decoded_frames": 1,
+      "duration_ms": 120,
+      "pixels_and_timing_verified": true
+    },
+    "civ_m02_ko_704x512.gif": {
+      "decoded_frames": 1,
+      "duration_ms": 120,
+      "pixels_and_timing_verified": true
+    }
+  },
+  "official_validator_exit": 1,
+  "official_validator_blocker": "Missing art/scale/v7_character_scale.json (not in contracts or engineering checkpoint).",
+  "runtime_tested": false,
+  "warnings": [
+    "Minor shading, facial and clothing differences between source studies. Talk composites preserve lower body, inspect seam. Existing palette does not capture all graphic shirt or sneaker hues."
+  ],
+  "bottom_row_contact_segments_centers_before": [
+    [
+      90.0
+    ],
+    [
+      91.0
+    ],
+    [
+      76.0
+    ],
+    [
+      67.5
+    ],
+    [
+      98.0
+    ],
+    [
+      85.5
+    ],
+    [
+      79.5
+    ],
+    [
+      65.0,
+      102.5
+    ]
+  ],
+  "bottom_row_contact_segments_centers_after": [
+    [
+      92.0
+    ],
+    [
+      88.0
+    ],
+    [
+      79.0
+    ],
+    [
+      67.5
+    ],
+    [
+      95.0
+    ],
+    [
+      88.5
+    ],
+    [
+      81.5
+    ],
+    [
+      65.0,
+      102.5
+    ]
+  ],
+  "walk_proxy_warning": "Row 119 contact segment centers, not a reliable same-foot correspondence; no certification of 4.48 source px/cell target.",
+  "visual_qa": "Enlarged 18-cell contact sheet inspected. Source identity readable; minor torso/waist seams and similar neighboring walk poses remain. No runtime playback test.",
+  "unique_rgba_cell_count": 18
+}

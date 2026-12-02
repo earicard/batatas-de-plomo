@@ -1,0 +1,22 @@
+PASS new game starts OPERACIÓN BATATA
+shots seen ['panorama', 'tv', 'office', 'apartment', 'prudente', 'belly', 'face']
+FAIL all shots in order
+PASS cinematic chains into the bakery intro
+PASS cinema theme unlocked in jukebox
+PASS no attack leaked after advancing
+PASS skip immediately -> gameplay (one skip skips the whole introduction)
+PASS skip does not trigger an attack
+PASS skip halfway from office -> gameplay
+PASS continue goes straight to play (mode=play)
+PASS replay from title
+PASS replay returns to title
+PASS language switched
+PASS plays with sound off
+PASS tap advances
+PASS tap SKIP ends cinematic
+PASS START/pause action skips
+PASS mayor call opens
+PASS mayor call returns to play
+PASS hp still Infinity
+ERRORS []
+FAILS ['all shots in order']

@@ -1,0 +1,113 @@
+{
+  "vehicles": {
+    "car": {
+      "image": "veh_car_white.png",
+      "frameW": 112,
+      "frameH": 64,
+      "density": 2,
+      "anchor": [
+        56,
+        60
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      },
+      "variants": [
+        "car_red",
+        "car_blue",
+        "car_yellow"
+      ]
+    },
+    "car_red": {
+      "image": "veh_car_red.png",
+      "frameW": 112,
+      "frameH": 64,
+      "density": 2,
+      "anchor": [
+        56,
+        60
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      }
+    },
+    "car_blue": {
+      "image": "veh_car_blue.png",
+      "frameW": 112,
+      "frameH": 64,
+      "density": 2,
+      "anchor": [
+        56,
+        60
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      }
+    },
+    "car_yellow": {
+      "image": "veh_car_yellow.png",
+      "frameW": 112,
+      "frameH": 64,
+      "density": 2,
+      "anchor": [
+        56,
+        60
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      }
+    }
+  }
+}

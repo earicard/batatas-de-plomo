@@ -1,0 +1,127 @@
+PASS title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS gameplay boots with V7 Ricardo
+PASS ATK + weapon tables identical to production (timing, damage, reach, knockback)
+FAIL ricardo_exp: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []
+FAIL ricardo_exp2: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []
+FAIL ricardo_exp3: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []
+FAIL ricardo_exp4: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []
+PASS jab dir 1: whole attack from the V7 sheet as "punch" (V7 art)
+PASS jab dir 1: contact pose on screen for the whole damage window (8 frames, off [])
+PASS jab dir -1: whole attack from the V7 sheet as "punch" (V7 art)
+PASS jab dir -1: contact pose on screen for the whole damage window (8 frames, off [])
+PASS cross dir 1: whole attack from the V7 sheet as "cross" (V7 art)
+PASS cross dir 1: contact pose on screen for the whole damage window (4 frames, off [])
+PASS cross dir -1: whole attack from the V7 sheet as "cross" (V7 art)
+PASS cross dir -1: contact pose on screen for the whole damage window (10 frames, off [])
+PASS slap dir 1: whole attack from the V7 sheet as "slap" (V7 art)
+PASS slap dir 1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS slap dir -1: whole attack from the V7 sheet as "slap" (V7 art)
+PASS slap dir -1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS kick dir 1: whole attack from the V7 sheet as "kick" (V7 art)
+PASS kick dir 1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS kick dir -1: whole attack from the V7 sheet as "kick" (V7 art)
+PASS kick dir -1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS round dir 1: whole attack from the V7 sheet as "roundhouse" (V7 art)
+PASS round dir 1: contact pose on screen for the whole damage window (24 frames, off [])
+PASS round dir -1: whole attack from the V7 sheet as "roundhouse" (V7 art)
+PASS round dir -1: contact pose on screen for the whole damage window (15 frames, off [])
+PASS upper dir 1: whole attack from the V7 sheet as "uppercut" (V7 art)
+PASS upper dir 1: contact pose on screen for the whole damage window (13 frames, off [])
+PASS upper dir -1: whole attack from the V7 sheet as "uppercut" (V7 art)
+PASS upper dir -1: contact pose on screen for the whole damage window (5 frames, off [])
+PASS mandarria dir 1: whole attack from the V7 sheet as "mandarria" (PROVISIONAL)
+PASS mandarria dir 1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS mandarria dir -1: whole attack from the V7 sheet as "mandarria" (PROVISIONAL)
+PASS mandarria dir -1: contact pose on screen for the whole damage window (12 frames, off [])
+PASS jkick dir 1: whole attack from the V7 sheet as "jumpkick" (V7 art)
+PASS jkick dir 1: contact pose on screen for the whole damage window (31 frames, off [])
+PASS jkick dir -1: whole attack from the V7 sheet as "jumpkick" (V7 art)
+PASS jkick dir -1: contact pose on screen for the whole damage window (31 frames, off [])
+PASS charge dir 1: whole attack from the V7 sheet as "pechazo" (PROVISIONAL)
+PASS charge dir 1: contact pose on screen for the whole damage window (29 frames, off [])
+PASS charge dir -1: whole attack from the V7 sheet as "pechazo" (PROVISIONAL)
+PASS charge dir -1: contact pose on screen for the whole damage window (55 frames, off [])
+PASS batatazo dir 1: whole attack from the V7 sheet as "batatazo" (PROVISIONAL)
+PASS batatazo dir 1: contact pose on screen for the whole damage window (48 frames, off [])
+PASS batatazo dir -1: whole attack from the V7 sheet as "batatazo" (PROVISIONAL)
+PASS batatazo dir -1: contact pose on screen for the whole damage window (48 frames, off [])
+PASS terremoto dir 1: whole attack from the V7 sheet as "terremoto" (PROVISIONAL)
+PASS terremoto dir 1: contact pose on screen for the whole damage window (5 frames, off [])
+PASS terremoto dir -1: whole attack from the V7 sheet as "terremoto" (PROVISIONAL)
+PASS terremoto dir -1: contact pose on screen for the whole damage window (14 frames, off [])
+PASS lipazo dir 1: whole attack from the V7 sheet as "lipazo" (PROVISIONAL)
+PASS lipazo dir 1: contact pose on screen for the whole damage window (14 frames, off [])
+PASS lipazo dir -1: whole attack from the V7 sheet as "lipazo" (PROVISIONAL)
+PASS lipazo dir -1: contact pose on screen for the whole damage window (14 frames, off [])
+PASS barrigazo dir 1: whole attack from the V7 sheet as "barrigazo" (PROVISIONAL)
+PASS barrigazo dir 1: contact pose on screen for the whole damage window (47 frames, off [])
+PASS barrigazo dir -1: whole attack from the V7 sheet as "barrigazo" (PROVISIONAL)
+PASS barrigazo dir -1: contact pose on screen for the whole damage window (30 frames, off [])
+PASS slam dir 1: whole attack from the V7 sheet as "bellyslam" (PROVISIONAL)
+PASS slam dir -1: whole attack from the V7 sheet as "bellyslam" (PROVISIONAL)
+PASS volumen dir 1: whole attack from the V7 sheet as "volumen" (PROVISIONAL)
+PASS volumen dir 1: contact pose on screen for the whole damage window (13 frames, off [])
+PASS volumen dir -1: whole attack from the V7 sheet as "volumen" (PROVISIONAL)
+PASS volumen dir -1: contact pose on screen for the whole damage window (13 frames, off [])
+PASS nacional dir 1: whole attack from the V7 sheet as "nacional" (PROVISIONAL)
+PASS nacional dir 1: contact pose on screen for the whole damage window (21 frames, off [])
+PASS nacional dir -1: whole attack from the V7 sheet as "nacional" (PROVISIONAL)
+PASS nacional dir -1: contact pose on screen for the whole damage window (28 frames, off [])
+PASS weapon:escoba dir 1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:escoba dir 1: contact pose on screen for the whole damage window (13 frames, off [])
+PASS weapon:escoba dir 1: weapon grip from the V7 cell every frame
+PASS weapon:escoba dir -1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:escoba dir -1: contact pose on screen for the whole damage window (13 frames, off [])
+PASS weapon:escoba dir -1: weapon grip from the V7 cell every frame
+PASS weapon:bate dir 1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:bate dir 1: contact pose on screen for the whole damage window (16 frames, off [])
+PASS weapon:bate dir 1: weapon grip from the V7 cell every frame
+PASS weapon:bate dir -1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:bate dir -1: contact pose on screen for the whole damage window (16 frames, off [])
+PASS weapon:bate dir -1: weapon grip from the V7 cell every frame
+PASS weapon:chancleta dir 1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:chancleta dir 1: contact pose on screen for the whole damage window (4 frames, off [])
+PASS weapon:chancleta dir 1: weapon grip from the V7 cell every frame
+PASS weapon:chancleta dir -1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:chancleta dir -1: contact pose on screen for the whole damage window (4 frames, off [])
+PASS weapon:chancleta dir -1: weapon grip from the V7 cell every frame
+PASS weapon:mandarria dir 1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:mandarria dir 1: contact pose on screen for the whole damage window (11 frames, off [])
+PASS weapon:mandarria dir 1: weapon grip from the V7 cell every frame
+PASS weapon:mandarria dir -1: whole attack from the V7 sheet as "weapon" (PROVISIONAL)
+PASS weapon:mandarria dir -1: contact pose on screen for the whole damage window (19 frames, off [])
+PASS weapon:mandarria dir -1: weapon grip from the V7 cell every frame
+PASS Ricardo hp Infinity after every attack
+PASS J J J dir 1: jab > cross > slap all V7 sheet ['punch', 'cross', 'slap']
+PASS J J J dir 1: damage [9, 12, 23] (production dmg 10/12/22 x 0.9-1.12)
+PASS K K dir 1: kick > roundhouse ['kick', 'roundhouse']
+PASS J J J dir -1: jab > cross > slap all V7 sheet ['punch', 'cross', 'slap']
+PASS J J J dir -1: damage [10, 12, 22] (production dmg 10/12/22 x 0.9-1.12)
+PASS K K dir -1: kick > roundhouse ['kick', 'roundhouse']
+   walk>jab ['idle', 'punch', 'walk']
+   run>punch ['idle', 'pechazo', 'run']
+   run>kick ['barrigazo', 'idle', 'run']
+   jump>kick ['idle', 'jump', 'jumpkick', 'walk']
+   jump>punch ['idle', 'jump', 'jumpkick']
+   up+punch ['idle', 'uppercut', 'walk']
+   down+punch ['idle', 'mandarria', 'walk']
+   up+kick ['idle', 'roundhouse', 'walk']
+   down+kick ['idle', 'lipazo', 'walk']
+   jump>down+kick ['bellyslam', 'idle', 'jump', 'land', 'walk']
+PASS movement -> attack interruptions: all 905 frames from the V7 sheet
+PASS every input-reachable attack reached through real input ['barrigazo', 'bellyslam', 'jumpkick', 'lipazo', 'mandarria', 'pechazo', 'punch', 'roundhouse', 'uppercut']
+PASS relaxed after calm
+PASS relaxed -> jab, V7 throughout
+PASS A1 Rev 2 idle frame 1 == A3 to_relaxed frame 1 == slap recovery frame 3 (pixel-identical: A3 endpoint jump fixed)
+PASS idle = 4 distinct Rev 2 cells, sequence 1-2-3-4-3-2-1, 2.4 s
+  relaxed -> fight ['relaxed', 'to_fight', 'idle'] [('relaxed', 52), ('to_fight', 59), ('to_fight', 58), ('to_fight', 57), ('to_fight', 56), ('to_fight', 55), ('to_fight', 54), ('idle', 0), ('idle', 1), ('idle', 2), ('idle', 3)]
+PASS relaxed -> to_fight (ends on to_relaxed_01 = canonical pose) -> idle starting on idle_01 ([54] -> [0])
+PASS Ricardo hp Infinity (RICARDO NO RECIBE DAÑO)
+PASS choros drawn from CHORO_01 V7 (C1 preserved)
+PASS enter interior (panadería)
+PASS back to the street
+PASS save isolated to the preview key ['batatas_plomo_v1_v7preview']
+PASS F2 still cycles sheets (ricardo_exp2)
+PASS no console errors []
+ERRORS []
+FAILS ['ricardo_exp: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []', 'ricardo_exp2: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []', 'ricardo_exp3: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []', 'ricardo_exp4: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []']

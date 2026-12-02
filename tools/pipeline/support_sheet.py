@@ -124,6 +124,38 @@ def main():
             if reserved and not L.get('repeat') and sid in SCENE_W and w / den < SCENE_W[sid] * (L.get('parallax', 1)) - 2:
                 Wn.append(f'{tag}: {w / den:.0f} game px wide < scene width x parallax ({SCENE_W[sid] * L.get("parallax", 1):.0f}); set "repeat": true or widen')
             rep['backgrounds'].setdefault(sid, []).append({'id': L.get('id'), 'size': [w, h], 'density': den})
+    # ---- ¡Contra la pantalla! dog screen-impact art (ART_SPEC_DOG_SCREEN_GAG_V7.md): ART INTAKE ONLY, nothing reads it at runtime
+    for key, d in (m.get('screenGag') or {}).items():
+        tag = f'screenGag.{key}'; im = img(d.get('image', ''), tag); info = {}
+        if im is None: continue
+        fw, fh, den = d.get('frameW'), d.get('frameH'), d.get('density', 2)
+        if (fw, fh) != (256, 224): Wn.append(f'{tag}: cell {fw}x{fh}; contract default 256x224 (final overlay size is set by the later engineering contract)')
+        if den != 2: E.append(f'{tag}: density {den}, contract 2')
+        if not fw or not fh or im.shape[1] % fw or im.shape[0] % fh: E.append(f'{tag}: sheet {im.shape[1]}x{im.shape[0]} is not a whole grid of {fw}x{fh}'); continue
+        if d.get('anchor') != [fw // 2, fh // 2]: Wn.append(f'{tag}: anchor {d.get("anchor")} (contract: cell centre [{fw // 2}, {fh // 2}])')
+        if not key.startswith('gag_'): Wn.append(f'{tag}: key should be gag_<dog engine key>')
+        dog = d.get('dog'); info['dog'] = dog
+        if not dog: E.append(f'{tag}: missing "dog" (engine key of the ambient coat it belongs to)')
+        cols = im.shape[1] // fw; n = cols * (im.shape[0] // fh); al = im[..., 3]
+        semi = int(((al > 0) & (al < 255)).sum())
+        if semi: E.append(f'{tag}: {semi} semi-transparent px (binary alpha required)')
+        ncol = len({tuple(px) for px in im[al > 0][:, :3].tolist()}); info['colors'] = ncol
+        if ncol > 32: E.append(f'{tag}: {ncol} colours > 32')
+        anims = d.get('anims') or {}; info['anims'] = sorted(anims)
+        if 'splat' not in anims: E.append(f'{tag}: missing required "splat"')
+        for an in anims:
+            if an not in ('splat', 'slide', 'dizzy'): Wn.append(f'{tag}: unknown pose "{an}" (contract: splat, slide, dizzy)')
+        for an, sp in anims.items():
+            for fr in sp.get('frames', []):
+                i = fr if isinstance(fr, int) else fr.get('i')
+                if not isinstance(i, int) or i >= n: E.append(f'{tag}.{an}: frame {i} outside the sheet ({n} cells)'); continue
+                c = al[(i // cols) * fh:(i // cols + 1) * fh, (i % cols) * fw:(i % cols + 1) * fw] > 0
+                if not c.any(): E.append(f'{tag}.{an}: cell {i} empty'); continue
+                ys, xs = np.nonzero(c)
+                if xs.min() == 0 or ys.min() == 0 or xs.max() == fw - 1 or ys.max() == fh - 1: Wn.append(f'{tag}.{an}: cell {i} touches the cell edge')
+                info.setdefault('bbox', []).append([int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1])
+        rep.setdefault('screenGag', {})[key] = info
+    if m.get('screenGag'): Wn.append('screenGag: validated as artwork only; the ¡Contra la pantalla! feature is not implemented and no runtime uses these sheets')
     print(json.dumps(rep, indent=1, ensure_ascii=False))
     if a.report: json.dump(rep, open(a.report, 'w'), indent=1, ensure_ascii=False)
     sys.exit(1 if E else 0)

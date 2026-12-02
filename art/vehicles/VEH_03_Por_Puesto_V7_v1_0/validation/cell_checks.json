@@ -1,0 +1,28 @@
+{
+  "bus": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": true,
+    "bbox": [
+      8,
+      12,
+      136,
+      76
+    ]
+  },
+  "bus_green": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": true,
+    "bbox": [
+      8,
+      12,
+      136,
+      76
+    ]
+  }
+}

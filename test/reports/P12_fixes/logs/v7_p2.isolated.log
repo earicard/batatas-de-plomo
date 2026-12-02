@@ -1,0 +1,43 @@
+PASS preview: New Game plays Operación Batata
+PASS preview: ONE Escape -> gameplay (modes after skip {'play'})
+PASS preview: the skip press is not an attack / pause (states {'idle'})
+PASS preview: world initialised like after the intro {'sc': 'street', 'x': 3440, 'choros': 2, 'ents': 38, 'dist': 'altamira', 'cine': False, 'intro': True}
+PASS preview: hp Infinity
+PASS bakery intro on its own still skips with one press
+PASS production: New Game plays Operación Batata
+PASS production: ONE Escape -> gameplay (modes after skip {'play'})
+PASS production: the skip press is not an attack / pause (states {'idle'})
+PASS production: world initialised like after the intro {'sc': 'street', 'x': 3440, 'choros': 2, 'ents': 38, 'dist': 'altamira', 'cine': False, 'intro': True}
+PASS production: hp Infinity
+PASS timer test: in gameplay
+PASS reto combo step starts with its 40 s clock (40) {"k":"combo","n":15,"time":40,"txt":"Combo de 15 golpes antes de que acabe el tiempo|15-hit combo before time runs out","at":{"sc":"gym"}}
+PASS timer restore, valid: saved 23.5 -> restored 23.5
+PASS timer restore, valid small (was raised to 10 before): saved 3.2 -> restored 3.2
+PASS timer restore, missing: saved None -> restored 40
+PASS timer restore, invalid: saved 'abc' -> restored 40
+PASS timer restore, expired: stays expired (-0.5), not raised to 10 s
+PASS expired clock: the challenge fails cleanly once it runs (mission None), can be retried
+PASS production saves to batatas_plomo_v1 ['batatas_plomo_v1', 'batatas_plomo_v1']
+PASS preview saves to its own key ['batatas_plomo_v1_v7preview', 'batatas_plomo_v1']
+PASS preview starts with its own (empty) progress, not production progress
+PASS playing + saving in the preview never touches the production save
+PASS preview progress stored under batatas_plomo_v1_v7preview
+PASS Import progress: copy of the production save loaded in the preview
+PASS import is one-way (production save unchanged)
+PASS production still loads its own progress
+PASS preview: combat feedback on by default
+PASS preview: no dialogue / input lock active before the combo test
+  preview: [{'key': 'j', 'dmg': 0, 'f': 0, 'vx': 0, 'rec': 0, 'types': {}}, {'key': 'j', 'dmg': 11, 'f': 0.06, 'vx': 44.884161797641816, 'rec': 0.12339999999999965, 'types': {'flash': 1, 'burst': 1, 'streak': 1}}, {'key': 'k', 'dmg': 20, 'f': 0.1, 'vx': 134.5649588989174, 'rec': 0.12330000000000019, 'types': {'flash': 1, 'burst': 1, 'oval': 1, 'star': 1}}]
+FAIL preview: jab / jab / kick connect (dmg [0, 11, 20])
+PASS preview: sparks / speed lines / recoil present ['burst', 'flash', 'oval', 'star', 'streak']
+PASS preview: hp Infinity
+PASS preview: F3 turns combat feedback off
+PASS production: combat feedback off by default
+PASS production: no dialogue / input lock active before the combo test
+  production: [{'key': 'j', 'dmg': 9, 'f': 0.07, 'vx': 44.884161797641816, 'rec': 0, 'types': {'flash': 1}}, {'key': 'j', 'dmg': 9, 'f': 0.07, 'vx': 44.85498629963914, 'rec': 0, 'types': {'flash': 1}}, {'key': 'k', 'dmg': 18, 'f': 0.07, 'vx': 134.65248539292543, 'rec': 0, 'types': {'flash': 1}}]
+PASS production: jab / jab / kick connect (dmg [9, 9, 18])
+PASS production: no extra effects ['flash']
+PASS production: hp Infinity
+PASS kick hit with feedback on/off: same damage, knockback velocity and state {True: [18, 150, 'hurt'], False: [18, 150, 'hurt']}
+ERRORS []
+FAILS ['preview: jab / jab / kick connect (dmg [0, 11, 20])']

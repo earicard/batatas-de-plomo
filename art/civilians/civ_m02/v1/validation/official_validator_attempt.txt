@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/data/v55_work/official/tools/pipeline/support_sheet.py", line 14, in <module>
+    SCALE = json.load(open(os.path.join(ROOT, 'art', 'scale', 'v7_character_scale.json'), encoding='utf-8'))
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/v55_work/official/art/scale/v7_character_scale.json'
+
+Exit code: 1

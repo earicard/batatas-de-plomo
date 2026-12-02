@@ -1,0 +1,23 @@
+{
+ "p12_compat": {
+  "arepera@60": 50.3,
+  "arepera@400": 58.0,
+  "panaderia@100": 59.0,
+  "street@800": 58.4,
+  "castellana@900": 48.5
+ },
+ "p12_native": {
+  "arepera@60": 58.0,
+  "arepera@400": 51.0,
+  "panaderia@100": 58.2,
+  "street@800": 46.5,
+  "castellana@900": 47.6
+ },
+ "scale_eval_135": {
+  "arepera@60": 56.1,
+  "arepera@400": 55.1,
+  "panaderia@100": 56.7,
+  "street@800": 54.3,
+  "castellana@900": 35.6
+ }
+}

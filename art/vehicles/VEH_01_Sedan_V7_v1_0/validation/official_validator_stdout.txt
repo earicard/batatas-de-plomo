@@ -1,0 +1,83 @@
+{
+ "vehicles": {
+  "car": {
+   "kind": "car",
+   "size": [
+    560,
+    64
+   ],
+   "colors": 48,
+   "drive": {
+    "frames": 4,
+    "length": 46.0,
+    "height": 26.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -23.0,
+     23.0
+    ]
+   },
+   "wheelPx": 6
+  },
+  "car_red": {
+   "kind": "car",
+   "size": [
+    560,
+    64
+   ],
+   "colors": 48,
+   "drive": {
+    "frames": 4,
+    "length": 46.0,
+    "height": 26.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -23.0,
+     23.0
+    ]
+   },
+   "wheelPx": 6
+  },
+  "car_blue": {
+   "kind": "car",
+   "size": [
+    560,
+    64
+   ],
+   "colors": 48,
+   "drive": {
+    "frames": 4,
+    "length": 46.0,
+    "height": 26.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -23.0,
+     23.0
+    ]
+   },
+   "wheelPx": 6
+  },
+  "car_yellow": {
+   "kind": "car",
+   "size": [
+    560,
+    64
+   ],
+   "colors": 46,
+   "drive": {
+    "frames": 4,
+    "length": 46.0,
+    "height": 26.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -23.0,
+     23.0
+    ]
+   },
+   "wheelPx": 6
+  }
+ },
+ "errors": [],
+ "warnings": []
+}
+RESULT PASS 0 errors, 0 warnings

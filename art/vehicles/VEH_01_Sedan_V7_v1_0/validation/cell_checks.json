@@ -1,0 +1,54 @@
+{
+  "car": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      10,
+      8,
+      102,
+      60
+    ]
+  },
+  "car_red": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      10,
+      8,
+      102,
+      60
+    ]
+  },
+  "car_blue": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      10,
+      8,
+      102,
+      60
+    ]
+  },
+  "car_yellow": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      10,
+      8,
+      102,
+      60
+    ]
+  }
+}

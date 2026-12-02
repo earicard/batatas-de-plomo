@@ -1,0 +1,4 @@
+FPS 60
+PASS desktop frame rate 60 >= 50 fps
+ERRORS []
+FAILS []

@@ -1,0 +1,15 @@
+PASS reached gameplay (play)
+PASS Carmen starts tequeno (tequeno)
+PASS tequeno ambush spawns
+step after fight collect picks [['m_caja', 273]]
+PASS box collected -> deliver (deliver)
+PASS tequeno completed ({"tequeno":1}, ach {"tequeno":1,"patrimonio":1})
+PASS Jefecito boss fight starts (['jefecito', 340])
+PASS boss defeated, mission recorded ({"tequeno":1,"jefecito":1}, unlocks {"terremoto":0,"nacional":1})
+PASS mayor call after the boss skipped back to play (play)
+FAIL recepcion starts legday (None)
+FAIL legday (Temu) completed ({"tequeno":1,"jefecito":1})
+PASS weapon pickup (escoba)
+PASS hp Infinity (absorbed 1)
+ERRORS []
+FAILS ['recepcion starts legday (None)', 'legday (Temu) completed ({"tequeno":1,"jefecito":1})']

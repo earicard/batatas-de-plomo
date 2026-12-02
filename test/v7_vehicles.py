@@ -6,8 +6,9 @@ the night composite; NIGHT-001 (no background light through a sheet vehicle); fa
 moto / bicycle traffic only when enabled AND a sheet exists. argv[1] = build (default dist/preview_v7_arcade_p11.html)."""
 import sys, time, os, json
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_vehicle_screens'; os.makedirs(OUT, exist_ok=True)
-BUILD = sys.argv[1] if len(sys.argv) > 1 else 'dist/preview_v7_arcade_p11.html'
+BUILD = sys.argv[1] if len(sys.argv) > 1 else h_build('dist/preview_v7_arcade_p11.html')
 errs, fails = [], []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -30,7 +31,8 @@ with sync_playwright() as pw:
         if ev("__G.mode") == 'play': break
         kb.press('Escape'); time.sleep(0.5)
     # ---- 1. default: no vehicles in the manifest -> procedural, traffic kinds unchanged
-    ok(not ev("__B.AM().vehicles") and not ev("__B.AM().traffic") and not ev("__B.AM().parked"), 'build ships no vehicle art / traffic overrides (default = procedural, traffic unchanged)')
+    VK = expect('vehicle_kinds', BUILD); have = set(k for k in (ev("Object.keys(__B.AM().vehicles||{})") or []) if not any(k.startswith(b + '_') for b in ('car', 'jeep', 'bus')))
+    ok(have == VK and not ev("__B.AM().traffic") and not ev("__B.AM().parked"), f'build ships exactly the illustrated vehicle kinds of its version {sorted(VK)} ({sorted(have)}), no traffic overrides, no parked entries')
     ev("__G.p.x=520"); time.sleep(4)
     kinds = ev("[...new Set(__G.cars.map(c=>c.kind))]"); ok(set(kinds) <= {'car', 'jeep', 'bus'}, f'traffic kinds {kinds}')
     ok(ev("__G.cars.every(c=>c.odo>0)"), 'every car accumulates distance (odo) for wheel animation')
@@ -76,3 +78,4 @@ with sync_playwright() as pw:
     ok(ev("__G.p.hp === Infinity"), 'Ricardo hp Infinity'); ok(not errs, f'no console errors {errs[:3]}')
     b.close()
 print('ERRORS', errs[:5]); print('FAILS', fails)
+finish(fails, errs)

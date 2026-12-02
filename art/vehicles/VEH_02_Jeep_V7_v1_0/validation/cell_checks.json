@@ -1,0 +1,28 @@
+{
+  "jeep": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      12,
+      8,
+      92,
+      56
+    ]
+  },
+  "jeep_blue": {
+    "binary_alpha": true,
+    "four_unique_drive_cells": true,
+    "fixed_silhouette": true,
+    "lamp_nonempty_and_within_body": true,
+    "direction_specific_bus_cells": false,
+    "bbox": [
+      12,
+      8,
+      92,
+      56
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "vehicles": {
+    "jeep": {
+      "image": "veh_jeep_olive.png",
+      "frameW": 104,
+      "frameH": 60,
+      "density": 2,
+      "anchor": [
+        52,
+        56
+      ],
+      "wheelPx": 5,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      },
+      "variants": [
+        "jeep_blue"
+      ]
+    },
+    "jeep_blue": {
+      "image": "veh_jeep_blue.png",
+      "frameW": 104,
+      "frameH": 60,
+      "density": 2,
+      "anchor": [
+        52,
+        56
+      ],
+      "wheelPx": 5,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            4
+          ]
+        }
+      }
+    }
+  }
+}

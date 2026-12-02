@@ -6,8 +6,9 @@ import time, os, json
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p7_screens'; os.makedirs(OUT, exist_ok=True)
-URL = 'file://' + R + os.environ.get('P_BUILD', 'dist/preview_v7_arcade_p7.html')
+URL = h_url('dist/preview_v7_arcade_p7.html')
 ENV = {'env02_chacao': (0, R + 'art/environments/env02_chacao/backgrounds/env02_flat_compat.png'),
        'env03_miranda': (1280, R + 'art/environments/env03_miranda/backgrounds/env03_flat_compat.png'),
        'env01_altamira': (2560, R + 'art/environments/env01_plaza_altamira/handoff_v1_1/backgrounds/env01_flat_compat.png')}
@@ -16,7 +17,7 @@ errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-html = open(R + os.environ.get('P_BUILD', 'dist/preview_v7_arcade_p7.html'), encoding='utf-8').read()
+html = open(R + h_build('dist/preview_v7_arcade_p7.html'), encoding='utf-8').read()
 emb = [k for k in ('env01_flat_compat', 'env02_flat_compat', 'env03_flat_compat') if f'backgrounds/{k}.png": "data' in html]
 nat = [k for k in ('env01_sky', 'env02_street', 'env03_avila', 'env02_skyline') if f'{k}.png": "data' in html]
 ok(len(emb) == 3 and not nat, f'three compatibility strips embedded, no native layers ({emb}, {nat})')
@@ -28,7 +29,7 @@ with sync_playwright() as pw:
     pg = b.new_page(viewport={'width': 1152, 'height': 648}); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     ev = pg.evaluate; kb = pg.keyboard
     pg.goto(URL); time.sleep(2); ev("localStorage.removeItem('batatas_plomo_v1_v7preview')"); pg.reload(); time.sleep(2)
-    ok('ARCADE 7' in pg.title(), f'title {pg.title()}')
+    ok(title_matches(pg.title(), h_build('dist/preview_v7_arcade_p7.html')), f'title names the build under test ({pg.title()})')
     # ---------- 1. V7 intro: shot-by-shot background identity, telephone beats, skip
     ev("""(()=>{ window.__draws=[]; const keys=['c1_caracas','c4_tv','c2_office','c3_apartment','c3_phone','c3_phone_serious','c5_belly','c5_fists','c5_calves','c5_face','c6_title'].map(k=>'cinema/'+k+'.png');
       const ims=keys.map(k=>[k,__B.assetImg(k)]); const o=CanvasRenderingContext2D.prototype.drawImage;
@@ -142,4 +143,4 @@ with sync_playwright() as pw:
     ok(not errs, f'no console errors {errs[:3]}')
     b.close()
 json.dump(REP, open(OUT + '/p7_report.json', 'w'), indent=1, ensure_ascii=False)
-print('ERRORS', errs[:5]); print('FAILS', fails)
+finish(fails, errs)

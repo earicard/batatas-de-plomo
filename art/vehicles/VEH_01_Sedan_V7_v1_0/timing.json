@@ -1,0 +1,46 @@
+{
+  "car": {
+    "wheelPx": 6,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  },
+  "car_red": {
+    "wheelPx": 6,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  },
+  "car_blue": {
+    "wheelPx": 6,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  },
+  "car_yellow": {
+    "wheelPx": 6,
+    "phase_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "parked_frame": 0,
+    "preview_ms": 100
+  }
+}

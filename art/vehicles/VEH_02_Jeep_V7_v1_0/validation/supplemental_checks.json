@@ -1,0 +1,36 @@
+{
+  "jeep": {
+    "color_count": 47,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      30,
+      74
+    ],
+    "body_bbox": [
+      12,
+      8,
+      92,
+      56
+    ],
+    "atlas_bytes": 4879
+  },
+  "jeep_blue": {
+    "color_count": 48,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      30,
+      74
+    ],
+    "body_bbox": [
+      12,
+      8,
+      92,
+      56
+    ],
+    "atlas_bytes": 4907
+  }
+}

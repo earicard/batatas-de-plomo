@@ -1,0 +1,44 @@
+{
+ "vehicles": {
+  "jeep": {
+   "kind": "jeep",
+   "size": [
+    520,
+    60
+   ],
+   "colors": 47,
+   "drive": {
+    "frames": 4,
+    "length": 40.0,
+    "height": 24.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -20.0,
+     20.0
+    ]
+   },
+   "wheelPx": 5
+  },
+  "jeep_blue": {
+   "kind": "jeep",
+   "size": [
+    520,
+    60
+   ],
+   "colors": 48,
+   "drive": {
+    "frames": 4,
+    "length": 40.0,
+    "height": 24.0,
+    "below_ground": 0.0,
+    "x_span": [
+     -20.0,
+     20.0
+    ]
+   },
+   "wheelPx": 5
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

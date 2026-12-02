@@ -1,0 +1,180 @@
+{
+  "status": "COMPLETE_ART_CANDIDATE_PENDING_RUNTIME_AND_ARTISTIC_REVIEW",
+  "baseline": "Preview 10.1 compatibility HTML from Engineering checkpoint; source code inspected, runtime not executed",
+  "mechanics": {
+    "action": "kick",
+    "pose": "kick",
+    "duration_ms": 320,
+    "active_window_ms": [
+      90,
+      180
+    ],
+    "range_logical_px": [
+      4,
+      34
+    ],
+    "damage": 18,
+    "knockback": 150,
+    "stun_seconds": 0.5,
+    "chain": "round",
+    "chain_threshold_seconds": 0.16
+  },
+  "guard_byte_identical": true,
+  "support_boot_region": "all RGBA pixels y>=139, x<75 equal A1",
+  "support_foot_displacement_px": 0,
+  "cells": [
+    {
+      "index": 0,
+      "bbox_exclusive": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "height_px": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "single_connected_component": true,
+      "canonical_support_boot_region_equal": true,
+      "atlas_match": true
+    },
+    {
+      "index": 1,
+      "bbox_exclusive": [
+        35,
+        28,
+        121,
+        160
+      ],
+      "height_px": 132,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "single_connected_component": true,
+      "canonical_support_boot_region_equal": true,
+      "atlas_match": true
+    },
+    {
+      "index": 2,
+      "bbox_exclusive": [
+        29,
+        28,
+        122,
+        160
+      ],
+      "height_px": 132,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "single_connected_component": true,
+      "canonical_support_boot_region_equal": true,
+      "atlas_match": true
+    },
+    {
+      "index": 3,
+      "bbox_exclusive": [
+        29,
+        26,
+        149,
+        160
+      ],
+      "height_px": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "single_connected_component": true,
+      "canonical_support_boot_region_equal": true,
+      "atlas_match": true
+    },
+    {
+      "index": 4,
+      "bbox_exclusive": [
+        32,
+        26,
+        124,
+        160
+      ],
+      "height_px": 134,
+      "binary_alpha": true,
+      "palette_compliant": true,
+      "edge_clear": true,
+      "single_connected_component": true,
+      "canonical_support_boot_region_equal": true,
+      "atlas_match": true
+    }
+  ],
+  "contact": {
+    "tip_x": 148,
+    "reach_source_px": 68,
+    "reach_logical_px": 34.0,
+    "tip_center_y": 106.0,
+    "center_height_logical_px": 27.0,
+    "tip_y_span": [
+      91,
+      121
+    ],
+    "tip_height_span_logical_px": [
+      19.5,
+      34.5
+    ],
+    "original_tip_x": 148,
+    "original_tip_center_height_logical_px": 44.5,
+    "target_center_height_logical_px": [
+      23,
+      30
+    ],
+    "reach_preserved": true,
+    "center_height_pass": true,
+    "both_facings_mirrored": true,
+    "note": "Boot is tall; entire edge extends outside target height band. Center is 27 logical px; target is treated as contact center."
+  },
+  "sequence_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    0
+  ],
+  "timing_ms": [
+    30,
+    30,
+    30,
+    90,
+    70,
+    70
+  ],
+  "engine_contactFrame_1ms_samples": {
+    "contact_all_90_179": true,
+    "sequence_position_counts": [
+      30,
+      30,
+      30,
+      90,
+      70,
+      70
+    ]
+  },
+  "gifs": {
+    "ricardo_v7_kick_preview_176x168.gif": {
+      "decoded_frames": 6,
+      "duration_ms": 320,
+      "pixel_accuracy": true,
+      "timing_exact": true
+    },
+    "ricardo_v7_kick_preview_704x672.gif": {
+      "decoded_frames": 6,
+      "duration_ms": 320,
+      "pixel_accuracy": true,
+      "timing_exact": true
+    }
+  },
+  "warnings": [
+    "Original art has different body scale and head/torso pose relative to guard; stance jump reduced at supporting foot only.",
+    "Local vertical shear of extended leg makes strike slant downward and may distort denim or knee shading. Boot tip span exceeds the center-height band.",
+    "Canonical boot pixels restored; calf contour and clothing texture vary in action frames.",
+    "Static enemy overlay may overlap; engine collision/hitstop/early chain into roundhouse not tested.",
+    "Official Ricardo sheet.py not included in P10.1 contracts; no official validator or runtime pass claimed."
+  ]
+}

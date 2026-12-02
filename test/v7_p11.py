@@ -8,8 +8,9 @@ import time, os, sys, json, glob
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p11_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = sys.argv[1:] or ['dist/preview_v7_arcade_p11.html', 'dist/preview_v7_arcade_p11_native.html']
+BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p11.html', 'dist/preview_v7_arcade_p11_native.html']
 REF = 'dist/preview_v7_arcade_p10_1.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):
@@ -81,7 +82,7 @@ with sync_playwright() as pw:
     for path in BUILDS:
         tag = 'eval' if 'eval' in path else 'native' if 'native' in path else 'compat'; rep = REP.setdefault(tag, {})
         pg = boot(path); ev = pg.evaluate; kb = pg.keyboard
-        ok('ARCADE 11' in pg.title(), f'{tag}: title {pg.title()}')
+        ok(title_matches(pg.title(), path), f'{tag}: title names the build under test ({pg.title()})')
         if tag != 'eval':
             # ------------------------------------------------ B. jab / cross runtime
             sheet = ev("__B.AM().characters.ricardo_exp.anims")
@@ -212,3 +213,4 @@ with sync_playwright() as pw:
     b.close()
 print('ERRORS', errs); print('FAILS', fails)
 json.dump({'report': REP, 'errors': errs, 'fails': fails}, open(OUT + '/report' + ('_eval' if any('eval' in x for x in BUILDS) else '') + '.json', 'w'), indent=1)
+finish(fails, errs)

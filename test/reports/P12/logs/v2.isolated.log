@@ -1,0 +1,37 @@
+PASS trash broken by punches
+lipazo atk ok, enemy states windup,approach
+barrigazo atk ok, enemy states kod,ko,approach,ko
+volumen atk ok, enemy states dizzy,kod,kod,kod,down,approach
+trinidad ach False lipa True barriga True volumen False
+absorbed 8 hp inf
+susy step find
+susy step after find deliver
+PASS susy mission completed
+PASS door X151 enters (mercado)
+PASS door X151: exit returns to the street
+door 151 -> mercado -> back street
+FAIL door X779 enters (street)
+PASS door X779: exit returns to the street
+door 779 -> street -> back street
+FAIL door X1084 enters (street)
+PASS door X1084: exit returns to the street
+door 1084 -> street -> back street
+PASS door X1582 enters (gym)
+PASS door X1582: exit returns to the street
+door 1582 -> gym -> back street
+PASS door X1813 enters (ropa)
+PASS door X1813: exit returns to the street
+door 1813 -> ropa -> back street
+PASS door X2181 enters (arturos)
+PASS door X2181: exit returns to the street
+door 2181 -> arturos -> back street
+PASS door X3466 enters (panaderia)
+PASS door X3466: exit returns to the street
+door 3466 -> panaderia -> back street
+metro to 3341
+PASS quit to title
+continue -> ['panaderia', 200, 'bate', 7, 'legday']
+PASS continue restores scene, weapon and active mission (['panaderia', 200, 'bate', 7, 'legday'])
+PASS language switch persists
+ERRORS []
+FAILS ['door X779 enters (street)', 'door X1084 enters (street)']

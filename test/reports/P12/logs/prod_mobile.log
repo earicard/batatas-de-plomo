@@ -1,0 +1,4 @@
+FPS 46.5
+FAIL desktop frame rate 46.5 >= 50 fps
+ERRORS []
+FAILS ['desktop frame rate 46.5 >= 50 fps']

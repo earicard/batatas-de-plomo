@@ -1,0 +1,9 @@
+{
+ "note": "Render-only scale EVALUATION (1.35x) for procedural NPCs, procedural enemies and props in illustrated scenes. Data only; not part of any release candidate.",
+ "procScale": {
+  "npc": 1.35,
+  "enemy": 1.35,
+  "props": 1.35,
+  "scenes": "illustrated"
+ }
+}

@@ -4,8 +4,9 @@ V4 cells; the contact pose covers the real damage window; ATK timing/damage/reac
 through real input; weapons; movement interruptions; HP stays Infinity. Writes the coverage matrix + screenshots."""
 import time, os, json
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + os.environ.get('P_OUT', 'art/ricardo/wip/v7_p5_screens'); os.makedirs(OUT, exist_ok=True)
-URL = 'file://' + R + os.environ.get('P_BUILD', 'dist/preview_v7_arcade_p5.html'); NUM = os.environ.get('P_NUM', '5'); PROD = 'file://' + R + 'dist/index.html'
+URL = h_url('dist/preview_v7_arcade_p5.html'); NUM = os.environ.get('P_NUM', '5'); PROD = 'file://' + R + 'dist/index.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -24,7 +25,7 @@ with sync_playwright() as pw:
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     ev = pg.evaluate; kb = pg.keyboard
     pg.goto(URL); time.sleep(1.8); ev("localStorage.removeItem('batatas_plomo_v1_v7preview')"); pg.reload(); time.sleep(1.8)
-    ok(f'ARCADE {NUM}' in pg.title() or f'PREVIEW {NUM}' in pg.title(), f'title {pg.title()}')
+    ok(title_matches(pg.title(), h_build('dist/preview_v7_arcade_p5.html')) if version(h_build('dist/preview_v7_arcade_p5.html')) != '5' else ('PREVIEW 5' in pg.title() or 'ARCADE 5' in pg.title()), f'title names the build under test ({pg.title()})')
     pg.screenshot(path=OUT + '/title.png')
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.6); kb.press('Escape'); time.sleep(0.8)
     ok(ev("__G.mode") == 'play' and ev("__G.artKey") == 'ricardo_exp', 'gameplay boots with V7 Ricardo')
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
       for (const k of Object.keys(C).filter(k=>k.startsWith('ricardo_exp'))) { const r=C[k], o={cells:0, anims:{}};
         for (const [n,a] of Object.entries(r.anims)) { o.anims[n] = a.provisional ? 'provisional' : a.aliasOf ? 'alias:'+a.aliasOf : 'v7'; o.cells=Math.max(o.cells, ...a.frames.map(f=>typeof f==='number'?f:f.i)) }
         o.missing = Object.keys(live).filter(n=>!r.anims[n]); out[k]=o } return out})()""")
-    import glob; NCELLS = len([f for f in glob.glob(R + 'art/ricardo/wip/v7_play/ricardo_*_[0-9][0-9].png')])
+    import glob; BATCH = expect('ricardo_batch', h_build('dist/preview_v7_arcade_p5.html')) or 'v7_play'; NCELLS = len([f for f in glob.glob(R + f'art/ricardo/wip/{BATCH}/ricardo_*_[0-9][0-9].png')])   # cells delivered in the build's own batch (version-aware)
     for k, o in aud.items():
         ok(o['cells'] < NCELLS and not o['missing'], f'{k}: all {len(o["anims"])} animations present, only the {NCELLS} delivered V7 cells referenced (max index {o["cells"]}), missing {o["missing"]}')
     REP['classification'] = aud['ricardo_exp']['anims']
@@ -160,4 +161,4 @@ with sync_playwright() as pw:
     ok(not errs, f'no console errors {errs[:3]}')
     b.close()
 json.dump(REP, open(OUT + '/p5_report.json', 'w'), indent=1, ensure_ascii=False)
-print('ERRORS', errs[:5]); print('FAILS', fails)
+finish(fails, errs)

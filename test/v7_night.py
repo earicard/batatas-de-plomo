@@ -7,8 +7,10 @@ outage removes them, rain / dialogue / traffic cases, every district + La Castel
 and P9.1 native. argv: none."""
 import time, os, json
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_night_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = {'production (procedural)': 'dist/index.html', 'P11 compat': 'dist/preview_v7_arcade_p11.html', 'P11 native': 'dist/preview_v7_arcade_p11_native.html'}
+_C = h_build('dist/preview_v7_arcade_p11.html'); _N = os.environ.get('BDP_BUILD_NATIVE') or 'dist/preview_v7_arcade_p11_native.html'
+BUILDS = {'production (procedural)': 'dist/index.html', f'P{version(_C)} compat': _C, f'P{version(_N)} native': _N}
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -69,3 +71,4 @@ with sync_playwright() as pw:
     b.close()
 json.dump(REP, open(OUT + '/night_report.json', 'w'), indent=1, ensure_ascii=False)
 print('ERRORS', errs[:5]); print('FAILS', fails)
+finish(fails, errs)

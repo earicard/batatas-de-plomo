@@ -1,0 +1,4 @@
+FPS 60.5
+PASS desktop frame rate 60.5 >= 50 fps
+ERRORS []
+FAILS []

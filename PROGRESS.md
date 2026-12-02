@@ -2,6 +2,10 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## Preview 12 "Caracas Viva" (experimental, 2026-12-02; production unchanged)
+- Intake: B3 Front Kick Rev2, El Pavito (civ_trendy_v7), illustrated sedan / jeep / por puesto (pixel-exact, own left lettering, lamps, NIGHT-001 214/214); dog Batch B Rev2 validated (runtime deferred); screen-gag art validated only.
+- Housekeeping (HQ Sync V5.5): regression harness with exit codes, version-aware expectations and a ≤3-parallel runner (dead mission/run checks repaired; J J J / door / mayor-call test defects explained and fixed); reconciled outstanding issues; isolated render-only NPC/prop scale evaluation (1.35× recommended, not active); readability findings R1–R12; reproducible build scripts and export tool. Review `art/ricardo/wip/v7_p12_REVIEW.md`.
+
 ## Preview 11 "Caracas Viva Integration" (experimental, 2026-12-01; production unchanged)
 - HQ Sync V5.4 P0 closed: B1 Jab Rev2 + B2 Cross Rev2 (art only, mechanics identical to P10.1 by differential test), ENV_06 Arepera (V1.0 validated, V1.1 active, Operación Tequeño end to end), ENV_04 bakery door V1.1. `test/v7_p11.py` 136/136 + 28/28 (V1.0 eval); NIGHT-001 214/214; full regression on P11 + production; mobile 4x 59.5–61 fps compat. Review `art/ricardo/wip/v7_p11_REVIEW.md`.
 

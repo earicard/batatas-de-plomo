@@ -1,0 +1,45 @@
+PASS title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS manifest: panaderia room, gym room, 3 street strips ({'panaderia': ['room'], 'arepera': ['room'], 'gym': ['room'], 'street': ['env02_chacao', 'env03_miranda', 'env01_altamira']})
+PASS new portraits 96x96 and V1.1 reveals 768x432 loaded [[96, 96], [96, 96], [768, 432], [768, 432]]
+PASS intro office: draws cinema/p_alcalde.png
+PASS intro office: draws cinema/p_secretaria.png
+PASS intro calves: draws cinema/c5_calves.png
+PASS intro face: draws cinema/c5_face.png
+PASS mayor portrait drawn in the 44x44 dialogue slot [(44, 44)]
+PASS La Señora on 4 generic señoras only (bad []); El Señor on 4
+PASS Carmen (named arepera NPC, señora look) keeps her own identity (civ_senora)
+PASS La Señora dir 1: six states from her V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS La Señora dir -1: six states from her V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS walk / flee drawn for 28 / 90 px/s (engine scales playback to the actual speed) [28, 90]
+PASS punching La Señora: hurt, no score
+PASS street door X3466 -> panadería (panaderia)
+PASS panaderia cam 0: room art drawn 1:1 (93.6 % of 576 samples; rest = actors / props / HUD on top)
+PASS bakery geometry unchanged: panadero [[250, 152]], 5 table/chair props, spots [180, 330]
+PASS coffee spot (x180): marroncito dialogue
+PASS coffee reward: batata meter +40 (75.79999999999998)
+PASS display spot (x330): secret progress 3
+PASS talk to the panadero / customers
+PASS bakery chair still a destructible engine prop
+PASS bakery exit (x30) -> street X3466 (street, 3466)
+PASS street door X1582 -> gym (gym)
+PASS gym width 480
+PASS gym cam 0: room art drawn 1:1 (100.0 % of 576 samples; rest = actors / props / HUD on top)
+PASS gym cam 24: room art drawn 1:1 (100.0 % of 576 samples; rest = actors / props / HUD on top)
+PASS gym cam 96: room art drawn 1:1 (100.0 % of 576 samples; rest = actors / props / HUD on top)
+PASS mirror (x250): flex + line
+PASS reception NPC at [70, 152]
+PASS reception dialogue
+PASS scale and barrel engine props [['scale', 120, 160], ['barrel', 420, 170]]
+PASS barrel destroyed -> mandarria drop ['mandarria']
+PASS legday mission active in the illustrated gym (step: "Derrota a los gym bros|Defeat the gym bros"); full run in mission.py
+PASS gym exit (x460) -> street X1582 (street, 1582)
+PASS arepera: illustrated room (since P11) for build 12 (room layers 1)
+PASS tasca: procedural interior unchanged for build 12 (room layers 0)
+PASS mercado: procedural interior unchanged for build 12 (room layers 0)
+PASS metro: procedural interior unchanged for build 12 (room layers 0)
+PASS save isolated ['batatas_plomo_v1_v7preview']
+PASS 59.6 fps fighting in the illustrated bakery
+PASS Ricardo hp Infinity
+PASS no console errors []
+ERRORS []
+FAILS []

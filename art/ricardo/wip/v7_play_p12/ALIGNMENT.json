@@ -1,0 +1,50 @@
+{
+ "punch": {
+  "dy": 0,
+  "dx": 0,
+  "note": "B1 Jab Rev2: delivered aligned (frame 1 pixel-identical to idle_01, sole y159); used as delivered"
+ },
+ "idle": "as v7_slice_al",
+ "walk": "as v7_slice_al (ALIGNMENT.json there)",
+ "cross": {
+  "dy": 0,
+  "dx": 0,
+  "note": "B2 Cross Rev2: delivered aligned (frame 1 pixel-identical to idle_01, sole y159); used as delivered"
+ },
+ "kick": {
+  "dy": 0,
+  "dx": 0,
+  "note": "B3 Front Kick Rev2: delivered aligned (frame 1 byte-identical to idle_01, support boot region equal to A1, sole y159); used as delivered"
+ },
+ "run": {
+  "dy": 0,
+  "dx": 0,
+  "note": "used as delivered (airborne gaps 5/4 px on frames 1/4 kept; grounded frames sole at y159)"
+ },
+ "relaxed": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A2): legs/boots pixel-identical across cells, sole y159"
+ },
+ "jump": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A6): grounded soles y159, no baked trajectory"
+ },
+ "land": {
+  "dy": 0,
+  "dx": 0,
+  "note": "as delivered (A6): grounded soles y159, no baked trajectory"
+ },
+ "to_relaxed": {
+  "dy": 0,
+  "dx": 0,
+  "note": "A3 transition bank used as delivered (to_fight reuses it backwards via cells_from)"
+ },
+ "crossv1": {
+  "note": "archived B2 v1 cells (with the P5 dy+1 already applied) kept only for the provisional weapon / lipazo substitutes"
+ },
+ "kickv1": {
+  "note": "archived B3 v1 cells kept only for the provisional batatazo / terremoto substitutes (and the superseded roundhouse / jumpkick provisional entries)"
+ }
+}

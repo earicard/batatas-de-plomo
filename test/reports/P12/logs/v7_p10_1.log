@@ -1,0 +1,88 @@
+PASS compat: title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS compat: 5 resting-dog placements in the manifest
+PASS compat: motorcycle / bicycle traffic still disabled
+PASS compat dog1 Chacao, beside the domino table: drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS compat dog1: inside the walk band [140, 197] (y 150)
+PASS compat dog1: clearance door 309 / prop 60 / spot 523 / exit 999 px
+PASS compat dog1: interactions nearby unchanged by the dog (['Hablar'])
+PASS compat dog1: Ricardo walks past the dog unblocked (x 518)
+PASS compat dog1: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS compat dog2 Av. Miranda, beside the kiosk (clear of the billboard spot 2324): drawn from dog_b_v7 with rest (['dog_b_v7', 'rest', 0])
+PASS compat dog2: inside the walk band [140, 197] (y 152)
+PASS compat dog2: clearance door 187 / prop 42 / spot 44 / exit 999 px
+PASS compat dog2: interactions nearby unchanged by the dog ([])
+PASS compat dog2: Ricardo walks past the dog unblocked (x 2416)
+PASS compat dog2: depth key between Ricardo behind / in front ({'behind': [152, 146], 'front': [152, 160]})
+PASS compat dog3 Plaza Altamira, between the planter (2950) and the fountain spot (3070): drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS compat dog3: inside the walk band [140, 197] (y 150)
+PASS compat dog3: clearance door 331 / prop 60 / spot 60 / exit 824 px
+PASS compat dog3: interactions nearby unchanged by the dog (['Hablar'])
+PASS compat dog3: Ricardo walks past the dog unblocked (x 3050)
+PASS compat dog3: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS compat dog4 outside Panaderia La Flor (door 3466 + 74): drawn from dog_b_v7 with rest (['dog_b_v7', 'rest', 0])
+PASS compat dog4: inside the walk band [140, 197] (y 150)
+PASS compat dog4: clearance door 74 / prop 60 / spot 470 / exit 294 px
+PASS compat dog4: interactions nearby unchanged by the dog ([])
+PASS compat dog4: Ricardo walks past the dog unblocked (x 3586)
+PASS compat dog4: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS compat dog5 La Castellana sidewalk between the planters: drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS compat dog5: inside the walk band [140, 197] (y 150)
+PASS compat dog5: clearance door 310 / prop 140 / spot 999 / exit 894 px
+PASS compat dog5: interactions nearby unchanged by the dog (['Hablar (!)'])
+PASS compat dog5: Ricardo walks past the dog unblocked (x 945)
+PASS compat dog5: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS compat: draw order — Ricardo in front is drawn after the dog (1, 2), Ricardo behind before it (2, 1)
+PASS compat: resting dog night-tinted (356 -> 223)
+PASS compat: bakery entrance next to dog 4 still works (panaderia)
+PASS compat: El Alazán entrance in La Castellana still works (alazan)
+PASS compat: owner-follow dog unchanged (one señora with dog)
+PASS compat: resting dogs are not entities
+PASS compat: V4 art -> no resting dogs
+PASS compat: missing sheet -> those placements skipped
+PASS compat: hp Infinity
+PASS native: title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · NATIVE PARALLAX · EXPERIMENTAL)
+PASS native: 5 resting-dog placements in the manifest
+PASS native: motorcycle / bicycle traffic still disabled
+PASS native dog1 Chacao, beside the domino table: drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS native dog1: inside the walk band [140, 197] (y 150)
+PASS native dog1: clearance door 309 / prop 60 / spot 523 / exit 999 px
+PASS native dog1: interactions nearby unchanged by the dog (['Hablar'])
+PASS native dog1: Ricardo walks past the dog unblocked (x 511)
+PASS native dog1: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS native dog2 Av. Miranda, beside the kiosk (clear of the billboard spot 2324): drawn from dog_b_v7 with rest (['dog_b_v7', 'rest', 0])
+PASS native dog2: inside the walk band [140, 197] (y 152)
+PASS native dog2: clearance door 187 / prop 42 / spot 44 / exit 999 px
+PASS native dog2: interactions nearby unchanged by the dog ([])
+PASS native dog2: Ricardo walks past the dog unblocked (x 2409)
+PASS native dog2: depth key between Ricardo behind / in front ({'behind': [152, 146], 'front': [152, 160]})
+PASS native dog3 Plaza Altamira, between the planter (2950) and the fountain spot (3070): drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS native dog3: inside the walk band [140, 197] (y 150)
+PASS native dog3: clearance door 331 / prop 60 / spot 60 / exit 824 px
+PASS native dog3: interactions nearby unchanged by the dog (['Hablar'])
+PASS native dog3: Ricardo walks past the dog unblocked (x 3055)
+PASS native dog3: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS native dog4 outside Panaderia La Flor (door 3466 + 74): drawn from dog_b_v7 with rest (['dog_b_v7', 'rest', 0])
+PASS native dog4: inside the walk band [140, 197] (y 150)
+PASS native dog4: clearance door 74 / prop 60 / spot 470 / exit 294 px
+PASS native dog4: interactions nearby unchanged by the dog ([])
+PASS native dog4: Ricardo walks past the dog unblocked (x 3582)
+PASS native dog4: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS native dog5 La Castellana sidewalk between the planters: drawn from dog_v7 with rest (['dog_v7', 'rest', 0])
+PASS native dog5: inside the walk band [140, 197] (y 150)
+PASS native dog5: clearance door 310 / prop 140 / spot 999 / exit 894 px
+PASS native dog5: interactions nearby unchanged by the dog (['Hablar (!)'])
+PASS native dog5: Ricardo walks past the dog unblocked (x 943)
+PASS native dog5: depth key between Ricardo behind / in front ({'behind': [150, 144], 'front': [150, 158]})
+PASS native: draw order — Ricardo in front is drawn after the dog (5, 6), Ricardo behind before it (6, 5)
+PASS native: resting dog night-tinted (349 -> 220)
+PASS native: bakery entrance next to dog 4 still works (panaderia)
+PASS native: El Alazán entrance in La Castellana still works (alazan)
+PASS native: owner-follow dog unchanged (one señora with dog)
+PASS native: resting dogs are not entities
+PASS native: V4 art -> no resting dogs
+PASS native: missing sheet -> those placements skipped
+PASS native: hp Infinity
+ERRORS []
+FAILS []
+ERRORS []
+FAILS []

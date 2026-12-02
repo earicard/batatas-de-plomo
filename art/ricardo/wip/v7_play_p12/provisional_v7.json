@@ -1,0 +1,282 @@
+{
+ "_doc": "PROVISIONAL V7 substitutes for Ricardo animations that have no V7 artwork yet (Preview 5). Each entry reuses already-delivered V7 cells (\"anim:cell\", 1-based) so combat never switches to the V4 design. They are NOT completed animations. contact = [first, last] 0-based positions shown over the attack's real damage window (engine: contactFrame); contactLoop = seconds per frame while cycling the contact range; flip = positions drawn mirrored. atk = [d, a0, a1] seconds from ATK (only used to write syncWeights for the lab/validator). Timing, damage, reach and hit detection are untouched.",
+ "slap": {
+  "atk": [
+   0.42,
+   0.12,
+   0.2
+  ],
+  "cells": [
+   "cross:2",
+   "cross:3",
+   "cross:4",
+   "cross:5",
+   "cross:6"
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "note": "La Cachetada (combo finisher): reuses the V7 cross; reads as a closed-fist straight, not an open-hand slap",
+  "_superseded": "B4 slap v1 delivered 2026-12-01: real V7 art replaces this entry (kept for reference; the pipeline ignores entries with delivered art)"
+ },
+ "uppercut": {
+  "atk": [
+   0.42,
+   0.1,
+   0.2
+  ],
+  "cells": [
+   "land:1",
+   "jump:2",
+   "cross:5",
+   "cross:6"
+  ],
+  "contact": [
+   1,
+   1
+  ],
+  "note": "El Mollejazo: crouch dip (land 1) then rising take-off pose (jump 2); no upward fist",
+  "_superseded": "B5 uppercut v1 delivered 2026-12-01: real V7 art replaces this entry"
+ },
+ "roundhouse": {
+  "atk": [
+   0.42,
+   0.12,
+   0.24
+  ],
+  "cells": [
+   "kickv1:1",
+   "kickv1:2",
+   "kickv1:3",
+   "kickv1:4",
+   "kickv1:5",
+   "kickv1:6"
+  ],
+  "contact": [
+   3,
+   3
+  ],
+  "note": "kick chain finisher: reuses the V7 front kick (straight, not a turning roundhouse) [P12: keeps the B3 v1 front-kick cells (archived bank kickv1) so this substitute is unchanged]",
+  "_superseded": "B6 delivered 2026-12-01: real V7 art replaces this entry"
+ },
+ "jumpkick": {
+  "atk": [
+   0.6,
+   0.0,
+   0.6
+  ],
+  "cells": [
+   "kickv1:3",
+   "kickv1:4"
+  ],
+  "contact": [
+   1,
+   1
+  ],
+  "note": "flying kick: front-kick contact pose held in the air (the engine lifts Ricardo); support leg hangs straight [P12: keeps the B3 v1 front-kick cells (archived bank kickv1) so this substitute is unchanged]",
+  "_superseded": "B7 delivered 2026-12-01: real V7 art replaces this entry"
+ },
+ "mandarria": {
+  "atk": [
+   0.52,
+   0.22,
+   0.3
+  ],
+  "cells": [
+   "idle:1",
+   "jump:2",
+   "land:1",
+   "land:2",
+   "idle:1"
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "note": "La Mandarria: wind-up then ground-pound crouch at the shock wave; no overhead double-fist hammer"
+ },
+ "pechazo": {
+  "atk": [
+   0.46,
+   0.05,
+   0.42
+  ],
+  "cells": [
+   "run:1",
+   "run:2",
+   "run:3",
+   "run:4",
+   "run:5",
+   "run:6"
+  ],
+  "contact": [
+   0,
+   5
+  ],
+  "contactLoop": 0.07,
+  "note": "El Pechazo (dash): V7 run cycle while charging; no chest-first lean"
+ },
+ "barrigazo": {
+  "atk": [
+   0.62,
+   0.05,
+   0.56
+  ],
+  "cells": [
+   "run:1",
+   "run:2",
+   "run:3",
+   "run:4",
+   "run:5",
+   "run:6"
+  ],
+  "contact": [
+   0,
+   5
+  ],
+  "contactLoop": 0.07,
+  "note": "El Barrigazo Nacional (belly charge): V7 run cycle; no belly-first pose"
+ },
+ "lipazo": {
+  "atk": [
+   0.48,
+   0.15,
+   0.27
+  ],
+  "cells": [
+   "crossv1:2",
+   "run:2",
+   "crossv1:5",
+   "crossv1:6"
+  ],
+  "contact": [
+   1,
+   1
+  ],
+  "note": "El Lipazo (belly bump): coil then forward lunge (run 2); belly not thrust out [P11: keeps the B2 v1 cross cells (archived bank crossv1) so weapon grips / lipazo stay exactly as before]"
+ },
+ "bellyslam": {
+  "atk": [
+   0.9,
+   9,
+   9
+  ],
+  "cells": [
+   "jump:3",
+   "jump:4",
+   "land:1"
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "note": "La Lipa de Plomo (air slam): V7 jump apex/fall cells; landing impact uses the V7 land animation"
+ },
+ "batatazo": {
+  "atk": [
+   0.62,
+   0.1,
+   0.52
+  ],
+  "cells": [
+   "kickv1:2",
+   "kickv1:3",
+   "kickv1:4",
+   "kickv1:4",
+   "kickv1:5",
+   "kickv1:6"
+  ],
+  "contact": [
+   2,
+   3
+  ],
+  "contactLoop": 0.07,
+  "flip": [
+   3
+  ],
+  "note": "El Batatazo (spin): front-kick contact pose flipped left/right every 0.07 s to read as a spin; no real turning frames [P12: keeps the B3 v1 front-kick cells (archived bank kickv1) so this substitute is unchanged]"
+ },
+ "terremoto": {
+  "atk": [
+   1.15,
+   0.55,
+   0.65
+  ],
+  "cells": [
+   "idle:1",
+   "kickv1:2",
+   "kickv1:3",
+   "land:1",
+   "land:2",
+   "idle:1"
+  ],
+  "contact": [
+   3,
+   3
+  ],
+  "note": "El Terremoto de Altamira: knee raise (kick 2-3) then stomp crouch (land 1) at the quake [P12: keeps the B3 v1 front-kick cells (archived bank kickv1) so this substitute is unchanged]"
+ },
+ "volumen": {
+  "atk": [
+   1.25,
+   0.62,
+   0.72
+  ],
+  "cells": [
+   "idle:1",
+   "idle:2",
+   "idle:4",
+   "land:1",
+   "land:2",
+   "idle:1"
+  ],
+  "contact": [
+   3,
+   3
+  ],
+  "note": "Volumen Permanente: breathing idle then power crouch at the burst; NO flex pose (weakest substitute)"
+ },
+ "nacional": {
+  "atk": [
+   2.3,
+   1.65,
+   1.85
+  ],
+  "cells": [
+   "idle:1",
+   "idle:2",
+   "idle:4",
+   "idle:2",
+   "jump:1",
+   "jump:2",
+   "land:1",
+   "land:2",
+   "idle:1"
+  ],
+  "contact": [
+   6,
+   6
+  ],
+  "note": "El Batatazo Nacional (ultimate): charge in stance, crouch + rise, crash down at the hit; no unique ultimate pose"
+ },
+ "weapon": {
+  "atk": [
+   0.44,
+   0.128,
+   0.256
+  ],
+  "cells": [
+   "crossv1:2",
+   "crossv1:3",
+   "crossv1:4",
+   "crossv1:5",
+   "crossv1:6"
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "note": "every weapon: V7 cross with measured hand grip points; the weapon is thrust forward, not swung [P11: keeps the B2 v1 cross cells (archived bank crossv1) so weapon grips / lipazo stay exactly as before]"
+ }
+}

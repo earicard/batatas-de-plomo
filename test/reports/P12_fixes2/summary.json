@@ -1,0 +1,32 @@
+{
+ "build": "dist/preview_v7_arcade_p12.html",
+ "build_sha256": "667d91d6d0abd4eee1c7d145423e1fc5d5b39f85bf14a7a2059ed7ffa899756c",
+ "native": "dist/preview_v7_arcade_p12_native.html",
+ "native_sha256": "d8e19e19529345c2c3d1b81ca7451ee434ece1cd8cd461fcd19772cc965b1b85",
+ "production_sha256": "7fe94d0cfb90bd4902af54e2b3ed7a530559b791aa3ae0f6d5baed6797594ee5",
+ "git": "4d8f8fb",
+ "parallel": 3,
+ "suites": {
+  "v7_p2": {
+   "grouped": {
+    "exit": 1,
+    "pass": 40,
+    "fail_lines": [
+     "FAIL preview: jab / jab / kick connect (dmg [9, 0, 19])"
+    ],
+    "seconds": 71.7,
+    "log": "test/reports/P12_fixes2/logs/v7_p2.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 40,
+    "fail_lines": [
+     "FAIL production: jab / jab / kick connect (dmg [11, 0, 16])"
+    ],
+    "seconds": 72.3,
+    "log": "test/reports/P12_fixes2/logs/v7_p2.isolated.log"
+   },
+   "status": "FAIL"
+  }
+ }
+}

@@ -525,7 +525,7 @@ function hPose(e) {
   if (G.talk && G.talk.lines[G.talk.i] && G.talk.lines[G.talk.i][0] === e) { o.armF = Math.floor(e.t * 4) % 2 ? 'guard' : 'down'; o.shout = Math.floor(e.t * 8) % 2; }
   return o;
 }
-function headH(e) { if (e.kind === 'ricardo') return sheetFor('ricardo') ? 66 : 58; const sh = sheetHeight(e); if (sh) return sh + 4; const L = e.look; return L.lH + L.tH + L.hH + 4; }
+function headH(e) { if (e.kind === 'ricardo') return sheetFor('ricardo') ? 66 : 58; const sh = sheetHeight(e); if (sh) return sh + 4; const L = e.look; return Math.round((L.lH + L.tH + L.hH) * procScale(e)) + 4; }
 function drawShadow(x, y, z, w) { const s = Math.max(0.4, 1 - z / 120); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(Math.round(x - w * s), Math.round(y - 1), Math.round(w * 2 * s), 3); g.fillRect(Math.round(x - w * s + 2), Math.round(y - 2), Math.round(w * 2 * s - 4), 1); }
 function drawEntity(e) {
   const x = Math.round(e.x - G.camX) + juiceOffset(e), y = Math.round(e.y - e.z);
@@ -536,7 +536,9 @@ function drawEntity(e) {
   e._hand = null; e._an = null; const fromSheet = drawFromSheet(e, x, yy, fl);
   if (fromSheet) { if (e.kind === 'ricardo') e._o = rPose(e); }
   else if (e.kind === 'ricardo') { const o = rPose(e); blitSprite(g, ricardoSprite(o), x, yy, e.dir, false); e._o = o; }
-  else { const L = e.look; if (!L.__id) L.__id = ++LID; const ly = ['kod', 'ko', 'fall', 'down'].includes(e.st); const o = ly ? null : hPose(e); blitSprite(g, sprite('H' + L.__id + (ly ? 'L' : JSON.stringify(o)), c => ly ? drawLying(c, L, {}) : drawHuman(c, L, o)), x, yy, e.dir, fl); }
+  else { const L = e.look; if (!L.__id) L.__id = ++LID; const ly = ['kod', 'ko', 'fall', 'down'].includes(e.st); const o = ly ? null : hPose(e), k = procScale(e);
+    if (k !== 1) { g.save(); g.translate(x, yy); g.scale(k, k); g.translate(-x, -yy); }   // render-only evaluation scale (manifest procScale); position, collision and hitboxes unchanged
+    blitSprite(g, sprite('H' + L.__id + (ly ? 'L' : JSON.stringify(o)), c => ly ? drawLying(c, L, {}) : drawHuman(c, L, o)), x, yy, e.dir, fl); if (k !== 1) g.restore(); }
   g.save(); g.translate(x, yy); g.scale(e.dir, 1);
   if (e.kind === 'ricardo') {
     const o = e._o;
@@ -545,16 +547,23 @@ function drawEntity(e) {
     if (G.shoulderBird > 0) drawBird(g, -2, -38, G.t, 'paloma');
   }
   g.restore();
-  if (e.st === 'kod' || e.st === 'dizzy') { const sd = e.kind !== 'ricardo' && sheetFor(sheetKey(e)), kh = sd && sd.kodHead; let hx = e.st === 'dizzy' ? x : x - e.dir * (e.look.tH + 4), hy = e.st === 'dizzy' ? y - headH(e) - 2 : y - 12; if (kh && e.st === 'kod') { hx = x + e.dir * kh[0]; hy = y - kh[1]; } /* sheet art: manifest kodHead [ahead, up] game px */ for (let i = 0; i < 3; i++) { const a = G.t * 5 + i * 2.1; P(g, hx + Math.cos(a) * 7, hy + Math.sin(a) * 2, 2, 2, '#ffe040'); } if (e.st === 'kod' && Math.floor(G.t * 2) % 2) drawText(g, 'Z', hx + 6, hy - 10, '#fff', { ol: '#222' }); }
+  if (e.st === 'kod' || e.st === 'dizzy') { const sd = e.kind !== 'ricardo' && sheetFor(sheetKey(e)), kh = sd && sd.kodHead; let hx = e.st === 'dizzy' ? x : x - e.dir * Math.round((e.look.tH + 4) * procScale(e)), hy = e.st === 'dizzy' ? y - headH(e) - 2 : y - Math.round(12 * procScale(e)); if (kh && e.st === 'kod') { hx = x + e.dir * kh[0]; hy = y - kh[1]; } /* sheet art: manifest kodHead [ahead, up] game px */ for (let i = 0; i < 3; i++) { const a = G.t * 5 + i * 2.1; P(g, hx + Math.cos(a) * 7, hy + Math.sin(a) * 2, 2, 2, '#ffe040'); } if (e.st === 'kod' && Math.floor(G.t * 2) % 2) drawText(g, 'Z', hx + 6, hy - 10, '#fff', { ol: '#222' }); }
   if (e.dog) { const dx = Math.round((e.dogX || e.x) - G.camX); if (!drawDogSheet(e, dx, e.y + 4)) drawDog(g, dx, e.y + 4, e.dir, G.t, e.dog); }
   if (e.giver && missionAvail(e.giver) && Math.floor(G.t * 3) % 2) drawText(g, '!', x, y - headH(e) - 10, '#ffe040', { ol: '#000' });
   if (e.kind === 'enemy' && !e.boss && e.hp < e.maxhp && !e.counted && e.st !== 'flee') { P(g, x - 8, y - headH(e) - 5, 16, 2, '#400'); P(g, x - 8, y - headH(e) - 5, Math.max(0, Math.round(16 * e.hp / e.maxhp)), 2, '#f44'); }
 }
+// Render-only scale evaluation (HQ Sync V5.5 item 4): manifest "procScale": {"npc": k, "enemy": k, "props": k, "scenes": "illustrated" | [scene ids]}.
+// Scales the DRAWING of procedural humans (no sheet) and props about their ground anchor; x/y, collision, hit and interaction
+// boxes are untouched. Absent (all builds so far) = 1 = exactly the old drawing.
+function illustratedScene(sc) { return ((AM().backgrounds || {})[sc.id] || []).length > 0; }
+function procScaleKind(kind) { const S = AM().procScale; if (!S || !G.sc) return 1; const k = +S[kind] || 1; if (k === 1) return 1;
+  const sc = S.scenes || 'illustrated'; if (sc === 'illustrated' ? !illustratedScene(G.sc) : !(sc.indexOf && sc.indexOf(G.sc.id) >= 0)) return 1; return k; }
+function procScale(e) { return e.kind === 'ricardo' || sheetFor(sheetKey(e)) ? 1 : procScaleKind(e.kind === 'enemy' ? (e.boss ? 'boss' : 'enemy') : 'npc'); }
 function drawProp(pr) {
-  const x = Math.round(pr.x - G.camX + (pr.shk > 0 ? Math.round(Math.sin(G.t * 80)) : 0)), y = Math.round(pr.y);
-  if (x < -40 || x > W + 40) return;
-  drawShadow(x, y, 0, pr.w + 1);
-  g.save(); g.translate(x, y); FLASH = pr.flash > 0; PROPS[pr.kind].draw.call(pr, g, pr.hp < PROPS[pr.kind].hp * 0.5, pr); FLASH = false; g.restore();
+  const x = Math.round(pr.x - G.camX + (pr.shk > 0 ? Math.round(Math.sin(G.t * 80)) : 0)), y = Math.round(pr.y), k = procScaleKind('props');
+  if (x < -40 * k || x > W + 40 * k) return;
+  drawShadow(x, y, 0, Math.round((pr.w + 1) * k));
+  g.save(); g.translate(x, y); if (k !== 1) g.scale(k, k); FLASH = pr.flash > 0; PROPS[pr.kind].draw.call(pr, g, pr.hp < PROPS[pr.kind].hp * 0.5, pr); FLASH = false; g.restore();
   if (pr.secret && Math.floor(G.t * 2) % 3 === 0) P(g, x + 4, y - 16, 1, 1, '#fff');
 }
 function drawPick(pk) {
@@ -950,7 +959,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { interactables, restDogList, exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { interactables, restDogList, procScale, procScaleKind, exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

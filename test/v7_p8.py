@@ -5,8 +5,9 @@ import time, os, json
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p8_screens'; os.makedirs(OUT, exist_ok=True)
-URL = 'file://' + R + 'dist/preview_v7_arcade_p8.html'
+URL = h_url('dist/preview_v7_arcade_p8.html'); BUILD = h_build('dist/preview_v7_arcade_p8.html')
 ROOMS = {'panaderia': R + 'art/environments/env04_panaderia/backgrounds/env04_panaderia_room.png', 'gym': R + 'art/environments/env05_gym/backgrounds/env05_gym_room.png'}
 ART = {k: np.array(Image.open(f).convert('RGB')).astype(int) for k, f in ROOMS.items()}
 errs, fails, REP = [], [], {}
@@ -20,7 +21,7 @@ with sync_playwright() as pw:
     ev = pg.evaluate; kb = pg.keyboard
     def tap(k, hold=0.05): kb.down(k); time.sleep(hold); kb.up(k)
     pg.goto(URL); time.sleep(2); ev("localStorage.removeItem('batatas_plomo_v1_v7preview')"); pg.reload(); time.sleep(2)
-    ok('ARCADE 8' in pg.title(), f'title {pg.title()}')
+    ok(title_matches(pg.title(), BUILD), f'title names the build under test ({pg.title()})')
     bg = ev("__B.AM().backgrounds"); ok([L['id'] for L in bg.get('panaderia', [])] == ['room'] and [L['id'] for L in bg.get('gym', [])] == ['room'] and len(bg['street']) == 3, f'manifest: panaderia room, gym room, 3 street strips ({ {k: [L["id"] for L in v] for k, v in bg.items()} })')
     # ---------- 1. cinematic portraits + V1.1 reveals
     ev("""(()=>{ window.__draws=[]; const keys=['p_alcalde','p_secretaria','c5_calves','c5_face'].map(k=>'cinema/'+k+'.png'); const ims=keys.map(k=>[k,__B.assetImg(k)]);
@@ -132,9 +133,11 @@ with sync_playwright() as pw:
     ev("__G.talk=null; __G.bubbles=[]"); ev("__G.p.x=470; __G.p.y=156"); time.sleep(0.3); tap('e', 0.06); time.sleep(1.4)
     if ev("__G.sc.id") != 'street': kb.down('d'); time.sleep(0.8); kb.up('d'); time.sleep(1.2)
     ok(ev("__G.sc.id") == 'street' and abs(ev("__G.p.x") - 1582) < 40, f'gym exit (x460) -> street X1582 ({ev("__G.sc.id")}, {round(ev("__G.p.x"))})')
-    # other interiors keep their procedural art
+    # every other interior keeps its procedural art; which rooms are illustrated is a per-version fact (_harness.HISTORY)
+    ILL = expect('illustrated_rooms', BUILD)
     for sc_ in ('arepera', 'tasca', 'mercado', 'metro'):
-        ev(f"__B.enterScene('{sc_}', 100)"); time.sleep(0.6); ok(ev(f"(__B.AM().backgrounds['{sc_}']||[]).length") == 0 and ev("__G.sc.id") == sc_, f'{sc_}: procedural interior unchanged')
+        ev(f"__B.enterScene('{sc_}', 100)"); time.sleep(0.6); n = ev(f"(__B.AM().backgrounds['{sc_}']||[]).filter(L=>L.id==='room').length")
+        ok(ev("__G.sc.id") == sc_ and (n == 1 if sc_ in ILL else n == 0), f'{sc_}: {"illustrated room (since P11)" if sc_ in ILL else "procedural interior unchanged"} for build {version(BUILD)} (room layers {n})')
     # ---------- 5. save / load, performance, hp
     ev("__B.enterScene('panaderia', 200)"); time.sleep(0.8); ev("__B.saveGame && __B.saveGame()"); keys = ev("Object.keys(localStorage)")
     ok('batatas_plomo_v1_v7preview' in keys and 'batatas_plomo_v1' not in keys, f'save isolated {keys}')
@@ -145,4 +148,4 @@ with sync_playwright() as pw:
     ok(ev("__G.p.hp === Infinity"), 'Ricardo hp Infinity'); ok(not errs, f'no console errors {errs[:3]}')
     b.close()
 json.dump(REP, open(OUT + '/p8_report.json', 'w'), indent=1, ensure_ascii=False)
-print('ERRORS', errs[:5]); print('FAILS', fails)
+finish(fails, errs)

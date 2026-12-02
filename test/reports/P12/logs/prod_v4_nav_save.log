@@ -1,0 +1,24 @@
+PASS intro -> play
+PASS walk into Metro Altamira
+PASS Metro -> back to street
+PASS walk east: Altamira -> La Castellana
+PASS walk into El Alazán
+PASS Alazán exits to parent Castellana
+PASS walk into Miga's
+PASS Miga's exits to parent Castellana
+PASS walk west: Castellana -> Altamira (east edge)
+PASS no exit ping-pong after arriving
+PASS walk into San Ignacio
+PASS San Ignacio exits to street
+PASS back in metro
+PASS metro ride arrives in Chacao (x=993)
+PASS mototaxi boss spawned
+PASS boss timer running (82.7)
+PASS save & quit to title
+PASS timer stored in save (82.4002999999984)
+PASS continue restores mission
+PASS timer resumes (80.4 after reload, saved 82.4)
+PASS hp Infinity
+reto step {"k":"combo","n":15,"time":40,"txt":"Combo de 15 golpes antes de que acabe el tiempo|15-hit combo before time runs out",
+ERRORS []
+FAILS []

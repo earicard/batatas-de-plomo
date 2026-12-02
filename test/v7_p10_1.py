@@ -5,8 +5,9 @@ depth-sorted against Ricardo, night-tinted, walk-in entrances next to the dogs s
 fallback (no sheet / V4 art) draws nothing, motorcycle / bicycle traffic still off. NIGHT-001: test/v7_night.py."""
 import time, os, sys, json
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p10_1_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = sys.argv[1:] or ['dist/preview_v7_arcade_p10_1.html', 'dist/preview_v7_arcade_p10_1_native.html']
+BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p10_1.html', 'dist/preview_v7_arcade_p10_1_native.html']
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -19,7 +20,7 @@ with sync_playwright() as pw:
         ev = pg.evaluate; kb = pg.keyboard
         pg.goto('file://' + R + path, timeout=180000); pg.wait_for_function("window.__G && __G.mode==='title'", timeout=180000)
         ev("localStorage.removeItem('batatas_plomo_v1_v7preview')")
-        ok('10.1' in pg.title(), f'{tag}: title {pg.title()}')
+        ok(title_matches(pg.title(), path), f'{tag}: title names the build under test ({pg.title()})')
         D = ev("__B.AM().dogs"); ok(len(D) == 5, f'{tag}: 5 resting-dog placements in the manifest')
         ok(not (ev("__B.AM().traffic") or {}).get('enabled'), f'{tag}: motorcycle / bicycle traffic still disabled')
         kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.0)
@@ -89,3 +90,4 @@ with sync_playwright() as pw:
     b.close()
 print('ERRORS', errs); print('FAILS', fails)
 json.dump({'errors': errs, 'fails': fails, 'report': REP}, open(OUT + '/report.json', 'w'), indent=1)
+finish(fails, errs)

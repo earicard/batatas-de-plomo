@@ -1,0 +1,445 @@
+{
+ "build": "dist/preview_v7_arcade_p12.html",
+ "build_sha256": "667d91d6d0abd4eee1c7d145423e1fc5d5b39f85bf14a7a2059ed7ffa899756c",
+ "native": "dist/preview_v7_arcade_p12_native.html",
+ "native_sha256": "d8e19e19529345c2c3d1b81ca7451ee434ece1cd8cd461fcd19772cc965b1b85",
+ "production_sha256": "7fe94d0cfb90bd4902af54e2b3ed7a530559b791aa3ae0f6d5baed6797594ee5",
+ "git": "4d8f8fb",
+ "parallel": 3,
+ "suites": {
+  "v7_night": {
+   "grouped": {
+    "exit": 0,
+    "pass": 214,
+    "fail_lines": [],
+    "seconds": 69.7,
+    "log": "test/reports/P12/logs/v7_night.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p12": {
+   "grouped": {
+    "exit": 0,
+    "pass": 144,
+    "fail_lines": [],
+    "seconds": 141.0,
+    "log": "test/reports/P12/logs/v7_p12.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p11": {
+   "grouped": {
+    "exit": 1,
+    "pass": 132,
+    "fail_lines": [
+     "FAIL native: box of teque\u00f1os collected -> deliver step",
+     "FAIL native: delivery to Carmen completes the mission and grants the reward (['{}', False])",
+     "FAIL native: save in the Arepera -> continue restores the room and the completed mission (arepera)",
+     "FAIL native: panadero (marroncito giver) still talks"
+    ],
+    "seconds": 359.8,
+    "log": "test/reports/P12/logs/v7_p11.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 136,
+    "fail_lines": [],
+    "seconds": 271.5,
+    "log": "test/reports/P12/logs/v7_p11.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v7_p10_1": {
+   "grouped": {
+    "exit": 0,
+    "pass": 84,
+    "fail_lines": [],
+    "seconds": 67.6,
+    "log": "test/reports/P12/logs/v7_p10_1.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p10": {
+   "grouped": {
+    "exit": 0,
+    "pass": 48,
+    "fail_lines": [],
+    "seconds": 43.3,
+    "log": "test/reports/P12/logs/v7_p10.log"
+   },
+   "status": "PASS"
+  },
+  "v7_vehicles": {
+   "grouped": {
+    "exit": 0,
+    "pass": 17,
+    "fail_lines": [],
+    "seconds": 34.8,
+    "log": "test/reports/P12/logs/v7_vehicles.log"
+   },
+   "status": "PASS"
+  },
+  "v7_vehicles_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 17,
+    "fail_lines": [],
+    "seconds": 36.3,
+    "log": "test/reports/P12/logs/v7_vehicles_native.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p9": {
+   "grouped": {
+    "exit": 0,
+    "pass": 31,
+    "fail_lines": [],
+    "seconds": 42.7,
+    "log": "test/reports/P12/logs/v7_p9.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p8": {
+   "grouped": {
+    "exit": 0,
+    "pass": 43,
+    "fail_lines": [],
+    "seconds": 141.0,
+    "log": "test/reports/P12/logs/v7_p8.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p7": {
+   "grouped": {
+    "exit": 0,
+    "pass": 77,
+    "fail_lines": [],
+    "seconds": 319.2,
+    "log": "test/reports/P12/logs/v7_p7.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p5": {
+   "grouped": {
+    "exit": 1,
+    "pass": 110,
+    "fail_lines": [
+     "FAIL ricardo_exp: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp2: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp3: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp4: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []"
+    ],
+    "seconds": 176.4,
+    "log": "test/reports/P12/logs/v7_p5.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 110,
+    "fail_lines": [
+     "FAIL ricardo_exp: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp2: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp3: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []",
+     "FAIL ricardo_exp4: all 40 animations present, only the 66 delivered V7 cells referenced (max index 69), missing []"
+    ],
+    "seconds": 141.0,
+    "log": "test/reports/P12/logs/v7_p5.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "v7_p2": {
+   "grouped": {
+    "exit": 1,
+    "pass": 35,
+    "fail_lines": [
+     "FAIL preview: jab / jab / kick connect (dmg [0, 11, 17])",
+     "FAIL production: jab / jab / kick connect (dmg [0, 0, 18])"
+    ],
+    "seconds": 100.6,
+    "log": "test/reports/P12/logs/v7_p2.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 36,
+    "fail_lines": [
+     "FAIL production: jab / jab / kick connect (dmg [0, 9, 17])"
+    ],
+    "seconds": 70.5,
+    "log": "test/reports/P12/logs/v7_p2.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "mission": {
+   "grouped": {
+    "exit": 1,
+    "pass": 10,
+    "fail_lines": [
+     "FAIL recepcion starts legday (None)",
+     "FAIL legday (Temu) completed ({\"tequeno\":1,\"jefecito\":1})"
+    ],
+    "seconds": 111.3,
+    "log": "test/reports/P12/logs/mission.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 12,
+    "fail_lines": [],
+    "seconds": 77.0,
+    "log": "test/reports/P12/logs/mission.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v4_nav_save": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 114.4,
+    "log": "test/reports/P12/logs/v4_nav_save.log"
+   },
+   "status": "PASS"
+  },
+  "v4_cine": {
+   "grouped": {
+    "exit": 1,
+    "pass": 18,
+    "fail_lines": [
+     "FAIL all shots in order"
+    ],
+    "seconds": 56.4,
+    "log": "test/reports/P12/logs/v4_cine.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 49.6,
+    "log": "test/reports/P12/logs/v4_cine.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "mobile": {
+   "grouped": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 20.3,
+    "log": "test/reports/P12/logs/mobile.log"
+   },
+   "status": "PASS"
+  },
+  "v4_cine_native": {
+   "grouped": {
+    "exit": 1,
+    "pass": 18,
+    "fail_lines": [
+     "FAIL all shots in order"
+    ],
+    "seconds": 59.4,
+    "log": "test/reports/P12/logs/v4_cine_native.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 49.8,
+    "log": "test/reports/P12/logs/v4_cine_native.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v4_nav_save_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 121.3,
+    "log": "test/reports/P12/logs/v4_nav_save_native.log"
+   },
+   "status": "PASS"
+  },
+  "mobile_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 19.6,
+    "log": "test/reports/P12/logs/mobile_native.log"
+   },
+   "status": "PASS"
+  },
+  "v3": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 131.6,
+    "log": "test/reports/P12/logs/v3.log"
+   },
+   "status": "PASS"
+  },
+  "v2": {
+   "grouped": {
+    "exit": 1,
+    "pass": 17,
+    "fail_lines": [
+     "FAIL door X779 enters (street)",
+     "FAIL door X1084 enters (street)"
+    ],
+    "seconds": 96.4,
+    "log": "test/reports/P12/logs/v2.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 17,
+    "fail_lines": [
+     "FAIL door X779 enters (street)",
+     "FAIL door X1084 enters (street)"
+    ],
+    "seconds": 90.1,
+    "log": "test/reports/P12/logs/v2.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "run": {
+   "grouped": {
+    "exit": 1,
+    "pass": 5,
+    "fail_lines": [
+     "FAIL map opens, hp Infinity ({'hp': inf, 'mode': 'play'})"
+    ],
+    "seconds": 55.5,
+    "log": "test/reports/P12/logs/run.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 6,
+    "fail_lines": [],
+    "seconds": 51.0,
+    "log": "test/reports/P12/logs/run.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "prod_run": {
+   "grouped": {
+    "exit": 1,
+    "pass": 5,
+    "fail_lines": [
+     "FAIL map opens, hp Infinity ({'hp': inf, 'mode': 'play'})"
+    ],
+    "seconds": 56.3,
+    "log": "test/reports/P12/logs/prod_run.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 6,
+    "fail_lines": [],
+    "seconds": 50.2,
+    "log": "test/reports/P12/logs/prod_run.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "prod_mission": {
+   "grouped": {
+    "exit": 1,
+    "pass": 10,
+    "fail_lines": [
+     "FAIL recepcion starts legday (None)",
+     "FAIL legday (Temu) completed ({\"tequeno\":1,\"jefecito\":1})"
+    ],
+    "seconds": 117.3,
+    "log": "test/reports/P12/logs/prod_mission.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 10,
+    "fail_lines": [
+     "FAIL recepcion starts legday (None)",
+     "FAIL legday (Temu) completed ({\"tequeno\":1,\"jefecito\":1})"
+    ],
+    "seconds": 89.8,
+    "log": "test/reports/P12/logs/prod_mission.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "prod_v2": {
+   "grouped": {
+    "exit": 1,
+    "pass": 17,
+    "fail_lines": [
+     "FAIL door X779 enters (street)",
+     "FAIL door X1084 enters (street)"
+    ],
+    "seconds": 97.4,
+    "log": "test/reports/P12/logs/prod_v2.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 17,
+    "fail_lines": [
+     "FAIL door X779 enters (street)",
+     "FAIL door X1084 enters (street)"
+    ],
+    "seconds": 90.1,
+    "log": "test/reports/P12/logs/prod_v2.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "prod_v3": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 132.8,
+    "log": "test/reports/P12/logs/prod_v3.log"
+   },
+   "status": "PASS"
+  },
+  "prod_mobile": {
+   "grouped": {
+    "exit": 1,
+    "pass": 0,
+    "fail_lines": [
+     "FAIL desktop frame rate 46.5 >= 50 fps"
+    ],
+    "seconds": 16.2,
+    "log": "test/reports/P12/logs/prod_mobile.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 12.9,
+    "log": "test/reports/P12/logs/prod_mobile.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "prod_v4_cine": {
+   "grouped": {
+    "exit": 1,
+    "pass": 18,
+    "fail_lines": [
+     "FAIL all shots in order"
+    ],
+    "seconds": 52.3,
+    "log": "test/reports/P12/logs/prod_v4_cine.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 45.5,
+    "log": "test/reports/P12/logs/prod_v4_cine.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "prod_v4_nav_save": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 106.5,
+    "log": "test/reports/P12/logs/prod_v4_nav_save.log"
+   },
+   "status": "PASS"
+  }
+ }
+}

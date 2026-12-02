@@ -1,6 +1,7 @@
 """Walk-only navigation (keyboard only, no teleports) + timed-mission save/continue."""
 import time
 from playwright.sync_api import sync_playwright
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
 errs = []; fails = []
 def ok(c, msg):
     print(('PASS ' if c else 'FAIL ') + msg)
@@ -8,7 +9,7 @@ def ok(c, msg):
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(viewport={'width': 1152, 'height': 648})
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto('file:///home/claude/batatas/dist/index.html'); time.sleep(1.5)
+    pg.goto(h_url('dist/index.html')); time.sleep(1.5)
     ev = pg.evaluate; kb = pg.keyboard
     def calm(): ev("(()=>{const s=__G.sc; s.ents=s.ents.filter(e=>e.kind!=='enemy'); __G.talk=null; __G.bubbles=[]; __G.events&&(__G.events.length=0)})()")
     def sc(): return ev("__G.sc.id")
@@ -77,4 +78,4 @@ with sync_playwright() as pw:
     ev("__G.mission=null; __G.boss=null; __G.sv.missions.reto=0"); ev("__B.startMission('reto')"); time.sleep(0.3)
     st = ev("JSON.stringify(__B.curStep())"); print('reto step', st[:120])
     b.close()
-print('ERRORS', errs); print('FAILS', fails)
+finish(fails, errs)

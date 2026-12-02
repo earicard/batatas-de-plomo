@@ -1,6 +1,11 @@
 import time, sys
 from playwright.sync_api import sync_playwright
-URL='file:///home/claude/batatas/dist/index.html'
+from _harness import url, build, finish
+fails = []
+def ok(c, m):
+    print(('PASS ' if c else 'FAIL ') + m)
+    if not c: fails.append(m)
+URL=url('dist/index.html')
 out='/home/claude/batatas/test/shots'; errs=[]
 def no_call(pg):   # dismiss a mayor phone call cutscene (v4) so scripted steps are not swallowed by it
     if pg.evaluate("__G.mode==='cine'"): pg.evaluate("__B.endCinema(true)"); time.sleep(0.2)
@@ -39,7 +44,7 @@ with sync_playwright() as pw:
     talk(pg,'operador'); print('metro mission', step(pg))
     pg.evaluate("__G.p.x=540"); time.sleep(1.5)
     r=brawl(pg, "!__G.mission || !!__G.sv.missions.metromalandro", 700, shot=(40,'83_metro_fight')); skip(pg); time.sleep(1); skip(pg)
-    print('metromalandro done', pg.evaluate("!!__G.sv.missions.metromalandro"), 'iters', r)
+    ok(pg.evaluate("!!__G.sv.missions.metromalandro"), 'metromalandro done'); print('metromalandro done', pg.evaluate("!!__G.sv.missions.metromalandro"), 'iters', r)
     # train travel
     pg.evaluate("__G.sc.trainT=4; __G.p.x=520; __G.p.y=__G.sc.top+2"); time.sleep(0.3); pg.keyboard.press('e'); time.sleep(1.3); print('train ->', pg.evaluate("__G.sc.id"), round(pg.evaluate("__G.p.x")))
     # Mototaxi (timed boss) in Castellana
@@ -52,24 +57,24 @@ with sync_playwright() as pw:
     for i in range(8): pg.keyboard.press('ArrowDown'); time.sleep(0.04)
     pg.keyboard.press('Enter'); time.sleep(0.6); pg.evaluate("__G.sel=1"); pg.keyboard.press('Enter'); time.sleep(1.5)
     print('continue scene', pg.evaluate("__G.sc.id"), 'mission', pg.evaluate("__G.mission&&__G.mission.id"), 'saved bossHp', hp1, pg.evaluate("__G.mission&&__G.mission.d.bossHp"))
-    pg.evaluate("__G.p.x=900"); time.sleep(1.2); skip(pg); print('respawned boss hp', pg.evaluate("__G.boss&&__G.boss.hp"))
+    pg.evaluate("__G.p.x=900"); time.sleep(1.2); skip(pg); rb = pg.evaluate("__G.boss&&__G.boss.hp"); print('respawned boss hp', rb); ok(rb == hp1, f'continue restores the mototaxi boss hp ({rb} vs {hp1})')
     brawl(pg, "!!__G.sv.missions.mototaxi || !__G.mission", 600); time.sleep(3); skip(pg); time.sleep(1); skip(pg)
-    print('mototaxi done', pg.evaluate("!!__G.sv.missions.mototaxi"))
+    ok(pg.evaluate("!!__G.sv.missions.mototaxi"), 'mototaxi done'); print('mototaxi done', pg.evaluate("!!__G.sv.missions.mototaxi"))
     # Tráfico
     go(pg,'street',1900); talk(pg,'fiscal'); time.sleep(1.2); skip(pg); pg.screenshot(path=f'{out}/85_trafico.png')
     brawl(pg, "!!__G.sv.missions.trafico || !__G.mission", 900, shot=(120,'85_trafico_fight')); time.sleep(3); skip(pg); time.sleep(1); skip(pg)
-    print('trafico done', pg.evaluate("!!__G.sv.missions.trafico"))
+    ok(pg.evaluate("!!__G.sv.missions.trafico"), 'trafico done'); print('trafico done', pg.evaluate("!!__G.sv.missions.trafico"))
     # Pago móvil: clues then Don Dólar
     go(pg,'sanignacio'); talk(pg,'cajero'); print('pago step', step(pg))
     go(pg,'arturos'); talk(pg,'w_arturos'); go(pg,'tasca'); talk(pg,'w_tasca'); go(pg,'castellana',1210); go(pg,'migas'); talk(pg,'w_migas'); time.sleep(0.5)
     print('pago step after clues', step(pg))
     go(pg,'sanignacio'); time.sleep(1); skip(pg); pg.screenshot(path=f'{out}/86_dolar.png')
     brawl(pg, "!!__G.sv.missions.pagomovil || !__G.mission", 900); time.sleep(3); skip(pg); time.sleep(1); skip(pg)
-    print('pagomovil done', pg.evaluate("!!__G.sv.missions.pagomovil"))
+    ok(pg.evaluate("!!__G.sv.missions.pagomovil"), 'pagomovil done'); print('pagomovil done', pg.evaluate("!!__G.sv.missions.pagomovil"))
     # Reto combo
     go(pg,'gym'); talk(pg,'entrenador'); time.sleep(0.5)
     brawl(pg, "!!__G.sv.missions.reto || !__G.mission", 300, keys='jjjkk'); time.sleep(1); skip(pg)
-    print('reto done', pg.evaluate("!!__G.sv.missions.reto"), 'mission', pg.evaluate("__G.mission&&__G.mission.id"))
+    ok(pg.evaluate("!!__G.sv.missions.reto"), 'reto done'); print('reto done', pg.evaluate("!!__G.sv.missions.reto"), 'mission', pg.evaluate("__G.mission&&__G.mission.id"))
     # Pause paging + jukebox windowing
     pg.keyboard.press('Escape'); time.sleep(0.3); pg.keyboard.press('ArrowDown'); pg.keyboard.press('ArrowDown'); pg.keyboard.press('ArrowDown'); pg.keyboard.press('Enter'); time.sleep(0.3)
     pg.keyboard.press('ArrowDown'); time.sleep(0.2); pg.screenshot(path=f'{out}/87_pause_ach_paged.png'); pg.keyboard.press('k'); time.sleep(0.2)
@@ -77,6 +82,6 @@ with sync_playwright() as pw:
     pg.keyboard.press('Enter'); time.sleep(0.2)
     for i in range(10): pg.keyboard.press('ArrowDown'); time.sleep(0.04)
     pg.screenshot(path=f'{out}/88_jukebox.png')
-    print('FINAL hp', pg.evaluate("__G.p.hp"), 'missions', pg.evaluate("Object.keys(__G.sv.missions).join(',')"))
+    print('FINAL hp', pg.evaluate("__G.p.hp"), 'missions', pg.evaluate("Object.keys(__G.sv.missions).join(',')")); pg_hp_inf = pg.evaluate("__G.p.hp===Infinity")
     b.close()
-print('ERRORS', len(errs)); [print(e) for e in errs[:12]]
+ok(pg_hp_inf, 'hp Infinity'); finish(fails, errs)

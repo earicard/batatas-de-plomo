@@ -1,0 +1,70 @@
+{
+  "car": {
+    "color_count": 48,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      28,
+      84
+    ],
+    "body_bbox": [
+      10,
+      8,
+      102,
+      60
+    ],
+    "atlas_bytes": 6585
+  },
+  "car_red": {
+    "color_count": 48,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      28,
+      84
+    ],
+    "body_bbox": [
+      10,
+      8,
+      102,
+      60
+    ],
+    "atlas_bytes": 6436
+  },
+  "car_blue": {
+    "color_count": 48,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      28,
+      84
+    ],
+    "body_bbox": [
+      10,
+      8,
+      102,
+      60
+    ],
+    "atlas_bytes": 6334
+  },
+  "car_yellow": {
+    "color_count": 46,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      28,
+      84
+    ],
+    "body_bbox": [
+      10,
+      8,
+      102,
+      60
+    ],
+    "atlas_bytes": 6393
+  }
+}

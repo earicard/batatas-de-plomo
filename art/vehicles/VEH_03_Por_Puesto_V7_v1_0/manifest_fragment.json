@@ -1,0 +1,95 @@
+{
+  "vehicles": {
+    "bus": {
+      "image": "veh_bus_tricolor.png",
+      "frameW": 144,
+      "frameH": 80,
+      "density": 2,
+      "anchor": [
+        72,
+        76
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            8
+          ]
+        },
+        "drive_left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "lights_left": {
+          "frames": [
+            9
+          ]
+        }
+      },
+      "beam": [
+        30,
+        198,
+        30
+      ],
+      "variants": [
+        "bus_green"
+      ]
+    },
+    "bus_green": {
+      "image": "veh_bus_green.png",
+      "frameW": 144,
+      "frameH": 80,
+      "density": 2,
+      "anchor": [
+        72,
+        76
+      ],
+      "wheelPx": 6,
+      "anims": {
+        "drive": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "lights": {
+          "frames": [
+            8
+          ]
+        },
+        "drive_left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "lights_left": {
+          "frames": [
+            9
+          ]
+        }
+      },
+      "beam": [
+        30,
+        198,
+        30
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+PASS preview_v7_arcade_p12.html: all 13 intro backgrounds / line backgrounds / speaker portraits resolve under the engine keys (missing [])
+PASS preview_v7_arcade_p12.html: mayor / secretary portrait assets drawn in a mayor call (64 draws)
+PASS preview_v7_arcade_p12_native.html: all 13 intro backgrounds / line backgrounds / speaker portraits resolve under the engine keys (missing [])
+PASS preview_v7_arcade_p12_native.html: mayor / secretary portrait assets drawn in a mayor call (69 draws)
+PASS panaderia: location notification "PANADERÍA LA FLOR DE ALTAMIRA" shown, compact tag (painted sign)
+PASS   panaderia: HUD keeps the location name (PANADERÍA LA FLOR DE ALTAMIRA)
+PASS gym: location notification "GIMNASIO EL TRONCO" shown, compact tag (painted sign)
+PASS   gym: HUD keeps the location name (GIMNASIO EL TRONCO)
+PASS tasca: location notification "TASCA EL DESPECHO" shown, large banner
+PASS   tasca: HUD keeps the location name (TASCA EL DESPECHO)
+PASS arepera: location notification "AREPERA LA REINA" shown, compact tag (painted sign)
+PASS   arepera: HUD keeps the location name (AREPERA LA REINA)
+PASS metro: location notification "METRO · ESTACIÓN ALTAMIRA" shown, large banner
+PASS   metro: HUD keeps the location name (METRO · ESTACIÓN ALTAMIRA)
+PASS street district banner unchanged (AV. FRANCISCO DE MIRANDA)
+PASS npcSheets: a named NPC takes a mapped sheet as data (civ_panadero_v7 -> choro_v7 with a test mapping), removed afterwards
+PASS Ricardo hp Infinity
+PASS native cam 0: 65 layer blits, districts ['env02'] (expected ['env02']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native cam 1076: 130 layer blits, districts ['env02', 'env03'] (expected ['env02', 'env03']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native cam 1156: 120 layer blits, districts ['env02', 'env03'] (expected ['env02', 'env03']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native cam 2376: 100 layer blits, districts ['env01', 'env03'] (expected ['env01', 'env03']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native cam 2456: 130 layer blits, districts ['env01', 'env03'] (expected ['env01', 'env03']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native cam 3432: 70 layer blits, districts ['env01'] (expected ['env01']), none outside its span []
+PASS   every visible district draws its 5-layer stack
+PASS native: Ricardo hp Infinity
+PASS no console errors []
+ERRORS []
+FAILS []

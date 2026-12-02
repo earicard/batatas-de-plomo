@@ -1,0 +1,36 @@
+{
+  "bus": {
+    "color_count": 48,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      26,
+      118
+    ],
+    "body_bbox": [
+      8,
+      12,
+      136,
+      76
+    ],
+    "atlas_bytes": 15752
+  },
+  "bus_green": {
+    "color_count": 46,
+    "unique_right_frames": 4,
+    "lamps_inside_body": true,
+    "lamp_pixels": 4,
+    "wheel_centers_sheet_x": [
+      26,
+      118
+    ],
+    "body_bbox": [
+      8,
+      12,
+      136,
+      76
+    ],
+    "atlas_bytes": 14842
+  }
+}

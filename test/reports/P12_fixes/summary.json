@@ -1,0 +1,85 @@
+{
+ "build": "dist/preview_v7_arcade_p12.html",
+ "build_sha256": "667d91d6d0abd4eee1c7d145423e1fc5d5b39f85bf14a7a2059ed7ffa899756c",
+ "native": "dist/preview_v7_arcade_p12_native.html",
+ "native_sha256": "d8e19e19529345c2c3d1b81ca7451ee434ece1cd8cd461fcd19772cc965b1b85",
+ "production_sha256": "7fe94d0cfb90bd4902af54e2b3ed7a530559b791aa3ae0f6d5baed6797594ee5",
+ "git": "4d8f8fb",
+ "parallel": 3,
+ "suites": {
+  "v7_p5": {
+   "grouped": {
+    "exit": 0,
+    "pass": 113,
+    "fail_lines": [],
+    "seconds": 170.1,
+    "log": "test/reports/P12_fixes/logs/v7_p5.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p2": {
+   "grouped": {
+    "exit": 1,
+    "pass": 35,
+    "fail_lines": [
+     "FAIL bakery intro on its own still skips with one press",
+     "FAIL preview: jab / jab / kick connect (dmg [0, 0, 18])",
+     "FAIL preview: sparks / speed lines / recoil present ['burst', 'flash', 'oval', 'star']",
+     "FAIL production: jab / jab / kick connect (dmg [0, 0, 0])"
+    ],
+    "seconds": 95.9,
+    "log": "test/reports/P12_fixes/logs/v7_p2.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 38,
+    "fail_lines": [
+     "FAIL preview: jab / jab / kick connect (dmg [0, 11, 20])"
+    ],
+    "seconds": 70.1,
+    "log": "test/reports/P12_fixes/logs/v7_p2.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "mission": {
+   "grouped": {
+    "exit": 0,
+    "pass": 12,
+    "fail_lines": [],
+    "seconds": 115.8,
+    "log": "test/reports/P12_fixes/logs/mission.log"
+   },
+   "status": "PASS"
+  },
+  "v2": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 101.8,
+    "log": "test/reports/P12_fixes/logs/v2.log"
+   },
+   "status": "PASS"
+  },
+  "prod_mission": {
+   "grouped": {
+    "exit": 0,
+    "pass": 12,
+    "fail_lines": [],
+    "seconds": 96.3,
+    "log": "test/reports/P12_fixes/logs/prod_mission.log"
+   },
+   "status": "PASS"
+  },
+  "prod_v2": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 96.2,
+    "log": "test/reports/P12_fixes/logs/prod_v2.log"
+   },
+   "status": "PASS"
+  }
+ }
+}
