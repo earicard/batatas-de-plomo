@@ -40,3 +40,5 @@ Reconciled against HQ Sync V5.5: dog coat approvals, delivered vs integrated veh
 - **Interaction priority:** a loose pickup beside a door takes the E key (R12).
 - **Mayor call timing:** the call fires 5.2 s after a mission, retried while busy. Tests now wait for it; players may see it interrupt an action (by design).
 - **Test harness:** run heavy suites at most 3 at a time (`test/run_regression.py`). Grouped flakes (cinematic shot order under load, mission timing under load) pass in isolation and are reported as FLAKY, not hidden.
+- **Two-page chain comparisons** (`v7_p11`, `v7_p12`): these are load-sensitive when grouped, because input lands a frame later on one page. They pass in isolation (P12_final). Isolation is the authoritative signal for them.
+- **Evidence folders:** suites write screenshots into fixed per-preview folders (`art/ricardo/wip/v7_pN_screens`). A run on a newer build overwrites older previews' evidence; the P12 run did this, and the evidence was restored from `d025f4a`. **To do:** write evidence under the runner's `--out` folder. Until then, restore older folders after a full run and commit only the current preview's evidence.
