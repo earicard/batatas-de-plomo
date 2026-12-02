@@ -35,7 +35,7 @@ def main(spec_path):
             for h in hits:
                 rel = os.path.relpath(h, R)
                 if rel in dirty_paths: sys.exit(f'ERROR {rel} has uncommitted changes: commit first so the export matches {commit[:7]}')
-                arc = f'{root}/{folder}/' + (rename if rename else os.path.basename(h))
+                arc = (f'{root}/' if folder == '.' else f'{root}/{folder}/') + (rename if rename else os.path.basename(h))
                 if arc in files: sys.exit(f'ERROR duplicate entry {arc}')
                 files[arc] = h
     blobs = {a: open(p, 'rb').read() for a, p in files.items()}

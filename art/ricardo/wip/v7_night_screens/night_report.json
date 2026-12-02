@@ -2,1296 +2,1296 @@
  "production (procedural)": {
   "Chacao": {
    "ricardo/night": {
-    "mask": 6296,
+    "mask": 7148,
     "bleed": 0,
     "maxd": 0,
-    "lit": 12980,
-    "cam": 351.99829754551234
+    "lit": 13078,
+    "cam": 351.99947774735614
    },
    "ricardo/night+rain": {
-    "mask": 6198,
+    "mask": 6934,
     "bleed": 0,
     "maxd": 0,
-    "lit": 12955,
-    "cam": 351.9984397004621
+    "lit": 12945,
+    "cam": 351.9995213554519
    },
    "ricardo/outage": {
-    "mask": 7265,
+    "mask": 7424,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.99882977534656
+    "cam": 351.99960128909146
    },
    "enemy/night": {
-    "mask": 1242,
+    "mask": 1336,
     "bleed": 0,
     "maxd": 0,
-    "lit": 13100,
-    "cam": 351.9991223315099
+    "lit": 14408,
+    "cam": 351.99981161531935
    },
    "enemy/night+rain": {
-    "mask": 1088,
+    "mask": 1320,
     "bleed": 0,
     "maxd": 0,
-    "lit": 13031,
-    "cam": 351.9992689021478
+    "lit": 14303,
+    "cam": 351.99990015017164
    },
    "enemy/outage": {
-    "mask": 1472,
+    "mask": 1372,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9993906299402
+    "cam": 351.9999084876323
    },
    "car/night": {
     "mask": 4404,
     "bleed": 0,
     "maxd": 0,
-    "lit": 13212,
-    "cam": 351.9995429724552
+    "lit": 14420,
+    "cam": 351.9999237701977
    },
    "car/night+rain": {
     "mask": 4384,
     "bleed": 0,
     "maxd": 0,
-    "lit": 14025,
-    "cam": 351.999742922006
+    "lit": 14307,
+    "cam": 351.9999364624598
    },
    "car/outage": {
     "mask": 3472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9998350530923
+    "cam": 351.9999523150761
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 14210,
-    "cam": 351.99988355766067
+    "lit": 14170,
+    "cam": 351.99996423630705
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 14131,
-    "cam": 351.9999428930826
+    "lit": 14002,
+    "cam": 351.9999731772303
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999600163248
+    "cam": 351.99997988292273
    }
   },
   "Av. Miranda": {
    "ricardo/night": {
-    "mask": 6371,
+    "mask": 7317,
     "bleed": 0,
     "maxd": 0,
-    "lit": 45742,
-    "cam": 1731.9990475680672
+    "lit": 46663,
+    "cam": 1731.9996246405321
    },
    "ricardo/night+rain": {
-    "mask": 6925,
+    "mask": 6970,
     "bleed": 0,
     "maxd": 0,
-    "lit": 45647,
-    "cam": 1731.999443907598
+    "lit": 46595,
+    "cam": 1731.9996559830477
    },
    "ricardo/outage": {
-    "mask": 7568,
+    "mask": 7582,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9996429846906
+    "cam": 1731.9997849464025
    },
    "enemy/night": {
-    "mask": 870,
+    "mask": 1366,
     "bleed": 0,
     "maxd": 0,
-    "lit": 46834,
-    "cam": 1731.9997251572738
+    "lit": 47298,
+    "cam": 1731.999835728944
    },
    "enemy/night+rain": {
-    "mask": 892,
+    "mask": 1366,
     "bleed": 0,
     "maxd": 0,
-    "lit": 46783,
-    "cam": 1731.9997881856457
+    "lit": 47177,
+    "cam": 1731.9999330079602
    },
    "enemy/outage": {
-    "mask": 1280,
+    "mask": 1348,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9998517052413
+    "cam": 1731.9999569906302
    },
    "car/night": {
     "mask": 4432,
     "bleed": 0,
     "maxd": 0,
-    "lit": 47125,
-    "cam": 1731.9998867234174
+    "lit": 47284,
+    "cam": 1731.999966871837
    },
    "car/night+rain": {
     "mask": 4432,
     "bleed": 0,
     "maxd": 0,
-    "lit": 47178,
-    "cam": 1731.9999134724362
+    "lit": 47196,
+    "cam": 1731.9999804967688
    },
    "car/outage": {
     "mask": 3472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9999206974878
+    "cam": 1731.9999851103655
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 45801,
-    "cam": 1731.9999405231158
+    "lit": 45768,
+    "cam": 1731.99998635365
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 45645,
-    "cam": 1731.9999628195128
+    "lit": 45653,
+    "cam": 1731.9999934284135
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.99997442912
+    "cam": 1731.999993977141
    }
   },
   "Altamira": {
    "ricardo/night": {
-    "mask": 7072,
+    "mask": 6831,
     "bleed": 0,
     "maxd": 0,
-    "lit": 20703,
-    "cam": 2981.9994092963893
+    "lit": 20807,
+    "cam": 2981.999215882725
    },
    "ricardo/night+rain": {
-    "mask": 6896,
+    "mask": 6723,
     "bleed": 0,
     "maxd": 0,
-    "lit": 20499,
-    "cam": 2981.9994589154926
+    "lit": 20675,
+    "cam": 2981.9992809644586
    },
    "ricardo/outage": {
-    "mask": 7425,
+    "mask": 7201,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9996238710564
+    "cam": 2981.999460723344
    },
    "enemy/night": {
-    "mask": 1472,
+    "mask": 1092,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21631,
-    "cam": 2981.999655465888
+    "lit": 20989,
+    "cam": 2981.999595542508
    },
    "enemy/night+rain": {
-    "mask": 1482,
+    "mask": 1020,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21403,
-    "cam": 2981.999802607083
+    "lit": 20841,
+    "cam": 2981.999663086909
    },
    "enemy/outage": {
-    "mask": 1510,
+    "mask": 1460,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999818990695
+    "cam": 2981.9997473151816
    },
    "car/night": {
     "mask": 4404,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21679,
-    "cam": 2981.999849219249
+    "lit": 21985,
+    "cam": 2981.999810486386
    },
    "car/night+rain": {
-    "mask": 4400,
+    "mask": 4404,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21453,
-    "cam": 2981.9998869144365
+    "lit": 21929,
+    "cam": 2981.9998684196557
    },
    "car/outage": {
     "mask": 3472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.99990568664
+    "cam": 2981.999890327783
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21137,
-    "cam": 2981.9999135618054
+    "lit": 21721,
+    "cam": 2981.999917745837
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 20985,
-    "cam": 2981.999949589474
+    "lit": 21555,
+    "cam": 2981.9999383093777
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9999537735475
+    "cam": 2981.999953732033
    }
   },
   "La Castellana / El Alazán": {
    "ricardo/night": {
-    "mask": 6375,
+    "mask": 6719,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23976,
-    "cam": 161.99920175877995
+    "lit": 24021,
+    "cam": 161.99945081161863
    },
    "ricardo/night+rain": {
-    "mask": 6290,
+    "mask": 6529,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23956,
-    "cam": 161.99940091996436
+    "lit": 23981,
+    "cam": 161.9994963942543
    },
    "ricardo/outage": {
-    "mask": 7436,
+    "mask": 7415,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99955068997326
+    "cam": 161.99976189558643
    },
    "enemy/night": {
-    "mask": 1132,
+    "mask": 1390,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23933,
-    "cam": 161.99966301747995
+    "lit": 23980,
+    "cam": 161.99983191297554
    },
    "enemy/night+rain": {
-    "mask": 1012,
+    "mask": 1282,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23909,
-    "cam": 161.99974726310995
+    "lit": 23952,
+    "cam": 161.99984594824207
    },
    "enemy/outage": {
-    "mask": 1392,
+    "mask": 1472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99981044733246
+    "cam": 161.9998715208339
    },
    "car/night": {
     "mask": 4392,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23957,
-    "cam": 161.99985783549934
+    "lit": 23960,
+    "cam": 161.9999036406254
    },
    "car/night+rain": {
-    "mask": 4372,
+    "mask": 4388,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23857,
-    "cam": 161.9998933766245
+    "lit": 23900,
+    "cam": 161.99992773046904
    },
    "car/outage": {
     "mask": 3472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99997508768737
+    "cam": 161.99994579785178
    },
    "bubble/night": {
     "mask": 4708,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21656,
-    "cam": 161.99997923558743
+    "lit": 21785,
+    "cam": 161.99995934838884
    },
    "bubble/night+rain": {
     "mask": 4816,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21636,
-    "cam": 161.99998442669056
+    "lit": 21781,
+    "cam": 161.99996272247256
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.9999883200179
+    "cam": 161.99997204185442
    }
   },
   "La Castellana / Miga's": {
    "ricardo/night": {
-    "mask": 6631,
+    "mask": 6824,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22578,
-    "cam": 1061.9989890853528
+    "lit": 22643,
+    "cam": 1061.999297797655
    },
    "ricardo/night+rain": {
-    "mask": 6815,
+    "mask": 6603,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22610,
-    "cam": 1061.999621952843
+    "lit": 22642,
+    "cam": 1061.9994733482413
    },
    "ricardo/outage": {
-    "mask": 7417,
+    "mask": 7419,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.999653330757
+    "cam": 1061.9996050111808
    },
    "enemy/night": {
-    "mask": 1232,
+    "mask": 1470,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22606,
-    "cam": 1061.9996824509733
+    "lit": 22642,
+    "cam": 1061.9997037583857
    },
    "enemy/night+rain": {
-    "mask": 1156,
+    "mask": 1552,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22603,
-    "cam": 1061.9997353228862
+    "lit": 22642,
+    "cam": 1061.9997778187894
    },
    "enemy/outage": {
-    "mask": 1208,
+    "mask": 1624,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9998014921646
+    "cam": 1061.999833364092
    },
    "car/night": {
     "mask": 4404,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22619,
-    "cam": 1061.9998511191234
+    "lit": 22643,
+    "cam": 1061.9999409181362
    },
    "car/night+rain": {
     "mask": 4404,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22627,
-    "cam": 1061.9998883393425
+    "lit": 22643,
+    "cam": 1061.9999713152195
    },
    "car/outage": {
     "mask": 3472,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9999162545068
+    "cam": 1061.9999802827988
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22259,
-    "cam": 1061.9999371908802
+    "lit": 22275,
+    "cam": 1061.9999848044506
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 22274,
-    "cam": 1061.999967602271
+    "cam": 1061.9999883990413
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9999792117667
+    "cam": 1061.9999953469253
    }
   }
  },
  "P12 compat": {
   "Chacao": {
    "ricardo/night": {
-    "mask": 6419,
+    "mask": 5788,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.99928403015565
+    "cam": 351.9976769417013
    },
    "ricardo/night+rain": {
-    "mask": 6232,
+    "mask": 5580,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.99949873743327
+    "cam": 351.9985357232144
    },
    "ricardo/outage": {
-    "mask": 7013,
+    "mask": 6991,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9996461395568
+    "cam": 351.99920379629344
    },
    "enemy/night": {
-    "mask": 2493,
+    "mask": 2470,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9997274373824
+    "cam": 351.9995893081756
    },
    "enemy/night+rain": {
-    "mask": 2548,
+    "mask": 2146,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9998438415001
+    "cam": 351.9996919811317
    },
    "enemy/outage": {
-    "mask": 2815,
+    "mask": 3194,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.99988976173427
+    "cam": 351.9998267393866
    },
    "car/night": {
     "mask": 4071,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999150884739
+    "cam": 351.9999007938532
    },
    "car/night+rain": {
     "mask": 4009,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999221361306
+    "cam": 351.9999090775665
    },
    "car/outage": {
     "mask": 3061,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999416020979
+    "cam": 351.9999421432378
    },
    "bubble/night": {
     "mask": 4874,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999594296781
+    "cam": 351.99996023070804
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.9999715789942
+    "cam": 351.9999668721798
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 351.99997395214814
+    "cam": 351.99997515413486
    }
   },
   "Av. Miranda": {
    "ricardo/night": {
-    "mask": 5397,
+    "mask": 6117,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9948150186628
+    "cam": 1731.9990066477496
    },
    "ricardo/night+rain": {
-    "mask": 5309,
+    "mask": 6095,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9970834479977
+    "cam": 1731.9993738673536
    },
    "ricardo/outage": {
-    "mask": 6129,
+    "mask": 6944,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9973269800898
+    "cam": 1731.9995696120723
    },
    "enemy/night": {
-    "mask": 1966,
+    "mask": 2930,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.998495423918
+    "cam": 1731.9996772090542
    },
    "enemy/night+rain": {
-    "mask": 1909,
+    "mask": 2541,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9987361978433
+    "cam": 1731.9997579067906
    },
    "enemy/outage": {
-    "mask": 2675,
+    "mask": 2665,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.999034578057
+    "cam": 1731.9999382820122
    },
    "car/night": {
     "mask": 4133,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9992563793526
+    "cam": 1731.9999524355042
    },
    "car/night+rain": {
-    "mask": 4090,
+    "mask": 4077,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9994272229808
+    "cam": 1731.9999564071395
    },
    "car/outage": {
     "mask": 3055,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9995186207234
+    "cam": 1731.9999673053546
    },
    "bubble/night": {
     "mask": 4867,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.999558815893
+    "cam": 1731.9999842573525
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.999595654766
+    "cam": 1731.999990077049
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1731.9997190923693
+    "cam": 1731.999991664999
    }
   },
   "Altamira": {
    "ricardo/night": {
-    "mask": 6163,
+    "mask": 6689,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999015494009
+    "cam": 2981.9995492487847
    },
    "ricardo/night+rain": {
-    "mask": 5815,
+    "mask": 6561,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9990972080063
+    "cam": 2981.9996619365884
    },
    "ricardo/outage": {
-    "mask": 6871,
+    "mask": 6905,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9991725911377
+    "cam": 2981.99978866811
    },
    "enemy/night": {
-    "mask": 2622,
+    "mask": 2836,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9994207487566
+    "cam": 2981.9998238548696
    },
    "enemy/night+rain": {
-    "mask": 2362,
+    "mask": 2580,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9994688266097
+    "cam": 2981.9998678911525
    },
    "enemy/outage": {
-    "mask": 3298,
+    "mask": 2681,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9995131795877
+    "cam": 2981.9999009183643
    },
    "car/night": {
-    "mask": 4155,
+    "mask": 4153,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999628136873
+    "cam": 2981.999925688773
    },
    "car/night+rain": {
-    "mask": 4109,
+    "mask": 4079,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999659187444
+    "cam": 2981.99994426658
    },
    "car/outage": {
-    "mask": 3045,
+    "mask": 2994,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999715932735
+    "cam": 2981.999958199935
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9998191306963
+    "cam": 2981.9999814002645
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.9998342332833
+    "cam": 2981.9999844971203
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 2981.999847991921
+    "cam": 2981.99999127963
    }
   },
   "La Castellana / El Alazán": {
    "ricardo/night": {
-    "mask": 6699,
+    "mask": 6065,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23783,
-    "cam": 161.99925169994106
+    "lit": 23855,
+    "cam": 161.9987294779551
    },
    "ricardo/night+rain": {
-    "mask": 6668,
+    "mask": 5963,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23755,
-    "cam": 161.99948535663447
+    "lit": 23920,
+    "cam": 161.99883556654584
    },
    "ricardo/outage": {
-    "mask": 6868,
+    "mask": 6810,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99961401747584
+    "cam": 161.99912667490938
    },
    "enemy/night": {
-    "mask": 2687,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23810,
-    "cam": 161.9997105131069
-   },
-   "enemy/night+rain": {
-    "mask": 2620,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23814,
-    "cam": 161.99981914306352
-   },
-   "enemy/outage": {
-    "mask": 2786,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 161.99986435729764
-   },
-   "car/night": {
-    "mask": 4055,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23837,
-    "cam": 161.99992874072993
-   },
-   "car/night+rain": {
-    "mask": 3932,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23820,
-    "cam": 161.99993469087897
-   },
-   "car/outage": {
-    "mask": 3059,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 161.99997244771458
-   },
-   "bubble/night": {
-    "mask": 4708,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 21662,
-    "cam": 161.99997933578595
-   },
-   "bubble/night+rain": {
-    "mask": 4816,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 21511,
-    "cam": 161.99998450183946
-   },
-   "bubble/outage": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 161.9999883763796
-   }
-  },
-  "La Castellana / Miga's": {
-   "ricardo/night": {
-    "mask": 6509,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22379,
-    "cam": 1061.999181701299
-   },
-   "ricardo/night+rain": {
-    "mask": 6417,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22382,
-    "cam": 1061.9993179480327
-   },
-   "ricardo/outage": {
-    "mask": 6854,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1061.9996163457686
-   },
-   "enemy/night": {
-    "mask": 2714,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22467,
-    "cam": 1061.9996804160253
-   },
-   "enemy/night+rain": {
-    "mask": 2524,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22456,
-    "cam": 1061.999733626757
-   },
-   "enemy/outage": {
-    "mask": 2814,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1061.9998002200678
-   },
-   "car/night": {
-    "mask": 4127,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22496,
-    "cam": 1061.9998501650507
-   },
-   "car/night+rain": {
-    "mask": 4018,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22542,
-    "cam": 1061.999887623788
-   },
-   "car/outage": {
-    "mask": 3082,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1061.999915717841
-   },
-   "bubble/night": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22244,
-    "cam": 1061.9999468750273
-   },
-   "bubble/night+rain": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 22216,
-    "cam": 1061.9999590802477
-   },
-   "bubble/outage": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1061.9999718574404
-   }
-  }
- },
- "P12 native": {
-  "Chacao": {
-   "ricardo/night": {
-    "mask": 6105,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99896272606986
-   },
-   "ricardo/night+rain": {
-    "mask": 5993,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99934574663587
-   },
-   "ricardo/outage": {
-    "mask": 7013,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99961524761864
-   },
-   "enemy/night": {
-    "mask": 2650,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99964718206627
-   },
-   "enemy/night+rain": {
-    "mask": 2564,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99967664236374
-   },
-   "enemy/outage": {
-    "mask": 2808,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99979784763826
-   },
-   "car/night": {
-    "mask": 4071,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99987257874216
-   },
-   "car/night+rain": {
-    "mask": 3999,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.9998832184172
-   },
-   "car/outage": {
-    "mask": 3061,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.99991823924375
-   },
-   "bubble/night": {
-    "mask": 4874,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.9999313232336
-   },
-   "bubble/night+rain": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.9999422819509
-   },
-   "bubble/outage": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 351.999947072549
-   }
-  },
-  "Av. Miranda": {
-   "ricardo/night": {
-    "mask": 6206,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9989347149615
-   },
-   "ricardo/night+rain": {
-    "mask": 6172,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.999316079367
-   },
-   "ricardo/outage": {
-    "mask": 6985,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9994775797013
-   },
-   "enemy/night": {
-    "mask": 3016,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9995212017961
-   },
-   "enemy/night+rain": {
-    "mask": 2856,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.999560942047
-   },
-   "enemy/outage": {
-    "mask": 3344,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9996340451962
-   },
-   "car/night": {
-    "mask": 4133,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9997255338972
-   },
-   "car/night+rain": {
-    "mask": 4086,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9998889313067
-   },
-   "car/outage": {
-    "mask": 3055,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.999914495506
-   },
-   "bubble/night": {
-    "mask": 4867,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9999216351312
-   },
-   "bubble/night+rain": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.999934139774
-   },
-   "bubble/outage": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 1731.9999396391029
-   }
-  },
-  "Altamira": {
-   "ricardo/night": {
-    "mask": 6070,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.998925798155
-   },
-   "ricardo/night+rain": {
-    "mask": 5753,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.999015494009
-   },
-   "ricardo/outage": {
-    "mask": 6885,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.999261620507
-   },
-   "enemy/night": {
-    "mask": 2246,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9995846615348
-   },
-   "enemy/night+rain": {
-    "mask": 2236,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9996193422967
-   },
-   "enemy/outage": {
-    "mask": 2412,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.999650936886
-   },
-   "car/night": {
-    "mask": 4155,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9998036519983
-   },
-   "car/night+rain": {
-    "mask": 4098,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9998200470563
-   },
-   "car/outage": {
-    "mask": 3045,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9998650352923
-   },
-   "bubble/night": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.999887506916
-   },
-   "bubble/night+rain": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.999906293261
-   },
-   "bubble/outage": {
-    "mask": 4880,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 2981.9999296730925
-   }
-  },
-  "La Castellana / El Alazán": {
-   "ricardo/night": {
-    "mask": 6715,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23991,
-    "cam": 161.9993626849353
-   },
-   "ricardo/night+rain": {
-    "mask": 6673,
+    "mask": 2582,
     "bleed": 0,
     "maxd": 0,
     "lit": 23943,
-    "cam": 161.99941558208567
-   },
-   "ricardo/outage": {
-    "mask": 6868,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 0,
-    "cam": 161.99956168656425
-   },
-   "enemy/night": {
-    "mask": 2719,
-    "bleed": 0,
-    "maxd": 0,
-    "lit": 23992,
-    "cam": 161.9996712649232
+    "cam": 161.99934456951948
    },
    "enemy/night+rain": {
-    "mask": 2761,
+    "mask": 2548,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23940,
-    "cam": 161.99984448946634
+    "lit": 23899,
+    "cam": 161.99945369869448
    },
    "enemy/outage": {
-    "mask": 2732,
+    "mask": 2784,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99989112445186
+    "cam": 161.99959027402087
    },
    "car/night": {
     "mask": 4125,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23992,
-    "cam": 161.99990925223062
+    "lit": 23943,
+    "cam": 161.99974402369455
    },
    "car/night+rain": {
-    "mask": 4001,
+    "mask": 3999,
     "bleed": 0,
     "maxd": 0,
-    "lit": 23960,
-    "cam": 161.9999244071081
+    "lit": 23895,
+    "cam": 161.9997652697279
    },
    "car/outage": {
     "mask": 3081,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.9999369933246
+    "cam": 161.9998239522959
    },
    "bubble/night": {
     "mask": 4708,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21808,
-    "cam": 161.99995274499346
+    "lit": 21759,
+    "cam": 161.9999319314303
    },
    "bubble/night+rain": {
     "mask": 4816,
     "bleed": 0,
     "maxd": 0,
-    "lit": 21776,
-    "cam": 161.99996063657954
+    "lit": 21719,
+    "cam": 161.99993758112157
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 161.99996717090735
+    "cam": 161.99995318584118
    }
   },
   "La Castellana / Miga's": {
    "ricardo/night": {
-    "mask": 6603,
+    "mask": 6456,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22603,
-    "cam": 1061.9990154937161
+    "lit": 22620,
+    "cam": 1061.999616924329
    },
    "ricardo/night+rain": {
-    "mask": 6445,
+    "mask": 6374,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22604,
-    "cam": 1061.999097699991
+    "lit": 22620,
+    "cam": 1061.9997126932467
    },
    "ricardo/outage": {
-    "mask": 6879,
+    "mask": 6815,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9992479329424
+    "cam": 1061.999760529821
    },
    "enemy/night": {
-    "mask": 2938,
+    "mask": 2588,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22618,
-    "cam": 1061.99952595493
+    "lit": 22620,
+    "cam": 1061.9998203973657
    },
    "enemy/night+rain": {
-    "mask": 2486,
+    "mask": 3045,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22616,
-    "cam": 1061.9996380928985
+    "lit": 22620,
+    "cam": 1061.9998503910056
    },
    "enemy/outage": {
-    "mask": 2663,
+    "mask": 3209,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9996958422337
+    "cam": 1061.9998877932542
+   },
+   "car/night": {
+    "mask": 4013,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22628,
+    "cam": 1061.9999158449407
+   },
+   "car/night+rain": {
+    "mask": 3979,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22628,
+    "cam": 1061.9999368837055
+   },
+   "car/outage": {
+    "mask": 3088,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1061.9999526627792
+   },
+   "bubble/night": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22260,
+    "cam": 1061.9999644970844
+   },
+   "bubble/night+rain": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22260,
+    "cam": 1061.9999733728132
+   },
+   "bubble/outage": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1061.99998002961
+   }
+  }
+ },
+ "P12 native": {
+  "Chacao": {
+   "ricardo/night": {
+    "mask": 5597,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.99961910934337
+   },
+   "ricardo/night+rain": {
+    "mask": 5448,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9997383281189
+   },
+   "ricardo/outage": {
+    "mask": 6177,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9998730252392
+   },
+   "enemy/night": {
+    "mask": 2733,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.999910314752
+   },
+   "enemy/night+rain": {
+    "mask": 2720,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9999590151041
+   },
+   "enemy/outage": {
+    "mask": 2844,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.99997651864396
+   },
+   "car/night": {
+    "mask": 3977,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9999784675965
+   },
+   "car/night+rain": {
+    "mask": 3912,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9999838506974
+   },
+   "car/outage": {
+    "mask": 3062,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.99998788802304
+   },
+   "bubble/night": {
+    "mask": 4874,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9999909160173
+   },
+   "bubble/night+rain": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.99999318701293
+   },
+   "bubble/outage": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 351.9999948902597
+   }
+  },
+  "Av. Miranda": {
+   "ricardo/night": {
+    "mask": 6005,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.998907529534
+   },
+   "ricardo/night+rain": {
+    "mask": 5961,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.999312141812
+   },
+   "ricardo/outage": {
+    "mask": 6936,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9994266702004
+   },
+   "enemy/night": {
+    "mask": 2507,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9995700026502
+   },
+   "enemy/night+rain": {
+    "mask": 2329,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9996775019877
+   },
+   "enemy/outage": {
+    "mask": 2834,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.999860271871
+   },
+   "car/night": {
+    "mask": 4131,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.99987193917
+   },
+   "car/night+rain": {
+    "mask": 4082,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.999919940659
+   },
+   "car/outage": {
+    "mask": 3035,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9999576354087
+   },
+   "bubble/night": {
+    "mask": 4867,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9999727867905
+   },
+   "bubble/night+rain": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9999792230956
+   },
+   "bubble/outage": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1731.9999809579672
+   }
+  },
+  "Altamira": {
+   "ricardo/night": {
+    "mask": 6502,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.999298714815
+   },
+   "ricardo/night+rain": {
+    "mask": 6047,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9993569214853
+   },
+   "ricardo/outage": {
+    "mask": 6872,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.999517691114
+   },
+   "enemy/night": {
+    "mask": 2292,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9996382683353
+   },
+   "enemy/night+rain": {
+    "mask": 2189,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9997287012516
+   },
+   "enemy/outage": {
+    "mask": 2793,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9997965259386
+   },
+   "car/night": {
+    "mask": 4155,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9998855458402
+   },
+   "car/night+rain": {
+    "mask": 4105,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.999904659685
+   },
+   "car/outage": {
+    "mask": 3045,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9999284947635
+   },
+   "bubble/night": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.999946371073
+   },
+   "bubble/night+rain": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9999597783044
+   },
+   "bubble/outage": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 2981.9999698337283
+   }
+  },
+  "La Castellana / El Alazán": {
+   "ricardo/night": {
+    "mask": 5845,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23747,
+    "cam": 161.9994302939434
+   },
+   "ricardo/night+rain": {
+    "mask": 5786,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23459,
+    "cam": 161.99952515000183
+   },
+   "ricardo/outage": {
+    "mask": 5982,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 161.9996438625014
+   },
+   "enemy/night": {
+    "mask": 2553,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23576,
+    "cam": 161.99973289687603
+   },
+   "enemy/night+rain": {
+    "mask": 2671,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23730,
+    "cam": 161.99979967265702
+   },
+   "enemy/outage": {
+    "mask": 2793,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 161.99984975449277
+   },
+   "car/night": {
+    "mask": 4125,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23536,
+    "cam": 161.99988724074683
+   },
+   "car/night+rain": {
+    "mask": 4013,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 23766,
+    "cam": 161.99991543056012
+   },
+   "car/outage": {
+    "mask": 3081,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 161.9999365729201
+   },
+   "bubble/night": {
+    "mask": 4708,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 21559,
+    "cam": 161.99995242969007
+   },
+   "bubble/night+rain": {
+    "mask": 4816,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 21549,
+    "cam": 161.99996432226754
+   },
+   "bubble/outage": {
+    "mask": 4880,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 161.99997324170067
+   }
+  },
+  "La Castellana / Miga's": {
+   "ricardo/night": {
+    "mask": 6689,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22626,
+    "cam": 1061.9997787423156
+   },
+   "ricardo/night+rain": {
+    "mask": 6655,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22629,
+    "cam": 1061.9997972173323
+   },
+   "ricardo/outage": {
+    "mask": 6863,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1061.9998479129993
+   },
+   "enemy/night": {
+    "mask": 2929,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22645,
+    "cam": 1061.9998859347495
+   },
+   "enemy/night+rain": {
+    "mask": 2592,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 22645,
+    "cam": 1061.999914451062
+   },
+   "enemy/outage": {
+    "mask": 3164,
+    "bleed": 0,
+    "maxd": 0,
+    "lit": 0,
+    "cam": 1061.9999358382966
    },
    "car/night": {
     "mask": 4127,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22620,
-    "cam": 1061.9997908154962
+    "lit": 22645,
+    "cam": 1061.9999518787224
    },
    "car/night+rain": {
     "mask": 4008,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22613,
-    "cam": 1061.9998656361256
+    "lit": 22645,
+    "cam": 1061.9999639090418
    },
    "car/outage": {
     "mask": 3082,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.999896562076
+    "cam": 1061.9999729317813
    },
    "bubble/night": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22245,
-    "cam": 1061.9999130676138
+    "lit": 22276,
+    "cam": 1061.999979698836
    },
    "bubble/night+rain": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
-    "lit": 22245,
-    "cam": 1061.9999335921111
+    "lit": 22276,
+    "cam": 1061.9999830789798
    },
    "bubble/outage": {
     "mask": 4880,
     "bleed": 0,
     "maxd": 0,
     "lit": 0,
-    "cam": 1061.9999570346101
+    "cam": 1061.9999873092347
    }
   }
  }

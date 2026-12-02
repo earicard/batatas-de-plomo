@@ -17,26 +17,7 @@
     "hurt": "hurt",
     "ko": "ko"
    },
-   "dog_px": 5036
-  },
-  "native": {
-   "panadero_dir1": {
-    "idle": "idle",
-    "walk": "walk",
-    "talk": "talk",
-    "flee": "flee",
-    "hurt": "hurt",
-    "ko": "ko"
-   },
-   "panadero_dir-1": {
-    "idle": "idle",
-    "walk": "walk",
-    "talk": "talk",
-    "flee": "flee",
-    "hurt": "hurt",
-    "ko": "ko"
-   },
-   "dog_px": 5316
+   "dog_px": 5065
   }
  },
  "errors": [],

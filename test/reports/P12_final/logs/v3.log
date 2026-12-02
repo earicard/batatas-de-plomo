@@ -1,0 +1,28 @@
+walked into castellana 92
+door 306 alazan -> castellana
+door 1210 migas -> castellana
+back to street 3724
+door 2002 -> sanignacio
+door 3341 -> metro
+metro mission protect
+PASS metromalandro done
+metromalandro done True iters 65
+train -> street 993
+mototaxi step boss
+continue scene castellana mission mototaxi saved bossHp 199 199
+respawned boss hp 199
+PASS continue restores the mototaxi boss hp (199 vs 199)
+PASS mototaxi done
+mototaxi done True
+PASS trafico done
+trafico done True
+pago step clues
+pago step after clues boss
+PASS pagomovil done
+pagomovil done True
+PASS reto done
+reto done True mission None
+FINAL hp inf missions metromalandro,mototaxi,trafico,pagomovil,reto
+PASS hp Infinity
+ERRORS []
+FAILS []

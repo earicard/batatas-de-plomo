@@ -1,0 +1,146 @@
+PASS v7_arcade_p12: kick = B3 Rev2 cells byte-exact, sequence 1-2-3-4-5-1, contact [3,3], package timing
+PASS v7_arcade_p12: punch pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: cross pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: slap pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: uppercut pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: roundhouse pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: jumpkick pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: idle pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: walk pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: run pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: weapon pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: lipazo pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12: provisional batatazo still drawn from the archived B3 v1 kick cells (6 of 6 frames are v1 kick cells)
+PASS v7_arcade_p12: provisional terremoto still drawn from the archived B3 v1 kick cells (2 of 6 frames are v1 kick cells)
+PASS v7_arcade_p12: vehicles = sedan x4, jeep x2, por puesto x2 (['bus', 'bus_green', 'car', 'car_blue', 'car_red', 'car_yellow', 'jeep', 'jeep_blue'])
+PASS v7_arcade_p12: car image byte-identical to the delivered atlas
+PASS v7_arcade_p12: car_red image byte-identical to the delivered atlas
+PASS v7_arcade_p12: car_blue image byte-identical to the delivered atlas
+PASS v7_arcade_p12: car_yellow image byte-identical to the delivered atlas
+PASS v7_arcade_p12: jeep image byte-identical to the delivered atlas
+PASS v7_arcade_p12: jeep_blue image byte-identical to the delivered atlas
+PASS v7_arcade_p12: bus image byte-identical to the delivered atlas
+PASS v7_arcade_p12: bus_green image byte-identical to the delivered atlas
+PASS v7_arcade_p12: no traffic.extra (motorcycles / bicycles stay off) and no parked entries
+PASS v7_arcade_p12: El Pavito bound to adult men of role trendy only
+PASS v7_arcade_p12: no screen-gag art and no Batch B dog sheets in the runtime (review only)
+PASS v7_arcade_p12_native: kick = B3 Rev2 cells byte-exact, sequence 1-2-3-4-5-1, contact [3,3], package timing
+PASS v7_arcade_p12_native: punch pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: cross pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: slap pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: uppercut pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: roundhouse pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: jumpkick pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: idle pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: walk pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: run pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: weapon pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: lipazo pixel- and timing-identical to Preview 11 (not reopened)
+PASS v7_arcade_p12_native: provisional batatazo still drawn from the archived B3 v1 kick cells (6 of 6 frames are v1 kick cells)
+PASS v7_arcade_p12_native: provisional terremoto still drawn from the archived B3 v1 kick cells (2 of 6 frames are v1 kick cells)
+PASS v7_arcade_p12_native: vehicles = sedan x4, jeep x2, por puesto x2 (['bus', 'bus_green', 'car', 'car_blue', 'car_red', 'car_yellow', 'jeep', 'jeep_blue'])
+PASS v7_arcade_p12_native: car image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: car_red image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: car_blue image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: car_yellow image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: jeep image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: jeep_blue image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: bus image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: bus_green image byte-identical to the delivered atlas
+PASS v7_arcade_p12_native: no traffic.extra (motorcycles / bicycles stay off) and no parked entries
+PASS v7_arcade_p12_native: El Pavito bound to adult men of role trendy only
+PASS v7_arcade_p12_native: no screen-gag art and no Batch B dog sheets in the runtime (review only)
+PASS compat: title names the build (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS compat kick dir 1: drawn from the V7 kick (25 frames)
+PASS compat kick dir 1: contact cell 30 over the whole damage window [0.09, 0.18] (11 frames)
+PASS compat kick dir 1: hitstop holds the contact cell (6 frozen frames)
+PASS compat kick dir 1: connects at 27 px (damage 17)
+PASS compat kick dir 1: recovers to idle
+PASS compat kick dir 1: contact capture shows the contact cell
+PASS compat kick dir -1: drawn from the V7 kick (22 frames)
+PASS compat kick dir -1: contact cell 30 over the whole damage window [0.09, 0.18] (8 frames)
+PASS compat kick dir -1: hitstop holds the contact cell (3 frozen frames)
+PASS compat kick dir -1: connects at 27 px (damage 17)
+PASS compat kick dir -1: recovers to idle
+PASS compat kick dir -1: contact capture shows the contact cell
+PASS compat: kick hit/miss at 2–38 px both facings identical to P11 (18/20 hits; diffs [])
+PASS compat K K dir 1 (roundhouse chain at 0.16 s): ['kick', 'roundhouse'] (P11 ['kick', 'roundhouse'])
+PASS compat J J K dir 1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross', 'kick'])
+FAIL compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])
+PASS compat K K dir -1 (roundhouse chain at 0.16 s): ['kick', 'roundhouse'] (P11 ['kick', 'roundhouse'])
+FAIL compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])
+PASS compat kick then J (interruption) dir -1: ['kick', 'punch'] (P11 ['kick', 'punch'])
+PASS compat: civ_trendy_v7 never drawn for women, elders, story NPCs or other roles (2 Pavitos among 17 civilians)
+PASS compat: the boutique vendedora (trendy, woman, story NPC) keeps her look (civ_trendy)
+PASS compat: an adult male trendy civilian is drawn as El Pavito (civ_trendy_v7)
+PASS compat: the same civilian as a woman keeps the procedural / other art (civ_trendy)
+PASS compat El Pavito dir 1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat El Pavito dir -1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: El Pavito walks with the speed-scaled walk cycle (speed 28 px/s vs declared 28)
+PASS compat car #e0e0d8: drawn pixel-exact from veh_car_white.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #c02828: drawn pixel-exact from veh_car_red.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #2850a0: drawn pixel-exact from veh_car_blue.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #e8c040: drawn pixel-exact from veh_car_yellow.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #3a3a3a: drawn pixel-exact from veh_car_white.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat jeep #e0e0d8: drawn pixel-exact from veh_jeep_olive.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat jeep #c02828: drawn pixel-exact from veh_jeep_blue.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat bus #e0e0d8: drawn pixel-exact from veh_bus_tricolor.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat bus #c02828: drawn pixel-exact from veh_bus_green.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat: left-bound por puesto uses its own lettered drive_left cells (cell 4), not a mirror
+PASS compat: colour index 4 (charcoal) -> base paint (index % 4)
+PASS compat: detour cart colours red / yellow / blue keep their paints (['veh_car_red.png', 'veh_car_yellow.png', 'veh_car_blue.png'])
+PASS compat: traffic kinds unchanged (car / jeep / bus only; ['car', 'car', 'bus'])
+PASS compat: every passing vehicle kind resolves to an illustrated sheet
+PASS compat car: all 4 lamp pixels lie on the vehicle body (front/rear x -43..37 sheet px from the anchor)
+PASS compat jeep: all 4 lamp pixels lie on the vehicle body (front/rear x -35..34 sheet px from the anchor)
+PASS compat bus: all 4 lamp pixels lie on the vehicle body (front/rear x -61..60 sheet px from the anchor)
+PASS compat: without vehicle sheets traffic falls back to the procedural cars
+PASS compat: hp Infinity
+PASS compat: title names the build (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · NATIVE PARALLAX · EXPERIMENTAL)
+PASS compat kick dir 1: drawn from the V7 kick (25 frames)
+PASS compat kick dir 1: contact cell 30 over the whole damage window [0.09, 0.18] (12 frames)
+PASS compat kick dir 1: hitstop holds the contact cell (6 frozen frames)
+PASS compat kick dir 1: connects at 27 px (damage 18)
+PASS compat kick dir 1: recovers to idle
+PASS compat kick dir 1: contact capture shows the contact cell
+PASS compat kick dir -1: drawn from the V7 kick (19 frames)
+PASS compat kick dir -1: contact cell 30 over the whole damage window [0.09, 0.18] (9 frames)
+PASS compat kick dir -1: hitstop holds the contact cell (5 frozen frames)
+PASS compat kick dir -1: connects at 27 px (damage 16)
+PASS compat kick dir -1: recovers to idle
+PASS compat kick dir -1: contact capture shows the contact cell
+PASS compat: kick hit/miss at 2–38 px both facings identical to P11 (18/20 hits; diffs [])
+PASS compat K K dir 1 (roundhouse chain at 0.16 s): ['kick', 'roundhouse'] (P11 ['kick', 'roundhouse'])
+PASS compat J J K dir 1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross', 'kick'])
+FAIL compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])
+PASS compat K K dir -1 (roundhouse chain at 0.16 s): ['kick', 'roundhouse'] (P11 ['kick', 'roundhouse'])
+FAIL compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])
+PASS compat kick then J (interruption) dir -1: ['kick', 'punch'] (P11 ['kick', 'punch'])
+PASS compat: civ_trendy_v7 never drawn for women, elders, story NPCs or other roles (1 Pavitos among 17 civilians)
+PASS compat: the boutique vendedora (trendy, woman, story NPC) keeps her look (civ_trendy)
+PASS compat: an adult male trendy civilian is drawn as El Pavito (civ_trendy_v7)
+PASS compat: the same civilian as a woman keeps the procedural / other art (civ_trendy)
+PASS compat El Pavito dir 1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat El Pavito dir -1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: El Pavito walks with the speed-scaled walk cycle (speed 28 px/s vs declared 28)
+PASS compat car #e0e0d8: drawn pixel-exact from veh_car_white.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #c02828: drawn pixel-exact from veh_car_red.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #2850a0: drawn pixel-exact from veh_car_blue.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #e8c040: drawn pixel-exact from veh_car_yellow.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat car #3a3a3a: drawn pixel-exact from veh_car_white.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat jeep #e0e0d8: drawn pixel-exact from veh_jeep_olive.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat jeep #c02828: drawn pixel-exact from veh_jeep_blue.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat bus #e0e0d8: drawn pixel-exact from veh_bus_tricolor.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat bus #c02828: drawn pixel-exact from veh_bus_green.png, both facings, wheel cells [0, 1, 2, 3]
+PASS compat: left-bound por puesto uses its own lettered drive_left cells (cell 4), not a mirror
+PASS compat: colour index 4 (charcoal) -> base paint (index % 4)
+PASS compat: detour cart colours red / yellow / blue keep their paints (['veh_car_red.png', 'veh_car_yellow.png', 'veh_car_blue.png'])
+PASS compat: traffic kinds unchanged (car / jeep / bus only; ['bus', 'car'])
+PASS compat: every passing vehicle kind resolves to an illustrated sheet
+PASS compat car: all 4 lamp pixels lie on the vehicle body (front/rear x -43..37 sheet px from the anchor)
+PASS compat jeep: all 4 lamp pixels lie on the vehicle body (front/rear x -35..34 sheet px from the anchor)
+PASS compat bus: all 4 lamp pixels lie on the vehicle body (front/rear x -61..60 sheet px from the anchor)
+PASS compat: without vehicle sheets traffic falls back to the procedural cars
+PASS compat: hp Infinity
+ERRORS []
+FAILS ["compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])", "compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])", "compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])", "compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])"]

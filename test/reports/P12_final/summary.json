@@ -1,0 +1,361 @@
+{
+ "build": "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12.html",
+ "build_sha256": "667d91d6d0abd4eee1c7d145423e1fc5d5b39f85bf14a7a2059ed7ffa899756c",
+ "native": "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12_Native_Parallax.html",
+ "native_sha256": "d8e19e19529345c2c3d1b81ca7451ee434ece1cd8cd461fcd19772cc965b1b85",
+ "production_sha256": "7fe94d0cfb90bd4902af54e2b3ed7a530559b791aa3ae0f6d5baed6797594ee5",
+ "git": "d025f4a",
+ "parallel": 3,
+ "suites": {
+  "v7_night": {
+   "grouped": {
+    "exit": 0,
+    "pass": 214,
+    "fail_lines": [],
+    "seconds": 79.8,
+    "log": "test/reports/P12_final/logs/v7_night.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p12": {
+   "grouped": {
+    "exit": 1,
+    "pass": 140,
+    "fail_lines": [
+     "FAIL compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])",
+     "FAIL compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])",
+     "FAIL compat kick then J (interruption) dir 1: ['kick', 'punch'] (P11 ['kick'])",
+     "FAIL compat J J K dir -1: ['punch', 'cross', 'kick'] (P11 ['punch', 'cross'])"
+    ],
+    "seconds": 146.2,
+    "log": "test/reports/P12_final/logs/v7_p12.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 144,
+    "fail_lines": [],
+    "seconds": 124.7,
+    "log": "test/reports/P12_final/logs/v7_p12.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v7_p11": {
+   "grouped": {
+    "exit": 1,
+    "pass": 126,
+    "fail_lines": [
+     "FAIL compat J J J dir 1: ['punch', 'cross', 'slap'] (P10.1 ['punch', 'cross', 'punch'])",
+     "FAIL compat jab then K (interruption into kick) dir 1: ['punch', 'kick'] (P10.1 ['punch'])",
+     "FAIL compat J J J dir -1: ['punch', 'cross', 'slap'] (P10.1 ['punch', 'cross'])",
+     "FAIL compat: box of teque\u00f1os collected -> deliver step",
+     "FAIL compat: delivery to Carmen completes the mission and grants the reward (['{}', False])",
+     "FAIL compat: save in the Arepera -> continue restores the room and the completed mission (arepera)",
+     "FAIL compat: panadero (marroncito giver) still talks",
+     "FAIL compat J J J dir 1: ['punch', 'cross', 'slap'] (P10.1 ['punch', 'cross', 'punch'])",
+     "FAIL compat jab then K (interruption into kick) dir 1: ['punch', 'kick'] (P10.1 ['punch'])",
+     "FAIL compat J J J dir -1: ['punch', 'cross', 'slap'] (P10.1 ['punch', 'cross'])"
+    ],
+    "seconds": 373.1,
+    "log": "test/reports/P12_final/logs/v7_p11.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 136,
+    "fail_lines": [],
+    "seconds": 267.4,
+    "log": "test/reports/P12_final/logs/v7_p11.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v7_p10_1": {
+   "grouped": {
+    "exit": 0,
+    "pass": 84,
+    "fail_lines": [],
+    "seconds": 70.8,
+    "log": "test/reports/P12_final/logs/v7_p10_1.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p10": {
+   "grouped": {
+    "exit": 0,
+    "pass": 48,
+    "fail_lines": [],
+    "seconds": 45.0,
+    "log": "test/reports/P12_final/logs/v7_p10.log"
+   },
+   "status": "PASS"
+  },
+  "v7_vehicles": {
+   "grouped": {
+    "exit": 0,
+    "pass": 17,
+    "fail_lines": [],
+    "seconds": 37.6,
+    "log": "test/reports/P12_final/logs/v7_vehicles.log"
+   },
+   "status": "PASS"
+  },
+  "v7_vehicles_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 17,
+    "fail_lines": [],
+    "seconds": 39.4,
+    "log": "test/reports/P12_final/logs/v7_vehicles_native.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p9": {
+   "grouped": {
+    "exit": 0,
+    "pass": 31,
+    "fail_lines": [],
+    "seconds": 48.6,
+    "log": "test/reports/P12_final/logs/v7_p9.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p8": {
+   "grouped": {
+    "exit": 0,
+    "pass": 43,
+    "fail_lines": [],
+    "seconds": 149.1,
+    "log": "test/reports/P12_final/logs/v7_p8.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p7": {
+   "grouped": {
+    "exit": 1,
+    "pass": 75,
+    "fail_lines": [
+     "FAIL miranda: 54.8 fps fighting 3 choros",
+     "FAIL altamira: 49.2 fps fighting 3 choros"
+    ],
+    "seconds": 325.9,
+    "log": "test/reports/P12_final/logs/v7_p7.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 77,
+    "fail_lines": [],
+    "seconds": 165.6,
+    "log": "test/reports/P12_final/logs/v7_p7.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "v7_p5": {
+   "grouped": {
+    "exit": 0,
+    "pass": 114,
+    "fail_lines": [],
+    "seconds": 179.1,
+    "log": "test/reports/P12_final/logs/v7_p5.log"
+   },
+   "status": "PASS"
+  },
+  "v7_p2": {
+   "grouped": {
+    "exit": 0,
+    "pass": 41,
+    "fail_lines": [],
+    "seconds": 106.1,
+    "log": "test/reports/P12_final/logs/v7_p2.log"
+   },
+   "status": "PASS"
+  },
+  "mission": {
+   "grouped": {
+    "exit": 0,
+    "pass": 12,
+    "fail_lines": [],
+    "seconds": 98.6,
+    "log": "test/reports/P12_final/logs/mission.log"
+   },
+   "status": "PASS"
+  },
+  "v4_nav_save": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 114.7,
+    "log": "test/reports/P12_final/logs/v4_nav_save.log"
+   },
+   "status": "PASS"
+  },
+  "v4_cine": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 57.9,
+    "log": "test/reports/P12_final/logs/v4_cine.log"
+   },
+   "status": "PASS"
+  },
+  "mobile": {
+   "grouped": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 19.4,
+    "log": "test/reports/P12_final/logs/mobile.log"
+   },
+   "status": "PASS"
+  },
+  "v4_cine_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 58.8,
+    "log": "test/reports/P12_final/logs/v4_cine_native.log"
+   },
+   "status": "PASS"
+  },
+  "v4_nav_save_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 118.6,
+    "log": "test/reports/P12_final/logs/v4_nav_save_native.log"
+   },
+   "status": "PASS"
+  },
+  "mobile_native": {
+   "grouped": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 20.7,
+    "log": "test/reports/P12_final/logs/mobile_native.log"
+   },
+   "status": "PASS"
+  },
+  "v3": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 137.3,
+    "log": "test/reports/P12_final/logs/v3.log"
+   },
+   "status": "PASS"
+  },
+  "v2": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 102.8,
+    "log": "test/reports/P12_final/logs/v2.log"
+   },
+   "status": "PASS"
+  },
+  "run": {
+   "grouped": {
+    "exit": 1,
+    "pass": 5,
+    "fail_lines": [
+     "FAIL map opens, hp Infinity ({'hp': inf, 'mode': 'play'})"
+    ],
+    "seconds": 55.6,
+    "log": "test/reports/P12_final/logs/run.log"
+   },
+   "isolated": {
+    "exit": 1,
+    "pass": 5,
+    "fail_lines": [
+     "FAIL map opens, hp Infinity ({'hp': inf, 'mode': 'play'})"
+    ],
+    "seconds": 51.3,
+    "log": "test/reports/P12_final/logs/run.isolated.log"
+   },
+   "status": "FAIL"
+  },
+  "prod_run": {
+   "grouped": {
+    "exit": 1,
+    "pass": 5,
+    "fail_lines": [
+     "FAIL map opens, hp Infinity ({'hp': inf, 'mode': 'play'})"
+    ],
+    "seconds": 55.5,
+    "log": "test/reports/P12_final/logs/prod_run.log"
+   },
+   "isolated": {
+    "exit": 0,
+    "pass": 6,
+    "fail_lines": [],
+    "seconds": 50.3,
+    "log": "test/reports/P12_final/logs/prod_run.isolated.log"
+   },
+   "status": "FLAKY (passes alone)"
+  },
+  "prod_mission": {
+   "grouped": {
+    "exit": 0,
+    "pass": 12,
+    "fail_lines": [],
+    "seconds": 98.6,
+    "log": "test/reports/P12_final/logs/prod_mission.log"
+   },
+   "status": "PASS"
+  },
+  "prod_v2": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 99.9,
+    "log": "test/reports/P12_final/logs/prod_v2.log"
+   },
+   "status": "PASS"
+  },
+  "prod_v3": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 133.6,
+    "log": "test/reports/P12_final/logs/prod_v3.log"
+   },
+   "status": "PASS"
+  },
+  "prod_mobile": {
+   "grouped": {
+    "exit": 0,
+    "pass": 1,
+    "fail_lines": [],
+    "seconds": 17.2,
+    "log": "test/reports/P12_final/logs/prod_mobile.log"
+   },
+   "status": "PASS"
+  },
+  "prod_v4_cine": {
+   "grouped": {
+    "exit": 0,
+    "pass": 19,
+    "fail_lines": [],
+    "seconds": 51.3,
+    "log": "test/reports/P12_final/logs/prod_v4_cine.log"
+   },
+   "status": "PASS"
+  },
+  "prod_v4_nav_save": {
+   "grouped": {
+    "exit": 0,
+    "pass": 21,
+    "fail_lines": [],
+    "seconds": 102.9,
+    "log": "test/reports/P12_final/logs/prod_v4_nav_save.log"
+   },
+   "status": "PASS"
+  }
+ }
+}

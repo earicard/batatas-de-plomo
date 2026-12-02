@@ -1,0 +1,79 @@
+PASS three compatibility strips embedded, no native layers (['env01_flat_compat', 'env02_flat_compat', 'env03_flat_compat'], [])
+PASS title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS V7 intro panels + telephone variants + mayor portrait loaded under the engine keys
+PASS New game starts the Operación Batata intro
+PASS intro shot 0 line 0: background cinema/c1_caracas.png (['cinema/c1_caracas.png'])
+PASS intro shot 1 line 0: background cinema/c4_tv.png (['cinema/c4_tv.png'])
+PASS intro shot 2 line 0: background cinema/c2_office.png (['cinema/c2_office.png'])
+PASS intro shot 3 line 0: background cinema/c3_apartment.png (['cinema/c3_apartment.png'])
+PASS intro shot 3 line 1: background cinema/c3_phone.png (['cinema/c3_phone.png'])
+PASS intro shot 3 line 4: background cinema/c3_phone.png (['cinema/c3_phone.png'])
+PASS intro shot 3 line 5: background cinema/c3_phone_serious.png (['cinema/c3_phone_serious.png'])
+PASS intro shot 3 line 7: background cinema/c3_phone_serious.png (['cinema/c3_phone_serious.png'])
+PASS intro shot 4 line 0: background cinema/c3_apartment.png (['cinema/c3_apartment.png'])
+PASS intro shot 5 line 0: background cinema/c5_belly.png (['cinema/c5_belly.png'])
+PASS intro shot 6 line 0: background cinema/c5_fists.png (['cinema/c5_fists.png'])
+PASS intro shot 7 line 0: background cinema/c5_calves.png (['cinema/c5_calves.png'])
+PASS intro shot 8 line 0: background cinema/c5_face.png (['cinema/c5_face.png'])
+PASS intro shot 9 line 0: background cinema/c6_title.png (['cinema/c6_title.png'])
+PASS intro played through to the game (intro)
+PASS Escape skips the intro
+PASS El Señor art only on role "none", male, not grey (1 bound; 36 civilians; wrong [])
+PASS other identities keep their own look ['civ_business', 'civ_gym', 'civ_jogger', 'civ_none', 'civ_police', 'civ_senora', 'civ_senora_v7', 'civ_tourist', 'civ_trendy', 'civ_trendy_v7', 'civ_vendor', 'civ_viejo']
+PASS test El Señor bound
+PASS El Señor dir 1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS El Señor dir -1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS punching El Señor: hurt, no score
+PASS cam 0: strips drawn at screen x [0] (expected [0])
+PASS cam 0: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 276: strips drawn at screen x [0] (expected [0])
+PASS cam 276: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 876: strips drawn at screen x [0] (expected [0])
+PASS cam 876: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 1076: strips drawn at screen x [0, 204] (expected [0, 204])
+PASS cam 1076: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 1156: strips drawn at screen x [0, 124] (expected [0, 124])
+PASS cam 1156: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 1256: strips drawn at screen x [0, 24] (expected [0, 24])
+PASS cam 1256: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 1676: strips drawn at screen x [0] (expected [0])
+PASS cam 1676: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 2176: strips drawn at screen x [0] (expected [0])
+PASS cam 2176: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 2376: strips drawn at screen x [0, 184] (expected [0, 184])
+PASS cam 2376: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 2456: strips drawn at screen x [0, 104] (expected [0, 104])
+PASS cam 2456: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 2776: strips drawn at screen x [0] (expected [0])
+PASS cam 2776: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS cam 3432: strips drawn at screen x [0] (expected [0])
+PASS cam 3432: 768/768 samples are the district art 1:1 (rest = engine effects on top)
+PASS run across X1280 (Chacao -> Miranda) 1186 -> 1647
+PASS run across X2560 (Miranda -> Altamira) 2486 -> 2801
+PASS walk back west across X1280 (1206)
+PASS door X151 -> mercado (mercado)
+PASS   back to the street at X151
+PASS door X779 -> arepera (arepera)
+PASS   back to the street at X779
+PASS door X1084 -> tasca (tasca)
+PASS   back to the street at X1084
+PASS door X1582 -> gym (gym)
+PASS   back to the street at X1582
+PASS door X1813 -> ropa (ropa)
+PASS   back to the street at X1813
+PASS door X2002 -> sanignacio (sanignacio)
+PASS   back to the street at X2002
+PASS door X2181 -> arturos (arturos)
+PASS   back to the street at X2181
+PASS door X3341 -> metro (metro)
+PASS   back to the street at X3341
+PASS door X3466 -> panaderia (panaderia)
+PASS   back to the street at X3466
+PASS east end -> La Castellana
+PASS chacao: 59.6 fps fighting 3 choros
+FAIL miranda: 54.8 fps fighting 3 choros
+FAIL altamira: 49.2 fps fighting 3 choros
+PASS Ricardo hp Infinity
+PASS no console errors []
+ERRORS []
+FAILS ['miranda: 54.8 fps fighting 3 choros', 'altamira: 49.2 fps fighting 3 choros']

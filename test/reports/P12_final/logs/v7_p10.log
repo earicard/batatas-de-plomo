@@ -1,0 +1,52 @@
+PASS compat: title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · EXPERIMENTAL)
+PASS compat: civ_panadero_v7 sheet + npcSheets panadero ({'panadero': 'civ_panadero'})
+PASS compat: dog_v7 + variant dog_b_v7 present
+PASS compat: the named panadero is drawn from civ_panadero_v7 [['panadero', 'staff', 'civ_panadero_v7']]
+PASS compat: the other panadería NPCs keep their art [['', 'gym', 'civ_gym'], ['', 'senora', 'civ_senora_v7'], ['', 'jogger', 'civ_jogger'], ['', 'senora', 'civ_senora_v7']]
+PASS compat: panadero dir 1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: panadero dir -1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: panadero back behind the counter (work, x 250)
+PASS compat: talking to the panadero still works (marroncito giver)
+PASS compat: no street civilian uses the panadero sheet (36 civilians)
+PASS compat: one dog-walker señora on Av. Miranda (unchanged population)
+PASS compat: owner stopped -> dog stands, drawn from the sheet ['dog_v7', 'stand', {'i': 0, 'k': 0}, 72.10826666666722]
+PASS compat: coat variant chosen by the owner id {10: 'dog_v7', 11: 'dog_b_v7'}
+PASS compat: owner still > 4 s -> dog rests ['dog_v7', 'rest', {'i': 7, 'k': 1}, 15.794866666667208]
+PASS compat: walking owner -> dog walks and accumulates distance [20.016076638005416, 'walk', 2048, 2054]
+PASS compat: walk cells are driven by the distance walked (anim time = dogOdo / 28, max deviation 0.000 s)
+PASS compat: dog keeps its place slightly ahead of the owner (dogX - x = 6)
+PASS compat: dog mirrored with its owner (transform x-scale [1] / [-1])
+PASS compat: dog visible on screen (5203 px)
+PASS compat: dog night-tinted with the foreground (mean 108 -> 68)
+PASS compat: dog still drawn at night + rain + outage
+PASS compat: fallback -> procedural dog (4767 px, sheet draw None)
+PASS compat: dog is not an entity (no hitbox, no combat)
+PASS compat: hp Infinity
+PASS compat: title names the build under test (BATATAS DE PLOMO — VISTA PREVIA V7 TRANSFORMACIÓN ARCADE 12 · CARACAS VIVA · NATIVE PARALLAX · EXPERIMENTAL)
+PASS compat: civ_panadero_v7 sheet + npcSheets panadero ({'panadero': 'civ_panadero'})
+PASS compat: dog_v7 + variant dog_b_v7 present
+PASS compat: the named panadero is drawn from civ_panadero_v7 [['panadero', 'staff', 'civ_panadero_v7']]
+PASS compat: the other panadería NPCs keep their art [['', 'none', 'civ_none_v7'], ['', 'none', 'civ_none'], ['', 'viejo', 'civ_viejo'], ['', 'senora', 'civ_senora_v7']]
+PASS compat: panadero dir 1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: panadero dir -1: six states from his V7 sheet {'idle': 'idle', 'walk': 'walk', 'talk': 'talk', 'flee': 'flee', 'hurt': 'hurt', 'ko': 'ko'}
+PASS compat: panadero back behind the counter (work, x 250)
+PASS compat: talking to the panadero still works (marroncito giver)
+PASS compat: no street civilian uses the panadero sheet (36 civilians)
+PASS compat: one dog-walker señora on Av. Miranda (unchanged population)
+PASS compat: owner stopped -> dog stands, drawn from the sheet ['dog_v7', 'stand', {'i': 0, 'k': 0}, 72.28061000000035]
+PASS compat: coat variant chosen by the owner id {10: 'dog_v7', 11: 'dog_b_v7'}
+PASS compat: owner still > 4 s -> dog rests ['dog_v7', 'rest', {'i': 7, 'k': 1}, 15.883910000000345]
+PASS compat: walking owner -> dog walks and accumulates distance [19.986329935227786, 'walk', 2048, 2053]
+PASS compat: walk cells are driven by the distance walked (anim time = dogOdo / 28, max deviation 0.000 s)
+PASS compat: dog keeps its place slightly ahead of the owner (dogX - x = 5)
+PASS compat: dog mirrored with its owner (transform x-scale [1] / [-1])
+PASS compat: dog visible on screen (5065 px)
+PASS compat: dog night-tinted with the foreground (mean 113 -> 71)
+PASS compat: dog still drawn at night + rain + outage
+PASS compat: fallback -> procedural dog (4526 px, sheet draw None)
+PASS compat: dog is not an entity (no hitbox, no combat)
+PASS compat: hp Infinity
+ERRORS []
+FAILS []
+ERRORS []
+FAILS []

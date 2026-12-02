@@ -1,0 +1,21 @@
+PASS build ships exactly the illustrated vehicle kinds of its version ['bus', 'car', 'jeep'] (['bus', 'car', 'jeep']), no traffic overrides, no parked entries
+PASS traffic kinds ['bus']
+PASS every car accumulates distance (odo) for wheel animation
+PASS traffic drawn from the vehicle sheets (59 blits)
+PASS left-bound vehicles mirror the art (transform x-scale signs [-1, 1])
+PASS wheel frames advance with distance (cells seen [0, 1, 2, 3])
+PASS colour -> variant: palette colour 0 -> car, colour 1 -> car_red [True, True]
+PASS parked vehicles drawn from sheets (depth-sorted with actors)
+PASS detour cart car (Señor del Tráfico) drawn from the sheet
+PASS NIGHT-001: no background light through the sheet car (4956 px, bleeding 0)
+PASS lamp cell glows untinted at night ([255, 255, 255] vs road [36, 38, 63])
+PASS missing image -> procedural drawCar fallback
+PASS no bicycle spawns without a bicycle sheet
+PASS enabled + sheets: bicycles (lane 212, 30–45 px/s) and motorcycles join traffic [('bike', 30, 212), ('bike', 31, 212), ('bike', 32, 212), ('bike', 33, 212), ('bike', 34, 212), ('bike', 35, 212)]
+PASS disabled again: regular traffic only
+PASS Ricardo hp Infinity
+PASS no console errors []
+ERRORS []
+FAILS []
+ERRORS []
+FAILS []

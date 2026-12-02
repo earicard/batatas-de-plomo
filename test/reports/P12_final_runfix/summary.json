@@ -1,0 +1,31 @@
+{
+ "build": "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12.html",
+ "build_sha256": "667d91d6d0abd4eee1c7d145423e1fc5d5b39f85bf14a7a2059ed7ffa899756c",
+ "native": "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12_Native_Parallax.html",
+ "native_sha256": "d8e19e19529345c2c3d1b81ca7451ee434ece1cd8cd461fcd19772cc965b1b85",
+ "production_sha256": "7fe94d0cfb90bd4902af54e2b3ed7a530559b791aa3ae0f6d5baed6797594ee5",
+ "git": "d025f4a",
+ "parallel": 3,
+ "suites": {
+  "run": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 54.2,
+    "log": "test/reports/P12_final_runfix/logs/run.log"
+   },
+   "status": "PASS"
+  },
+  "prod_run": {
+   "grouped": {
+    "exit": 0,
+    "pass": 7,
+    "fail_lines": [],
+    "seconds": 53.4,
+    "log": "test/reports/P12_final_runfix/logs/prod_run.log"
+   },
+   "status": "PASS"
+  }
+ }
+}

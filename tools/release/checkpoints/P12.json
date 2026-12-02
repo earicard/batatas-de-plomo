@@ -1,0 +1,103 @@
+{
+ "name": "BDP_Engineering_Checkpoint_Preview12",
+ "output": "releases/exports/BDP_Engineering_Checkpoint_Preview12.zip",
+ "folders": {
+  ".": [
+   "tools/release/checkpoints/P12_README.md -> README.md"
+  ],
+  "01_Playable": [
+   "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12.html",
+   "releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_12_Native_Parallax.html"
+  ],
+  "02_Integrated_Art_Intake": [
+   "art/handoffs/preview12/README_HQ_INTAKE.md",
+   "art/handoffs/preview12/SHA256SUMS.txt",
+   "art/ricardo/sources/b3_kick_rev2/CLAUDE_IMPORT_NOTES.md -> B3_kick_rev2_CLAUDE_IMPORT_NOTES.md",
+   "art/ricardo/sources/b3_kick_rev2/timing.json -> B3_kick_rev2_timing.json",
+   "art/ricardo/sources/b3_kick_rev2/ricardo_v7_kick_sheet_176x168.png -> B3_kick_rev2_sheet.png",
+   "art/civilians/civ_m02/v1/CLAUDE_IMPORT_NOTES.md -> CIV_M02_Pavito_CLAUDE_IMPORT_NOTES.md",
+   "art/civilians/civ_m02/v1/engine_intake.json -> CIV_M02_Pavito_engine_intake.json",
+   "art/civilians/civ_m02/v1/timing.json -> CIV_M02_Pavito_timing.json",
+   "art/vehicles/VEH_01_Sedan_V7_v1_0/NOTES.md -> VEH_01_NOTES.md",
+   "art/vehicles/VEH_01_Sedan_V7_v1_0/manifest_fragment.json -> VEH_01_manifest_fragment.json",
+   "art/vehicles/VEH_02_Jeep_V7_v1_0/NOTES.md -> VEH_02_NOTES.md",
+   "art/vehicles/VEH_02_Jeep_V7_v1_0/manifest_fragment.json -> VEH_02_manifest_fragment.json",
+   "art/vehicles/VEH_03_Por_Puesto_V7_v1_0/NOTES.md -> VEH_03_NOTES.md",
+   "art/vehicles/VEH_03_Por_Puesto_V7_v1_0/manifest_fragment.json -> VEH_03_manifest_fragment.json",
+   "art/ricardo/wip/v7_play_p12/timing.json -> v7_play_p12_timing.json",
+   "art/ricardo/wip/v7_play_p12/provisional_v7.json -> v7_play_p12_provisional_v7.json",
+   "art/ricardo/wip/v7_play_p12/ALIGNMENT.json -> v7_play_p12_ALIGNMENT.json",
+   "art/ricardo/wip/v7_play_p12/hands.json -> v7_play_p12_hands.json",
+   "art/dogs/dog_batch_b_rev2_v5_5/HQ_DOGS_V5_5_STATUS.md",
+   "art/dogs/dog_batch_b_rev2_v5_5/ENGINEERING_EVALUATION_P12.md -> DOGS_B_ENGINEERING_EVALUATION_P12.md"
+  ],
+  "03_Screenshots": [
+   "art/ricardo/wip/v7_p12_screens/*.png",
+   "art/ricardo/wip/v12_scale_eval/compare_*.png",
+   "art/ricardo/wip/readability_p11/*.png"
+  ],
+  "04_NIGHT-001": [
+   "test/v7_night.py",
+   "art/ricardo/wip/NIGHT-001_REVIEW.md",
+   "art/ricardo/wip/v7_night_screens/P12_*.png",
+   "art/ricardo/wip/v7_night_screens/night_report.json"
+  ],
+  "05_Animation_Coverage": [
+   "art/ricardo/wip/ANIMATION_COVERAGE_MATRIX_P12.md",
+   "art/ricardo/V7_ANIMATION_INVENTORY.md"
+  ],
+  "06_Regression_and_Performance": [
+   "art/ricardo/wip/v7_p12_REVIEW.md",
+   "test/reports/P12/summary.md -> P12/summary.md",
+   "test/reports/P12_fixes/summary.md -> P12_fixes/summary.md",
+   "test/reports/P12_fixes2/summary.md -> P12_fixes2/summary.md",
+   "test/reports/P12_fixes3/summary.md -> P12_fixes3/summary.md",
+   "test/reports/P12_final/summary.md -> P12_final/summary.md",
+   "test/reports/P12/summary.json -> P12/summary.json",
+   "test/reports/P12_fixes/summary.json -> P12_fixes/summary.json",
+   "test/reports/P12_fixes2/summary.json -> P12_fixes2/summary.json",
+   "test/reports/P12_fixes3/summary.json -> P12_fixes3/summary.json",
+   "test/reports/P12_final/summary.json -> P12_final/summary.json",
+   "art/ricardo/wip/v7_p12_screens/*.json",
+   "test/reports/P12_final_runfix/summary.md -> P12_final_runfix/summary.md",
+   "test/reports/P12_final_runfix/summary.json -> P12_final_runfix/summary.json"
+  ],
+  "07_Artwork_Intake_Specs": [
+   "art/ART_SPEC_*.md",
+   "art/scale/v7_character_scale.json",
+   "tools/pipeline/support_sheet.py",
+   "tools/pipeline/vehicle_sheet.py",
+   "art/scale/PROCEDURAL_SCALE_EVALUATION_P12.md",
+   "art/scale/procscale_eval_*.json",
+   "art/ricardo/wip/READABILITY_REVIEW_P11.md"
+  ],
+  "08_Project_Status": [
+   "TODO.md",
+   "PROGRESS.md",
+   "CLAUDE.md",
+   "art/OUTSTANDING_TECHNICAL_ISSUES.md"
+  ],
+  "09_Tests_and_Tools": [
+   "test/_harness.py",
+   "test/run_regression.py",
+   "test/README_REGRESSION.md",
+   "test/v7_p12.py",
+   "test/v12_scale_eval.py",
+   "test/readability_capture.py",
+   "tools/release/make_checkpoint.py",
+   "tools/release/checkpoints/P12.json",
+   "tools/release/previews/*.sh",
+   "tools/pipeline/preview.py",
+   "tools/pipeline/sheet.py"
+  ],
+  "06_Regression_and_Performance/P12_final_logs": [
+   "test/reports/P12_final/logs/*.log"
+  ],
+  "06_Regression_and_Performance/P12_first_run_logs": [
+   "test/reports/P12/logs/*.log"
+  ],
+  "06_Regression_and_Performance/P12_final_runfix_logs": [
+   "test/reports/P12_final_runfix/logs/*.log"
+  ]
+ }
+}

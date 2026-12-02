@@ -55,7 +55,8 @@ with sync_playwright() as pw:
     pg.evaluate("__G.day=0.4; __G.rain=20"); time.sleep(0.5); pg.screenshot(path=f'{out}/12_rain.png')
     pg.keyboard.press('Escape'); time.sleep(0.6); pg.screenshot(path=f'{out}/13_pause.png')
     pg.keyboard.press('Escape'); time.sleep(0.3)
-    pg.keyboard.press('m'); time.sleep(0.5); pg.screenshot(path=f'{out}/14_map.png'); pg.keyboard.press('m')
-    fin = pg.evaluate("({hp: __G.p.hp, mode: __G.mode})"); print('FINAL', fin); ok(fin['mode'] == 'map' and pg.evaluate("__G.p.hp===Infinity"), f'map opens, hp Infinity ({fin})')
+    pg.keyboard.press('m'); time.sleep(0.5); pg.screenshot(path=f'{out}/14_map.png')
+    fin = pg.evaluate("({hp: __G.p.hp, mode: __G.mode})"); print('FINAL', fin); ok(fin['mode'] == 'map' and pg.evaluate("__G.p.hp===Infinity"), f'map opens, hp Infinity ({fin})')   # read while the map is open
+    pg.keyboard.press('m'); time.sleep(0.4); back = pg.evaluate('__G.mode'); ok(back == 'play', f'map closes back to play ({back})')
     b.close()
 finish(fails, errs)

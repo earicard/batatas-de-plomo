@@ -103,6 +103,22 @@ Full runner on the release builds: `test/reports/P12/summary.md`. Re-run after t
 
   After the repairs all five pass on P12 and on production (`test/reports/P12_fixes*`, plus the final run).
 
+**Final full run on the published release files** (`test/reports/P12_final/summary.md`, git `d025f4a`, hashes match §0):
+- **24 PASS** grouped. These include:
+  - NIGHT-001 214/214;
+  - all five suites repaired after the first run;
+  - every production suite except prod_run.
+- **4 FLAKY** (failed grouped, passed in an isolated rerun):
+  - `v7_p12` (140 → 144 PASS alone) and `v7_p11` (126 → 136): the chain/interruption comparison between two pages running in parallel is timing-sensitive under load (input lands one frame later on one page). Same class as the first run. Alone, both match the reference releases exactly.
+  - `v7_p7` (75 → 77).
+  - prod_run (see below).
+- **1 FAIL, `run`:** "map opens" failed in both the grouped and the isolated run. prod_run failed the same check against **production**, so it is not a P12 regression. It was a defect in my V5.5 repair: the test read `G.mode` after pressing M a second time, which had already closed the map.
+  - Fix: read the mode while the map is open, and add a "map closes back to play" check (the assertion was strengthened, not loosened).
+  - The prod_run isolated rerun already used the fixed file, which is why it shows 6 PASS lines.
+  - Clean rerun of both suites with the fixed test: `test/reports/P12_final_runfix/summary.md`. **run PASS 7/7, prod_run PASS 7/7.**
+- **Net result:** no suite fails on P12 that passes on production, and no failure reproduces alone.
+- **Known limitation:** grouped parallel runs of the two-page chain comparisons (`v7_p11`, `v7_p12`) stay load-sensitive. Isolation is the authoritative signal for those, and the runner reports them as FLAKY rather than hiding them.
+
 There were 0 console errors and hp stayed Infinity in every suite.
 
 **Performance**
