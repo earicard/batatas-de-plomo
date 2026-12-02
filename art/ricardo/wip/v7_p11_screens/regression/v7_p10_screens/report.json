@@ -1,0 +1,47 @@
+{
+ "report": {
+  "compat": {
+   "panadero_dir1": {
+    "idle": "idle",
+    "walk": "walk",
+    "talk": "talk",
+    "flee": "flee",
+    "hurt": "hurt",
+    "ko": "ko"
+   },
+   "panadero_dir-1": {
+    "idle": "idle",
+    "walk": "walk",
+    "talk": "talk",
+    "flee": "flee",
+    "hurt": "hurt",
+    "ko": "ko"
+   },
+   "dog_px": 4998
+  },
+  "native": {
+   "panadero_dir1": {
+    "idle": "idle",
+    "walk": "walk",
+    "talk": "talk",
+    "flee": "flee",
+    "hurt": "hurt",
+    "ko": "ko"
+   },
+   "panadero_dir-1": {
+    "idle": "idle",
+    "walk": "walk",
+    "talk": "talk",
+    "flee": "flee",
+    "hurt": "hurt",
+    "ko": "ko"
+   },
+   "dog_px": 4999
+  }
+ },
+ "errors": [],
+ "fails": [
+  "compat: title BATATAS DE PLOMO \u2014 VISTA PREVIA V7 TRANSFORMACI\u00d3N ARCADE 11 \u00b7 CARACAS VIVA \u00b7 EXPERIMENTAL",
+  "native: title BATATAS DE PLOMO \u2014 VISTA PREVIA V7 TRANSFORMACI\u00d3N ARCADE 11 \u00b7 CARACAS VIVA \u00b7 NATIVE PARALLAX \u00b7 EXPERIMENTAL"
+ ]
+}

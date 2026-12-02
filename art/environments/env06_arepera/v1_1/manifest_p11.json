@@ -1,0 +1,18 @@
+{
+ "backgrounds": {
+  "arepera": [
+   {
+    "id": "room",
+    "image": "backgrounds/env06_arepera_room_v1_1.png",
+    "parallax": 1,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "signage": true
+   }
+  ]
+ },
+ "_doc": "P11 adapter of the delivered V1.1 manifest (art unchanged): only the room image differs from V1.0 (door revision); \"signage\" as ENV_04/05."
+}

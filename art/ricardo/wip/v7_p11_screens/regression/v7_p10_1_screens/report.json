@@ -1,0 +1,49 @@
+{
+ "errors": [],
+ "fails": [
+  "compat: title BATATAS DE PLOMO \u2014 VISTA PREVIA V7 TRANSFORMACI\u00d3N ARCADE 11 \u00b7 CARACAS VIVA \u00b7 EXPERIMENTAL",
+  "native: title BATATAS DE PLOMO \u2014 VISTA PREVIA V7 TRANSFORMACI\u00d3N ARCADE 11 \u00b7 CARACAS VIVA \u00b7 NATIVE PARALLAX \u00b7 EXPERIMENTAL"
+ ],
+ "report": {
+  "compat": {
+   "draw_seq": [
+    [
+     2560,
+     448,
+     1408,
+     320
+    ],
+    [
+     2560,
+     1408,
+     448,
+     320
+    ]
+   ]
+  },
+  "native": {
+   "draw_seq": [
+    [
+     768,
+     1280,
+     1536,
+     2880,
+     2560,
+     448,
+     1408,
+     320
+    ],
+    [
+     768,
+     1280,
+     1536,
+     2880,
+     2560,
+     1408,
+     448,
+     320
+    ]
+   ]
+  }
+ }
+}

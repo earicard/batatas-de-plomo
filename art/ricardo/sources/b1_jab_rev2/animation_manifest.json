@@ -1,0 +1,53 @@
+{
+  "image": "ricardo_v7_jab_sheet_176x168.png",
+  "frameW": 176,
+  "frameH": 168,
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "height": 67,
+  "facing": 1,
+  "anims": {
+    "punch": {
+      "sync": "attack",
+      "loop": false,
+      "contact": [
+        2,
+        2
+      ],
+      "syncWeights": [
+        0.02,
+        0.02,
+        0.07,
+        0.045,
+        0.045
+      ],
+      "durations": [
+        0.02,
+        0.02,
+        0.07,
+        0.045,
+        0.045
+      ],
+      "frames": [
+        {
+          "i": 0
+        },
+        {
+          "i": 1
+        },
+        {
+          "i": 2
+        },
+        {
+          "i": 1
+        },
+        {
+          "i": 0
+        }
+      ]
+    }
+  }
+}

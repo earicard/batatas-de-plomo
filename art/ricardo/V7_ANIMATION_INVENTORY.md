@@ -7,12 +7,12 @@ No animation mixes generations: each is entirely V7, a V7 alias (another whole V
 
 | Animation | Status | Art | Timing |
 |---|---|---|---|
-| `cross` | **V7 integrated** — B2 | 6 cells, 5 steps | attack-synced, weights [0.025, 0.025, 0.08, 0.045, 0.065] |
+| `cross` | **V7 integrated** — B2 **Rev2** (Preview 11; v1 archived, its cells kept only for the provisional weapon / lipazo substitutes) | 4 cells, 5 steps [1,2,3,4,1], contact [2,2] | attack-synced, weights [0.025, 0.025, 0.08, 0.055, 0.055] |
 | `idle` | **V7 integrated** — A1 | 6 cells, 6 steps | 2.40 s cycle, 6 steps |
 | `jump` | **V7 integrated** — A6 | 4 cells, 4 steps | physics-synced (vz), weights [0, 0.2, 0.45, 0.35] |
 | `kick` | **V7 integrated** — B3 (front kick) | 6 cells, 6 steps | attack-synced, weights [0.03, 0.03, 0.03, 0.09, 0.06, 0.08] |
 | `land` | **V7 integrated** — A6 | 2 cells, 2 steps | landing-synced (0.18 s) |
-| `punch` | **V7 integrated** — B1 (quick jab) | 6 cells, 5 steps | attack-synced, weights [0.02, 0.02, 0.07, 0.05, 0.04] |
+| `punch` | **V7 integrated** — B1 **Rev2** jab (Preview 11; v1 archived) | 3 cells, 5 steps [1,2,3,2,1], contact [2,2] | attack-synced, weights [0.02, 0.02, 0.07, 0.045, 0.045] |
 | `relaxed` | **V7 integrated** — A2 | 4 cells, 6 steps | 3.00 s cycle, 6 steps |
 | `run` | **V7 integrated** — A5 | 6 cells, 6 steps | 0.42 s cycle, 6 steps |
 | `walk` | **V7 integrated** — A4 | 8 cells, 8 steps | 0.77 s cycle, 8 steps |

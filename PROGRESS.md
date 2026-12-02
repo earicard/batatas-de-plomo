@@ -2,6 +2,9 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## Preview 11 "Caracas Viva Integration" (experimental, 2026-12-01; production unchanged)
+- HQ Sync V5.4 P0 closed: B1 Jab Rev2 + B2 Cross Rev2 (art only, mechanics identical to P10.1 by differential test), ENV_06 Arepera (V1.0 validated, V1.1 active, Operación Tequeño end to end), ENV_04 bakery door V1.1. `test/v7_p11.py` 136/136 + 28/28 (V1.0 eval); NIGHT-001 214/214; full regression on P11 + production; mobile 4x 59.5–61 fps compat. Review `art/ricardo/wip/v7_p11_REVIEW.md`.
+
 ## Preview 10.1: ambient resting dogs (experimental, 2026-12-01; production unchanged)
 - HQ approved both dog coats for experimental use. Five resting dogs are drawn from data (manifest `dogs`; presentation only). Two placements were moved off interaction spots after testing. `test/v7_p10_1.py` 84/84 on both builds; NIGHT-001 214/214; full regression on P10.1 + production. Jab/Cross Rev 2, the Arepera and the revised doors are not received yet. Review `art/ricardo/wip/v7_p10_1_REVIEW.md`.
 

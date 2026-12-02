@@ -3,11 +3,11 @@ injects a clearly-labelled TEST sheet at runtime (procedural drawCar / drawMoto 
 pipeline check, not artwork. Checks: default = procedural, unchanged traffic; sheet drawn for traffic / detour carts / parked;
 wheel frame follows distance; left travel mirrors (or uses drive_left); colour -> variant mapping; beam override; lamp cells after
 the night composite; NIGHT-001 (no background light through a sheet vehicle); fallback when the image is missing; experimental
-moto / bicycle traffic only when enabled AND a sheet exists. argv[1] = build (default dist/preview_v7_arcade_p10_1.html)."""
+moto / bicycle traffic only when enabled AND a sheet exists. argv[1] = build (default dist/preview_v7_arcade_p11.html)."""
 import sys, time, os, json
 from playwright.sync_api import sync_playwright
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_vehicle_screens'; os.makedirs(OUT, exist_ok=True)
-BUILD = sys.argv[1] if len(sys.argv) > 1 else 'dist/preview_v7_arcade_p10_1.html'
+BUILD = sys.argv[1] if len(sys.argv) > 1 else 'dist/preview_v7_arcade_p11.html'
 errs, fails = [], []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)

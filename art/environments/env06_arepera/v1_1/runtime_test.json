@@ -1,0 +1,181 @@
+{
+  "engine": "Preview 6 archived standalone (isolated browser harness)",
+  "interactions_equal": true,
+  "nearest_exit": [
+    400,
+    152,
+    "Salir a la calle"
+  ],
+  "camera_results": [
+    {
+      "camera": 0,
+      "pixel_equal": true
+    },
+    {
+      "camera": 18,
+      "pixel_equal": true
+    },
+    {
+      "camera": 36,
+      "pixel_equal": true
+    }
+  ],
+  "scene_snapshot": {
+    "w": 420,
+    "top": 152,
+    "bot": 206,
+    "exit": 400,
+    "props": [
+      [
+        "table",
+        230,
+        176
+      ],
+      [
+        "chair",
+        212,
+        174
+      ],
+      [
+        "chair",
+        248,
+        178
+      ],
+      [
+        "table",
+        300,
+        190
+      ],
+      [
+        "chair",
+        282,
+        188
+      ],
+      [
+        "chair",
+        318,
+        192
+      ],
+      [
+        "table",
+        360,
+        170
+      ],
+      [
+        "chair",
+        342,
+        168
+      ],
+      [
+        "chair",
+        378,
+        172
+      ],
+      [
+        "box",
+        30,
+        170
+      ]
+    ],
+    "ents": [
+      [
+        "npc",
+        130,
+        152,
+        "carmen"
+      ],
+      [
+        "npc",
+        70,
+        152,
+        null
+      ],
+      [
+        "npc",
+        116.80209820038098,
+        202.45059260425128,
+        null
+      ],
+      [
+        "npc",
+        236.7078623366758,
+        153.2518640846044,
+        null
+      ],
+      [
+        "npc",
+        111.04419482630577,
+        187.4755770578912,
+        null
+      ],
+      [
+        "npc",
+        307.30392064623464,
+        160.12996932074836,
+        null
+      ]
+    ],
+    "list": [
+      [
+        212,
+        174,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        248,
+        178,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        282,
+        188,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        318,
+        192,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        342,
+        168,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        378,
+        172,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        130,
+        152,
+        3,
+        "Hablar (!)"
+      ],
+      [
+        400,
+        152,
+        2,
+        "Salir a la calle"
+      ]
+    ],
+    "nearest": [
+      400,
+      152,
+      "Salir a la calle"
+    ]
+  },
+  "page_errors": [],
+  "not_tested": [
+    "interaction callback execution",
+    "mission progression",
+    "save/load",
+    "actual Preview 9"
+  ]
+}

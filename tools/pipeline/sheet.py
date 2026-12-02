@@ -109,9 +109,18 @@ def cmd_assemble(a):
         anims[name] = dict(tm, frames=fr, cells=n_new, **({'cellsFrom': src} if src != name else {})); delivered.append(name)
     # PROVISIONAL V7 substitutes (--provisional): undelivered animations assembled from cells already in this sheet, so the
     # experimental Ricardo never switches to V4 art mid-combat. Marked provisional + aliasOf; contact window handled by the engine.
+    extra = {}
     def cell_of(src, c):
         if src in bases: return bases[src] + c - 1
         if src in anims and src in delivered and not anims[src].get('aliasOf'): return anims[src]['frames'][c - 1]['i']
+        # archived bank (e.g. "crossv1:3" = ricardo_crossv1_03.png kept after a revision replaced cross): stored once, used only by provisional entries
+        f = os.path.join(a.cells, cell_name(src, c))
+        if os.path.exists(f):
+            if (src, c) not in extra:
+                im_ = Image.open(f).convert('RGBA')
+                if im_.size != (CELL_W, CELL_H): sys.exit(f'ERROR {src} cell {c}: {im_.size}')
+                extra[(src, c)] = len(cells); cells.append(im_)
+            return extra[(src, c)]
         sys.exit(f'ERROR provisional: {src}:{c} is not a delivered cell')
     for name, pv in prov.items():
         if name in delivered: print(f'note: {name} has delivered V7 art; provisional entry ignored'); continue

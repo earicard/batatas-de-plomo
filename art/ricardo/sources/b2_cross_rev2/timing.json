@@ -1,0 +1,42 @@
+{
+  "cross": {
+    "distinct_frames": 4,
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      1
+    ],
+    "durations": [
+      0.025,
+      0.025,
+      0.08,
+      0.055,
+      0.055
+    ],
+    "loop": false,
+    "sync": "attack",
+    "contact": [
+      2,
+      2
+    ],
+    "contact_frames": [
+      3
+    ]
+  },
+  "asset": {
+    "size": [
+      176,
+      168
+    ],
+    "density": 2,
+    "anchor": [
+      80,
+      160
+    ],
+    "facing": "right",
+    "palette": "v7_palette_v1",
+    "binary_alpha": true
+  }
+}

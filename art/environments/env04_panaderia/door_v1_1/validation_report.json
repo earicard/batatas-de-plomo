@@ -1,0 +1,57 @@
+{
+  "scene": "panaderia",
+  "source_zip": "ENV_04_Panaderia_La_Flor_de_Altamira_Production_V1_0.zip",
+  "source_sha256": "caafe7e12cc182c52e57a95d339247c8c21b3c0191ac31daaf6b5a2ef0657ada",
+  "new_sha256": "e60e04d889c4d66b114a6dbe25b7df16f3c5813159bb9bb9c20cc0d686000253",
+  "old_bytes": 596215,
+  "new_bytes": 613316,
+  "dimensions": [
+    768,
+    432
+  ],
+  "door_frame_sheet": [
+    24,
+    140,
+    96,
+    292
+  ],
+  "sign_sheet": [
+    31,
+    113,
+    89,
+    135
+  ],
+  "center_game": 30,
+  "threshold_art_game": 146,
+  "interaction_y": 152,
+  "walkable_feet": [
+    152,
+    206
+  ],
+  "door_frame_game": [
+    36,
+    76
+  ],
+  "changed_bbox": [
+    24,
+    113,
+    96,
+    292
+  ],
+  "unchanged_outside_two_rectangles": true,
+  "unchanged_floor_y292_onward": true,
+  "character_sprite_heights_sheet": [
+    134,
+    94
+  ],
+  "camera_crops": [
+    0
+  ],
+  "manifest_only_image_changed": true,
+  "runtime": {
+    "camera_matches": 1,
+    "interactables_preserved": 8,
+    "exit_selection_pass": true,
+    "page_errors": 0
+  }
+}

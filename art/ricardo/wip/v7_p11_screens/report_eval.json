@@ -1,0 +1,42 @@
+{
+ "report": {
+  "contact_tip": {
+   "punch": {
+    "reach_px": 32.0,
+    "height_above_ground": [
+     36.5,
+     43.0
+    ]
+   },
+   "cross": {
+    "reach_px": 35.5,
+    "height_above_ground": [
+     33.5,
+     40.5
+    ]
+   }
+  },
+  "eval": {
+   "arepera_geo": [
+    420,
+    400,
+    152,
+    206,
+    [
+     130
+    ],
+    [
+     70
+    ],
+    10,
+    6,
+    1
+   ],
+   "tequeno": {
+    "after_fight": "collect"
+   }
+  }
+ },
+ "errors": [],
+ "fails": []
+}

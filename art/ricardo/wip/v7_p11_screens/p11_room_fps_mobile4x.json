@@ -1,0 +1,16 @@
+{
+ "compat": {
+  "arepera@60": 59.7,
+  "arepera@400": 60.4,
+  "panaderia@100": 60.4,
+  "street@800": 60.1,
+  "castellana@900": 59.5
+ },
+ "native": {
+  "arepera@60": 60.4,
+  "arepera@400": 60.3,
+  "panaderia@100": 60.1,
+  "street@800": 59.5,
+  "castellana@900": 58.1
+ }
+}

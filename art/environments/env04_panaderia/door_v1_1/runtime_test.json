@@ -1,0 +1,142 @@
+{
+  "engine": "Preview 6 archived standalone (isolated browser harness)",
+  "interactions_equal": true,
+  "nearest_exit": [
+    30,
+    152,
+    "Salir a la calle"
+  ],
+  "camera_results": [
+    {
+      "camera": 0,
+      "pixel_equal": true
+    }
+  ],
+  "scene_snapshot": {
+    "w": 384,
+    "top": 152,
+    "bot": 206,
+    "exit": 30,
+    "props": [
+      [
+        "table",
+        80,
+        182
+      ],
+      [
+        "chair",
+        60,
+        180
+      ],
+      [
+        "chair",
+        100,
+        184
+      ],
+      [
+        "table",
+        330,
+        190
+      ],
+      [
+        "chair",
+        310,
+        188
+      ]
+    ],
+    "ents": [
+      [
+        "npc",
+        250,
+        152,
+        "panadero"
+      ],
+      [
+        "npc",
+        316.15258168260937,
+        166.75230416707507,
+        null
+      ],
+      [
+        "npc",
+        151.34831163795522,
+        197.63103065601013,
+        null
+      ],
+      [
+        "npc",
+        157.11801664822886,
+        205.2848815798279,
+        null
+      ],
+      [
+        "npc",
+        150,
+        190,
+        null
+      ]
+    ],
+    "list": [
+      [
+        60,
+        180,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        100,
+        184,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        310,
+        188,
+        1,
+        "Agarrar: Silla pl\u00e1stica"
+      ],
+      [
+        250,
+        152,
+        3,
+        "Hablar (!)"
+      ],
+      [
+        150,
+        190,
+        3,
+        "Hablar"
+      ],
+      [
+        180,
+        152,
+        1,
+        "Pedir un marroncito"
+      ],
+      [
+        330,
+        152,
+        1,
+        "Mirar la vitrina"
+      ],
+      [
+        30,
+        152,
+        2,
+        "Salir a la calle"
+      ]
+    ],
+    "nearest": [
+      30,
+      152,
+      "Salir a la calle"
+    ]
+  },
+  "page_errors": [],
+  "not_tested": [
+    "interaction callback execution",
+    "mission progression",
+    "save/load",
+    "actual Preview 9"
+  ]
+}

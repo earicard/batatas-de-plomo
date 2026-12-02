@@ -1,0 +1,53 @@
+{
+  "image": "ricardo_v7_cross_sheet_176x168.png",
+  "frameW": 176,
+  "frameH": 168,
+  "density": 2,
+  "anchor": [
+    80,
+    160
+  ],
+  "height": 67,
+  "facing": 1,
+  "anims": {
+    "cross": {
+      "sync": "attack",
+      "loop": false,
+      "contact": [
+        2,
+        2
+      ],
+      "syncWeights": [
+        0.025,
+        0.025,
+        0.08,
+        0.055,
+        0.055
+      ],
+      "durations": [
+        0.025,
+        0.025,
+        0.08,
+        0.055,
+        0.055
+      ],
+      "frames": [
+        {
+          "i": 0
+        },
+        {
+          "i": 1
+        },
+        {
+          "i": 2
+        },
+        {
+          "i": 3
+        },
+        {
+          "i": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "experimental candidate; image and static source checks only",
+  "source_engine": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_6.html",
+  "engine_sha256": "58cda35d6036bcb151e54803a54529140d83b2dc7ccff93418620c419b8cc86a",
+  "engine_attack": {
+    "key": "jab",
+    "pose": "punch",
+    "duration_ms": 200,
+    "active_window_ms": [
+      40,
+      110
+    ],
+    "range_logical": [
+      2,
+      26
+    ],
+    "damage": 10,
+    "chain": "cross",
+    "chain_threshold": 0.1
+  },
+  "canonical_a1_guard_byte_identical": true,
+  "contact": {
+    "frame": 3,
+    "sequence_position_zero_based": 2,
+    "rightmost_x": 143,
+    "tip_y_range": [
+      76,
+      84
+    ],
+    "outer_4_column_centroid_y": 80.02173913043478,
+    "height_above_anchor_logical": 39.98913043478261,
+    "reach_source_px": 63,
+    "reach_logical_px": 31.5,
+    "target_height_logical": [
+      38,
+      42
+    ],
+    "tip_span_height_logical": [
+      38.0,
+      42.0
+    ],
+    "mirror_tip_interval_logical_right": [
+      31.5,
+      32.0
+    ],
+    "mirror_tip_interval_logical_left": [
+      -32.0,
+      -31.5
+    ],
+    "verified_active_window_ms": [
+      40,
+      110
+    ]
+  },
+  "frame_checks": [
+    {
+      "frame": 1,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "palette_ok": true,
+      "alpha_ok": true,
+      "static_head_rows_0_45": true,
+      "lower_body_rows_92_167_identical": true,
+      "non_striking_side_x_lt_100_identical": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 0
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        36,
+        26,
+        141,
+        160
+      ],
+      "palette_ok": true,
+      "alpha_ok": true,
+      "static_head_rows_0_45": true,
+      "lower_body_rows_92_167_identical": true,
+      "non_striking_side_x_lt_100_identical": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 667
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        36,
+        26,
+        144,
+        160
+      ],
+      "palette_ok": true,
+      "alpha_ok": true,
+      "static_head_rows_0_45": true,
+      "lower_body_rows_92_167_identical": true,
+      "non_striking_side_x_lt_100_identical": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 733
+    }
+  ],
+  "timing_ms": [
+    20,
+    20,
+    70,
+    45,
+    45
+  ],
+  "gif_preview_ms": [
+    20,
+    20,
+    70,
+    40,
+    50
+  ],
+  "gif_checks": {
+    "1": {
+      "decoded_ms": [
+        20,
+        20,
+        70,
+        40,
+        50
+      ],
+      "pixels_exact": true
+    },
+    "4": {
+      "decoded_ms": [
+        20,
+        20,
+        70,
+        40,
+        50
+      ],
+      "pixels_exact": true
+    }
+  },
+  "opaque_pixels_discarded_by_transform": [
+    0,
+    0
+  ],
+  "limitations": [
+    "Localized vertical column displacement of original illustrated arm; diagonal shoulder/forearm texture stretch may be visible. No new source illustration.",
+    "Nominal engine range 26 logical px; old art reach 31.5 preserved within previous 52\u201364 source pixel art band; actual enemy width/contact requires runtime check.",
+    "GIF quantization changes 45/45 ms recovery to 40/50 ms; total and contact timing exact.",
+    "Both facings inspected using the documented anchor transform, not actual runtime.",
+    "B2 and B4 shown only as reference in combo strip; B2 continuity not revised. Combo may chain before full recovery.",
+    "Preview 8 executable not found; no official validator or runtime tests."
+  ]
+}

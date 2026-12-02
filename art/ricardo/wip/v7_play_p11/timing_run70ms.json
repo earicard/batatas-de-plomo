@@ -1,0 +1,268 @@
+{
+ "walk": {
+  "durations": [
+   0.05,
+   0.1,
+   0.04,
+   0.16,
+   0.07,
+   0.17,
+   0.11,
+   0.07
+  ]
+ },
+ "punch": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   2,
+   1
+  ],
+  "syncWeights": [
+   0.02,
+   0.02,
+   0.07,
+   0.045,
+   0.045
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "loop": false,
+  "rev": "B1 Jab Rev2 (2026-12-01)"
+ },
+ "cross": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   1
+  ],
+  "syncWeights": [
+   0.025,
+   0.025,
+   0.08,
+   0.055,
+   0.055
+  ],
+  "contact": [
+   2,
+   2
+  ],
+  "loop": false,
+  "rev": "B2 Cross Rev2 (2026-12-01)"
+ },
+ "kick": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "syncWeights": [
+   0.03,
+   0.03,
+   0.03,
+   0.09,
+   0.06,
+   0.08
+  ]
+ },
+ "run": {
+  "durations": [
+   0.07,
+   0.07,
+   0.07,
+   0.07,
+   0.07,
+   0.07
+  ]
+ },
+ "relaxed": {
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ],
+  "durations": [
+   0.65,
+   0.36,
+   0.38,
+   0.57,
+   0.5,
+   0.54
+  ]
+ },
+ "jump": {
+  "sync": "air",
+  "sequence": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "durations": [
+   0.13,
+   0.13,
+   0.18,
+   0.13
+  ],
+  "syncWeights": [
+   0,
+   0.2,
+   0.45,
+   0.35
+  ]
+ },
+ "land": {
+  "sync": "land",
+  "sequence": [
+   1,
+   2
+  ],
+  "durations": [
+   0.09,
+   0.09
+  ],
+  "syncWeights": [
+   1,
+   1
+  ]
+ },
+ "to_relaxed": {
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "durations": [
+   0.07,
+   0.09,
+   0.1,
+   0.11,
+   0.12,
+   0.08
+  ]
+ },
+ "to_fight": {
+  "cells_from": "to_relaxed",
+  "sequence": [
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "durations": [
+   0.03,
+   0.04,
+   0.05,
+   0.05,
+   0.05,
+   0.04
+  ]
+ },
+ "idle": {
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  "durations": [
+   0.25,
+   0.3,
+   0.35,
+   0.6,
+   0.35,
+   0.3,
+   0.25
+  ]
+ },
+ "slap": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3
+  ],
+  "syncWeights": [
+   0.11,
+   0.1,
+   0.21
+  ],
+  "loop": false
+ },
+ "uppercut": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   1
+  ],
+  "syncWeights": [
+   0.03,
+   0.07,
+   0.12,
+   0.15,
+   0.05
+  ],
+  "loop": false
+ },
+ "roundhouse": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   2,
+   1
+  ],
+  "syncWeights": [
+   0.03,
+   0.06,
+   0.03,
+   0.13,
+   0.09,
+   0.08
+  ],
+  "loop": false
+ },
+ "jumpkick": {
+  "sync": "attack",
+  "sequence": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "syncWeights": [
+   0.1,
+   0.16,
+   0.22,
+   0.12
+  ],
+  "loop": false
+ }
+}

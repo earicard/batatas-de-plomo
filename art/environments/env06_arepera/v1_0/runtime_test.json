@@ -1,0 +1,424 @@
+{
+  "before": {
+    "id": "arepera",
+    "width": 420,
+    "top": 152,
+    "bot": 206,
+    "exit": 400,
+    "props": [
+      [
+        "table",
+        230,
+        176,
+        null
+      ],
+      [
+        "chair",
+        212,
+        174,
+        null
+      ],
+      [
+        "chair",
+        248,
+        178,
+        null
+      ],
+      [
+        "table",
+        300,
+        190,
+        null
+      ],
+      [
+        "chair",
+        282,
+        188,
+        null
+      ],
+      [
+        "chair",
+        318,
+        192,
+        null
+      ],
+      [
+        "table",
+        360,
+        170,
+        null
+      ],
+      [
+        "chair",
+        342,
+        168,
+        null
+      ],
+      [
+        "chair",
+        378,
+        172,
+        null
+      ],
+      [
+        "box",
+        30,
+        170,
+        "sarten"
+      ]
+    ],
+    "npcs": [
+      [
+        "carmen",
+        130,
+        152,
+        "tequeno",
+        "giver"
+      ],
+      [
+        null,
+        70,
+        152,
+        null,
+        null
+      ],
+      [
+        null,
+        205.2815094569383,
+        162.14981390206395,
+        null,
+        null
+      ],
+      [
+        null,
+        84.51055104763667,
+        168.92030354055092,
+        null,
+        null
+      ],
+      [
+        null,
+        179.53848093356922,
+        171.69970115449576,
+        null,
+        null
+      ],
+      [
+        null,
+        379.7689810952857,
+        190.6601894599305,
+        null,
+        null
+      ]
+    ],
+    "interactions": [
+      [
+        212,
+        174,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        248,
+        178,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        282,
+        188,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        318,
+        192,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        342,
+        168,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        378,
+        172,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        130,
+        152,
+        "Hablar (!)"
+      ],
+      [
+        400,
+        152,
+        "Salir a la calle"
+      ]
+    ],
+    "mission": "{\"t\":\"Operación Tequeño|Operation Tequeño\",\"d\":\"La situación es grave. No quedan pasapalos.|This is serious. We're out of party snacks.\",\"giver\":\"carmen\",\"intro\":[[\"g\",\"¡Ricardo! ¡Unos choros se robaron los tequeños de la fiesta!|Ricardo! Some thugs stole the party tequeños!\"],[\"g\",\"La situación es grave. No quedan pasapalos.|This is serious. No snacks left.\"],[\"r\",\"Tranquila, Sra. Carmen. Las batatas se encargan.|Relax, Mrs. Carmen. The calves will handle it.\"]],\"steps\":[{\"k\":\"defeat\",\"txt\":\"Recupera los tequeños: los choros están en la Plaza Bolívar de Chacao|Get the tequeños back: the thugs are at Plaza Bolívar de Chacao\",\"at\":{\"sc\":\"street\",\"x\":470},\"spawn\":[\"choro\",\"choro\",\"malandro\"]},{\"k\":\"collect\",\"item\":\"m_caja\",\"txt\":\"Agarra la caja de tequeños|Grab the tequeño box\"},{\"k\":\"deliver\",\"to\":\"carmen\",\"txt\":\"Llévale la caja a la Sra. Carmen (Arepera La Reina)|Bring the box to Mrs. Carmen (Arepera La Reina)\",\"at\":{\"sc\":\"arepera\"}}],\"end\":[[\"g\",\"¡Ricardo, eres un héroe! Toma: el tequeño legendario.|Ricardo, you're a hero! Take the legendary tequeño.\"],[\"r\",\"¿Contiene queso?|Does it contain cheese?\"],[\"g\",\"Presuntamente.|Allegedly.\"]],\"reward\":{\"weapon\":\"tequeno\",\"ach\":[\"tequeno\",\"patrimonio\"],\"score\":1500}}"
+  },
+  "after": {
+    "id": "arepera",
+    "width": 420,
+    "top": 152,
+    "bot": 206,
+    "exit": 400,
+    "props": [
+      [
+        "table",
+        230,
+        176,
+        null
+      ],
+      [
+        "chair",
+        212,
+        174,
+        null
+      ],
+      [
+        "chair",
+        248,
+        178,
+        null
+      ],
+      [
+        "table",
+        300,
+        190,
+        null
+      ],
+      [
+        "chair",
+        282,
+        188,
+        null
+      ],
+      [
+        "chair",
+        318,
+        192,
+        null
+      ],
+      [
+        "table",
+        360,
+        170,
+        null
+      ],
+      [
+        "chair",
+        342,
+        168,
+        null
+      ],
+      [
+        "chair",
+        378,
+        172,
+        null
+      ],
+      [
+        "box",
+        30,
+        170,
+        "sarten"
+      ]
+    ],
+    "npcs": [
+      [
+        "carmen",
+        130,
+        152,
+        "tequeno",
+        "giver"
+      ],
+      [
+        null,
+        70,
+        152,
+        null,
+        null
+      ],
+      [
+        null,
+        205.2815094569383,
+        162.14981390206395,
+        null,
+        null
+      ],
+      [
+        null,
+        84.51055104763667,
+        168.92030354055092,
+        null,
+        null
+      ],
+      [
+        null,
+        179.53848093356922,
+        171.69970115449576,
+        null,
+        null
+      ],
+      [
+        null,
+        379.7689810952857,
+        190.6601894599305,
+        null,
+        null
+      ]
+    ],
+    "interactions": [
+      [
+        212,
+        174,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        248,
+        178,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        282,
+        188,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        318,
+        192,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        342,
+        168,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        378,
+        172,
+        "Agarrar: Silla plástica"
+      ],
+      [
+        130,
+        152,
+        "Hablar (!)"
+      ],
+      [
+        400,
+        152,
+        "Salir a la calle"
+      ]
+    ],
+    "mission": "{\"t\":\"Operación Tequeño|Operation Tequeño\",\"d\":\"La situación es grave. No quedan pasapalos.|This is serious. We're out of party snacks.\",\"giver\":\"carmen\",\"intro\":[[\"g\",\"¡Ricardo! ¡Unos choros se robaron los tequeños de la fiesta!|Ricardo! Some thugs stole the party tequeños!\"],[\"g\",\"La situación es grave. No quedan pasapalos.|This is serious. No snacks left.\"],[\"r\",\"Tranquila, Sra. Carmen. Las batatas se encargan.|Relax, Mrs. Carmen. The calves will handle it.\"]],\"steps\":[{\"k\":\"defeat\",\"txt\":\"Recupera los tequeños: los choros están en la Plaza Bolívar de Chacao|Get the tequeños back: the thugs are at Plaza Bolívar de Chacao\",\"at\":{\"sc\":\"street\",\"x\":470},\"spawn\":[\"choro\",\"choro\",\"malandro\"]},{\"k\":\"collect\",\"item\":\"m_caja\",\"txt\":\"Agarra la caja de tequeños|Grab the tequeño box\"},{\"k\":\"deliver\",\"to\":\"carmen\",\"txt\":\"Llévale la caja a la Sra. Carmen (Arepera La Reina)|Bring the box to Mrs. Carmen (Arepera La Reina)\",\"at\":{\"sc\":\"arepera\"}}],\"end\":[[\"g\",\"¡Ricardo, eres un héroe! Toma: el tequeño legendario.|Ricardo, you're a hero! Take the legendary tequeño.\"],[\"r\",\"¿Contiene queso?|Does it contain cheese?\"],[\"g\",\"Presuntamente.|Allegedly.\"]],\"reward\":{\"weapon\":\"tequeno\",\"ach\":[\"tequeno\",\"patrimonio\"],\"score\":1500}}"
+  },
+  "picks": [
+    {
+      "x": 400,
+      "y": 152,
+      "selected": [
+        400,
+        152,
+        "Salir a la calle"
+      ]
+    },
+    {
+      "x": 130,
+      "y": 152,
+      "selected": [
+        130,
+        152,
+        "Hablar (!)"
+      ]
+    },
+    {
+      "x": 70,
+      "y": 152,
+      "selected": null
+    },
+    {
+      "x": 212,
+      "y": 174,
+      "selected": [
+        212,
+        174,
+        "Agarrar: Silla plástica"
+      ]
+    },
+    {
+      "x": 248,
+      "y": 178,
+      "selected": [
+        248,
+        178,
+        "Agarrar: Silla plástica"
+      ]
+    },
+    {
+      "x": 282,
+      "y": 188,
+      "selected": [
+        282,
+        188,
+        "Agarrar: Silla plástica"
+      ]
+    },
+    {
+      "x": 318,
+      "y": 192,
+      "selected": [
+        318,
+        192,
+        "Agarrar: Silla plástica"
+      ]
+    },
+    {
+      "x": 342,
+      "y": 168,
+      "selected": [
+        342,
+        168,
+        "Agarrar: Silla plástica"
+      ]
+    },
+    {
+      "x": 378,
+      "y": 172,
+      "selected": [
+        378,
+        172,
+        "Agarrar: Silla plástica"
+      ]
+    }
+  ],
+  "fallbackEqual": true,
+  "otherManifestsUnchanged": true,
+  "loaded": true,
+  "assetKey": "ricardo_exp",
+  "sourceManifestBefore": 149,
+  "camera_checks": {
+    "0": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    },
+    "18": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    },
+    "36": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    }
+  },
+  "page_errors": [],
+  "source_sha256": "58cda35d6036bcb151e54803a54529140d83b2dc7ccff93418620c419b8cc86a",
+  "scene_snapshot_equal": true
+}

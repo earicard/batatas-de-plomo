@@ -1,0 +1,18 @@
+{
+ "backgrounds": {
+  "panaderia": [
+   {
+    "id": "room",
+    "image": "backgrounds/env04_panaderia_room_v1_1.png",
+    "parallax": 1,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "signage": true
+   }
+  ]
+ },
+ "_doc": "P11 adapter of the delivered ENV_04 V1.1 manifest (art unchanged): door revision image replaces V1.0 (archived in ../backgrounds); \"signage\" kept from manifest_p9."
+}

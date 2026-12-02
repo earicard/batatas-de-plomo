@@ -1,0 +1,18 @@
+{
+ "backgrounds": {
+  "arepera": [
+   {
+    "id": "room",
+    "image": "backgrounds/env06_arepera_room.png",
+    "parallax": 1,
+    "x": 0,
+    "y": 0,
+    "density": 2,
+    "repeat": false,
+    "front": false,
+    "signage": true
+   }
+  ]
+ },
+ "_doc": "P11 adapter of the delivered V1.0 manifest (art unchanged): \"signage\": the room art shows the shop sign -> compact location tag (same as ENV_04/05). Base validation only; V1.1 is the active room."
+}

@@ -1,0 +1,59 @@
+{
+  "scene": "arepera",
+  "source_zip": "ENV_06_Arepera_La_Reina_Production_V1_0.zip",
+  "source_sha256": "caaafba34b02f4d9a3c8ddaf0d0c39af6df93a9c6235860d755edbbebeef74ed",
+  "new_sha256": "40b8e3dc40d4e5c8cd8cae2458a28ef405789b694b2800c7c323d23a2605e9de",
+  "old_bytes": 674489,
+  "new_bytes": 679424,
+  "dimensions": [
+    840,
+    432
+  ],
+  "door_frame_sheet": [
+    764,
+    140,
+    836,
+    292
+  ],
+  "sign_sheet": [
+    771,
+    113,
+    829,
+    135
+  ],
+  "center_game": 400,
+  "threshold_art_game": 146,
+  "interaction_y": 152,
+  "walkable_feet": [
+    152,
+    206
+  ],
+  "door_frame_game": [
+    36,
+    76
+  ],
+  "changed_bbox": [
+    764,
+    113,
+    836,
+    292
+  ],
+  "unchanged_outside_two_rectangles": true,
+  "unchanged_floor_y292_onward": true,
+  "character_sprite_heights_sheet": [
+    134,
+    94
+  ],
+  "camera_crops": [
+    0,
+    18,
+    36
+  ],
+  "manifest_only_image_changed": true,
+  "runtime": {
+    "camera_matches": 3,
+    "interactables_preserved": 8,
+    "exit_selection_pass": true,
+    "page_errors": 0
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "status": "experimental candidate; static asset and engine-source checks only",
+  "source_engine": "BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_6.html",
+  "engine_sha256": "58cda35d6036bcb151e54803a54529140d83b2dc7ccff93418620c419b8cc86a",
+  "engine_attack": {
+    "key": "cross",
+    "pose": "punch2",
+    "duration_ms": 240,
+    "active_window_ms": [
+      50,
+      130
+    ],
+    "range_logical": [
+      2,
+      28
+    ],
+    "damage": 12,
+    "chain": "slap",
+    "chain_threshold": 0.12
+  },
+  "intake_guide": "BDP_Preview9_Incremental_Art_Handoff_V1.zip/HQ_IMPORT_NOTES.md; preserve baseline, independent integration, B2/B3 pending",
+  "canonical_a1_guard_byte_identical": true,
+  "contact": {
+    "frame": 3,
+    "sequence_position_zero_based": 2,
+    "rightmost_x": 150,
+    "tip_y_range": [
+      85,
+      88
+    ],
+    "outer_4_column_centroid_y": 86.21428571428571,
+    "height_above_anchor_logical": 36.892857142857146,
+    "previous_height_logical": 52.30232558139535,
+    "reach_source_px": 70,
+    "reach_logical_px": 35.0,
+    "original_reach_unchanged": true,
+    "target_height_logical": [
+      34,
+      39
+    ],
+    "preferred_height_logical": [
+      36,
+      38
+    ],
+    "tip_span_height_logical": [
+      36.0,
+      37.5
+    ],
+    "mirror_tip_interval_logical_right": [
+      35.0,
+      35.5
+    ],
+    "mirror_tip_interval_logical_left": [
+      -35.5,
+      -35.0
+    ],
+    "verified_active_window_ms": [
+      50,
+      130
+    ]
+  },
+  "frame_checks": [
+    {
+      "frame": 1,
+      "bbox": [
+        36,
+        26,
+        133,
+        160
+      ],
+      "palette_ok": true,
+      "binary_alpha_ok": true,
+      "canonical_rows_120_167": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 0
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        30,
+        27,
+        133,
+        160
+      ],
+      "palette_ok": true,
+      "binary_alpha_ok": true,
+      "canonical_rows_120_167": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 5361
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        36,
+        27,
+        151,
+        160
+      ],
+      "palette_ok": true,
+      "binary_alpha_ok": true,
+      "canonical_rows_120_167": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 5231
+    },
+    {
+      "frame": 4,
+      "bbox": [
+        36,
+        27,
+        133,
+        160
+      ],
+      "palette_ok": true,
+      "binary_alpha_ok": true,
+      "canonical_rows_120_167": true,
+      "ground_last_opaque_row": 159,
+      "changed_pixels_vs_guard": 5125
+    }
+  ],
+  "timing_ms": [
+    25,
+    25,
+    80,
+    55,
+    55
+  ],
+  "gif_preview_ms": [
+    20,
+    30,
+    80,
+    50,
+    60
+  ],
+  "gif_checks": {
+    "1": {
+      "decoded_ms": [
+        20,
+        30,
+        80,
+        50,
+        60
+      ],
+      "pixels_exact": true
+    },
+    "4": {
+      "decoded_ms": [
+        20,
+        30,
+        80,
+        50,
+        60
+      ],
+      "pixels_exact": true
+    }
+  },
+  "limitations": [
+    "Original cross illustrations retained; lowered striking arm via tapered column shift. Downward diagonal and localized muscle texture stretching remain.",
+    "Upper-body rotated artwork retains original pose-specific face and shading variation. Rows 100\u2013119 resampled horizontally to meet canonical calves and boots at row 120; denim seam variation possible.",
+    "Nominal engine range 28 logical px; original 35 logical px visual reach preserved, actual enemy overlap requires gameplay review.",
+    "GIF timings rounded to centiseconds; contact interval and total unchanged.",
+    "Static contact mockups not runtime. P8/P9 executable unavailable, official validator not supplied."
+  ]
+}

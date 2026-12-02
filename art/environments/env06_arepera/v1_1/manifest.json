@@ -1,0 +1,16 @@
+{
+  "backgrounds": {
+    "arepera": [
+      {
+        "id": "room",
+        "image": "backgrounds/env06_arepera_room_v1_1.png",
+        "parallax": 1,
+        "x": 0,
+        "y": 0,
+        "density": 2,
+        "repeat": false,
+        "front": false
+      }
+    ]
+  }
+}

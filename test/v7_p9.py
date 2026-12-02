@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         pg = b.new_page(viewport={'width': size[0], 'height': size[1]}); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
         pg.goto('file://' + R + path); pg.wait_for_function("window.__G && __G.mode==='title'"); pg.evaluate("localStorage.removeItem('batatas_plomo_v1_v7preview')"); return pg
     # ---------- 1. cinema asset paths: P8 (baseline), P9, P9 native
-    for path in ('dist/preview_v7_arcade_p10_1.html', 'dist/preview_v7_arcade_p10_1_native.html'):
+    for path in ('dist/preview_v7_arcade_p11.html', 'dist/preview_v7_arcade_p11_native.html'):
         pg = boot(path); ev = pg.evaluate
         res = ev(CINE_KEYS); miss = [k for k, okk in res if not okk]
         ok(len(res) >= 13 and not miss, f'{os.path.basename(path)}: all {len(res)} intro backgrounds / line backgrounds / speaker portraits resolve under the engine keys (missing {miss})')
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     pg = boot('dist/preview_v7_arcade_p8.html'); res = pg.evaluate(CINE_KEYS) if pg.evaluate("!!__B.cineData") else None
     REP['p8_note'] = 'P8 lacks the cineData hook; its keys were verified by test/v7_p8.py (portraits + V1.1 reveals drawn) and v7_p7.py (all intro beats)'; pg.close()
     # ---------- 2. location banners + npcSheets on P9
-    pg = boot('dist/preview_v7_arcade_p10_1.html'); ev = pg.evaluate; kb = pg.keyboard
+    pg = boot('dist/preview_v7_arcade_p11.html'); ev = pg.evaluate; kb = pg.keyboard
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.2)
     for _ in range(6):
         if ev("__G.mode") == 'play': break
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     def banner(scene, x):
         ev(f"__B.enterScene('{scene}', {x})"); time.sleep(0.15); ev("__G.ann=null"); time.sleep(0.35); pg.screenshot(path=f'{OUT}/banner_{scene}.png')
         return ev("[__G.distName, __G.distT>0, (__B.AM().backgrounds['%s']||[]).some(L=>L.id==='room'&&L.signage)]" % scene)
-    for scene, signed in (('panaderia', True), ('gym', True), ('tasca', False), ('arepera', False), ('metro', False)):
+    for scene, signed in (('panaderia', True), ('gym', True), ('tasca', False), ('arepera', ev("(__B.AM().backgrounds.arepera||[]).some(L=>L.id==='room')")), ('metro', False)):   # arepera: illustrated with its painted sign since P11 (ENV_06), procedural before
         n, on, sg = banner(scene, 100); ok(on and n and sg == signed, f'{scene}: location notification "{n}" shown, {"compact tag (painted sign)" if signed else "large banner"}')
         hud = ev("__G.sc.name"); ok(bool(hud), f'  {scene}: HUD keeps the location name ({hud})')
     ev("__B.enterScene('street', 1300)"); time.sleep(0.4); ev("__G.p.x=1300; __G.curDist=null"); time.sleep(0.4); pg.screenshot(path=f'{OUT}/banner_street_district.png')
@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     ok(k0 in ('civ_staff', 'civ_panadero_v7') and k1 == 'choro_v7', f'npcSheets: a named NPC takes a mapped sheet as data ({k0} -> {k1} with a test mapping), removed afterwards')
     ok(ev("__G.p.hp === Infinity"), 'Ricardo hp Infinity'); pg.close()
     # ---------- 3. native build: region stacks inside their spans only
-    pg = boot('dist/preview_v7_arcade_p10_1_native.html'); ev = pg.evaluate; kb = pg.keyboard
+    pg = boot('dist/preview_v7_arcade_p11_native.html'); ev = pg.evaluate; kb = pg.keyboard
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.2)
     for _ in range(6):
         if ev("__G.mode") == 'play': break

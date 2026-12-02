@@ -1,0 +1,53 @@
+{
+  "scene": "arepera",
+  "source_sha256": "58cda35d6036bcb151e54803a54529140d83b2dc7ccff93418620c419b8cc86a",
+  "master_dimensions": [
+    840,
+    432
+  ],
+  "png_bytes": 674489,
+  "budget_bytes": 1000000,
+  "raw_camera_exact": [
+    true,
+    true,
+    true
+  ],
+  "overlap_exact": [
+    true,
+    true,
+    true
+  ],
+  "renderer_camera_checks": {
+    "0": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    },
+    "18": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    },
+    "36": {
+      "size": [
+        768,
+        432
+      ],
+      "pixel_equal": true
+    }
+  },
+  "scene_snapshot_equal": true,
+  "props": 10,
+  "npcs": 6,
+  "interactions": 8,
+  "exact_target_count": 8,
+  "noninteractive_staff_target": null,
+  "fallback_equal": true,
+  "other_manifests_unchanged": true,
+  "browser_errors": [],
+  "target_build_regression": "pending"
+}
