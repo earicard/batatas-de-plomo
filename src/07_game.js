@@ -609,6 +609,11 @@ function trafficExtra(c) {
 }
 // parked vehicles from data (manifest parked = [{ scene, kind, x, y, dir, col }]), depth-sorted with the actors
 function parkedList(sc) { return ((AM().parked) || []).filter(v => v.scene === sc.id && vehicleSheet(v.kind, v.col)); }
+// ambient resting dogs (manifest "dogs": [{scene, x, y, dir, key}]): presentation only — no entity, no AI, no hitbox, no sound; skipped without the sheet
+// (keys ending in _v7 only while V7 art is active). Plays rest (fallback stand / idle), depth-sorted with the actors.
+function restDogList(sc) { const C = AM().characters || {}; return ((AM().dogs) || []).filter(v => v.scene === sc.id && C[v.key] && (!/_v7$/.test(v.key) || G.artKey)); }
+function drawRestDog(v, i) { const x = Math.round(v.x - G.camX); if (x < -60 || x > W + 60) return; const d = sheetFor(v.key); if (!d) return; const name = ['rest', 'stand', 'idle'].find(n => d.anims[n]); if (!name) return;
+  drawShadow(x, v.y, 0, 9); const f = animFrame(d, name, G.t + (i || 0) * 0.53, null); v._an = name; v._drawn = G.t; drawSheetFrame(g, d, f, x, v.y, v.dir || 1, false); }
 function drawParked(v) { const x = v.x - G.camX; if (x < -80 || x > W + 80) return; if (v.kind === 'moto') drawMoto(g, x, v.y, v.dir || 1, v.col || '#c02020', 0, 0); else drawCar(g, x, v.y, v.dir || 1, v.col, v.kind, 0); }
 function drawWeather(sc) {
   // at night the rain is drawn over the already-tinted frame, so its colours carry the same night tint (identical result to tinting after)
@@ -728,9 +733,9 @@ function renderPlay() {
   for (const b of sc.birds) if (b.st !== 'gone') { const x = b.x - G.camX; if (x > -10 && x < W + 10) { drawBird(g, x, b.y - b.z, G.t, 'paloma'); if (b.st === 'brave') { P(g, x - 4, b.y - 7, 9, 5, '#9a9aa8'); drawText(g, '¡RRRÚ!', x, b.y - 20, '#fff', { align: 'c', ol: '#000' }); } } }
   for (const m of sc.motos) drawMoto(g, m.x - G.camX, m.y, m.dir, m.col, 0, 0);
   for (const ct of sc.carts) { if (ct.car) { drawCar(g, ct.x - G.camX, ct.y + 2, 1, ct.car, 'car', ct.x); continue; } g.save(); g.translate(Math.round(ct.x - G.camX), Math.round(ct.y)); PROPS.cart.draw(g); g.restore(); }
-  const list = []; for (const e of sc.ents) list.push(['e', e.y, e]); list.push(['e', G.p.y + 0.1, G.p]); for (const pr of sc.props) list.push(['p', pr.y, pr]); for (const v of parkedList(sc)) list.push(['v', v.y, v]); for (const pk of sc.picks) list.push(['k', pk.y - 0.5, pk]);
+  const list = []; for (const e of sc.ents) list.push(['e', e.y, e]); list.push(['e', G.p.y + 0.1, G.p]); for (const pr of sc.props) list.push(['p', pr.y, pr]); for (const v of parkedList(sc)) list.push(['v', v.y, v]); restDogList(sc).forEach((v, i) => list.push(['d', v.y, v, i])); for (const pk of sc.picks) list.push(['k', pk.y - 0.5, pk]);
   list.sort((a, b) => a[1] - b[1]);
-  for (const [k, , o] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : k === 'v' ? drawParked(o) : drawPick(o);
+  for (const [k, , o, i] of list) k === 'e' ? drawEntity(o) : k === 'p' ? drawProp(o) : k === 'v' ? drawParked(o) : k === 'd' ? drawRestDog(o, i) : drawPick(o);
   for (const pj of sc.proj) { const x = pj.x - G.camX, y = pj.y - pj.z; drawShadow(x, pj.y, pj.z, 4); drawWeapon(g, pj.id, x - 6, y, G.t * 20); }
   drawParts(); if (G.impact) drawImpact(G.impact); drawExtraLayers(sc.id, true); drawRoadFront(sc);
   } finally { if (layered) endNightForeground(nt); }
@@ -945,7 +950,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { interactables, restDogList, exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

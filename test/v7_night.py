@@ -8,7 +8,7 @@ and P9.1 native. argv: none."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_night_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = {'production (procedural)': 'dist/index.html', 'P10 compat': 'dist/preview_v7_arcade_p10.html', 'P10 native': 'dist/preview_v7_arcade_p10_native.html'}
+BUILDS = {'production (procedural)': 'dist/index.html', 'P10.1 compat': 'dist/preview_v7_arcade_p10_1.html', 'P10.1 native': 'dist/preview_v7_arcade_p10_1_native.html'}
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)

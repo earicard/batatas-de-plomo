@@ -7,7 +7,12 @@
 ## Where dogs are used today
 - **Current use:** dogs exist only as **companions on a leash**. A señora strolling on Av. Miranda is generated with a dog that follows a short distance ahead of her (`e.dog`, follow position `e.dogX`).
 - **No AI:** the dog has no behaviour of its own. It mirrors its owner: walking while she walks, standing while she pauses.
-- **Later:** loose dogs resting by a kiosk or in Plaza Altamira will use the same sheet with a fixed position. That placement data will be added after the art is approved.
+- **Resting dogs (Preview 10.1, experimental):** loose dogs use the same sheet at fixed positions given as data. Manifest:
+  `"dogs": [{"scene", "x", "y", "dir", "key"}]`. Each plays `rest`, falling back to `stand`, then `idle`. It is depth-sorted, has a contact shadow, and has no AI, hitbox, sound or interaction. It is skipped when the sheet is missing or V4 art is active.
+  - Placement rules: at least 40 px from doors and interaction spots, at least 25 px from props, at least 60 px from exits, and inside the walk band.
+  - Current placements: `art/dogs/dog_batch_a_v1/ambient_resting_dogs_v1.json`.
+  - A sheet without `rest` still works, but a standing dog that never moves looks odd: deliver `rest`.
+- **Validator:** `python3 tools/pipeline/support_sheet.py --manifest <manifest>` checks dog sheets: cell grid, binary alpha, edge contact, ≤ 24 colours, stand / walk / rest, head top 18–22 game px, walk `speed`, variants.
 
 ## Sheet format
 

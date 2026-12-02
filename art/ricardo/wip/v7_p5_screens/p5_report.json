@@ -9,12 +9,12 @@
   "kick": "v7",
   "cross": "v7",
   "slap": "v7",
+  "roundhouse": "v7",
+  "jumpkick": "v7",
+  "uppercut": "v7",
   "relaxed": "v7",
   "to_relaxed": "v7",
   "to_fight": "v7",
-  "uppercut": "provisional",
-  "roundhouse": "provisional",
-  "jumpkick": "provisional",
   "mandarria": "provisional",
   "pechazo": "provisional",
   "barrigazo": "provisional",
@@ -91,27 +91,25 @@
   },
   "round": {
    "anim": "roundhouse",
-   "status": "PROVISIONAL",
+   "status": "V7",
    "frames_seen": [
-    30,
-    31,
-    32,
-    33,
-    34,
-    35
+    45,
+    46,
+    47,
+    48
    ],
-   "note": "kick chain finisher: reuses the V7 front kick (straight, not a turning roundhouse)"
+   "note": ""
   },
   "upper": {
    "anim": "uppercut",
-   "status": "PROVISIONAL",
+   "status": "V7",
    "frames_seen": [
-    19,
-    22,
-    40,
-    41
+    52,
+    53,
+    54,
+    55
    ],
-   "note": "El Mollejazo: crouch dip (land 1) then rising take-off pose (jump 2); no upward fist"
+   "note": ""
   },
   "mandarria": {
    "anim": "mandarria",
@@ -126,11 +124,13 @@
   },
   "jkick": {
    "anim": "jumpkick",
-   "status": "PROVISIONAL",
+   "status": "V7",
    "frames_seen": [
-    33
+    49,
+    50,
+    51
    ],
-   "note": "flying kick: front-kick contact pose held in the air (the engine lifts Ricardo); support leg hangs straight"
+   "note": ""
   },
   "charge": {
    "anim": "pechazo",

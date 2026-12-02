@@ -1,0 +1,45 @@
+{
+ "note": "Ambient resting dogs, experimental (HQ approved both coats for experimental use 2026-12-01). Data only: presentation, no AI / hitbox / sound. Merged with preview.py --ambient.",
+ "dogs": [
+  {
+   "scene": "street",
+   "x": 470,
+   "y": 150,
+   "dir": -1,
+   "key": "dog_v7",
+   "note": "Chacao, beside the domino table"
+  },
+  {
+   "scene": "street",
+   "x": 2368,
+   "y": 152,
+   "dir": -1,
+   "key": "dog_b_v7",
+   "note": "Av. Miranda, beside the kiosk (clear of the billboard spot 2324)"
+  },
+  {
+   "scene": "street",
+   "x": 3010,
+   "y": 150,
+   "dir": 1,
+   "key": "dog_v7",
+   "note": "Plaza Altamira, between the planter (2950) and the fountain spot (3070)"
+  },
+  {
+   "scene": "street",
+   "x": 3540,
+   "y": 150,
+   "dir": -1,
+   "key": "dog_b_v7",
+   "note": "outside Panaderia La Flor (door 3466 + 74)"
+  },
+  {
+   "scene": "castellana",
+   "x": 900,
+   "y": 150,
+   "dir": 1,
+   "key": "dog_v7",
+   "note": "La Castellana sidewalk between the planters"
+  }
+ ]
+}

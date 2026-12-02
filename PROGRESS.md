@@ -2,6 +2,9 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## Preview 10.1: ambient resting dogs (experimental, 2026-12-01; production unchanged)
+- HQ approved both dog coats for experimental use. Five resting dogs are drawn from data (manifest `dogs`; presentation only). Two placements were moved off interaction spots after testing. `test/v7_p10_1.py` 84/84 on both builds; NIGHT-001 214/214; full regression on P10.1 + production. Jab/Cross Rev 2, the Arepera and the revised doors are not received yet. Review `art/ricardo/wip/v7_p10_1_REVIEW.md`.
+
 ## V7 Arcade Transformation Preview 10 "Caracas Viva" (experimental, 2026-12-01; production unchanged)
 - Data-driven vehicle sprites with procedural fallback (cars, jeeps, por puestos, motos, bikes; distance-driven wheels, colour variants, `drive_left`, lamp cells after the NIGHT-001 composite, `parked`, experimental `traffic.extra`) + contract `art/ART_SPEC_VEHICLES_V7.md` + validator `tools/pipeline/vehicle_sheet.py`; traffic unchanged without data.
 - NPC_01 El Panadero (named NPC via npcSheets, 7 states); DOG_BATCH_A `dog_v7` / `dog_b_v7` on the owner-follow path with distance-driven gait; resting placements proposed (not active); ¡Contra la pantalla! dog art contract only.
