@@ -3,7 +3,7 @@ every sequence position, V4 vs V7 at contact, side-by-side sheets, and a lab vid
 import time, os, sys
 from playwright.sync_api import sync_playwright
 NAME = sys.argv[1] if len(sys.argv) > 1 else 'v7_arcade_p1'
-OUT = f'/home/claude/batatas/art/ricardo/wip/{NAME}_screens'; VID = '/tmp/v7jab_lab_vid'
+from _harness import evidence; OUT = evidence(f'{NAME}_screens'); VID = '/tmp/v7jab_lab_vid'
 os.makedirs(OUT, exist_ok=True); os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 MARKS = {}

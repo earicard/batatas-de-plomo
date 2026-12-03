@@ -10,7 +10,15 @@
 """
 import os, re, sys
 
-R = '/home/claude/batatas/'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'   # repository root (was the cloud path /home/claude/batatas/)
+
+
+def evidence(name):
+    """Folder for generated screenshots / reports. Never the archived art/ folders:
+    BDP_EVIDENCE (set per suite by run_regression.py, under <out>/evidence/) or, run standalone,
+    test/reports/evidence/<name>. Both are ignored by Git."""
+    d = os.environ.get('BDP_EVIDENCE') or os.path.join(R, 'test', 'reports', 'evidence', name)
+    os.makedirs(d, exist_ok=True); return d
 
 
 def build(default):

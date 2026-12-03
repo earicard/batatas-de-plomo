@@ -7,7 +7,7 @@ import time, os, sys, json
 import numpy as np
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p10_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p10_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p10.html', 'dist/preview_v7_arcade_p10_native.html']
 errs, fails, REP = [], [], {}
 def ok(c, m):

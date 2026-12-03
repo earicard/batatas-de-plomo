@@ -1,0 +1,216 @@
+{
+  "status": "CANDIDATE_NOT_ENGINE_MANIFEST",
+  "no_runtime_import": true,
+  "props": {
+    "trash": {
+      "visual_footprint_game_px": [
+        14,
+        18
+      ],
+      "existing_collision_half_width_reference": 8,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact",
+        "damaged"
+      ],
+      "source_bbox": [
+        109,
+        27,
+        457,
+        497
+      ]
+    },
+    "box": {
+      "visual_footprint_game_px": [
+        14,
+        13
+      ],
+      "existing_collision_half_width_reference": 8,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact",
+        "damaged"
+      ],
+      "source_bbox": [
+        566,
+        149,
+        926,
+        471
+      ]
+    },
+    "chair": {
+      "visual_footprint_game_px": [
+        12,
+        18
+      ],
+      "existing_collision_half_width_reference": 6,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact"
+      ],
+      "source_bbox": [
+        1058,
+        27,
+        1430,
+        508
+      ]
+    },
+    "table": {
+      "visual_footprint_game_px": [
+        26,
+        14
+      ],
+      "existing_collision_half_width_reference": 12,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact",
+        "damaged"
+      ],
+      "source_bbox": [
+        65,
+        578,
+        478,
+        996
+      ]
+    },
+    "barrel": {
+      "visual_footprint_game_px": [
+        12,
+        15
+      ],
+      "existing_collision_half_width_reference": 7,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact"
+      ],
+      "source_bbox": [
+        599,
+        539,
+        879,
+        981
+      ]
+    },
+    "domino": {
+      "visual_footprint_game_px": [
+        26,
+        14
+      ],
+      "existing_collision_half_width_reference": 12,
+      "candidate_cell_px": [
+        80,
+        80
+      ],
+      "candidate_anchor_px": [
+        40,
+        72
+      ],
+      "density": 2,
+      "states": [
+        "intact"
+      ],
+      "source_bbox": [
+        969,
+        566,
+        1488,
+        992
+      ]
+    }
+  },
+  "atlas": "art/props_candidate_atlas.png",
+  "frames": {
+    "trash_intact": [
+      0,
+      0,
+      80,
+      80
+    ],
+    "trash_damaged": [
+      80,
+      0,
+      80,
+      80
+    ],
+    "box_intact": [
+      160,
+      0,
+      80,
+      80
+    ],
+    "box_damaged": [
+      0,
+      80,
+      80,
+      80
+    ],
+    "chair_intact": [
+      80,
+      80,
+      80,
+      80
+    ],
+    "table_intact": [
+      160,
+      80,
+      80,
+      80
+    ],
+    "table_damaged": [
+      0,
+      160,
+      80,
+      80
+    ],
+    "barrel_intact": [
+      80,
+      160,
+      80,
+      80
+    ],
+    "domino_intact": [
+      160,
+      160,
+      80,
+      80
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 side by side vs V4, matched timing at 1x / 0.25x, every cell, landing cells 2 vs 5 at game size. Video -> GIFs."""
 import time, os
 from playwright.sync_api import sync_playwright
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_a5_screens'; VID = '/tmp/v7run_lab_vid'
+from _harness import evidence; OUT = evidence('v7_a5_screens'); VID = '/tmp/v7run_lab_vid'
 os.makedirs(OUT, exist_ok=True); os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 M = {}

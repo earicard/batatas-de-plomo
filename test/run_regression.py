@@ -8,7 +8,8 @@
 - Every suite's own exit code decides PASS / FAIL (suites exit 1 on any failed check or page error, see _harness.finish).
 - A suite that fails in the grouped run is rerun once in isolation: FAIL (fails again) or FLAKY (passes alone).
   Both results are reported; nothing is hidden.
-- Output: <out>/summary.json, <out>/summary.md, <out>/logs/<suite>[.isolated].log, plus build hashes.
+- Output: <out>/summary.json, <out>/summary.md, <out>/logs/<suite>[.isolated].log, <out>/evidence/<suite>[.isolated]/ (screenshots), plus build hashes.
+  Default <out> = test/reports/runs/P<version> (ignored by Git); archived evidence under art/ is never written.
 """
 import argparse, concurrent.futures as cf, hashlib, json, os, subprocess, sys, time
 
@@ -29,6 +30,7 @@ def suites(build, native):
     pv = {'BDP_BUILD': C, 'BDP_BUILD_NATIVE': N}
     S = [
         ('v7_night', ['test/v7_night.py'], pv),                       # NIGHT-001 (mandatory): production + compat + native
+        ('v7_p13', ['test/v7_p13.py', C], {}),                       # Preview 13 art milestone route (props / weapon / Abuelito / Rev3 dogs)
         ('v7_p12', ['test/v7_p12.py', C, N], {}),
         ('v7_p11', ['test/v7_p11.py', C, N], {}),
         ('v7_p10_1', ['test/v7_p10_1.py', C, N], {}),                # resting dogs
@@ -64,6 +66,7 @@ def suites(build, native):
 
 def run1(name, argv, env, logdir, tag, timeout):
     e = dict(os.environ); e.update(env); t0 = time.time(); log = os.path.join(logdir, name + tag + '.log')
+    e['BDP_EVIDENCE'] = os.path.join(os.path.dirname(logdir), 'evidence', name + tag)   # screenshots of this suite run only
     with open(log, 'w') as f:
         try:
             r = subprocess.run([sys.executable] + argv, cwd=R, env=e, stdout=f, stderr=subprocess.STDOUT, timeout=timeout); code = r.returncode
@@ -80,7 +83,7 @@ def main():
     a = ap.parse_args()
     native = a.native or (a.build.replace('.html', '_Native_Parallax.html') if 'releases/' in a.build else a.build.replace('.html', '_native.html'))
     sys.path.insert(0, os.path.join(R, 'test')); from _harness import version
-    out = os.path.join(R, a.out or f'test/reports/P{version(a.build)}'); logs = os.path.join(out, 'logs'); os.makedirs(logs, exist_ok=True)
+    out = os.path.join(R, a.out or f'test/reports/runs/P{version(a.build)}'); logs = os.path.join(out, 'logs'); os.makedirs(logs, exist_ok=True)
     S = suites(a.build, native)
     if a.only: keep = set(a.only.split(',')); S = [s for s in S if s[0] in keep]
     res = {}

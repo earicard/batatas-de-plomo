@@ -1,12 +1,12 @@
 import time, sys
 from playwright.sync_api import sync_playwright
-from _harness import url, build, finish
+from _harness import url, build, finish, evidence
 fails = []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
 URL=url('dist/index.html')
-out='/home/claude/batatas/test/shots'; errs=[]
+out=evidence('shots'); errs=[]
 def no_call(pg):   # dismiss a mayor phone call cutscene (v4) so scripted steps are not swallowed by it
     if pg.evaluate("__G.mode==='cine'"): pg.evaluate("__B.endCinema(true)"); time.sleep(0.2)
 def skip(pg, n=16):

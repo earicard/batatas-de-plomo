@@ -1,0 +1,116 @@
+{
+  "official_validator": null,
+  "runtime_test": false,
+  "cells": [
+    {
+      "cell": "trash_intact",
+      "bbox": [
+        26,
+        36,
+        54,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 46
+    },
+    {
+      "cell": "trash_damaged",
+      "bbox": [
+        26,
+        36,
+        54,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    },
+    {
+      "cell": "box_intact",
+      "bbox": [
+        26,
+        46,
+        54,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    },
+    {
+      "cell": "box_damaged",
+      "bbox": [
+        26,
+        46,
+        54,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 48
+    },
+    {
+      "cell": "chair_intact",
+      "bbox": [
+        28,
+        36,
+        52,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    },
+    {
+      "cell": "table_intact",
+      "bbox": [
+        14,
+        44,
+        66,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    },
+    {
+      "cell": "table_damaged",
+      "bbox": [
+        14,
+        44,
+        66,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 48
+    },
+    {
+      "cell": "barrel_intact",
+      "bbox": [
+        28,
+        42,
+        52,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    },
+    {
+      "cell": "domino_intact",
+      "bbox": [
+        14,
+        44,
+        66,
+        72
+      ],
+      "binary_alpha": true,
+      "bottom_exclusive": 72,
+      "opaque_colors": 47
+    }
+  ],
+  "atlas_exact_crop": true,
+  "damage_alpha_invariant": true
+}

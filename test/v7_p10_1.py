@@ -6,7 +6,7 @@ fallback (no sheet / V4 art) draws nothing, motorcycle / bicycle traffic still o
 import time, os, sys, json
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p10_1_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p10_1_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p10_1.html', 'dist/preview_v7_arcade_p10_1_native.html']
 errs, fails, REP = [], [], {}
 def ok(c, m):
@@ -83,7 +83,8 @@ with sync_playwright() as pw:
         # fallback: V4 art (F2 / artKey off) or no sheet -> nothing drawn, no error
         ev("window.__AK=__G.artKey; __G.artKey=null"); ok(ev("__B.restDogList(__G.sc).length") == 0, f'{tag}: V4 art -> no resting dogs'); ev("__G.artKey=window.__AK")
         ev("window.__C=__B.AM().characters.dog_v7; delete __B.AM().characters.dog_v7"); ev("__B.enterScene('street', 3050)"); time.sleep(0.5)
-        ok(ev("__B.restDogList(__G.sc).map(v=>v.key)") == ['dog_b_v7', 'dog_b_v7'], f'{tag}: missing sheet -> those placements skipped')
+        want = ev("(__B.AM().dogs||[]).filter(v=>v.scene==='street' && v.key!=='dog_v7').map(v=>v.key)")   # the build's own placements minus the removed sheet (P10.1-P12: 2 x dog_b_v7; P13 Rev3 mapping: dog_b / dog_e / dog_d)
+        ok(ev("__B.restDogList(__G.sc).map(v=>v.key)") == want and 'dog_v7' not in want, f'{tag}: missing sheet -> those placements skipped ({want})')
         ev("__B.AM().characters.dog_v7=window.__C")
         ok(ev("__G.p.hp===Infinity"), f'{tag}: hp Infinity')
         pg.close()

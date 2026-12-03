@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     ok(ev("__B.portraitKey('alcalde')") == 'alcalde', 'speaker portraits by id (portraits.alcalde)')
     kb.press('Enter'); time.sleep(0.5); kb.press('Enter'); time.sleep(1.5); kb.press('Escape'); time.sleep(0.6)
     ev("__B.mayorCall()"); time.sleep(3.5)
-    pg.screenshot(path='/home/claude/batatas/art/ricardo/wip/v7_scale_screens/support_plumbing_mayor_portrait.png')
+    from _harness import evidence; pg.screenshot(path=evidence('v7_scale_screens') + '/support_plumbing_mayor_portrait.png')
     ok(ev("__G.mode") in ('cine', 'play'), f'mayor call with a manifest portrait renders ({ev("__G.mode")})')
     for _ in range(12):
         if ev("__G.mode") == 'cine': kb.press('Escape'); time.sleep(0.5)

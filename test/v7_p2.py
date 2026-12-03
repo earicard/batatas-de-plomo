@@ -11,7 +11,7 @@ errs, fails = [], []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-PREV = h_url('dist/preview_v7_arcade_p4.html'); PROD = 'file:///home/claude/batatas/dist/index.html'
+PREV = h_url('dist/preview_v7_arcade_p4.html'); from _harness import R; PROD = 'file://' + R + 'dist/index.html'
 VID = '/tmp/v7p2_vid'; os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 with sync_playwright() as pw:

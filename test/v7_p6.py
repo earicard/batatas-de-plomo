@@ -7,7 +7,7 @@ import time, os, json
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p6_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p6_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 URL = 'file://' + R + 'dist/preview_v7_arcade_p6.html'; P5 = 'file://' + R + 'dist/preview_v7_arcade_p5.html'
 ART = np.array(Image.open(R + 'art/environments/env01_plaza_altamira/handoff_v1_1/backgrounds/env01_flat_compat.png').convert('RGB')).astype(int)
 errs, fails, REP = [], [], {}

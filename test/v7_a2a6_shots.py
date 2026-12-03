@@ -1,7 +1,7 @@
 """Lab captures for A2 relaxed + A6 jump/land (dist/preview_v7_arcade_p4.html#lab): every cell, V4 vs V7, lab sequences."""
 import time, os
 from playwright.sync_api import sync_playwright
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_a2a6_screens'; VID = '/tmp/v7a2a6_lab_vid'; os.makedirs(OUT, exist_ok=True); os.makedirs(VID, exist_ok=True)
+from _harness import evidence; OUT = evidence('v7_a2a6_screens'); VID = '/tmp/v7a2a6_lab_vid'; os.makedirs(OUT, exist_ok=True); os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 M = {}
 with sync_playwright() as pw:

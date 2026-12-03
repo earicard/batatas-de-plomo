@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from _harness import finish
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v12_scale_eval'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v12_scale_eval')   # generated evidence: ignored run folder, never the archived art/ folders
 REF = 'dist/preview_v7_arcade_p12_prep.html'
 EVAL = {'125': 1.25, '135': 1.35, '150': 1.5}
 errs, fails, REP = [], [], {}

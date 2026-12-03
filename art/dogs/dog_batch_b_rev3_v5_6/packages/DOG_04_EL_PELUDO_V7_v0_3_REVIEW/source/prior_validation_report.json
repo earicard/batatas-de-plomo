@@ -1,0 +1,227 @@
+{
+  "asset": "DOG_04_EL_PELUDO",
+  "concept_id": "DOG_04",
+  "key_proposed": "dog_d_v7",
+  "status": "ANIMATION_COMPLETE_REVIEW_CANDIDATE",
+  "source_note": "New illustrated correction: dark shaggy charcoal with tan beard, chest and dark collar.",
+  "source_mode": "new_illustrated_pose_grid",
+  "prior_zip_sha256": "fe2c64f1ddcb5a3b38ffae9d55113d2b1bb46d29f4b079962f4b3f4568a58e6d",
+  "checks": {
+    "manifest_image_resolves": true,
+    "atlas_size": [
+      448,
+      144
+    ],
+    "cell_size": [
+      112,
+      72
+    ],
+    "density": 2,
+    "anchor": [
+      56,
+      64
+    ],
+    "facing": 1,
+    "binary_alpha": true,
+    "ground_and_edges": true,
+    "distinct_cells": 8,
+    "palette_count": 24,
+    "stand_walk_head_top_proxy_in_18_22": true,
+    "stand_walk_rest_counts": [
+      2,
+      4,
+      2
+    ],
+    "atlas_roundtrip": true,
+    "official_validator": "BLOCKED_MISSING_SCALE_JSON",
+    "runtime": "NOT_RUN",
+    "gait": "REVIEW_REQUIRED",
+    "shoulder_and_nose_to_tail_base": "VISUAL_ESTIMATE_NOT_CERTIFIED",
+    "identity": "HQ_REVIEW_REQUIRED",
+    "no_baked_effects": "SOURCE_VISUAL_REVIEW"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "file": "stand_00.png",
+      "bbox": [
+        26,
+        22,
+        98,
+        64
+      ],
+      "head_top_proxy_game_px": 21.0,
+      "ground_contact_x_centers_sheet_px": [
+        31.5,
+        42.5,
+        72.5
+      ],
+      "sha256": "979e24b7cd2f8527e527630471844e9598bf5e785292148f31304f758c0e2da2"
+    },
+    {
+      "frame": 1,
+      "file": "stand_01.png",
+      "bbox": [
+        26,
+        20,
+        97,
+        64
+      ],
+      "head_top_proxy_game_px": 22.0,
+      "ground_contact_x_centers_sheet_px": [
+        32.0,
+        42.5,
+        72.5
+      ],
+      "sha256": "e416b90a0db5b04c39b30eee404fd0a4dec39ab8518ffeb4eaed568ba4201758"
+    },
+    {
+      "frame": 2,
+      "file": "walk_00.png",
+      "bbox": [
+        21,
+        24,
+        98,
+        64
+      ],
+      "head_top_proxy_game_px": 20.0,
+      "ground_contact_x_centers_sheet_px": [
+        26.0,
+        49.5,
+        65.0
+      ],
+      "sha256": "268370e627b36b75b5912de734537646dc4389c34a8838c120101f21d16645d7"
+    },
+    {
+      "frame": 3,
+      "file": "walk_01.png",
+      "bbox": [
+        20,
+        24,
+        99,
+        64
+      ],
+      "head_top_proxy_game_px": 20.0,
+      "ground_contact_x_centers_sheet_px": [
+        24.0,
+        52.0,
+        64.0,
+        90.5
+      ],
+      "sha256": "e5699406e214cc6a13f99801e1bc2f513a716a35b1e7c40cb45fd6a7b9f8b570"
+    },
+    {
+      "frame": 4,
+      "file": "walk_02.png",
+      "bbox": [
+        21,
+        24,
+        97,
+        64
+      ],
+      "head_top_proxy_game_px": 20.0,
+      "ground_contact_x_centers_sheet_px": [
+        25.5,
+        54.5,
+        76.0
+      ],
+      "sha256": "1dd720de0231678a049420a997a8367b5b5c8c5cbe56f4101f9e410dd9115125"
+    },
+    {
+      "frame": 5,
+      "file": "walk_03.png",
+      "bbox": [
+        24,
+        24,
+        98,
+        64
+      ],
+      "head_top_proxy_game_px": 20.0,
+      "ground_contact_x_centers_sheet_px": [
+        35.0,
+        49.0,
+        74.0
+      ],
+      "sha256": "83e043b83dad7ff2c029f9cdc5feafea3b4cefb17bb3e2ec5573ae5c7624abee"
+    },
+    {
+      "frame": 6,
+      "file": "rest_00.png",
+      "bbox": [
+        16,
+        31,
+        97,
+        64
+      ],
+      "head_top_proxy_game_px": 16.5,
+      "ground_contact_x_centers_sheet_px": [
+        57.0
+      ],
+      "sha256": "41b3427ae540f7edd6a82ba2a68fcf67e998290b35b3074d6d29391c0c6e942d"
+    },
+    {
+      "frame": 7,
+      "file": "rest_01.png",
+      "bbox": [
+        17,
+        43,
+        99,
+        64
+      ],
+      "head_top_proxy_game_px": 10.5,
+      "ground_contact_x_centers_sheet_px": [
+        58.0
+      ],
+      "sha256": "ca9a871120cc48eb4c097056c0e227d7eba3bfe9dcc72085e67d80b2c717203c"
+    }
+  ],
+  "gait": {
+    "nominal_speed": 28,
+    "duration_seconds": 0.14,
+    "expected_ground_travel_sheet_px_per_frame": 7.84,
+    "stride_game_px_per_cycle": 15.68,
+    "ground_contact_proxy": [
+      {
+        "from_frame": 2,
+        "to_frame": 3,
+        "closest_candidate": {
+          "from_x": 65.0,
+          "to_x": 52.0,
+          "residual_sheet_px": -5.16
+        },
+        "warning": "closest group is not proven same planted paw"
+      },
+      {
+        "from_frame": 3,
+        "to_frame": 4,
+        "closest_candidate": {
+          "from_x": 64.0,
+          "to_x": 54.5,
+          "residual_sheet_px": -1.66
+        },
+        "warning": "closest group is not proven same planted paw"
+      },
+      {
+        "from_frame": 4,
+        "to_frame": 5,
+        "closest_candidate": {
+          "from_x": 54.5,
+          "to_x": 49.0,
+          "residual_sheet_px": 2.34
+        },
+        "warning": "closest group is not proven same planted paw"
+      },
+      {
+        "from_frame": 5,
+        "to_frame": 2,
+        "closest_candidate": {
+          "from_x": 35.0,
+          "to_x": 26.0,
+          "residual_sheet_px": -1.16
+        },
+        "warning": "closest group is not proven same planted paw"
+      }
+    ],
+    "status": "UNVERIFIED_LIMB_CORRESPONDENCE_AND_RUNTIME; retain timing, no fabricated foot matching"
+  }
+}

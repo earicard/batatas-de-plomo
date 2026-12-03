@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 dist/preview_*.html
 assets/preview/*/game_*.png
+test/reports/runs/
+test/reports/evidence/

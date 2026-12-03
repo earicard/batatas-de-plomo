@@ -31,7 +31,7 @@ function newScene(id) {
     for (let i = 0; i < 22; i++) { const x = rr(40, STREET_W - 40); s.ents.push(mkCiv(x, rr(s.top, s.bot), pick(ROLES))); }
     const sp = (x, y, role, o) => { const e = mkCiv(x, y, role, Object.assign({ fixed: true, st: 'idle' }, o)); s.ents.push(e); return e; };
     sp(470, 150, 'viejo', { npcId: 'perez', name: 'Sr. Pérez', talk: 'perez', faceDir: -1 });
-    sp(398, 170, 'viejo', { faceDir: 1, shopCat: 'civAmb' }); sp(424, 170, 'viejo', { faceDir: -1, shopCat: 'civAmb' });
+    sp(392, 165, 'viejo', { faceDir: 1, shopCat: 'civAmb' }); sp(428, 165, 'viejo', { faceDir: -1, shopCat: 'civAmb' });   // P13.1: players at the table ends, just behind it (table y168 draws in front; was 398/424 @170, covering it)
     sp(3000, 180, 'tourist', { talk: 'qa', qa: 6 }); sp(3150, 150, 'police', { npcId: 'vigilante', talk: 'giver', giver: 'jefecito' });
     sp(1640, 150, 'gym', { talk: 'qa', qa: 3 }); sp(2880, 186, 'business', { talk: 'qa', qa: qi('Déjame calcular') }); sp(900, 176, 'senora', { talk: 'qa', qa: qi('¿Eso es una barriga') }); sp(1990, 182, 'trendy', { talk: 'qa', qa: qi('¡Marico, senda') }); sp(1200, 156, 'vendor', { talk: 'qa', qa: 5 }); sp(2600, 160, 'trendy', { talk: 'qa', qa: 8 }); sp(2260, 168, 'business', { talk: 'qa', qa: 9 });
     const dw = mkCiv(2000, 170, 'senora'); dw.dog = pick(['#c89050', '#f0f0e8', '#3a3a3a']); s.ents.push(dw);
@@ -563,14 +563,14 @@ function drawProp(pr) {
   const x = Math.round(pr.x - G.camX + (pr.shk > 0 ? Math.round(Math.sin(G.t * 80)) : 0)), y = Math.round(pr.y), k = procScaleKind('props');
   if (x < -40 * k || x > W + 40 * k) return;
   drawShadow(x, y, 0, Math.round((pr.w + 1) * k));
-  g.save(); g.translate(x, y); if (k !== 1) g.scale(k, k); FLASH = pr.flash > 0; PROPS[pr.kind].draw.call(pr, g, pr.hp < PROPS[pr.kind].hp * 0.5, pr); FLASH = false; g.restore();
+  g.save(); g.translate(x, y); if (k !== 1) g.scale(k, k); FLASH = pr.flash > 0; const dmg = pr.hp < PROPS[pr.kind].hp * 0.5; if (!drawPropSheet(g, pr, dmg, FLASH)) PROPS[pr.kind].draw.call(pr, g, dmg, pr); FLASH = false; g.restore();
   if (pr.secret && Math.floor(G.t * 2) % 3 === 0) P(g, x + 4, y - 16, 1, 1, '#fff');
 }
 function drawPick(pk) {
   const x = Math.round(pk.x - G.camX), y = Math.round(pk.y - pk.z); if (x < -20 || x > W + 20) return;
   drawShadow(x, pk.y, pk.z, 5);
   const bob = Math.round(Math.sin(pk.t * 4));
-  if (WEAPONS[pk.id]) { drawWeapon(g, pk.id, x - 8, y - 3, 0); if (Math.floor(pk.t * 3) % 4 === 0) P(g, x - 2, y - 7, 1, 3, '#fff'), P(g, x - 3, y - 6, 3, 1, '#fff'); }
+  if (WEAPONS[pk.id]) { drawWeapon(g, pk.id, x - 8, y - 3, 0, true); if (Math.floor(pk.t * 3) % 4 === 0) P(g, x - 2, y - 7, 1, 3, '#fff'), P(g, x - 3, y - 6, 3, 1, '#fff'); }
   else if (pk.id === 'f_cachito') { P(g, x - 4, y - 5 + bob, 8, 4, '#e8a848'); P(g, x - 3, y - 6 + bob, 6, 1, '#f0c070'); }
   else if (pk.id === 'f_empanada') { P(g, x - 4, y - 5 + bob, 8, 4, '#e8b040'); P(g, x - 4, y - 2 + bob, 8, 1, '#b07020'); }
   else if (pk.id === 'f_malta') { P(g, x - 2, y - 10 + bob, 4, 9, '#3a1a0a'); P(g, x - 2, y - 7 + bob, 4, 3, '#e8c040'); P(g, x - 1, y - 12 + bob, 2, 2, '#ccc'); }
@@ -959,7 +959,7 @@ function boot() {
   resetWorld(); G.mode = 'title'; loadAssets(() => { SPR.clear(); const MS = AM().milestone; if (MS) { G.artKey = MS.artKey || null; G.juice = !!MS.juice; document.title = tr(MS.title).replace(/ - /g, ' — '); } if (/lab/.test(location.hash) || (AM().preview && !MS)) startLab(); });
   CV.addEventListener('pointerdown', e => { const r = CV.getBoundingClientRect(); G.click = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; IN.anyKey = true; AU.init(); });
   initTouch(); resize(); window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
-  window.__G = G; window.__IN = IN; window.__B = { interactables, restDogList, procScale, procScaleKind, exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
+  window.__G = G; window.__IN = IN; window.__B = { interactables, restDogList, procScale, procScaleKind, exportRicardoTemplate, exportBackgroundTemplates, ricardoSprite, blitSprite, drawPortrait, rPose, enterScene, startMission, talkTo, scene, spawnGroup, mkBoss, hitEnt, ATK, curStep, runTalk, unlockAch, startCinema, mayorCall, endCinema, finishMission, lab: startLab, labAct, sheetForRaw, expKeys, animFrame, animDurations, sheetHand, ricardoAnimFor: ricardoAnim, resolveAnimFor: resolveAnim, hitBox, labAnims, saveWorld, loadWorld, startGame, saveGame, toTitle, importProdSave, startIntro, endIntro, saveKeys: [SAVE_KEY, PROD_SAVE_KEY], portraitKey, sheetHeight, portraitEx, resolveNPCAnim, npcAnim, AM, sheetKey, startAtk, weaponAtk, artSheet, propCell, nearestInteract, assetImg: k => ASSETS.img[k], cineData: () => ({ shots: CINEMAS.operacion, speakers: SPEAKERS }), renderPlay, backbuffer: () => GC, setAssetImg: (k, im) => { ASSETS.img[k] = im; }, vehicleSheet, drawCarFn: drawCar }; requestAnimationFrame(frame);
 }
 
 // speech bubbles: stack without overlapping each other or the HUD

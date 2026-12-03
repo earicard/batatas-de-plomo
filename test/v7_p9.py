@@ -5,8 +5,9 @@ districts untouched. argv: none."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-COMPAT = h_build('dist/preview_v7_arcade_p11.html'); NATIVE = os.environ.get('BDP_BUILD_NATIVE') or (COMPAT.replace('.html', '_Native_Parallax.html') if 'releases/' in COMPAT else COMPAT.replace('.html', '_native.html'))
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p9_screens'; os.makedirs(OUT, exist_ok=True)
+# Frozen P11 artifacts are committed; ignored dist previews are not available in a clean checkout.
+COMPAT = h_build('releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_11.html'); NATIVE = os.environ.get('BDP_BUILD_NATIVE') or (COMPAT.replace('.html', '_Native_Parallax.html') if 'releases/' in COMPAT else COMPAT.replace('.html', '_native.html'))
+from _harness import R, evidence; OUT = evidence('v7_p9_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -41,7 +42,7 @@ with sync_playwright() as pw:
             if path.endswith('p9.html') and not os.path.exists(OUT + '/mayor_call.png') and ev("__G.mode") == 'cine': pg.screenshot(path=OUT + '/mayor_call.png')
         ok(ev("window.__pd") > 0, f'{os.path.basename(path)}: mayor / secretary portrait assets drawn in a mayor call ({ev("window.__pd")} draws)')
         pg.close()
-    pg = boot('dist/preview_v7_arcade_p8.html'); res = pg.evaluate(CINE_KEYS) if pg.evaluate("!!__B.cineData") else None
+    pg = boot('releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_8.html'); res = pg.evaluate(CINE_KEYS) if pg.evaluate("!!__B.cineData") else None
     REP['p8_note'] = 'P8 lacks the cineData hook; its keys were verified by test/v7_p8.py (portraits + V1.1 reveals drawn) and v7_p7.py (all intro beats)'; pg.close()
     # ---------- 2. location banners + npcSheets on P9
     pg = boot(COMPAT); ev = pg.evaluate; kb = pg.keyboard

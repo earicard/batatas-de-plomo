@@ -1,12 +1,12 @@
 import sys, time, json
 from playwright.sync_api import sync_playwright
-from _harness import url, build, finish
+from _harness import url, build, finish, evidence
 fails = []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
 url = url('dist/index.html')
-out = '/home/claude/batatas/test/shots'
+out = evidence('shots')
 import os; os.makedirs(out, exist_ok=True)
 errs = []
 with sync_playwright() as pw:

@@ -1,7 +1,7 @@
 import time, json
 from playwright.sync_api import sync_playwright
-from _harness import url, build, finish, await_mayor_call
-out='/home/claude/batatas/test/shots'; errs=[]; fails=[]
+from _harness import url, build, finish, await_mayor_call, evidence
+out=evidence('shots'); errs=[]; fails=[]
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)

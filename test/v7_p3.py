@@ -5,7 +5,7 @@ RICARDO NO RECIBE DAÑO."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 from PIL import Image
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_p3_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import evidence; OUT = evidence('v7_p3_screens')
 URL = 'file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):

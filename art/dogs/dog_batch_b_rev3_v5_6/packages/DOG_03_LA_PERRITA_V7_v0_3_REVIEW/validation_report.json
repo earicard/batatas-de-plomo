@@ -1,0 +1,258 @@
+{
+  "asset": "DOG_03_LA_PERRITA",
+  "key": "dog_c_v7",
+  "concept_id": "DOG_01",
+  "status": "REVIEW_CANDIDATE",
+  "prior_zip_sha256": "1736b4927796e0608002283f30cf31b717f3f2b07384413f282d8425e6dae881",
+  "rest_source_sha256": "5f63e90abbcd92a92a963bafc3afb888b869afb1922e579575858845e9ad06c5",
+  "checks": {
+    "stand_pixels_preserved": true,
+    "walk_source_poses_preserved_translation_only": true,
+    "manifest_unchanged": true,
+    "atlas_size": [
+      448,
+      144
+    ],
+    "cell_size": [
+      112,
+      72
+    ],
+    "binary_alpha": true,
+    "no_edge_contact": true,
+    "ground_row_63": true,
+    "distinct_cells": 8,
+    "opaque_colors": 24,
+    "palette_subset_of_prior": true,
+    "atlas_roundtrip": true,
+    "manifest_path_resolves": true,
+    "stand_walk_head_top_proxy": true,
+    "official_validator": "BLOCKED_MISSING_SCALE_JSON",
+    "runtime": "NOT_RUN",
+    "foot_plant": "NOT_CERTIFIED"
+  },
+  "rest": {
+    "source": "new illustrated matched resting pair, same transform and previous palette",
+    "prior_top_delta_sheet_px": 13,
+    "new_top_delta_sheet_px": 5,
+    "scale": 0.15446428571428572,
+    "center": 55.25
+  },
+  "gait": {
+    "nominal_speed": 28,
+    "duration_per_frame_s": 0.14,
+    "travel_sheet_px": 7.84,
+    "algorithm": "minimum ground-run center pairing, constrained integer x shifts +/-2, zero mean, regularized; not anatomical paw correspondence",
+    "offsets_sheet_px": [
+      1,
+      -1,
+      -2,
+      2
+    ],
+    "before": [
+      {
+        "phase": [
+          0,
+          1
+        ],
+        "from_x": 60.0,
+        "to_x": 58.0,
+        "residual_sheet_px": 5.84
+      },
+      {
+        "phase": [
+          1,
+          2
+        ],
+        "from_x": 58.0,
+        "to_x": 55.5,
+        "residual_sheet_px": 5.34
+      },
+      {
+        "phase": [
+          2,
+          3
+        ],
+        "from_x": 85.0,
+        "to_x": 68.0,
+        "residual_sheet_px": -9.16
+      },
+      {
+        "phase": [
+          3,
+          0
+        ],
+        "from_x": 68.0,
+        "to_x": 60.0,
+        "residual_sheet_px": -0.16
+      }
+    ],
+    "after": [
+      {
+        "phase": [
+          0,
+          1
+        ],
+        "from_x": 61.0,
+        "to_x": 57.0,
+        "residual_sheet_px": 3.84
+      },
+      {
+        "phase": [
+          1,
+          2
+        ],
+        "from_x": 57.0,
+        "to_x": 53.5,
+        "residual_sheet_px": 4.34
+      },
+      {
+        "phase": [
+          2,
+          3
+        ],
+        "from_x": 83.0,
+        "to_x": 70.0,
+        "residual_sheet_px": -5.16
+      },
+      {
+        "phase": [
+          3,
+          0
+        ],
+        "from_x": 70.0,
+        "to_x": 61.0,
+        "residual_sheet_px": -1.16
+      }
+    ],
+    "before_rmse_sheet_px": 6.053,
+    "after_rmse_sheet_px": 3.923,
+    "runtime": "NOT_RUN",
+    "foot_plant": "NOT_CERTIFIED"
+  },
+  "frames": [
+    {
+      "file": "stand_00.png",
+      "bbox": [
+        17,
+        22,
+        95,
+        64
+      ],
+      "opaque_pixels": 1886,
+      "ground_centers": [
+        24.0,
+        38.5,
+        67.5
+      ],
+      "sha256": "82e25b9fb3823d0b1bfe77777450b7137c9056eaf873ed7f458ef6c02095da3b"
+    },
+    {
+      "file": "stand_01.png",
+      "bbox": [
+        19,
+        20,
+        94,
+        64
+      ],
+      "opaque_pixels": 1872,
+      "ground_centers": [
+        26.0,
+        40.5,
+        69.0
+      ],
+      "sha256": "ef3fe7ead3fcc6e52c72d5d8d368cf5eaf73c6e4fece13669c8224da94c5cb88"
+    },
+    {
+      "file": "walk_00.png",
+      "bbox": [
+        13,
+        24,
+        99,
+        64
+      ],
+      "opaque_pixels": 1955,
+      "ground_centers": [
+        44.5,
+        61.0
+      ],
+      "sha256": "369814359b74a64c080f9aeaafeddeca7384b656ad073dd637e557858c81a455"
+    },
+    {
+      "file": "walk_01.png",
+      "bbox": [
+        13,
+        23,
+        95,
+        64
+      ],
+      "opaque_pixels": 1875,
+      "ground_centers": [
+        17.5,
+        43.0,
+        57.0
+      ],
+      "sha256": "0c0288f263227d367dc3483c05573157fee107e9c33ff98fa121a1e915a18d67"
+    },
+    {
+      "file": "walk_02.png",
+      "bbox": [
+        13,
+        25,
+        96,
+        64
+      ],
+      "opaque_pixels": 1886,
+      "ground_centers": [
+        18.5,
+        53.5,
+        83.0
+      ],
+      "sha256": "e35eb864933e44169b9ac06a3f29fcaeb156479cff7ed1bcbdd1e41f63fd8ffb"
+    },
+    {
+      "file": "walk_03.png",
+      "bbox": [
+        18,
+        24,
+        98,
+        64
+      ],
+      "opaque_pixels": 1731,
+      "ground_centers": [
+        29.0,
+        70.0
+      ],
+      "sha256": "9ab4114091d68c2ddb559e7ff5f373893895a9cd6acb8de2e81f5e4a72dc0f84"
+    },
+    {
+      "file": "rest_00.png",
+      "bbox": [
+        13,
+        27,
+        97,
+        64
+      ],
+      "opaque_pixels": 2224,
+      "ground_centers": [
+        24.5
+      ],
+      "sha256": "4a2d372817a2877c51ba6198d3b2bf41d0683f89fd05a3eb920b0b88b4bf9c05"
+    },
+    {
+      "file": "rest_01.png",
+      "bbox": [
+        12,
+        32,
+        98,
+        64
+      ],
+      "opaque_pixels": 2139,
+      "ground_centers": [
+        23.5,
+        31.0,
+        82.5
+      ],
+      "sha256": "cda82e661554a5808c4678f2c93cf9b8083e6619b7c62e67c28677a5a3ac30fc"
+    }
+  ]
+}

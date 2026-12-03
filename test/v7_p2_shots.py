@@ -1,7 +1,7 @@
 """Preview 2 captures: combat feedback on vs off (same combo, real gameplay), and a still at the cross impact."""
 import time, os
 from playwright.sync_api import sync_playwright
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_arcade_p2_screens'; VID = '/tmp/v7p2shots_vid'; os.makedirs(VID, exist_ok=True)
+from _harness import evidence; OUT = evidence('v7_arcade_p2_screens'); VID = '/tmp/v7p2shots_vid'; os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))
 M = {}
 with sync_playwright() as pw:

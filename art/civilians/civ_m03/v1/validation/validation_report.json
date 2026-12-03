@@ -1,0 +1,424 @@
+{
+  "status": "COMPLETE_STATE_CANDIDATE_INDEPENDENT_QA",
+  "source_sha256": "13896095a9cdb5229b7bff42d97d08927ab3a1c5d10f43e46348d0b5d071ecab",
+  "idle_preserved_byte_identical": true,
+  "palette_colors": 48,
+  "cell": [
+    176,
+    128
+  ],
+  "anchor": [
+    80,
+    120
+  ],
+  "density": 2,
+  "common_action_scale": 0.33935018050541516,
+  "cells": [
+    {
+      "index": 0,
+      "bbox": [
+        61,
+        26,
+        101,
+        120
+      ],
+      "height_logical": 47.0,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 1,
+      "bbox": [
+        61,
+        26,
+        101,
+        120
+      ],
+      "height_logical": 47.0,
+      "bottom_exclusive": 120,
+      "colors": 46,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 2,
+      "bbox": [
+        51,
+        25,
+        110,
+        120
+      ],
+      "height_logical": 47.5,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 3,
+      "bbox": [
+        45,
+        25,
+        113,
+        120
+      ],
+      "height_logical": 47.5,
+      "bottom_exclusive": 120,
+      "colors": 45,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 4,
+      "bbox": [
+        49,
+        27,
+        114,
+        120
+      ],
+      "height_logical": 46.5,
+      "bottom_exclusive": 120,
+      "colors": 46,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 5,
+      "bbox": [
+        50,
+        27,
+        116,
+        120
+      ],
+      "height_logical": 46.5,
+      "bottom_exclusive": 120,
+      "colors": 45,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 6,
+      "bbox": [
+        47,
+        27,
+        116,
+        120
+      ],
+      "height_logical": 46.5,
+      "bottom_exclusive": 120,
+      "colors": 48,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 7,
+      "bbox": [
+        49,
+        27,
+        113,
+        120
+      ],
+      "height_logical": 46.5,
+      "bottom_exclusive": 120,
+      "colors": 48,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 8,
+      "bbox": [
+        56,
+        21,
+        130,
+        120
+      ],
+      "height_logical": 49.5,
+      "bottom_exclusive": 120,
+      "colors": 48,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 9,
+      "bbox": [
+        57,
+        22,
+        118,
+        120
+      ],
+      "height_logical": 49.0,
+      "bottom_exclusive": 120,
+      "colors": 46,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 10,
+      "bbox": [
+        50,
+        30,
+        113,
+        120
+      ],
+      "height_logical": 45.0,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 11,
+      "bbox": [
+        45,
+        30,
+        118,
+        120
+      ],
+      "height_logical": 45.0,
+      "bottom_exclusive": 120,
+      "colors": 46,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 12,
+      "bbox": [
+        52,
+        28,
+        116,
+        120
+      ],
+      "height_logical": 46.0,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 13,
+      "bbox": [
+        44,
+        28,
+        113,
+        120
+      ],
+      "height_logical": 46.0,
+      "bottom_exclusive": 120,
+      "colors": 48,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 14,
+      "bbox": [
+        45,
+        23,
+        114,
+        120
+      ],
+      "height_logical": 48.5,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 15,
+      "bbox": [
+        45,
+        25,
+        117,
+        120
+      ],
+      "height_logical": 47.5,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 16,
+      "bbox": [
+        30,
+        65,
+        129,
+        120
+      ],
+      "height_logical": 27.5,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    },
+    {
+      "index": 17,
+      "bbox": [
+        27,
+        76,
+        133,
+        120
+      ],
+      "height_logical": 22.0,
+      "bottom_exclusive": 120,
+      "colors": 47,
+      "palette_compliant": true,
+      "binary_alpha": true,
+      "edge_clear": true,
+      "atlas_match": true
+    }
+  ],
+  "gifs": {
+    "civ_m03_idle_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        1000,
+        1000
+      ]
+    },
+    "civ_m03_idle_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        1000,
+        1000
+      ]
+    },
+    "civ_m03_walk_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "civ_m03_walk_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "civ_m03_talk_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        320,
+        320
+      ]
+    },
+    "civ_m03_talk_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        320,
+        320
+      ]
+    },
+    "civ_m03_flee_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "civ_m03_flee_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "civ_m03_hurt_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80
+      ]
+    },
+    "civ_m03_hurt_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        80,
+        80
+      ]
+    },
+    "civ_m03_ko_176x128.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        120,
+        120
+      ]
+    },
+    "civ_m03_ko_704x512.gif": {
+      "pixel_match": true,
+      "timing_match": true,
+      "durations_ms": [
+        120,
+        120
+      ]
+    }
+  },
+  "limitations": [
+    "Anatomical foot/cane tracking and walk/flee speed synchronization not established; repeated similar phases and cane placement vary.",
+    "Talk and hurt use separately illustrated poses, foot and cane pixels not locked.",
+    "Action source has baked checkerboard removed by color segmentation; minor fringe or white-detail loss possible.",
+    "Action character facial and clothing detail varies relative to idle.",
+    "Official validator blocked by missing art/scale/v7_character_scale.json; runtime not tested."
+  ],
+  "numeric_pass": true
+}

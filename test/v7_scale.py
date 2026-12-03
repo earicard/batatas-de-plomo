@@ -4,7 +4,7 @@ dummy height, body zone and damage edge; saves screenshots and a comparison grid
 import time, os, json
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_scale_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import evidence; OUT = evidence('v7_scale_screens')
 H = [37, 44, 48, 52, 56, 60]; ATTACKS = (('punch', 'jab', 2), ('cross', 'cross', 2), ('kick', 'kick', 3))
 errs, fails, res = [], [], {}
 def ok(c, m):

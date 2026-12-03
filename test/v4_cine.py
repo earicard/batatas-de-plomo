@@ -2,8 +2,8 @@
 continue (no cinematic), replay from title, language change, sound off, touch tap/skip, mayor call."""
 import time, os
 from playwright.sync_api import sync_playwright
-from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-out = '/home/claude/batatas/test/shots/cine'; os.makedirs(out, exist_ok=True); errs = []; fails = []
+from _harness import url as h_url, build as h_build, finish, title_matches, expect, version, evidence
+out = evidence('cine'); errs = []; fails = []
 def ok(c, msg):
     print(('PASS ' if c else 'FAIL ') + msg)
     if not c: fails.append(msg)

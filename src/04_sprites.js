@@ -235,7 +235,7 @@ function drawStick(c, x, y, ang, segs, sc = 1) {
     d += len;
   }
 }
-function drawWeapon(c, id, x, y, ang) { const w = WEAPONS[id]; if (!w) return; drawStick(c, x, y, ang, w.segs); if (w.legendary) P(c, x + Math.cos(ang) * 8, y + Math.sin(ang) * 8 - 3, 1, 1, '#fff'); }
+function drawWeapon(c, id, x, y, ang, ground) { const w = WEAPONS[id]; if (!w) return; if (!drawWeaponSheet(c, id, x, y, ang, ground)) drawStick(c, x, y, ang, w.segs); if (w.legendary) P(c, x + Math.cos(ang) * 8, y + Math.sin(ang) * 8 - 3, 1, 1, '#fff'); }
 
 // ---------- PROPS ----------
 const PROPS = {

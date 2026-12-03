@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p8_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p8_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 URL = h_url('dist/preview_v7_arcade_p8.html'); BUILD = h_build('dist/preview_v7_arcade_p8.html')
 ROOMS = {'panaderia': R + 'art/environments/env04_panaderia/backgrounds/env04_panaderia_room.png', 'gym': R + 'art/environments/env05_gym/backgrounds/env05_gym_room.png'}
 ART = {k: np.array(Image.open(f).convert('RGB')).astype(int) for k, f in ROOMS.items()}

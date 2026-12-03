@@ -4,7 +4,7 @@ findings are recorded in art/ricardo/wip/READABILITY_REVIEW_P11.md. BDP_BUILD se
 import time, os
 from playwright.sync_api import sync_playwright
 from _harness import url, finish
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/readability_p11'; os.makedirs(OUT, exist_ok=True); errs = []
+from _harness import R, evidence; OUT = evidence('readability_p11'); errs = []   # generated evidence: ignored run folder
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     for vp, tag in (({'width': 1152, 'height': 648}, 'desktop'), ({'width': 844, 'height': 390}, 'mobile')):

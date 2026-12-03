@@ -8,7 +8,7 @@ and P9.1 native. argv: none."""
 import time, os, json
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_night_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_night_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 _C = h_build('dist/preview_v7_arcade_p11.html'); _N = os.environ.get('BDP_BUILD_NATIVE') or 'dist/preview_v7_arcade_p11_native.html'
 BUILDS = {'production (procedural)': 'dist/index.html', f'P{version(_C)} compat': _C, f'P{version(_N)} native': _N}
 errs, fails, REP = [], [], {}

@@ -3,7 +3,7 @@ Measures HTML size, embedded background PNG bytes, decoded bitmap memory, startu
 (4x CPU throttle) at camera positions across all three districts. Writes art/ricardo/wip/v7_p9_screens/p9_metrics.json."""
 import time, os, json, base64, re, struct
 from playwright.sync_api import sync_playwright
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p9_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p9_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 BUILDS = {'native': 'dist/preview_v7_arcade_p9_native.html', 'compat': 'dist/preview_v7_arcade_p9.html'}
 def assets(path):
     html = open(R + path, encoding='utf-8').read(); i = html.index('const ASSET_DATA = ') + len('const ASSET_DATA = '); j = html.index(';\n', i)

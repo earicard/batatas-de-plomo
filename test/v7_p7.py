@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p7_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p7_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 URL = h_url('dist/preview_v7_arcade_p7.html')
 ENV = {'env02_chacao': (0, R + 'art/environments/env02_chacao/backgrounds/env02_flat_compat.png'),
        'env03_miranda': (1280, R + 'art/environments/env03_miranda/backgrounds/env03_flat_compat.png'),

@@ -1,11 +1,11 @@
 import time
 from playwright.sync_api import sync_playwright
-from _harness import url, build, finish
+from _harness import url, build, finish, evidence
 fails = []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-out='/home/claude/batatas/test/shots'; errs=[]
+out=evidence('shots'); errs=[]
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
     for name,vp in [('land',{'width':844,'height':390}),('port',{'width':390,'height':844})]:

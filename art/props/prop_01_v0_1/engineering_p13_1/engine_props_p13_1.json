@@ -1,0 +1,101 @@
+{
+ "note": "Engineering intake wrapper (2026-12-02) for preview.py --props (ART_SPEC_PROPS_WEAPONS_V7 V1). Props use the PROP_01 V0.1 candidate atlas unchanged (art/props_candidate_atlas.png, cell order from candidate_metadata.json). weapons.silla is an ENGINEERING INTEGRATION CHECK: chair_intact.png rotated exactly 90 degrees (no redraw, no new pixels) to prove the weapon path; it is not final carried-chair art. Original candidate files and archive untouched. | DERIVED engine_props_p13_1.json: furniture scale-up chair x1.25, table x1.25, domino x1.25 (nearest-neighbour about the anchor, build-time, tools/pipeline/prop_scale.py); collision unchanged.",
+ "props": {
+  "trash": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 0,
+    "damaged": 1
+   }
+  },
+  "box": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 2,
+    "damaged": 3
+   }
+  },
+  "chair": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 4
+   }
+  },
+  "table": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 5,
+    "damaged": 6
+   }
+  },
+  "barrel": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 7
+   }
+  },
+  "domino": {
+   "image": "props_candidate_atlas_scaled.png",
+   "frameW": 80,
+   "frameH": 80,
+   "density": 2,
+   "anchor": [
+    40,
+    72
+   ],
+   "states": {
+    "intact": 8
+   }
+  }
+ },
+ "weapons": {
+  "silla": {
+   "image": "silla_held_check.png",
+   "frameW": 48,
+   "frameH": 32,
+   "density": 2,
+   "grip": [
+    5,
+    11
+   ],
+   "states": {
+    "held": 0
+   }
+  }
+ }
+}

@@ -3,7 +3,7 @@ gameplay; A3 stance transitions; Ricardo contact vs the real choro sprite (lab).
 Records a video for the GIFs. RICARDO NO RECIBE DAÑO."""
 import time, os, json
 from playwright.sync_api import sync_playwright
-OUT = '/home/claude/batatas/art/ricardo/wip/v7_p4_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import evidence; OUT = evidence('v7_p4_screens')
 URL = 'file:///home/claude/batatas/dist/preview_v7_arcade_p4.html'
 VID = '/tmp/v7p4_vid'; os.makedirs(VID, exist_ok=True)
 for f in os.listdir(VID): os.remove(os.path.join(VID, f))

@@ -1,0 +1,92 @@
+{
+  "nominal_speed": 28,
+  "duration_per_frame_s": 0.14,
+  "travel_sheet_px": 7.84,
+  "algorithm": "minimum ground-run center pairing, constrained integer x shifts +/-2, zero mean, regularized; not anatomical paw correspondence",
+  "offsets_sheet_px": [
+    1,
+    -1,
+    -2,
+    2
+  ],
+  "before": [
+    {
+      "phase": [
+        0,
+        1
+      ],
+      "from_x": 60.0,
+      "to_x": 58.0,
+      "residual_sheet_px": 5.84
+    },
+    {
+      "phase": [
+        1,
+        2
+      ],
+      "from_x": 58.0,
+      "to_x": 55.5,
+      "residual_sheet_px": 5.34
+    },
+    {
+      "phase": [
+        2,
+        3
+      ],
+      "from_x": 85.0,
+      "to_x": 68.0,
+      "residual_sheet_px": -9.16
+    },
+    {
+      "phase": [
+        3,
+        0
+      ],
+      "from_x": 68.0,
+      "to_x": 60.0,
+      "residual_sheet_px": -0.16
+    }
+  ],
+  "after": [
+    {
+      "phase": [
+        0,
+        1
+      ],
+      "from_x": 61.0,
+      "to_x": 57.0,
+      "residual_sheet_px": 3.84
+    },
+    {
+      "phase": [
+        1,
+        2
+      ],
+      "from_x": 57.0,
+      "to_x": 53.5,
+      "residual_sheet_px": 4.34
+    },
+    {
+      "phase": [
+        2,
+        3
+      ],
+      "from_x": 83.0,
+      "to_x": 70.0,
+      "residual_sheet_px": -5.16
+    },
+    {
+      "phase": [
+        3,
+        0
+      ],
+      "from_x": 70.0,
+      "to_x": 61.0,
+      "residual_sheet_px": -1.16
+    }
+  ],
+  "before_rmse_sheet_px": 6.053,
+  "after_rmse_sheet_px": 3.923,
+  "runtime": "NOT_RUN",
+  "foot_plant": "NOT_CERTIFIED"
+}

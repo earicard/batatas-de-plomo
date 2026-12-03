@@ -5,7 +5,7 @@ through real input; weapons; movement interruptions; HP stays Infinity. Writes t
 import time, os, json
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + os.environ.get('P_OUT', 'art/ricardo/wip/v7_p5_screens'); os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = (R + os.environ['P_OUT']) if os.environ.get('P_OUT') else evidence('v7_p5_screens'); os.makedirs(OUT, exist_ok=True)
 URL = h_url('dist/preview_v7_arcade_p5.html'); NUM = os.environ.get('P_NUM', '5'); PROD = 'file://' + R + 'dist/index.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):

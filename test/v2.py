@@ -1,11 +1,11 @@
 import time
 from playwright.sync_api import sync_playwright
-from _harness import url, build, finish, await_mayor_call
+from _harness import url, build, finish, await_mayor_call, evidence
 fails = []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-out='/home/claude/batatas/test/shots'; errs=[]
+out=evidence('shots'); errs=[]
 def skip(pg, n=14):
     for _ in range(n):
         if not pg.evaluate('!!__G.talk'): break

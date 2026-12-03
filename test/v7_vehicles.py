@@ -7,7 +7,7 @@ moto / bicycle traffic only when enabled AND a sheet exists. argv[1] = build (de
 import sys, time, os, json
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_vehicle_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_vehicle_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 BUILD = sys.argv[1] if len(sys.argv) > 1 else h_build('dist/preview_v7_arcade_p11.html')
 errs, fails = [], []
 def ok(c, m):

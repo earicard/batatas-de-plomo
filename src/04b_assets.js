@@ -176,6 +176,39 @@ function drawVehicleSheet(c, kind, x, y, dir, col, odo, lightsOnly) {
 function drawVehicleLights(c, kind, x, y, dir, col, odo, nt) { c.save(); c.globalAlpha = nt; c.globalCompositeOperation = 'lighter'; const r = drawVehicleSheet(c, kind, x, y, dir, col, odo, true); c.restore(); return r; }
 function vehicleBeam(kind, col) { const d = vehicleSheet(kind, col); return d && d.beam ? d.beam : null; }
 
+// ---- props and weapons (handoffs ART_SPEC_PROPS_WEAPONS_V7.md) ----
+// manifest.props.<kind>: { image, frameW, frameH, density, anchor: [ax, ay] (ground contact = the prop's x / depth line),
+//   states: { intact, damaged?, fallen?, broken? }, variants?: { <crate fruit colour>: { intact, damaged? } }, screen?: { frames, ms } }
+// manifest.weapons.<id>: { image, frameW, frameH, density, grip: [gx, gy], states: { held, ground? } } — art points right (+X) from the grip.
+// Rendering only: HP, collision, hits, drops, pickup and save data are untouched. Any gap -> the procedural drawing of that item only.
+// Like every V7 sheet, drawn only while V7 art is active (F2 / V4 LIVE = procedural).
+function artSheet(group, key) {
+  if (!G.artKey) return null; const d = (AM()[group] || {})[key]; if (!d) return null;
+  const im = ASSETS.img[d.image]; if (!im) return null;
+  if (!d._cols) { d._im = im; d._cols = Math.max(1, Math.floor(im.width / d.frameW)); d._n = d._cols * Math.max(1, Math.floor(im.height / d.frameH)); d.density = d.density || 2; }
+  return d;
+}
+function propCell(d, pr, dmg) {
+  const st = d.states || {}, V = (pr.fruit && d.variants && d.variants[pr.fruit]) || st;
+  if (pr.kind === 'mannequin' && pr.fallen) return st.fallen;   // no fallen cell -> procedural fallen mannequin
+  if (pr.kind === 'scale' && pr.broken) return st.broken;
+  if (d.screen && d.screen.frames && d.screen.frames.length) return d.screen.frames[Math.floor(performance.now() / (d.screen.ms || 400)) % d.screen.frames.length];
+  return dmg && V.damaged != null ? V.damaged : V.intact != null ? V.intact : st.intact;
+}
+// called inside drawProp's translated / scaled context (origin = prop ground anchor)
+function drawPropSheet(c, pr, dmg, white) {
+  const d = artSheet('props', pr.kind); if (!d) return false; const i = propCell(d, pr, dmg); if (i == null || i < 0 || i >= d._n) return false;
+  const ax = d.anchor ? d.anchor[0] : d.frameW / 2, ay = d.anchor ? d.anchor[1] : d.frameH;
+  c.save(); c.scale(1 / d.density, 1 / d.density);
+  c.drawImage(white ? sheetWhite(d) : d._im, (i % d._cols) * d.frameW, Math.floor(i / d._cols) * d.frameH, d.frameW, d.frameH, -ax, -ay, d.frameW, d.frameH); c.restore(); return true;
+}
+function drawWeaponSheet(c, id, x, y, ang, ground) {
+  const d = artSheet('weapons', id); if (!d || !d.grip) return false; const st = d.states || {}, i = ground && st.ground != null ? st.ground : st.held;
+  if (i == null || i < 0 || i >= d._n) return false;
+  c.save(); c.translate(x, y); if (ang) c.rotate(ang); c.scale(1 / d.density, 1 / d.density);
+  c.drawImage(d._im, (i % d._cols) * d.frameW, Math.floor(i / d._cols) * d.frameH, d.frameW, d.frameH, -d.grip[0], -d.grip[1], d.frameW, d.frameH); c.restore(); return true;
+}
+
 // ---- background layers ----
 // manifest.backgrounds[sceneId] = [{ id, image, parallax, x, y, density, repeat, front }]
 // ids that replace procedural layers: sky, clouds, avila, skyline, street (exteriors) / room (interiors). Other ids are extra layers.

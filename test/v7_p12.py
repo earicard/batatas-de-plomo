@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from _harness import finish, title_matches
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p12_screens'; os.makedirs(OUT, exist_ok=True)
+from _harness import R, evidence; OUT = evidence('v7_p12_screens')   # generated evidence: ignored run folder, never the archived art/ folders
 BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else ['dist/preview_v7_arcade_p12.html', 'dist/preview_v7_arcade_p12_native.html'])
 REF = 'releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_11.html'
 errs, fails, REP = [], [], {}

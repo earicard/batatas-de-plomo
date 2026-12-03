@@ -1,17 +1,17 @@
 """Preview 11 "Caracas Viva Integration" (HQ Sync V5.4 P0): B1 Jab Rev2 + B2 Cross Rev2 (art only), ENV_06 Arepera room
 (V1.0 base validation build + V1.1 active), ENV_04 bakery door V1.1.
 
-usage: python3 test/v7_p11.py [build ...]   (default: P11 compat + native; the eval build
+usage: python3 test/v7_p11.py [build ...]   (default: frozen P11 compat + native; the eval build
        dist/preview_v7_arcade_p11_arepera_v10_eval.html runs the room / mission part only)
-Reference build for the mechanics differential: dist/preview_v7_arcade_p10_1.html (B1/B2 v1)."""
+Reference build for the mechanics differential: frozen P10.1 (B1/B2 v1)."""
 import time, os, sys, json, glob
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from _harness import url as h_url, build as h_build, finish, title_matches, expect, version
-R = '/home/claude/batatas/'; OUT = R + 'art/ricardo/wip/v7_p11_screens'; os.makedirs(OUT, exist_ok=True)
-BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['dist/preview_v7_arcade_p11.html', 'dist/preview_v7_arcade_p11_native.html']
-REF = 'dist/preview_v7_arcade_p10_1.html'
+from _harness import R, evidence; OUT = evidence('v7_p11_screens')   # generated evidence: ignored run folder, never the archived art/ folders
+BUILDS = sys.argv[1:] or ([os.environ['BDP_BUILD']] if os.environ.get('BDP_BUILD') else None) or ['releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_11.html', 'releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_11_Native_Parallax.html']
+REF = 'releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_10_1.html'
 errs, fails, REP = [], [], {}
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
@@ -59,13 +59,16 @@ with sync_playwright() as pw:
     CLEAR = "(d)=>{ clearInterval(window.__pin); __G.sc.ents=__G.sc.ents.filter(e=>e.kind!=='enemy'); __G.bubbles=[]; __G.ann=null; const p=__G.p; p.x=2900; p.y=176; p.z=0; p.vz=0; p.vx=0; p.dir=d; p.st='idle'; p.atk=null; p.weapon=null; __G.camX=2900-190; __G.freeze=0 }"
     REC = """(()=>{window.__rec=[]; window.__recOn=true; (function f(){ if(!window.__recOn) return; const p=__G.p;
         window.__rec.push({st:p.st, an:p._an, fi:p._fi, t:p.atk?+p.atk.t.toFixed(4):null, k:p.atk&&p.atk.k, fz:+(__G.freeze||0).toFixed(3), ehp:__G.sc.ents.filter(e=>e.kind==='enemy').map(e=>e.hp)}); requestAnimationFrame(f); })(); })()"""
+    FRAMES = "(n)=>new Promise(r=>{ let k=0; (function f(){ if(++k>n) r(1); else requestAnimationFrame(f); })(); })"
     def mech(pg, ref=False):
         """attack mechanics trace: hit / miss at distances, damage, chain + interruption timelines (compared P11 vs P10.1)"""
         ev = pg.evaluate; out = {}
         for atk in ('jab', 'cross'):
             for d in (1, -1):
                 for dx in (2, 10, 20, 24, 26, 27, 28, 30, 34):
-                    ev(CLEAR, d); ev(PIN, dx * d); time.sleep(0.1); ev(f"__B.startAtk(__G.p,'{atk}')"); time.sleep(0.45)
+                    # waits on game state, not wall-clock sleeps: the loop caps dt at 50 ms, so under CPU load game time runs slower than real time
+                    ev(CLEAR, d); ev(PIN, dx * d); ev(FRAMES, 3); ev(f"__B.startAtk(__G.p,'{atk}')")
+                    pg.wait_for_function("!__G.p.atk && __G.p.st!=='atk'", timeout=15000); ev(FRAMES, 2)
                     out[f'{atk}/{d}/{dx}'] = ev("999 - (__G.sc.ents.find(e=>e.kind==='enemy')||{hp:999}).hp") > 0
         ev(CLEAR, 1); ev("clearInterval(window.__pin)")
         return out
@@ -142,7 +145,10 @@ with sync_playwright() as pw:
             ok(any('SALIR' in l.upper() or 'EXIT' in l.upper() or 'CALLE' in l.upper() for l in lab), f'{tag}: bakery exit interaction at X30/Y152 ({lab})')
             kb.press('e'); time.sleep(1.0); ok(ev("__G.sc.id") == 'street' and abs(ev("__G.p.x") - 3466) < 2, f'{tag}: bakery exit returns to the street at X3466 ({ev("__G.sc.id")} {ev("__G.p.x|0")})')
         # ------------------------------------------------ D. Arepera (V1.0 eval build = base validation; P11 = V1.1)
-        ev("__B.enterScene('street', 779)"); time.sleep(0.8); ev("__G.p.x=779; __G.p.y=__G.sc.top+8"); time.sleep(0.2); kb.press('e'); time.sleep(1.0)
+        ev("__B.enterScene('street', 779)"); pg.wait_for_function("__G.sc.id==='street' && __G.mode==='play'", timeout=20000); time.sleep(0.3); ev("__G.p.x=779; __G.p.y=__G.sc.top+8"); time.sleep(0.2); kb.press('e')
+        try: pg.wait_for_function("__G.sc.id==='arepera' && __G.mode==='play' && __G.sc.ents.some(e=>e.npcId==='carmen')", timeout=20000)   # scene fade completes (slow under CPU load)
+        except Exception: pass
+        time.sleep(0.3)
         ok(ev("__G.sc.id") == 'arepera', f'{tag}: walk-in entrance to the Arepera (street X779)')
         img = ev("__B.AM().backgrounds.arepera[0].image"); ok(ev(f"!!__B.assetImg('{img}')"), f'{tag}: arepera room image resolves in the embedded data ({img})')
         geo = ev("[__G.sc.w, __G.sc.exitX, __G.sc.top, __G.sc.bot, __G.sc.ents.filter(e=>e.npcId==='carmen').map(e=>e.x|0), __G.sc.ents.filter(e=>e.kind==='npc'&&e.role==='staff'&&e.npcId!=='carmen').map(e=>e.x|0), __G.sc.props.length, __G.sc.props.filter(p=>p.kind==='chair').length, __G.sc.props.filter(p=>p.drop==='sarten').length]")
@@ -185,7 +191,10 @@ with sync_playwright() as pw:
         rep.setdefault('tequeno', {})['after_fight'] = ev("__B.curStep() && __B.curStep().k"); time.sleep(1); ev("const k=__G.sc.picks.find(p=>p.id==='m_caja'); if(k){__G.p.x=k.x; __G.p.y=k.y}"); time.sleep(1.2)
         ok(ev("__B.curStep() && __B.curStep().k") == 'deliver', f'{tag}: box of tequeños collected -> deliver step')
         # walk back in through the street door
-        ev("__B.enterScene('street', 779)"); time.sleep(0.8); ev("__G.p.x=779; __G.p.y=__G.sc.top+8"); time.sleep(0.2); kb.press('e'); time.sleep(1.0)
+        ev("__B.enterScene('street', 779)"); pg.wait_for_function("__G.sc.id==='street' && __G.mode==='play'", timeout=20000); time.sleep(0.3); ev("__G.p.x=779; __G.p.y=__G.sc.top+8"); time.sleep(0.2); kb.press('e')
+        try: pg.wait_for_function("__G.sc.id==='arepera' && __G.mode==='play' && __G.sc.ents.some(e=>e.npcId==='carmen')", timeout=20000)   # scene fade completes (slow under CPU load)
+        except Exception: pass
+        time.sleep(0.3)
         ev("(()=>{const c=__G.sc.ents.find(e=>e.npcId==='carmen'); __G.p.x=c.x+14; __G.p.y=c.y})()"); time.sleep(0.3); kb.press('e'); time.sleep(0.5)
         for _ in range(14):
             if not ev("!!__G.talk"): break
