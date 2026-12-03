@@ -2,6 +2,11 @@
 
 Last update: 2026-12-01 · **Version 4.0** (+ V6 art pipeline prep, not yet live)
 
+## Preview 13.1 "Mundo ilustrado" (experimental, 2026-12-03; production unchanged)
+- Preview 13 playtested and approved by Ricardo ("great"); 13.1 adds his follow-ups. Prop/weapon intake contract `handoffs/from-engineering/ART_SPEC_PROPS_WEAPONS_V7.md` (outside the repo), render-only path with per-item procedural fallback (`artSheet` / `drawPropSheet` / `drawWeaponSheet`), validator `tools/pipeline/prop_check.py`, `preview.py --props`.
+- Intake: PROP_01 V0.1 trash / box / table / chair / barrel / domino (chair, table, domino drawn 1.25x via `tools/pipeline/prop_scale.py`, collision unchanged); `silla` weapon = engineering integration check from the chair cell (stopgap until carried-chair art); CIV_M03 El Abuelito `civ_viejo_v7` bind {fem false, named false}; DOG Batch B Rev3 (dog_c/d/e) on DOG_01_AMBIENT_MAPPING_V1, owner-follow unchanged; Chacao domino players moved to the table ends (392/428 @165).
+- Tests: `test/v7_p13.py` keyboard-only route (90/90 on 13.1); `v7_p11` waits on game state (load flake + Carmen race fixed); `v7_p10_1` version-aware dog keys. Full regression on 13.1: 29 PASS, 1 FLAKY (`v7_p7` cam sample under load, passes alone), 0 FAIL. Mechanics differential vs P12 identical. Release `releases/BATATAS_DE_PLOMO_V7_Arcade_Transformation_Preview_13_1.html` (sha256 77fc06ab…, deterministic; scripts `tools/release/previews/p13_1_{compat,native}.sh`).
+
 ## Preview 12 "Caracas Viva" (experimental, 2026-12-02; production unchanged)
 - Intake: B3 Front Kick Rev2, El Pavito (civ_trendy_v7), illustrated sedan / jeep / por puesto (pixel-exact, own left lettering, lamps, NIGHT-001 214/214); dog Batch B Rev2 validated (runtime deferred); screen-gag art validated only.
 - Housekeeping (HQ Sync V5.5): regression harness with exit codes, version-aware expectations and a ≤3-parallel runner (dead mission/run checks repaired; J J J / door / mayor-call test defects explained and fixed); reconciled outstanding issues; isolated render-only NPC/prop scale evaluation (1.35× recommended, not active); readability findings R1–R12; reproducible build scripts and export tool. Review `art/ricardo/wip/v7_p12_REVIEW.md`.
